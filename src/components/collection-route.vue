@@ -273,7 +273,7 @@ onBeforeUnmount(() => {
           <button class="ordered-point" @click="choose(index)">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
-            <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior || row.status === 'complete'"><span v-if="row.point.interior">{{ t('route.shrine-chest') }}</span><span v-else-if="row.status === 'complete'">{{ row.annotation?.status ? t('route.manual') : t('route.imported') }}</span></small></span>
+            <span class="step-copy"><strong>{{ name(row.point) }}</strong><small><span v-if="row.point.interior">{{ t('route.shrine-chest') }}</span><span v-else-if="row.status === 'complete'">{{ row.annotation?.status ? t('route.manual') : t('route.imported') }}</span></small></span>
           </button>
           <button class="icon-button ordered-toggle" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(index)">
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
@@ -434,9 +434,11 @@ onBeforeUnmount(() => {
 }
 .collection-route .step-copy small {
   display: block;
+  min-height: 1.5em;
   margin-top: 3px;
   color: var(--muted);
   font-size: 10px;
+  line-height: 1.5;
 }
 .ordered-point-icon {
   flex: none;
