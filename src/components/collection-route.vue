@@ -55,6 +55,16 @@ const done = computed(() => rows.value.filter(row => row.status === 'complete').
 const name = (point: CatalogPoint) => point.name
 const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
 const anchors = computed(() => objectives.value.map(({ point }) => position(point)))
+const markerGroups = computed(() => {
+  const groups: { at: [number, number], indices: number[] }[] = []
+  anchors.value.forEach((at, index) => {
+    const group = groups.find(group => Math.hypot(group.at[0] - at[0], group.at[1] - at[1]) < 35)
+    if (group)
+      group.indices.push(index)
+    else groups.push({ at, indices: [index] })
+  })
+  return groups
+})
 const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
 const geometry = computed(() => routeGeometry(anchors.value, jumps.value))
 const path = computed<HeroPath>(() => ({ segments: geometry.value.segments }))
@@ -66,9 +76,11 @@ let map: L.Map | undefined
 let trail: HeroPathLayer | undefined
 const outline = L.layerGroup()
 const routeLegs: L.Polyline[] = []
+const routeCompletion: boolean[] = []
 let detach: (() => void) | undefined
 let unsubscribe: (() => void) | undefined
 const markers = L.layerGroup()
+const markerCache = new Map<number, { marker: L.Marker, content: string }>()
 function padding() {
   return window.matchMedia('(max-width: 760px)').matches
     ? { paddingTopLeft: [24, 24] as L.PointTuple, paddingBottomRight: [24, (panel.value?.clientHeight ?? (host.value?.clientHeight ?? 600) * 0.46) + 24] as L.PointTuple }
@@ -135,16 +147,16 @@ watch(() => profile.value?.id, (id) => {
 function drawMarkers() {
   if (!map)
     return
-  markers.clearLayers()
-  const groups: { at: [number, number], indices: number[] }[] = []
-  anchors.value.forEach((at, index) => {
-    const group = groups.find(group => Math.hypot(group.at[0] - at[0], group.at[1] - at[1]) < 35)
-    if (group)
-      group.indices.push(index)
-    else groups.push({ at, indices: [index] })
-  })
-  for (const group of groups) {
+  const bounds = map.getBounds().pad(0.15)
+  markerGroups.value.forEach((group, groupId) => {
     const active = group.indices.includes(selected.value)
+    const at = worldToMap(group.at)
+    const cached = markerCache.get(groupId)
+    if (!active && !bounds.contains(at)) {
+      if (cached && markers.hasLayer(cached.marker))
+        markers.removeLayer(cached.marker)
+      return
+    }
     const index = active ? selected.value : group.indices.find(index => rows.value[index].status !== 'complete') ?? group.indices[0]
     const point = points.value[index]
     const completed = active ? rows.value[index].status === 'complete' : group.indices.every(index => rows.value[index].status === 'complete')
@@ -153,18 +165,37 @@ function drawMarkers() {
     const compact = digits.length > 2 && contiguous ? `${digits[0]}–${digits.at(-1)}` : digits.join('/')
     const body = explorationIcons.icons[pointIconName('botw', point)].body
     const html = `<span class="ordered-marker-icon"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order">${active ? index + 1 : compact}${completed ? ' ✓' : ''}</b>`
-    const marker = L.marker(worldToMap(group.at), { icon: L.divIcon({ className: `ordered-marker ${active ? 'active' : ''} ${completed ? 'complete' : ''}`, html, iconSize: [30, 34], iconAnchor: [15, 17] }), title: group.indices.map(index => name(points.value[index])).join(' · ') })
-    marker.on('click', () => choose(index, true))
-    marker.addTo(markers)
-  }
+    const className = `ordered-marker ${active ? 'active' : ''}  ${completed ? 'complete' : ''}`
+    const title = group.indices.map(index => name(points.value[index])).join(' · ')
+    const content = index + className + html + title
+    if (cached?.content === content) {
+      if (!markers.hasLayer(cached.marker))
+        cached.marker.addTo(markers)
+      return
+    }
+    const icon = L.divIcon({ className, html, iconSize: [30, 34], iconAnchor: [15, 17] })
+    const marker = cached?.marker ?? L.marker(at)
+    marker.setIcon(icon)
+    marker.options.title = title
+    const element = marker.getElement()
+    if (element)
+      element.title = title
+    marker.off('click').on('click', () => choose(index, true))
+    markerCache.set(groupId, { marker, content })
+    if (!markers.hasLayer(marker))
+      marker.addTo(markers)
+  })
 }
 function drawRoute() {
   if (!map)
     return
   trail?.remove()
   trail = undefined
+  markers.clearLayers()
+  markerCache.clear()
   outline.clearLayers()
   routeLegs.length = 0
+  routeCompletion.length = 0
   for (const leg of geometry.value.legs) {
     routeLegs.push(L.polyline(leg.points.map(worldToMap), { className: 'ordered-route-leg', color: '#94e8b0', weight: 3, opacity: 0.65, dashArray: '7 8', lineCap: 'round', lineJoin: 'round', smoothFactor: 0.2, interactive: false }).addTo(outline))
   }
@@ -176,6 +207,9 @@ watch(geometry, drawRoute)
 function drawCompletion() {
   geometry.value.legs.forEach((leg, index) => {
     const complete = rows.value[leg.from]?.status === 'complete' && rows.value[leg.to]?.status === 'complete'
+    if (routeCompletion[index] === complete)
+      return
+    routeCompletion[index] = complete
     const line = routeLegs[index]
     line?.setStyle({ dashArray: complete ? '' : '7 8', opacity: complete ? 0.95 : 0.65 })
     const element = line?.getElement()
@@ -242,6 +276,7 @@ onMounted(async () => {
   await nextTick()
   const crs = { ...L.CRS.Simple, transformation: new L.Transformation(1 / 64, 93.75, -1 / 64, 78.125) }
   map = L.map(host.value!, { crs, center: [-1750, -850], zoom: 6, zoomSnap: 0, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, zoomControl: false })
+  map.on('moveend', drawMarkers)
   map.createPane('route-background').style.zIndex = '150'
   map.createPane('hero-path').style.zIndex = '450'
   L.imageOverlay('https://objmap.zeldamods.org/game_files/maptex/base.png', [[-5000, -6000], [5000, 6000]], { pane: 'route-background', interactive: false }).addTo(map)
