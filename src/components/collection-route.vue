@@ -620,7 +620,7 @@ onBeforeUnmount(() => {
     padding: 10px 14px;
   }
   .route-heading h2 {
-    font-size: 14px;
+    font-size: 16px;
   }
   .route-tools .icon-button,
   .ordered-toggle {
@@ -630,12 +630,21 @@ onBeforeUnmount(() => {
   }
   .route-summary {
     margin-top: 4px;
+    font-size: 12px;
   }
   .route-progress {
     margin-top: 8px;
   }
   .ordered-point {
     min-height: 42px;
+  }
+  .collection-route .step-copy strong {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .collection-route .step-copy small {
+    font-size: 12px;
+    line-height: 16px;
   }
   .route-navigation {
     padding: 8px 12px;
@@ -649,7 +658,7 @@ onBeforeUnmount(() => {
     padding: 8px 14px;
     border-bottom: 1px solid var(--line);
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
   .route-detail-back {
@@ -659,7 +668,7 @@ onBeforeUnmount(() => {
     min-height: 28px;
     padding: 0;
     color: var(--ink);
-    font-size: 12px;
+    font-size: 14px;
     background: transparent;
   }
   .route-panel .point-detail-embedded {
@@ -668,12 +677,39 @@ onBeforeUnmount(() => {
     min-height: 0;
     width: 100%;
     max-height: none;
-    padding: 14px 16px;
+    padding: 16px;
     border: 0;
     border-radius: 0;
     box-shadow: none;
     background: transparent;
     backdrop-filter: none;
+  }
+  .route-panel .point-detail-embedded .detail-header {
+    align-items: center;
+    gap: 12px;
+  }
+  .route-panel .point-detail-embedded .detail-header h2 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .route-panel .point-detail-embedded .detail-status {
+    padding: 3px 8px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .route-panel .point-detail-embedded .detail-meta {
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .route-panel .point-detail-embedded .detail-copy {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .route-panel .point-detail-embedded .shrine-chest-name,
+  .route-panel .point-detail-embedded .detail-guide {
+    font-size: 14px;
   }
   .route-panel .point-detail-embedded .detail-main-actions {
     margin-top: 8px;
@@ -689,6 +725,8 @@ onBeforeUnmount(() => {
   }
   .route-navigation .button {
     min-height: 36px;
+    font-size: 14px;
+    line-height: 20px;
   }
   .collection-route .hero-path-player {
     bottom: calc(46% + 12px);
