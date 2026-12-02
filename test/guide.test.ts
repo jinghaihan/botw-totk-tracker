@@ -8,7 +8,7 @@ describe('point guide links', () => {
       'https://www.zeldadungeon.net/wiki/Walkthrough%3AWind_Temple_(Tears_of_the_Kingdom)',
       'https://www.zeldadungeon.net/wiki/Presenting%3A_Sensor_%2B!',
       'https://www.zeldadungeon.net/wiki/Illusory_Realm#Waterblight_Ganon_at_Vah_Ruta',
-      'https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store02',
+      'https://www.zeldadungeon.net/wiki/Hebra_West_Summit#Seed388',
     ])
       expect(pointGuideUrl(url)).toBe(url)
   })

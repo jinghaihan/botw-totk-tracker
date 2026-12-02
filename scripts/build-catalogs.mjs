@@ -118,12 +118,18 @@ for (const game of ['botw', 'totk']) {
     if (game === 'botw') {
       if (p.category === 'korok') {
         const marker = korokGuides.markers[p.id]
-        if (korokGuides.unresolved[p.id])
+        if (korokGuides.unresolved[p.id]) {
           delete p.guide
-        else if (!marker)
+        }
+        else if (!marker) {
           throw new Error(`Missing BOTW Korok guide marker: ${p.id}`)
-        else
-          p.guide = `https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=${marker}`
+        }
+        else {
+          const article = korokGuides.articles[p.id]
+          if (!article)
+            throw new Error(`Missing BOTW Korok wiki article: ${p.id}`)
+          p.guide = `https://www.zeldadungeon.net/wiki/${encodeURIComponent(article.replaceAll(' ', '_'))}#${marker}`
+        }
       }
       if (p.category === 'lynel' && p.detail === 'Master Mode') {
         p.mode = 'master'

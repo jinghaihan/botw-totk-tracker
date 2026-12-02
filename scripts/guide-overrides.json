@@ -4,7 +4,7 @@
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldadungeon/maps/develop/public/botw/markers/wiki.json",
       "sha256": "de6f4812463a5cc8a7c50a7bcae7072d95e452c1fac25b49fd5bdeba1c1f1393",
-      "note": "Shop marker IDs matched by facility type and coordinates (within eight game units, no competing match); named shops use dedicated articles, unnamed stalls use exact map markers. Main quest titles verified against published markers."
+      "note": "Shop marker IDs matched by facility type and coordinates; named shops use their dedicated articles, unnamed stalls use the relevant town shopping table. Main quests use their own wiki walkthrough sections."
     },
     {
       "source": "https://www.zeldadungeon.net/wiki/Illusory_Realm",
@@ -41,12 +41,24 @@
     {
       "source": "https://www.zeldadungeon.net/wiki/Walkthrough%3AConstruct_Factory_(Tears_of_the_Kingdom)",
       "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Gerudo_Town#Shopping_in_Gerudo_Town",
+      "note": "Town shop inventory section checked against the published wiki article."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Kara_Kara_Bazaar#Shopping_at_Kara_Kara_Bazaar",
+      "note": "Town shop inventory section checked against the published wiki article."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Lurelin_Village#Shopping_in_Lurelin_Village",
+      "note": "Town shop inventory section checked against the published wiki article."
     }
   ],
   "notes": [
     "The three Collect the Sand-Seal locations share one article that explicitly covers all three sites.",
     "The two Mine-Cart Land difficulty locations have separate quest walkthroughs; the beginner article links onward to the intermediate course.",
-    "Unnamed shop markers are not converted into fabricated wiki page titles.",
+    "Unnamed stalls link to the town shopping section that lists their inventory; no invented shop titles or interactive-map destinations.",
     "The source has no standalone Spirit Temple walkthrough; the Construct Factory walkthrough contains the Seized Construct section."
   ],
   "shopMarkers": {
@@ -110,20 +122,20 @@
       "shop:ShopYadoya-3296.2,-508.5": "https://www.zeldadungeon.net/wiki/Seabed_Inn",
       "shop:ShopYadoya-3473.2,2111.2": "https://www.zeldadungeon.net/wiki/The_Great_Ton_Pu_Inn",
       "shop:ShopYorozu--3644.6,-1820.5": "https://www.zeldadungeon.net/wiki/Slippery_Falcon",
-      "shop:ShopYorozu--3857.5,2913.2": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store03",
-      "shop:ShopYorozu--3848.7,2903.6": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store04",
-      "shop:ShopYorozu--3820,2925.9": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store02",
-      "shop:ShopYorozu--3821.9,2936.3": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store09",
-      "shop:ShopYorozu--3277.2,2564.8": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store07",
-      "shop:ShopYorozu--3240.7,2527.2": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store06",
-      "shop:ShopYorozu--3261.8,2603.5": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store01",
+      "shop:ShopYorozu--3857.5,2913.2": "https://www.zeldadungeon.net/wiki/Gerudo_Town#Shopping_in_Gerudo_Town",
+      "shop:ShopYorozu--3848.7,2903.6": "https://www.zeldadungeon.net/wiki/Gerudo_Town#Shopping_in_Gerudo_Town",
+      "shop:ShopYorozu--3820,2925.9": "https://www.zeldadungeon.net/wiki/Gerudo_Town#Shopping_in_Gerudo_Town",
+      "shop:ShopYorozu--3821.9,2936.3": "https://www.zeldadungeon.net/wiki/Gerudo_Town#Shopping_in_Gerudo_Town",
+      "shop:ShopYorozu--3277.2,2564.8": "https://www.zeldadungeon.net/wiki/Kara_Kara_Bazaar#Shopping_at_Kara_Kara_Bazaar",
+      "shop:ShopYorozu--3240.7,2527.2": "https://www.zeldadungeon.net/wiki/Kara_Kara_Bazaar#Shopping_at_Kara_Kara_Bazaar",
+      "shop:ShopYorozu--3261.8,2603.5": "https://www.zeldadungeon.net/wiki/Kara_Kara_Bazaar#Shopping_at_Kara_Kara_Bazaar",
       "shop:ShopYorozu--3823,2878.6": "https://www.zeldadungeon.net/wiki/Lorn's_Fruit_Stand",
       "shop:ShopYorozu-434.3,-2181.2": "https://www.zeldadungeon.net/wiki/General_Shoppe",
       "shop:ShopYorozu-1683.6,-2463.5": "https://www.zeldadungeon.net/wiki/Goron_Gusto_Shop",
       "shop:ShopYorozu-1667.1,-2468.1": "https://www.zeldadungeon.net/wiki/Protein_Palace",
       "shop:ShopYorozu-1825.9,1041": "https://www.zeldadungeon.net/wiki/The_Curious_Quiver",
       "shop:ShopYorozu-1794.5,1029.3": "https://www.zeldadungeon.net/wiki/High_Spirits_Produce",
-      "shop:ShopYorozu-2959.4,3493.9": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store08",
+      "shop:ShopYorozu-2959.4,3493.9": "https://www.zeldadungeon.net/wiki/Lurelin_Village#Shopping_in_Lurelin_Village",
       "shop:ShopYorozu-3951.2,-1593.1": "https://www.zeldadungeon.net/wiki/Slippery_Falcon_(Tarrey_Town_Branch)",
       "shop:ShopYorozu-3322.9,-490.7": "https://www.zeldadungeon.net/wiki/Coral_Reef",
       "shop:ShopYorozu-3360.8,2171.6": "https://www.zeldadungeon.net/wiki/East_Wind",
@@ -136,7 +148,16 @@
       "rematch:Zora": "https://www.zeldadungeon.net/wiki/Illusory_Realm#Waterblight_Ganon_at_Vah_Ruta",
       "rematch:Rito": "https://www.zeldadungeon.net/wiki/Illusory_Realm#Windblight_Ganon_at_Vah_Medoh",
       "rematch:Goron": "https://www.zeldadungeon.net/wiki/Illusory_Realm#Fireblight_Ganon_at_Vah_Rudania",
-      "rematch:Gerudo": "https://www.zeldadungeon.net/wiki/Illusory_Realm#Thunderblight_Ganon_at_Vah_Naboris"
+      "rematch:Gerudo": "https://www.zeldadungeon.net/wiki/Illusory_Realm#Thunderblight_Ganon_at_Vah_Naboris",
+      "quest:PictureMemory": "https://www.zeldadungeon.net/wiki/Captured_Memories#Walkthrough",
+      "quest:ZoraDomain": "https://www.zeldadungeon.net/wiki/Reach_Zora's_Domain#Walkthrough",
+      "quest:Water_Relic": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Ruta_(Main_Quest)#Walkthrough",
+      "quest:Wind_Relic": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Medoh_(Main_Quest)#Walkthrough",
+      "quest:Fire_Relic": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Rudania_(Main_Quest)#Walkthrough",
+      "quest:GerudoTown": "https://www.zeldadungeon.net/wiki/Forbidden_City_Entry#Walkthrough",
+      "quest:Electric_Relic": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Naboris_(Main_Quest)#Walkthrough",
+      "quest:Get_MasterSword": "https://www.zeldadungeon.net/wiki/The_Hero's_Sword#Walkthrough",
+      "quest:GanonQuest": "https://www.zeldadungeon.net/wiki/Destroy_Ganon#Walkthrough"
     },
     "totk": {
       "temple:SageOfSoul": "https://www.zeldadungeon.net/wiki/Walkthrough%3AConstruct_Factory_(Tears_of_the_Kingdom)#Seized_Construct",

@@ -50,7 +50,7 @@ describe('bundled catalogs', () => {
     expect(chests.filter(point => point.name === 'Ruby').some(point => !isExChest('botw', point))).toBe(true)
     expect(read('totk').some(point => isExChest('totk', point))).toBe(false)
   })
-  it('links resolved BOTW Koroks to distinct external markers and omits ambiguous assignments', () => {
+  it('links resolved BOTW Koroks to distinct wiki sections and omits ambiguous assignments', () => {
     const koroks = read('botw').filter(point => point.category === 'korok')
     expect(koroks).toHaveLength(900)
     expect(koroks.filter(point => !point.guide).map(point => point.id).sort()).toEqual(['korok:L17', 'korok:L18'])
@@ -58,16 +58,24 @@ describe('bundled catalogs', () => {
     expect(new Set(linked.map(point => point.guide)).size).toBe(898)
     for (const point of linked) {
       const url = new URL(point.guide!)
-      expect(url.origin + url.pathname).toBe('https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/')
-      expect(url.searchParams.get('m')).toMatch(/^Seed\d{3}$/)
+      expect(url.origin).toBe('https://www.zeldadungeon.net')
+      expect(url.pathname).toMatch(/^\/wiki\/[^/]+$/)
+      expect(url.hash).toMatch(/^#Seed\d{3}$/)
+      expect(url.search).toBe('')
     }
     for (const [id, marker] of Object.entries({ H23: 'Seed388', X05: 'Seed356', X06: 'Seed357', X08: 'Seed788', X09: 'Seed318' }))
-      expect(koroks.find(point => point.id === `korok:${id}`)?.guide).toBe(`https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=${marker}`)
+      expect(new URL(koroks.find(point => point.id === `korok:${id}`)!.guide!).hash).toBe(`#${marker}`)
+    expect(koroks.find(point => point.id === 'korok:H23')?.guide).toBe('https://www.zeldadungeon.net/wiki/Hebra_West_Summit#Seed388')
   })
   it('bundles explicit HTTPS guides, including all eleven previously rejected TOTK colon titles', () => {
     for (const game of ['botw', 'totk']) {
-      for (const point of read(game).filter(point => point.guide))
+      for (const point of read(game).filter(point => point.guide)) {
         expect(pointGuideUrl(point.guide), `${game}/${point.id}`).toBe(point.guide)
+        const url = new URL(point.guide!)
+        expect(url.origin).toBe('https://www.zeldadungeon.net')
+        expect(url.pathname).toMatch(/^\/wiki\//)
+        expect(url.search).toBe('')
+      }
     }
     const totk = read('totk')
     expect(totk.filter(point => point.guide)).toHaveLength(434)
@@ -76,15 +84,18 @@ describe('bundled catalogs', () => {
     expect(totk.find(point => point.id === 'temple:SageOfWind')?.guide).toBe('https://www.zeldadungeon.net/wiki/Walkthrough%3AWind_Temple_(Tears_of_the_Kingdom)')
     expect(totk.find(point => point.id === 'temple:SageOfSoul')?.guide).toBe('https://www.zeldadungeon.net/wiki/Walkthrough%3AConstruct_Factory_(Tears_of_the_Kingdom)#Seized_Construct')
   })
-  it('links all 37 BOTW shops to specific shop articles or unnamed-stall map markers', () => {
+  it('links all 37 BOTW shops to specific shop articles or town inventory sections', () => {
     const shops = read('botw').filter(point => point.category === 'shop')
     expect(shops).toHaveLength(37)
-    expect(new Set(shops.map(point => point.guide)).size).toBe(37)
+    expect(new Set(shops.map(point => point.guide)).size).toBe(32)
     expect(shops.find(point => point.id === 'shop:ShopBougu--3631.5,-1787.3')?.guide).toBe('https://www.zeldadungeon.net/wiki/Brazen_Beak')
     expect(shops.find(point => point.id === 'shop:ShopBougu-3958.9,-1636.3')?.guide).toBe('https://www.zeldadungeon.net/wiki/Rhondson_Armor_Boutique')
     expect(shops.find(point => point.id === 'shop:ShopYadoya-3999.6,-1596')?.guide).toBe('https://www.zeldadungeon.net/wiki/Tarrey_Town_Inn')
-    expect(shops.find(point => point.id === 'shop:ShopYorozu--3820,2925.9')?.guide).toBe('https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store02')
-    expect(shops.some(point => /UMii|\/wiki\/(?:General_Store|Inn|.*_Village|.*_Town)$/.test(point.guide!))).toBe(false)
+    expect(shops.find(point => point.id === 'shop:ShopYorozu--3820,2925.9')?.guide).toBe('https://www.zeldadungeon.net/wiki/Gerudo_Town#Shopping_in_Gerudo_Town')
+    expect(shops.some((point) => {
+      const url = new URL(point.guide!)
+      return /UMii|\/wiki\/(?:General_Store|Inn|.*_Village|.*_Town)$/.test(url.pathname) && !url.hash
+    })).toBe(false)
   })
   it('separates BOTW quest articles and illusory boss sections from broad shared guides', () => {
     const botw = read('botw')
@@ -92,6 +103,8 @@ describe('bundled catalogs', () => {
     expect(new Set(quests.map(point => point.guide)).size).toBe(quests.length)
     expect(quests.find(point => point.id === 'quest:Find_4Relic')?.guide).toBe('https://www.zeldadungeon.net/wiki/Free_the_Divine_Beasts#Walkthrough')
     expect(quests.find(point => point.id === 'quest:Fairy')?.guide).toBe('https://www.zeldadungeon.net/wiki/Find_the_Fairy_Fountain#Walkthrough')
+    for (const beast of ['Ruta', 'Medoh', 'Rudania', 'Naboris'])
+      expect(quests.find(point => point.name === `Divine Beast Vah ${beast}`)?.guide).toBe(`https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_${beast}_(Main_Quest)#Walkthrough`)
     const rematches = botw.filter(point => point.category === 'rematch')
     expect(rematches).toHaveLength(4)
     expect(new Set(rematches.map(point => new URL(point.guide!).hash))).toEqual(new Set([

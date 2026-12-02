@@ -84,7 +84,7 @@
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldadungeon/maps/develop/public/botw/markers/seeds.json",
       "sha256": "b1a86f83fee21d122d3340b271465ce4e2c6ec0d06e548d64e78c509acfd91bb",
-      "note": "All 898 assigned destination IDs and coordinates cross-checked against the destination map. Two actors sharing one rail remain unresolved."
+      "note": "All 898 resolved marker IDs and wiki article titles matched to the published map data; links use the source article and Seed section. Two actors sharing one rail remain unresolved. Only link metadata is included."
     },
     {
       "game": "botw",
@@ -108,7 +108,7 @@
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldadungeon/maps/develop/public/botw/markers/wiki.json",
       "sha256": "de6f4812463a5cc8a7c50a7bcae7072d95e452c1fac25b49fd5bdeba1c1f1393",
-      "note": "Shop marker IDs matched by facility type and coordinates (within eight game units, no competing match); named shops use dedicated articles, unnamed stalls use exact map markers. Main quest titles verified against published markers."
+      "note": "Shop marker IDs matched by facility type and coordinates; named shops use their dedicated articles, unnamed stalls use the relevant town shopping table. Main quests use their own wiki walkthrough sections."
     },
     {
       "source": "https://www.zeldadungeon.net/wiki/Illusory_Realm",
@@ -145,6 +145,18 @@
     {
       "source": "https://www.zeldadungeon.net/wiki/Walkthrough%3AConstruct_Factory_(Tears_of_the_Kingdom)",
       "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Gerudo_Town#Shopping_in_Gerudo_Town",
+      "note": "Town shop inventory section checked against the published wiki article."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Kara_Kara_Bazaar#Shopping_at_Kara_Kara_Bazaar",
+      "note": "Town shop inventory section checked against the published wiki article."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Lurelin_Village#Shopping_in_Lurelin_Village",
+      "note": "Town shop inventory section checked against the published wiki article."
     }
   ]
 }
