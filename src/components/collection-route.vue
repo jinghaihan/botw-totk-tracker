@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import type { ProgressRow } from '@/domain/exploration'
 import type { CatalogPoint, PointAnnotation } from '@/domain/game'
 import type { HeroPath } from '@/games/hero-path'
 import type { SaveProfile } from '@/storage/profiles'
+import { useMediaQuery } from '@vueuse/core'
 import { liveQuery } from 'dexie'
 import * as L from 'leaflet'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
+import PointDetail from '@/components/point-detail.vue'
 import { useGameLabels } from '@/composables/game-labels'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { tileUrl, worldToMap } from '@/domain/coordinates'
@@ -28,6 +31,8 @@ const stops = ref<HTMLElement>()
 const catalog = shallowRef<CatalogPoint[]>([])
 const annotations = shallowRef<PointAnnotation[]>([])
 const selected = ref(0)
+const detailOpen = ref(false)
+const compact = useMediaQuery('(max-width: 760px)')
 const showControls = ref(false)
 const lineVisible = ref(true)
 const busy = ref(false)
@@ -36,7 +41,13 @@ const error = ref(false)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
 const objectives = computed(() => routeObjectives(route.items, catalog.value, profile.value?.mode))
 const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
-const rows = computed(() => resolveRows(profile.value?.snapshot, points.value, annotations.value))
+const catalogRows = computed(() => resolveRows(profile.value?.snapshot, catalog.value.map(gameLabels.localize), annotations.value))
+const rows = computed(() => {
+  const byId = new Map(catalogRows.value.map(row => [row.point.id, row]))
+  return objectives.value.map(({ point }) => byId.get(point.id)!)
+})
+const current = computed(() => rows.value[selected.value])
+const children = computed(() => catalogRows.value.filter(row => row.point.parentId === current.value?.point.id))
 const done = computed(() => rows.value.filter(row => row.status === 'complete').length)
 const name = (point: CatalogPoint) => point.name
 const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
@@ -58,14 +69,16 @@ const markers = L.layerGroup()
 function padding() {
   return window.matchMedia('(max-width: 760px)').matches
     ? { paddingTopLeft: [24, 24] as L.PointTuple, paddingBottomRight: [24, (host.value?.clientHeight ?? 600) * 0.46 + 24] as L.PointTuple }
-    : { paddingTopLeft: [380, 100] as L.PointTuple, paddingBottomRight: [60, 60] as L.PointTuple }
+    : { paddingTopLeft: [380, 100] as L.PointTuple, paddingBottomRight: [detailOpen.value ? 380 : 60, 60] as L.PointTuple }
 }
 function fit() {
   if (anchors.value.length)
     map?.fitBounds(L.latLngBounds(anchors.value.map(worldToMap)), { ...padding(), animate: false })
 }
-function choose(index: number) {
+function choose(index: number, showDetail = false) {
   selected.value = index
+  if (showDetail)
+    detailOpen.value = true
   playback.pause()
   drawMarkers()
   const point = points.value[index]
@@ -73,8 +86,7 @@ function choose(index: number) {
     map?.panInside(worldToMap(position(point)), { ...padding(), animate: false })
   nextTick(() => stops.value?.querySelector('.selected')?.scrollIntoView({ block: 'nearest' }))
 }
-async function toggle(index: number) {
-  const row = rows.value[index]
+async function toggle(row: ProgressRow | undefined) {
   const id = profile.value?.id
   if (!row || !id || busy.value)
     return
@@ -122,7 +134,7 @@ function drawMarkers() {
     const body = explorationIcons.icons[pointIconName('botw', point)].body
     const html = `<span class="ordered-marker-icon"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order">${active ? index + 1 : compact}${completed ? ' ✓' : ''}</b>`
     const marker = L.marker(worldToMap(group.at), { icon: L.divIcon({ className: `ordered-marker ${active ? 'active' : ''} ${completed ? 'complete' : ''}`, html, iconSize: [30, 34], iconAnchor: [15, 17] }), title: group.indices.map(index => name(points.value[index])).join(' · ') })
-    marker.on('click', () => choose(index))
+    marker.on('click', () => choose(index, true))
     marker.addTo(markers)
   }
 }
@@ -156,6 +168,7 @@ function resize() {
   choose(selected.value)
 }
 function playRoute() {
+  detailOpen.value = false
   showControls.value = true
   playback.seek(0)
   playback.play(1)
@@ -270,12 +283,12 @@ onBeforeUnmount(() => {
       </p>
       <ol ref="stops" class="ordered-stops">
         <li v-for="(row, index) in rows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-point-id="row.point.id" :data-status="row.status" :aria-current="selected === index ? 'step' : undefined">
-          <button class="ordered-point" @click="choose(index)">
+          <button class="ordered-point" @click="choose(index, true)">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
             <span class="step-copy"><strong>{{ name(row.point) }}</strong><small><span v-if="row.point.interior">{{ t('route.shrine-chest') }}</span><span v-else-if="row.status === 'complete'">{{ row.annotation?.status ? t('route.manual') : t('route.imported') }}</span></small></span>
           </button>
-          <button class="icon-button ordered-toggle" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(index)">
+          <button class="icon-button ordered-toggle" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(row)">
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
           </button>
         </li>
@@ -289,6 +302,7 @@ onBeforeUnmount(() => {
         </button>
       </footer>
     </aside>
+    <PointDetail v-model:open="detailOpen" game="botw" :row="current" :profile-id="profile.id" :children="children" show-completion :return-to-list="compact" :busy="busy" @back="detailOpen = false" @toggle-complete="toggle" />
     <HeroPathPlayer v-if="showControls" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="showControls = false" />
   </section>
 </template>
