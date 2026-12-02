@@ -27,6 +27,7 @@ const props = defineProps<{ profile: SaveProfile }>()
 const profile = computed(() => props.profile)
 const gameLabels = useGameLabels('botw')
 const host = ref<HTMLElement>()
+const panel = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
 const catalog = shallowRef<CatalogPoint[]>([])
 const annotations = shallowRef<PointAnnotation[]>([])
@@ -47,6 +48,8 @@ const rows = computed(() => {
   return objectives.value.map(({ point }) => byId.get(point.id)!)
 })
 const current = computed(() => rows.value[selected.value])
+const lastStep = computed(() => selected.value >= rows.value.length - 1)
+const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
 const children = computed(() => catalogRows.value.filter(row => row.point.parentId === current.value?.point.id))
 const done = computed(() => rows.value.filter(row => row.status === 'complete').length)
 const name = (point: CatalogPoint) => point.name
@@ -68,7 +71,7 @@ let unsubscribe: (() => void) | undefined
 const markers = L.layerGroup()
 function padding() {
   return window.matchMedia('(max-width: 760px)').matches
-    ? { paddingTopLeft: [24, 24] as L.PointTuple, paddingBottomRight: [24, (host.value?.clientHeight ?? 600) * 0.46 + 24] as L.PointTuple }
+    ? { paddingTopLeft: [24, 24] as L.PointTuple, paddingBottomRight: [24, (panel.value?.clientHeight ?? (host.value?.clientHeight ?? 600) * 0.46) + 24] as L.PointTuple }
     : { paddingTopLeft: [380, 100] as L.PointTuple, paddingBottomRight: [detailOpen.value ? 380 : 60, 60] as L.PointTuple }
 }
 function fit() {
@@ -81,15 +84,17 @@ function choose(index: number, showDetail = false) {
     detailOpen.value = true
   playback.pause()
   drawMarkers()
-  const point = points.value[index]
-  if (point)
-    map?.panInside(worldToMap(position(point)), { ...padding(), animate: false })
-  nextTick(() => stops.value?.querySelector('.selected')?.scrollIntoView({ block: 'nearest' }))
+  nextTick(() => {
+    const point = points.value[index]
+    if (point)
+      map?.panInside(worldToMap(position(point)), { ...padding(), animate: false })
+    stops.value?.querySelector('.selected')?.scrollIntoView({ block: 'nearest' })
+  })
 }
 async function toggle(row: ProgressRow | undefined) {
   const id = profile.value?.id
   if (!row || !id || busy.value)
-    return
+    return false
   busy.value = true
   error.value = false
   try {
@@ -97,9 +102,24 @@ async function toggle(row: ProgressRow | undefined) {
     await putAnnotation({ profileId: id, pointId: row.point.id, status, updatedAt: new Date().toISOString() })
     if (profile.value?.id === id)
       annotations.value = await listAnnotations(id)
+    return true
   }
-  catch { error.value = true }
+  catch {
+    error.value = true
+    return false
+  }
   finally { busy.value = false }
+}
+async function completeAndNext() {
+  const index = selected.value
+  const row = current.value
+  const profileId = profile.value.id
+  if (!row || busy.value)
+    return
+  if (row.status !== 'complete' && !await toggle(row))
+    return
+  if (selected.value === index && profile.value.id === profileId && !lastStep.value)
+    choose(index + 1)
 }
 watch(() => profile.value?.id, (id) => {
   unsubscribe?.()
@@ -257,8 +277,14 @@ onBeforeUnmount(() => {
     <p v-if="loading" class="map-loading" role="status">
       {{ t('common.loading') }}
     </p>
-    <aside v-else class="route-panel">
-      <header class="route-heading">
+    <aside v-else ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen }">
+      <header v-if="compact && detailOpen" class="route-detail-heading">
+        <button class="route-detail-back" :aria-label="t('mobile.back-to-list')" @click="detailOpen = false; choose(selected)">
+          <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.title') }}
+        </button>
+        <span>{{ t('route.step', { current: selected + 1, total: rows.length }) }}</span>
+      </header>
+      <header v-else class="route-heading">
         <div class="route-heading-row">
           <h2>{{ t('route.title') }}</h2>
           <div class="route-tools">
@@ -281,12 +307,13 @@ onBeforeUnmount(() => {
       <p v-if="error" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
-      <ol ref="stops" class="ordered-stops">
+      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="current" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" embedded @toggle-complete="toggle" />
+      <ol v-show="!compact || !detailOpen" ref="stops" class="ordered-stops">
         <li v-for="(row, index) in rows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-point-id="row.point.id" :data-status="row.status" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, true)">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
-            <span class="step-copy"><strong>{{ name(row.point) }}</strong><small><span v-if="row.point.interior">{{ t('route.shrine-chest') }}</span><span v-else-if="row.status === 'complete'">{{ row.annotation?.status ? t('route.manual') : t('route.imported') }}</span></small></span>
+            <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior">{{ t('route.shrine-chest') }}</small></span>
           </button>
           <button class="icon-button ordered-toggle" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(row)">
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
@@ -294,15 +321,20 @@ onBeforeUnmount(() => {
         </li>
       </ol>
       <footer class="route-navigation">
-        <button class="button secondary" :disabled="selected === 0 || !rows.length" @click="choose(selected - 1)">
+        <button class="button secondary" :disabled="busy || selected === 0 || !rows.length" @click="choose(selected - 1)">
           <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.previous') }}
         </button>
-        <button class="button primary" :disabled="selected >= rows.length - 1" @click="choose(selected + 1)">
-          {{ t('route.next') }}<span class="i-lucide:arrow-right" aria-hidden="true" />
-        </button>
+        <div class="route-step-actions">
+          <button v-if="compact && detailOpen" class="icon-button ordered-toggle" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
+            <span :class="current?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+          </button>
+          <button class="button primary route-next" :disabled="busy || !current || (lastStep && current.status === 'complete')" @click="completeAndNext">
+            {{ nextLabel }}<span class="i-lucide:arrow-right" aria-hidden="true" />
+          </button>
+        </div>
       </footer>
     </aside>
-    <PointDetail v-model:open="detailOpen" game="botw" :row="current" :profile-id="profile.id" :children="children" show-completion :return-to-list="compact" :busy="busy" @back="detailOpen = false" @toggle-complete="toggle" />
+    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="current" :profile-id="profile.id" :children="children" show-completion :busy="busy" @toggle-complete="toggle" />
     <HeroPathPlayer v-if="showControls" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="showControls = false" />
   </section>
 </template>
@@ -437,22 +469,25 @@ onBeforeUnmount(() => {
   background: var(--gold);
 }
 .collection-route .step-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
   flex: 1;
   min-width: 0;
 }
 .collection-route .step-copy strong {
   display: block;
   font-size: 12px;
+  line-height: 18px;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 .collection-route .step-copy small {
   display: block;
-  min-height: 1.5em;
-  margin-top: 3px;
   color: var(--muted);
   font-size: 10px;
-  line-height: 1.5;
+  line-height: 14px;
 }
 .ordered-point-icon {
   flex: none;
@@ -482,6 +517,11 @@ onBeforeUnmount(() => {
   min-height: 32px;
   padding: 4px 10px;
   font-size: 12px;
+}
+.route-step-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .ordered-marker {
   color: #d8bd7f;
@@ -539,6 +579,7 @@ onBeforeUnmount(() => {
     height: 46%;
     border-radius: 14px 14px 0 0;
     border-width: 1px 0 0;
+    background: #202327;
   }
   .route-heading {
     padding: 10px 14px;
@@ -563,6 +604,56 @@ onBeforeUnmount(() => {
   }
   .route-navigation {
     padding: 8px 12px;
+  }
+  .route-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: none;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .route-detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0;
+    color: var(--ink);
+    font-size: 12px;
+    background: transparent;
+  }
+  .route-panel .point-detail-embedded {
+    position: static;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-height: none;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .route-panel .point-detail-embedded .detail-main-actions {
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .route-panel-detail .route-navigation {
+    flex: none;
+  }
+  .route-panel-detail {
+    height: auto;
+    max-height: 60%;
+  }
+  .route-navigation .button {
+    min-height: 36px;
   }
   .collection-route .hero-path-player {
     bottom: calc(46% + 12px);

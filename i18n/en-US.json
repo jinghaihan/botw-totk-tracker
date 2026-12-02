@@ -266,9 +266,9 @@
     "step": "Step {current} / {total}",
     "previous": "Previous",
     "next": "Next",
+    "complete-next": "Complete and next",
     "failure": "Could not load or save progress. Try again.",
     "shrine-chest": "Shrine chest",
-    "manual": "Manual mark",
     "imported": "Save progress"
   }
 }

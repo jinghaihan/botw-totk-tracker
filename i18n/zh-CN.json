@@ -266,9 +266,9 @@
     "step": "第 {current} / {total} 步",
     "previous": "上一步",
     "next": "下一步",
+    "complete-next": "完成并下一步",
     "failure": "读取或保存失败，请重试。",
     "shrine-chest": "神庙内宝箱",
-    "manual": "手动标记",
     "imported": "存档进度"
   }
 }

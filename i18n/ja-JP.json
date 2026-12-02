@@ -266,9 +266,9 @@
     "step": "{current} / {total} ステップ",
     "previous": "前へ",
     "next": "次へ",
+    "complete-next": "完了して次へ",
     "failure": "読み込みまたは保存に失敗しました。もう一度お試しください。",
     "shrine-chest": "祠の宝箱",
-    "manual": "手動で記録",
     "imported": "セーブデータの進捗"
   }
 }

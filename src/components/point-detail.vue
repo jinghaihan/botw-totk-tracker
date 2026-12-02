@@ -8,7 +8,7 @@ import { categoryIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
 import { tr as t } from '@/modules/i18n'
 
-const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean }>()
+const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean }>()
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow], back: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 const category = computed(() => props.row ? pointCategoryLabel(props.game, props.row.point) : '')
@@ -19,12 +19,12 @@ const openedChests = computed(() => props.children.filter(child => child.status 
 
 <template>
   <DialogRoot v-model:open="open" :modal="false">
-    <DialogPortal>
-      <DialogContent v-if="row" class="point-detail" @interact-outside="$event.preventDefault()">
+    <DialogPortal :disabled="embedded">
+      <DialogContent v-if="row" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @interact-outside="$event.preventDefault()">
         <div class="detail-header">
           <DialogTitle>{{ row.point.name }}</DialogTitle>
           <span v-if="profileId && row.point.category !== 'landmark'" class="detail-status" :data-status="row.status">{{ t(statusLabels[row.status]) }}</span>
-          <DialogClose class="dialog-close icon-button" :aria-label="t('point.close')">
+          <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
             <span class="i-lucide:x" aria-hidden="true" />
           </DialogClose>
         </div>
