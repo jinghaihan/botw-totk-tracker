@@ -900,7 +900,7 @@ button:hover:not(:disabled) {
   text-align: right;
 }
 .shrine-chests {
-  margin-top: 16px;
+  margin-top: 12px;
 }
 .shrine-chests-heading {
   display: flex;
@@ -934,6 +934,10 @@ button:hover:not(:disabled) {
 }
 .shrine-chest-row + .shrine-chest-row {
   border-top: 1px solid var(--line);
+}
+.shrine-chest-row:first-child {
+  min-height: 44px;
+  padding-top: 0;
 }
 .shrine-chest-icon {
   flex: none;
