@@ -93,6 +93,9 @@
     background: #1e2125fa;
     backdrop-filter: blur(16px);
   }
+  .mobile-navigation.has-route {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .mobile-navigation button {
     display: flex;
     flex-direction: column;

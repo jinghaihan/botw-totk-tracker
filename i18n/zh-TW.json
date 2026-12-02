@@ -256,5 +256,19 @@
     "sword-shield": "單手劍＋盾",
     "two-handed": "雙手武器",
     "spear": "長槍"
+  },
+  "route": {
+    "tab": "路線",
+    "title": "收集路線",
+    "fit": "查看全程",
+    "play": "播放路線順序",
+    "done": "已完成",
+    "step": "第 {current} / {total} 步",
+    "previous": "上一步",
+    "next": "下一步",
+    "failure": "讀取或儲存失敗，請重試。",
+    "shrine-chest": "神廟內寶箱",
+    "manual": "手動標記",
+    "imported": "存檔進度"
   }
 }

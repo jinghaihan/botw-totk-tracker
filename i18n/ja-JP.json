@@ -256,5 +256,19 @@
     "sword-shield": "片手剣と盾",
     "two-handed": "両手武器",
     "spear": "槍"
+  },
+  "route": {
+    "tab": "ルート",
+    "title": "収集ルート",
+    "fit": "全ルートを表示",
+    "play": "ルート順に再生",
+    "done": "完了",
+    "step": "{current} / {total} ステップ",
+    "previous": "前へ",
+    "next": "次へ",
+    "failure": "読み込みまたは保存に失敗しました。もう一度お試しください。",
+    "shrine-chest": "祠の宝箱",
+    "manual": "手動で記録",
+    "imported": "セーブデータの進捗"
   }
 }

@@ -256,5 +256,19 @@
     "sword-shield": "Sword & shield",
     "two-handed": "Two-handed weapon",
     "spear": "Spear"
+  },
+  "route": {
+    "tab": "Route",
+    "title": "Collection route",
+    "fit": "Show full route",
+    "play": "Play route order",
+    "done": "completed",
+    "step": "Step {current} / {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "failure": "Could not load or save progress. Try again.",
+    "shrine-chest": "Shrine chest",
+    "manual": "Manual mark",
+    "imported": "Save progress"
   }
 }

@@ -49,7 +49,7 @@ export function catalogPointName(game: GameId, point: CatalogPoint, labels: Labe
     return labels.english[point.name] ?? point.name
 
   const id = point.id.split(':').slice(1).join(':')
-  return labels.ids[id] ?? labels.english[point.name] ?? point.name
+  return labels.ids[id] ?? labels.english[point.name] ?? labels.english[point.name.replaceAll('\'', '’')] ?? point.name
 }
 
 export function catalogEquipmentLabels(point: CatalogPoint, labels: Labels) {

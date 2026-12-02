@@ -15,6 +15,7 @@ import './assets/slate-theme.css'
 import './assets/mobile.css'
 
 const ExplorerPanel = defineAsyncComponent(() => import('@/components/explorer-panel.vue'))
+const CollectionRoute = defineAsyncComponent(() => import('@/components/collection-route.vue'))
 const profiles = shallowRef<SaveProfile[]>([])
 const activeId = useLocalStorage('wilds-atlas:active-profile', '')
 const current = computed(() => profiles.value.find(p => p.id === activeId.value))
@@ -59,8 +60,13 @@ const urlParams = useUrlSearchParams('history')
 const compact = useMediaQuery('(max-width: 760px)')
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
 const moreOpen = ref(false)
-const validTabs = ['atlas', 'checklist', 'progress']
+const validTabs = ['atlas', 'checklist', 'route', 'progress']
+const hasRoute = computed(() => current.value?.game === 'botw')
 const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'atlas')
+watch([busy, hasRoute], ([loading, available]) => {
+  if (!loading && !available && tab.value === 'route')
+    tab.value = 'atlas'
+})
 watch(compact, (mobile) => {
   if (!mobile && tab.value === 'checklist')
     tab.value = 'atlas'
@@ -72,7 +78,8 @@ watch(tab, (value) => {
   else urlParams.view = value
 })
 watch(() => urlParams.view, (value) => {
-  tab.value = validTabs.includes(String(value)) ? String(value) : 'atlas'
+  const next = validTabs.includes(String(value)) ? String(value) : 'atlas'
+  tab.value = next === 'route' && !busy.value && !hasRoute.value ? 'atlas' : next
 })
 async function reload() {
   profiles.value = await listProfiles()
@@ -108,6 +115,9 @@ onMounted(async () => {
             <TabsTrigger value="atlas" :aria-label="t('map.title')">
               <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
             </TabsTrigger>
+            <TabsTrigger v-if="hasRoute" value="route" :aria-label="t('route.tab')">
+              <span class="i-lucide:route" aria-hidden="true" /><span>{{ t('route.tab') }}</span>
+            </TabsTrigger>
             <TabsTrigger value="progress" :aria-label="t('progress.tab')">
               <span class="i-lucide:book-open" aria-hidden="true" /><span>{{ t('progress.tab') }}</span>
             </TabsTrigger>
@@ -129,7 +139,7 @@ onMounted(async () => {
           </button>
         </div>
         <div v-if="compact" class="mobile-header-actions">
-          <button v-if="tab !== 'progress'" class="mobile-filter-button" @click="explorer?.openFilters()">
+          <button v-if="tab === 'atlas' || tab === 'checklist'" class="mobile-filter-button" @click="explorer?.openFilters()">
             <span class="i-lucide:sliders-horizontal" aria-hidden="true" />{{ t('mobile.filters') }}
           </button>
           <button class="icon-button" :aria-label="t('mobile.more')" @click="moreOpen = true">
@@ -141,8 +151,11 @@ onMounted(async () => {
         <p v-if="error" class="error-message app-error" role="alert">
           {{ t(error.key, error.values) }}
         </p>
-        <TabsContent v-if="!busy || current" value="atlas" class="map-page" force-mount :hidden="tab === 'progress'">
-          <ExplorerPanel ref="explorer" :key="explorerKey" :mobile-page="tab" :active="tab !== 'progress' && !managerOpen && !importOpen && !moreOpen" :profile="current" :game="game" :mode="mode" @navigate="tab = $event" @profile-created="acceptManualProfile" />
+        <TabsContent v-if="!busy || current" value="atlas" class="map-page" force-mount :hidden="tab !== 'atlas' && tab !== 'checklist'">
+          <ExplorerPanel ref="explorer" :key="explorerKey" :mobile-page="tab" :active="(tab === 'atlas' || tab === 'checklist') && !managerOpen && !importOpen && !moreOpen" :profile="current" :game="game" :mode="mode" @navigate="tab = $event" @profile-created="acceptManualProfile" />
+        </TabsContent>
+        <TabsContent v-if="tab === 'route' && current && hasRoute && !busy" value="route" class="map-page route-page">
+          <CollectionRoute :key="current.id" :profile="current" />
         </TabsContent>
         <div v-if="tab === 'progress' && !busy" class="journal-page">
           <header class="journal-heading">
@@ -168,12 +181,15 @@ onMounted(async () => {
           {{ t('common.loading') }}
         </div>
       </main>
-      <nav v-if="compact" class="mobile-navigation" :aria-label="t('profile.contents')">
+      <nav v-if="compact" class="mobile-navigation" :class="{ 'has-route': hasRoute }" :aria-label="t('profile.contents')">
         <button :aria-current="tab === 'atlas' ? 'page' : undefined" @click="tab = 'atlas'">
           <span class="i-lucide:map" aria-hidden="true" />{{ t('map.title') }}
         </button>
         <button :aria-current="tab === 'checklist' ? 'page' : undefined" @click="tab = 'checklist'">
           <span class="i-lucide:list-checks" aria-hidden="true" />{{ t('explore.checklist') }}
+        </button>
+        <button v-if="hasRoute" :aria-current="tab === 'route' ? 'page' : undefined" @click="tab = 'route'">
+          <span class="i-lucide:route" aria-hidden="true" />{{ t('route.tab') }}
         </button>
         <button :aria-current="tab === 'progress' ? 'page' : undefined" @click="tab = 'progress'">
           <span class="i-lucide:book-open" aria-hidden="true" />{{ t('progress.tab') }}

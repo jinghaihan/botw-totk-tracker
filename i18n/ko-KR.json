@@ -256,5 +256,19 @@
     "sword-shield": "한손검과 방패",
     "two-handed": "양손 무기",
     "spear": "창"
+  },
+  "route": {
+    "tab": "경로",
+    "title": "수집 경로",
+    "fit": "전체 경로 보기",
+    "play": "경로 순서 재생",
+    "done": "완료",
+    "step": "{current} / {total} 단계",
+    "previous": "이전",
+    "next": "다음",
+    "failure": "불러오기 또는 저장에 실패했습니다. 다시 시도해 주세요.",
+    "shrine-chest": "사당 보물 상자",
+    "manual": "수동 표시",
+    "imported": "저장 데이터 진행도"
   }
 }

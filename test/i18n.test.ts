@@ -62,6 +62,12 @@ describe('official localized names', () => {
       i18n.global.locale.value = previous
     }
   })
+  it('localizes catalog names whose apostrophes differ from the game text', () => {
+    const labels = JSON.parse(readFileSync('public/labels/botw-zh-CN.json', 'utf8'))
+    const point: CatalogPoint = { id: 'chest:946674940', category: 'chest', name: 'Soldier\'s Bow' }
+    expect(catalogPointName('botw', point, labels)).toBe('士兵之弓')
+  })
+
   it('uses the boss, temple and full quest titles for catalog IDs shared with other text', () => {
     const botw = JSON.parse(readFileSync('public/catalogs/botw.json', 'utf8')) as CatalogPoint[]
     const totk = JSON.parse(readFileSync('public/catalogs/totk.json', 'utf8')) as CatalogPoint[]

@@ -17,14 +17,22 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Browse both maps without a save, or create a profile and mark progress by hand.
 - Track shrines, treasure chests, Koroks, quests, and other collection records. Updating a profile from a save preserves manual marks for points whose progress cannot be read from that save.
 - View shrine chest contents and mark each chest independently of shrine completion. Track records without map coordinates, such as compendium entries and recipes, from the collection page.
+- Follow a BOTW collection route from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation.
 - Open linked objective guides from point details.
 - Check Lynel weapon types and arrows in point details, or search for them in the checklist.
 - Find overworld Guardian Stalkers, Skywatchers, Turrets, and Decayed Guardians in BOTW, with separate filters and manual completion marks.
 - Export and restore individual profiles or all profiles as JSON.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interfaces, with official localized game names where available.
 
+## Development
+
+Run `pnpm install` and `pnpm dev`. Select a BOTW profile and open **Route** from the main navigation. The route resumes at the first incomplete objective. Mark a point complete, then use **Next** to continue; selecting or playing the route never marks objectives automatically.
+
+The route covers all 900 Koroks, 120 base-game shrines, 16 DLC shrines, and 18 memories, alongside selected chests and other objectives. It shares progress with the map and checklist and filters Master Mode encounters. Completed adjacent objectives have solid connecting legs; pending legs remain dashed. Smoothed connections show objective order rather than terrain navigation.
+
 ## Credits
 
+- [Ajiao's BOTW 100% collection walkthrough](https://www.bilibili.com/video/BV1pPpJ6QEUb) — reference for collection-route ordering, matched to the tracker's existing map points.
 - [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) and [LucieTheFool/boomerang-tracker](https://github.com/LucieTheFool/boomerang-tracker) contributors — community map metadata, adapted under the MIT license.
 - [ZeldaMods BOTW Object Map](https://objmap.zeldamods.org/) and [TOTK Object Map](https://objmap-totk.zeldamods.org/) — map imagery and game-data research.
 - [Zelda Dungeon maps](https://github.com/zeldadungeon/maps) and [botw-unexplored](https://github.com/lud99/botw-unexplored) — external Korok marker-ID references; walkthrough text and images remain on the external site.

@@ -58,7 +58,7 @@ watch(() => props.mobilePage, async (page, previous) => {
   if (page !== 'atlas')
     detailOpen.value = false
   const profileId = props.profile?.id
-  if (previous !== 'progress' || !profileId)
+  if ((previous !== 'progress' && previous !== 'route') || !profileId)
     return
   try {
     const records = await listAnnotations(profileId)
