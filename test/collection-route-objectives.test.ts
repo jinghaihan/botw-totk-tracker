@@ -40,11 +40,17 @@ describe('collection-route resume position', () => {
     status,
   })
 
-  it('skips unfinished overworld and EX chests without changing their status', () => {
-    const rows = [row('korok', 'complete'), row('chest'), row('chest', 'incomplete', { key: 'MainField_TBox_Field_Iron_NoReaction_Aoc_1' }), row('shrine')]
-    expect(routeResumeIndex(rows)).toBe(3)
+  it('skips unfinished ordinary overworld chests without changing their status', () => {
+    const rows = [row('korok', 'complete'), row('chest'), row('shrine')]
+    expect(routeResumeIndex(rows)).toBe(2)
     expect(rows[1].status).toBe('incomplete')
-    expect(rows[2].status).toBe('incomplete')
+  })
+
+  it('resumes at unfinished EX chests, including the Travel Medallion chest', () => {
+    for (const key of ['MainField_TBox_Field_Iron_NoReaction_Aoc_1', 'MainField_TBox_Field_Iron_NoReaction_Aoc_long_1']) {
+      expect(routeResumeIndex([row('chest'), row('chest', 'incomplete', { key }), row('shrine')])).toBe(1)
+      expect(routeResumeIndex([row('chest', 'complete', { key }), row('shrine')])).toBe(1)
+    }
   })
 
   it('still resumes at unfinished shrine chests', () => {
