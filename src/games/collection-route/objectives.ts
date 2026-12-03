@@ -3,6 +3,7 @@ import type { CatalogPoint, GameMode } from '@/domain/game'
 export interface RouteItem {
   pointId: string
   jumpBefore?: boolean
+  at?: number[]
 }
 
 export function routeObjectives(items: RouteItem[], catalog: CatalogPoint[], mode: GameMode = 'unknown') {
@@ -14,7 +15,7 @@ export function routeObjectives(items: RouteItem[], catalog: CatalogPoint[], mod
     const point = byId.get(item.pointId)
     if (!point || (point.mode && point.mode !== mode))
       continue
-    objectives.push({ point, jumpBefore })
+    objectives.push({ point: item.at ? { ...point, at: [item.at[0], item.at[1]] } : point, jumpBefore })
     jumpBefore = false
   }
   return objectives

@@ -25,4 +25,11 @@ describe('collection-route objectives', () => {
       ['end', false],
     ])
   })
+
+  it('uses a route visit position without moving the shared catalog point', () => {
+    const [objective] = routeObjectives([{ pointId: 'start', at: [12, 34] }], catalog)
+    expect(objective.point.at).toEqual([12, 34])
+    expect(catalog[0].at).toEqual([0, 0])
+    expect(objective.point.id).toBe('start')
+  })
 })

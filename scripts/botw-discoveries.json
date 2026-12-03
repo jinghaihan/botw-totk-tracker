@@ -1,0 +1,2407 @@
+{
+  "source": "https://github.com/zeldamods/radar/blob/68d8be79cdb703ad54e378e96e7d940f6eb2d6bd/content/map/MainField/Static.json",
+  "corrections": {
+    "location:Location_CastleTownMark": {
+      "key": "Location_HyruleCastleTown",
+      "category": "location",
+      "rule": "positive"
+    },
+    "location:Location_WiseFountain": {
+      "key": "Location_WisdomFountain",
+      "category": "location",
+      "rule": "positive"
+    },
+    "location:Location_WeaponCureSpring": {
+      "at": [
+        1976.2,
+        846
+      ],
+      "region": "Dueling Peaks Tower"
+    },
+    "fairy:Npc_DressFairy_00": {
+      "key": "Location_WeaponCureSpring",
+      "rule": "positive"
+    },
+    "fairy:Npc_DressFairy_01": {
+      "key": "Location_WeaponCureSpring_02",
+      "rule": "positive"
+    },
+    "fairy:Npc_DressFairy_02": {
+      "key": "Location_WeaponCureSpring_03",
+      "rule": "positive"
+    },
+    "fairy:Npc_DressFairy_03": {
+      "key": "Location_WeaponCureSpring_04",
+      "rule": "positive"
+    },
+    "shop:ShopBougu-3958.9,-1636.3": {
+      "key": "Location_UMiiVillageShopBougu",
+      "rule": "positive"
+    },
+    "shop:ShopJewel-3951.3,-1627.1": {
+      "key": "Location_UMiiVillageShopJewel",
+      "rule": "positive"
+    },
+    "shop:ShopYadoya-3999.6,-1596": {
+      "key": "Location_UMiiVillageShopYadoya",
+      "rule": "positive"
+    },
+    "shop:ShopYorozu-3951.2,-1593.1": {
+      "key": "Location_UMiiVillageShopYorozu",
+      "rule": "positive"
+    }
+  },
+  "coverage": [
+    {
+      "flag": "Location_AdeyaVillage",
+      "objectiveId": "korok:L02",
+      "basis": "inside-area",
+      "at": [
+        354.38446044921875,
+        114.56708526611328,
+        1997.5462646484375
+      ],
+      "areaHash": 576166842,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          350.74847412109375,
+          92.31360626220703,
+          1943.43359375
+        ],
+        "scale": 110.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_AkkareBigBridge",
+      "objectiveId": "location:Location_AkkareBigBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_AkkareGarrison",
+      "objectiveId": "location:Location_AkkareGarrison",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_AkkareZhai",
+      "objectiveId": "korok:A40",
+      "basis": "inside-area",
+      "at": [
+        3288.67529296875,
+        511.29132080078125,
+        -1574.58740234375
+      ],
+      "areaHash": 2215392958,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          3303.0,
+          451.6000061035156,
+          -1502.5
+        ],
+        "scale": 120.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_AkkareZhaiBridge",
+      "objectiveId": "location:Location_AkkareZhaiBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_AncientLabo",
+      "objectiveId": "lab:Location_AncientLabo",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Assassin",
+      "objectiveId": "location:Location_Assassin",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_BigBrotherBridge",
+      "objectiveId": "location:Location_BigBrotherBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_BigTree",
+      "objectiveId": "location:Location_BigTree",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_BraveFountain",
+      "objectiveId": "location:Location_BraveFountain",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_BrosRock",
+      "objectiveId": "location:Location_BrosRock",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_CelebrationPark",
+      "objectiveId": "chest:406427291",
+      "basis": "inside-area",
+      "at": [
+        -245.80477905273438,
+        124.56454467773438,
+        -86.5831298828125
+      ],
+      "areaHash": 87808858,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -254.0,
+          125.5,
+          -97.5
+        ],
+        "scale": 20.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_CentralExchange",
+      "objectiveId": "chest:135294763",
+      "basis": "inside-area",
+      "at": [
+        -744.03515625,
+        132.57662963867188,
+        890.1279296875
+      ],
+      "areaHash": 84745648,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -737.5,
+          137.5,
+          865.0
+        ],
+        "scale": 75.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_ChirakaVillage",
+      "objectiveId": "location:Location_ChirakaVillage",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Cohorint",
+      "objectiveId": "location:Location_Cohorint",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Cokiri",
+      "objectiveId": "location:Location_Cokiri",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Corosseo",
+      "objectiveId": "lynel:4200912374",
+      "basis": "inside-area",
+      "at": [
+        -1146.0860595703125,
+        152.1873779296875,
+        1276.291015625
+      ],
+      "areaHash": 3273691581,
+      "area": {
+        "shape": "Capsule",
+        "at": [
+          -1151.0,
+          135.0,
+          1262.5
+        ],
+        "scale": 85.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_DeathMountainHatago",
+      "objectiveId": "stable:Location_DeathMountainHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_DeathMountain_Entrance",
+      "objectiveId": "location:Location_DeathMountain_Entrance",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_DodoraBridge",
+      "objectiveId": "location:Location_DodoraBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_DragonMarsh",
+      "objectiveId": "location:Location_DragonMarsh",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Dungeon000",
+      "objectiveId": "shrine:Dungeon000",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon001",
+      "objectiveId": "shrine:Dungeon001",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon002",
+      "objectiveId": "shrine:Dungeon002",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon003",
+      "objectiveId": "shrine:Dungeon003",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon004",
+      "objectiveId": "shrine:Dungeon004",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon005",
+      "objectiveId": "shrine:Dungeon005",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon006",
+      "objectiveId": "shrine:Dungeon006",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon007",
+      "objectiveId": "shrine:Dungeon007",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon008",
+      "objectiveId": "shrine:Dungeon008",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon009",
+      "objectiveId": "shrine:Dungeon009",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon010",
+      "objectiveId": "shrine:Dungeon010",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon011",
+      "objectiveId": "shrine:Dungeon011",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon012",
+      "objectiveId": "shrine:Dungeon012",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon013",
+      "objectiveId": "shrine:Dungeon013",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon014",
+      "objectiveId": "shrine:Dungeon014",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon015",
+      "objectiveId": "shrine:Dungeon015",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon016",
+      "objectiveId": "shrine:Dungeon016",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon017",
+      "objectiveId": "shrine:Dungeon017",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon018",
+      "objectiveId": "shrine:Dungeon018",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon019",
+      "objectiveId": "shrine:Dungeon019",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon020",
+      "objectiveId": "shrine:Dungeon020",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon021",
+      "objectiveId": "shrine:Dungeon021",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon022",
+      "objectiveId": "shrine:Dungeon022",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon023",
+      "objectiveId": "shrine:Dungeon023",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon024",
+      "objectiveId": "shrine:Dungeon024",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon025",
+      "objectiveId": "shrine:Dungeon025",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon026",
+      "objectiveId": "shrine:Dungeon026",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon027",
+      "objectiveId": "shrine:Dungeon027",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon028",
+      "objectiveId": "shrine:Dungeon028",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon029",
+      "objectiveId": "shrine:Dungeon029",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon030",
+      "objectiveId": "shrine:Dungeon030",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon031",
+      "objectiveId": "shrine:Dungeon031",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon032",
+      "objectiveId": "shrine:Dungeon032",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon033",
+      "objectiveId": "shrine:Dungeon033",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon034",
+      "objectiveId": "shrine:Dungeon034",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon035",
+      "objectiveId": "shrine:Dungeon035",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon036",
+      "objectiveId": "shrine:Dungeon036",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon037",
+      "objectiveId": "shrine:Dungeon037",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon038",
+      "objectiveId": "shrine:Dungeon038",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon039",
+      "objectiveId": "shrine:Dungeon039",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon040",
+      "objectiveId": "shrine:Dungeon040",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon041",
+      "objectiveId": "shrine:Dungeon041",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon042",
+      "objectiveId": "shrine:Dungeon042",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon043",
+      "objectiveId": "shrine:Dungeon043",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon044",
+      "objectiveId": "shrine:Dungeon044",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon045",
+      "objectiveId": "shrine:Dungeon045",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon046",
+      "objectiveId": "shrine:Dungeon046",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon047",
+      "objectiveId": "shrine:Dungeon047",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon048",
+      "objectiveId": "shrine:Dungeon048",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon049",
+      "objectiveId": "shrine:Dungeon049",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon050",
+      "objectiveId": "shrine:Dungeon050",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon051",
+      "objectiveId": "shrine:Dungeon051",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon052",
+      "objectiveId": "shrine:Dungeon052",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon053",
+      "objectiveId": "shrine:Dungeon053",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon054",
+      "objectiveId": "shrine:Dungeon054",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon055",
+      "objectiveId": "shrine:Dungeon055",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon056",
+      "objectiveId": "shrine:Dungeon056",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon057",
+      "objectiveId": "shrine:Dungeon057",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon058",
+      "objectiveId": "shrine:Dungeon058",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon059",
+      "objectiveId": "shrine:Dungeon059",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon060",
+      "objectiveId": "shrine:Dungeon060",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon061",
+      "objectiveId": "shrine:Dungeon061",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon062",
+      "objectiveId": "shrine:Dungeon062",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon063",
+      "objectiveId": "shrine:Dungeon063",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon064",
+      "objectiveId": "shrine:Dungeon064",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon065",
+      "objectiveId": "shrine:Dungeon065",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon066",
+      "objectiveId": "shrine:Dungeon066",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon067",
+      "objectiveId": "shrine:Dungeon067",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon068",
+      "objectiveId": "shrine:Dungeon068",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon069",
+      "objectiveId": "shrine:Dungeon069",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon070",
+      "objectiveId": "shrine:Dungeon070",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon071",
+      "objectiveId": "shrine:Dungeon071",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon072",
+      "objectiveId": "shrine:Dungeon072",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon073",
+      "objectiveId": "shrine:Dungeon073",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon074",
+      "objectiveId": "shrine:Dungeon074",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon075",
+      "objectiveId": "shrine:Dungeon075",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon076",
+      "objectiveId": "shrine:Dungeon076",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon077",
+      "objectiveId": "shrine:Dungeon077",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon078",
+      "objectiveId": "shrine:Dungeon078",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon079",
+      "objectiveId": "shrine:Dungeon079",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon080",
+      "objectiveId": "shrine:Dungeon080",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon081",
+      "objectiveId": "shrine:Dungeon081",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon082",
+      "objectiveId": "shrine:Dungeon082",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon083",
+      "objectiveId": "shrine:Dungeon083",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon084",
+      "objectiveId": "shrine:Dungeon084",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon085",
+      "objectiveId": "shrine:Dungeon085",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon086",
+      "objectiveId": "shrine:Dungeon086",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon087",
+      "objectiveId": "shrine:Dungeon087",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon088",
+      "objectiveId": "shrine:Dungeon088",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon089",
+      "objectiveId": "shrine:Dungeon089",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon090",
+      "objectiveId": "shrine:Dungeon090",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon091",
+      "objectiveId": "shrine:Dungeon091",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon092",
+      "objectiveId": "shrine:Dungeon092",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon093",
+      "objectiveId": "shrine:Dungeon093",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon094",
+      "objectiveId": "shrine:Dungeon094",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon095",
+      "objectiveId": "shrine:Dungeon095",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon096",
+      "objectiveId": "shrine:Dungeon096",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon097",
+      "objectiveId": "shrine:Dungeon097",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon098",
+      "objectiveId": "shrine:Dungeon098",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon099",
+      "objectiveId": "shrine:Dungeon099",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon100",
+      "objectiveId": "shrine:Dungeon100",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon101",
+      "objectiveId": "shrine:Dungeon101",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon102",
+      "objectiveId": "shrine:Dungeon102",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon103",
+      "objectiveId": "shrine:Dungeon103",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon104",
+      "objectiveId": "shrine:Dungeon104",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon105",
+      "objectiveId": "shrine:Dungeon105",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon106",
+      "objectiveId": "shrine:Dungeon106",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon107",
+      "objectiveId": "shrine:Dungeon107",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon108",
+      "objectiveId": "shrine:Dungeon108",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon109",
+      "objectiveId": "shrine:Dungeon109",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon110",
+      "objectiveId": "shrine:Dungeon110",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon111",
+      "objectiveId": "shrine:Dungeon111",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon112",
+      "objectiveId": "shrine:Dungeon112",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon113",
+      "objectiveId": "shrine:Dungeon113",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon114",
+      "objectiveId": "shrine:Dungeon114",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon115",
+      "objectiveId": "shrine:Dungeon115",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon116",
+      "objectiveId": "shrine:Dungeon116",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon117",
+      "objectiveId": "shrine:Dungeon117",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon118",
+      "objectiveId": "shrine:Dungeon118",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon119",
+      "objectiveId": "shrine:Dungeon119",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon120",
+      "objectiveId": "dlc-shrine:Dungeon120",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon121",
+      "objectiveId": "dlc-shrine:Dungeon121",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon122",
+      "objectiveId": "dlc-shrine:Dungeon122",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon123",
+      "objectiveId": "dlc-shrine:Dungeon123",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon124",
+      "objectiveId": "dlc-shrine:Dungeon124",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon125",
+      "objectiveId": "dlc-shrine:Dungeon125",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon126",
+      "objectiveId": "dlc-shrine:Dungeon126",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon127",
+      "objectiveId": "dlc-shrine:Dungeon127",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon128",
+      "objectiveId": "dlc-shrine:Dungeon128",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon129",
+      "objectiveId": "dlc-shrine:Dungeon129",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon130",
+      "objectiveId": "dlc-shrine:Dungeon130",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon131",
+      "objectiveId": "dlc-shrine:Dungeon131",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon132",
+      "objectiveId": "dlc-shrine:Dungeon132",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon133",
+      "objectiveId": "dlc-shrine:Dungeon133",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon134",
+      "objectiveId": "dlc-shrine:Dungeon134",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_Dungeon135",
+      "objectiveId": "dlc-shrine:Dungeon135",
+      "basis": "shrine"
+    },
+    {
+      "flag": "Location_EastDam",
+      "objectiveId": "location:Location_EastDam",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_EastGerudoRuins",
+      "objectiveId": "shrine:Dungeon110",
+      "basis": "required-visit"
+    },
+    {
+      "flag": "Location_EastPostTownRuin",
+      "objectiveId": "location:Location_EastPostTownRuin",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Execution",
+      "objectiveId": "location:Location_Execution",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_EzzuBridge",
+      "objectiveId": "location:Location_EzzuBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_FaronHatago000",
+      "objectiveId": "stable:Location_FaronHatago000",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_FaronHatago001",
+      "objectiveId": "stable:Location_FaronHatago001",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_FaronHatago002",
+      "objectiveId": "stable:Location_FaronHatago002",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_FironeForestEntrance",
+      "objectiveId": "korok:L52",
+      "basis": "inside-area",
+      "at": [
+        406.11358642578125,
+        139.90000915527344,
+        3051.13427734375
+      ],
+      "areaHash": 1674109503,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          413.5298767089844,
+          111.51881408691406,
+          3030.389404296875
+        ],
+        "scale": 45.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_FlamingoSpa",
+      "objectiveId": "korok:H09",
+      "basis": "inside-area",
+      "at": [
+        -3496.125244140625,
+        474.2198486328125,
+        -3580.674072265625
+      ],
+      "areaHash": 658028813,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -3461.5,
+          472.0,
+          -3557.5
+        ],
+        "scale": 70.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_FloriaBridge",
+      "objectiveId": "korok:F42",
+      "basis": "inside-area",
+      "at": [
+        1733.1610107421875,
+        168.0592803955078,
+        3450.58935546875
+      ],
+      "areaHash": 752660881,
+      "area": {
+        "shape": "Box",
+        "at": [
+          1731.42822265625,
+          169.75515747070312,
+          3454.841552734375
+        ],
+        "scale": [
+          110.0,
+          10.0,
+          25.0
+        ],
+        "rotate": 0.31999996304512024
+      }
+    },
+    {
+      "flag": "Location_FlowerSandbank",
+      "objectiveId": "location:Location_FlowerSandbank",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_ForestHatago",
+      "objectiveId": "stable:Location_ForestHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_FrontGatePosttown",
+      "objectiveId": "location:Location_FrontGatePosttown",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GameBalling",
+      "objectiveId": "location:Location_GameBalling",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GameBitalockGolf",
+      "objectiveId": "location:Location_GameBitalockGolf",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GameGutsCriff",
+      "objectiveId": "location:Location_GameGutsCriff",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GameMarathon",
+      "objectiveId": "location:Location_GameMarathon",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GameShiledSurf",
+      "objectiveId": "korok:H20",
+      "basis": "inside-area",
+      "at": [
+        -2946.503173828125,
+        686.9846801757812,
+        -3146.699462890625
+      ],
+      "areaHash": 3521323905,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -2951.800048828125,
+          676.1000366210938,
+          -3142.39990234375
+        ],
+        "scale": 20.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_GameYabusame",
+      "objectiveId": "location:Location_GameYabusame",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GameZarashiRace",
+      "objectiveId": "location:Location_GameZarashiRace",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GarakishiVillage",
+      "objectiveId": "location:Location_GarakishiVillage",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GatakaraGarrison",
+      "objectiveId": "chest:1305595304",
+      "basis": "inside-area",
+      "at": [
+        -448.1896667480469,
+        136.2117919921875,
+        1281.96435546875
+      ],
+      "areaHash": 2243850507,
+      "area": {
+        "shape": "Box",
+        "at": [
+          -464.3898620605469,
+          141.4373321533203,
+          1272.5506591796875
+        ],
+        "scale": [
+          33.35531997680664,
+          12.445962905883789,
+          19.389955520629883
+        ],
+        "rotate": -0.1745329201221466
+      }
+    },
+    {
+      "flag": "Location_Gerudo",
+      "objectiveId": "location:Location_Gerudo",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GerudoCanyon_Entrance",
+      "objectiveId": "location:Location_GerudoCanyon_Entrance",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GerudoDesert_Entrance",
+      "objectiveId": "location:Location_GerudoDesert_Entrance",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GerudoFossil",
+      "objectiveId": "location:Location_GerudoFossil",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GerudoHatago",
+      "objectiveId": "stable:Location_GerudoHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Goron",
+      "objectiveId": "location:Location_Goron",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GoronBridge",
+      "objectiveId": "location:Location_GoronBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_GutinizaPlainTomb",
+      "objectiveId": "korok:L72",
+      "basis": "inside-area",
+      "at": [
+        963.302978515625,
+        173.48321533203125,
+        3371.102783203125
+      ],
+      "areaHash": 503319852,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          1004.2438354492188,
+          144.43975830078125,
+          3456.955810546875
+        ],
+        "scale": 130.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HachijoBridge",
+      "objectiveId": "korok:D14",
+      "basis": "inside-area",
+      "at": [
+        337.14971923828125,
+        120.05060577392578,
+        1271.0618896484375
+      ],
+      "areaHash": 2477209334,
+      "area": {
+        "shape": "Box",
+        "at": [
+          325.4758605957031,
+          102.49224090576172,
+          1273.4111328125
+        ],
+        "scale": [
+          9.719470024108887,
+          39.36976623535156,
+          48.626380920410156
+        ],
+        "rotate": -1.7400059700012207
+      }
+    },
+    {
+      "flag": "Location_Hateno",
+      "objectiveId": "location:Location_Hateno",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HatenoGate",
+      "objectiveId": "korok:N34",
+      "basis": "inside-area",
+      "at": [
+        2330.775634765625,
+        133.96302795410156,
+        1828.0120849609375
+      ],
+      "areaHash": 3036966697,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          2323.95361328125,
+          117.07476043701172,
+          1837.392333984375
+        ],
+        "scale": 40.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HatenoLabo",
+      "objectiveId": "lab:Location_HatenoLabo",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HeburaFossil",
+      "objectiveId": "shrine:Dungeon118",
+      "basis": "required-visit"
+    },
+    {
+      "flag": "Location_HeburaLodge",
+      "objectiveId": "location:Location_HeburaLodge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HopesPlateau",
+      "objectiveId": "korok:P11",
+      "basis": "inside-area",
+      "at": [
+        -809.2235107421875,
+        297.75286865234375,
+        1966.90869140625
+      ],
+      "areaHash": 475913127,
+      "area": {
+        "shape": "Box",
+        "at": [
+          -750.0,
+          492.125,
+          1770.0
+        ],
+        "scale": [
+          300.0,
+          350.0,
+          350.0
+        ],
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyralBridge",
+      "objectiveId": "korok:L27",
+      "basis": "inside-area",
+      "at": [
+        -38.982666015625,
+        152.95071411132812,
+        2513.642822265625
+      ],
+      "areaHash": 1332245408,
+      "area": {
+        "shape": "Box",
+        "at": [
+          -37.407470703125,
+          161.8359375,
+          2518.481201171875
+        ],
+        "scale": [
+          20.0,
+          30.0,
+          250.0
+        ],
+        "rotate": 0.3400000035762787
+      }
+    },
+    {
+      "flag": "Location_HyruleCastle",
+      "objectiveId": "hinox:73882430",
+      "basis": "inside-area",
+      "at": [
+        -491.3448181152344,
+        126.08099365234375,
+        -1009.8152465820312
+      ],
+      "areaHash": 3453534480,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -254.0,
+          194.781005859375,
+          -946.3670043945312
+        ],
+        "scale": 350.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyruleCastleTown",
+      "objectiveId": "location:Location_CastleTownMark",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Hall_0",
+      "objectiveId": "chest:2392017071",
+      "basis": "inside-area",
+      "at": [
+        -253.98179626464844,
+        336.06536865234375,
+        -1080.4769287109375
+      ],
+      "areaHash": 3336309558,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -254.0,
+          326.4215087890625,
+          -1060.866943359375
+        ],
+        "scale": 50.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyruleCastle_Hall_1",
+      "objectiveId": "chest:1752241026",
+      "basis": "inside-area",
+      "at": [
+        -166.29159545898438,
+        239.041015625,
+        -881.6600341796875
+      ],
+      "areaHash": 608459459,
+      "area": {
+        "shape": "Box",
+        "at": [
+          -159.87722778320312,
+          241.74789428710938,
+          -878.81298828125
+        ],
+        "scale": [
+          18.0,
+          6.056888580322266,
+          18.0
+        ],
+        "rotate": -0.3464234471321106
+      }
+    },
+    {
+      "flag": "Location_HyruleCastle_Hall_2",
+      "objectiveId": "location:Location_HyruleCastle_Hall_2",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_0",
+      "objectiveId": "location:Location_HyruleCastle_Room_0",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_1",
+      "objectiveId": "location:Location_HyruleCastle_Room_1",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_10",
+      "objectiveId": "location:Location_HyruleCastle_Room_10",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_11",
+      "objectiveId": "korok:X13",
+      "basis": "inside-area",
+      "at": [
+        -436.57489013671875,
+        117.51312255859375,
+        -932.8250732421875
+      ],
+      "areaHash": 12154645,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -451.0,
+          119.78099822998047,
+          -919.3670043945312
+        ],
+        "scale": 25.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_2",
+      "objectiveId": "chest:3754531071",
+      "basis": "inside-area",
+      "at": [
+        -360.57611083984375,
+        182.44386291503906,
+        -855.3672485351562
+      ],
+      "areaHash": 3762199432,
+      "area": {
+        "shape": "Box",
+        "at": [
+          -357.9288330078125,
+          180.91151428222656,
+          -840.2943115234375
+        ],
+        "scale": [
+          19.964242935180664,
+          9.321030616760254,
+          16.373050689697266
+        ],
+        "rotate": -0.5253979563713074
+      }
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_3",
+      "objectiveId": "location:Location_HyruleCastle_Room_3",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_5",
+      "objectiveId": "location:Location_HyruleCastle_Room_5",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_6",
+      "objectiveId": "location:Location_HyruleCastle_Room_6",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_7",
+      "objectiveId": "location:Location_HyruleCastle_Room_7",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_8",
+      "objectiveId": "location:Location_HyruleCastle_Room_8",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCastle_Room_9",
+      "objectiveId": "location:Location_HyruleCastle_Room_9",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleCentralPlace",
+      "objectiveId": "korok:C27",
+      "basis": "inside-area",
+      "at": [
+        -253.8292999267578,
+        141.7269287109375,
+        -425.72576904296875
+      ],
+      "areaHash": 2081623521,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -253.98622131347656,
+          129.84725952148438,
+          -425.9622802734375
+        ],
+        "scale": 40.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyruleDepthHatago",
+      "objectiveId": "stable:Location_HyruleDepthHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleGarrison",
+      "objectiveId": "guardian:367948831",
+      "basis": "inside-area",
+      "at": [
+        -575.1624755859375,
+        127.70244598388672,
+        549.7626953125
+      ],
+      "areaHash": 1680154594,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -596.5,
+          132.5,
+          571.5
+        ],
+        "scale": 80.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyruleGround",
+      "objectiveId": "chest:1122331722",
+      "basis": "opening"
+    },
+    {
+      "flag": "Location_HyruleLabo",
+      "objectiveId": "korok:R10",
+      "basis": "inside-area",
+      "at": [
+        -1230.5174560546875,
+        207.6726837158203,
+        -999.8165283203125
+      ],
+      "areaHash": 3172798884,
+      "area": {
+        "shape": "Box",
+        "at": [
+          -1265.0,
+          220.0,
+          -1030.0
+        ],
+        "scale": [
+          110.0,
+          20.0,
+          60.0
+        ],
+        "rotate": 0.9948376417160034
+      }
+    },
+    {
+      "flag": "Location_HyrulePark",
+      "objectiveId": "korok:C04",
+      "basis": "inside-area",
+      "at": [
+        178.5484619140625,
+        134.0421905517578,
+        -940.0205078125
+      ],
+      "areaHash": 2492735006,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          192.4190673828125,
+          135.46359252929688,
+          -937.74560546875
+        ],
+        "scale": 30.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyrulePlace",
+      "objectiveId": "location:Location_HyrulePlace",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleTemple",
+      "objectiveId": "korok:C17",
+      "basis": "inside-area",
+      "at": [
+        85.54696655273438,
+        138.13851928710938,
+        -634.9767456054688
+      ],
+      "areaHash": 1597196734,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          80.041015625,
+          139.8539581298828,
+          -628.24560546875
+        ],
+        "scale": 40.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyruleTower",
+      "objectiveId": "korok:C28",
+      "basis": "inside-area",
+      "at": [
+        86.23370361328125,
+        138.81976318359375,
+        -412.08599853515625
+      ],
+      "areaHash": 4282399417,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          80.4970703125,
+          142.15135192871094,
+          -410.9553527832031
+        ],
+        "scale": 25.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_HyruleWater",
+      "objectiveId": "location:Location_HyruleWater",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_HyruleWestHatago",
+      "objectiveId": "stable:Location_HyruleWestHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_IceHouse",
+      "objectiveId": "location:Location_IceHouse",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_JogoBridge",
+      "objectiveId": "location:Location_JogoBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_JokuBridge",
+      "objectiveId": "korok:D27",
+      "basis": "inside-area",
+      "at": [
+        232.20809936523438,
+        115.35430145263672,
+        1601.4176025390625
+      ],
+      "areaHash": 2968463557,
+      "area": {
+        "shape": "Box",
+        "at": [
+          207.05984497070312,
+          105.3175048828125,
+          1604.388427734375
+        ],
+        "scale": [
+          77.00714874267578,
+          42.195030212402344,
+          15.048101425170898
+        ],
+        "rotate": 8.814370744403277e-08
+      }
+    },
+    {
+      "flag": "Location_Kakariko",
+      "objectiveId": "location:Location_Kakariko",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_KaturaCastle",
+      "objectiveId": "korok:C36",
+      "basis": "inside-area",
+      "at": [
+        -1336.8880615234375,
+        122.55142974853516,
+        249.66232299804688
+      ],
+      "areaHash": 2342163354,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -1355.0,
+          115.0,
+          233.0
+        ],
+        "scale": 90.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_KingValley",
+      "objectiveId": "korok:K14",
+      "basis": "inside-area",
+      "at": [
+        -1410.552001953125,
+        1.018336296081543,
+        -2224.806884765625
+      ],
+      "areaHash": 723000133,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -1423.207763671875,
+          50.45220947265625,
+          -2260.93603515625
+        ],
+        "scale": 80.0,
+        "rotate": 0.9000000953674316
+      }
+    },
+    {
+      "flag": "Location_KingfisherSpa",
+      "objectiveId": "location:Location_KingfisherSpa",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_KochuBridge",
+      "objectiveId": "location:Location_KochuBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_KumSpa",
+      "objectiveId": "location:Location_KumSpa",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_KunaiBridge",
+      "objectiveId": "korok:C68",
+      "basis": "inside-area",
+      "at": [
+        -1134.464111328125,
+        143.84771728515625,
+        1030.472412109375
+      ],
+      "areaHash": 3751650639,
+      "area": {
+        "shape": "Box",
+        "at": [
+          -1128.805908203125,
+          142.4490966796875,
+          1017.0532836914062
+        ],
+        "scale": [
+          15.0,
+          30.0,
+          65.0
+        ],
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_LanayruEastEntrance",
+      "objectiveId": "location:Location_LanayruEastEntrance",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_LanayruWestEntrance",
+      "objectiveId": "korok:N10",
+      "basis": "inside-area",
+      "at": [
+        2288.52685546875,
+        250.7978973388672,
+        699.621337890625
+      ],
+      "areaHash": 1339066101,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          2283.389892578125,
+          218.50762939453125,
+          768.76904296875
+        ],
+        "scale": 100.0,
+        "rotate": -0.41999998688697815
+      }
+    },
+    {
+      "flag": "Location_LeMarbeBridge",
+      "objectiveId": "location:Location_LeMarbeBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_LightningPlateau",
+      "objectiveId": "korok:R14",
+      "basis": "inside-area",
+      "at": [
+        -2316.800048828125,
+        206.68138122558594,
+        -806.4524536132812
+      ],
+      "areaHash": 3908627564,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -2224.440185546875,
+          179.4890594482422,
+          -923.77392578125
+        ],
+        "scale": 250.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_LittleBrotherBridge",
+      "objectiveId": "location:Location_LittleBrotherBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_LomeiIslands",
+      "objectiveId": "chest:306589417",
+      "basis": "inside-area",
+      "at": [
+        4655.0,
+        156.10000610351562,
+        -3640.0
+      ],
+      "areaHash": 1828627279,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          4654.10009765625,
+          122.0999984741211,
+          -3650.300048828125
+        ],
+        "scale": 220.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_LostForest",
+      "objectiveId": "chest:4123439869",
+      "basis": "inside-area",
+      "at": [
+        721.6911010742188,
+        280.21954345703125,
+        -1847.7406005859375
+      ],
+      "areaHash": 3233134432,
+      "area": {
+        "shape": "Box",
+        "at": [
+          723.0,
+          293.5,
+          -1918.5
+        ],
+        "scale": [
+          90.0,
+          50.0,
+          175.0
+        ],
+        "rotate": 1.5707963705062866
+      }
+    },
+    {
+      "flag": "Location_MapTower01",
+      "objectiveId": "tower:hebra-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower02",
+      "objectiveId": "tower:tabantha-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower03",
+      "objectiveId": "tower:gerudo-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower04",
+      "objectiveId": "tower:wasteland-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower05",
+      "objectiveId": "tower:woodland-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower06",
+      "objectiveId": "tower:central-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower07",
+      "objectiveId": "tower:great-plateau-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower08",
+      "objectiveId": "tower:dueling-peaks-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower09",
+      "objectiveId": "tower:lake-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower10",
+      "objectiveId": "tower:eldin-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower11",
+      "objectiveId": "tower:akkala-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower12",
+      "objectiveId": "tower:lanayru-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower13",
+      "objectiveId": "tower:hateno-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower14",
+      "objectiveId": "tower:faron-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MapTower15",
+      "objectiveId": "tower:ridgeland-tower",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MaronSpring",
+      "objectiveId": "chest:849119559",
+      "basis": "inside-area",
+      "at": [
+        812.9906616210938,
+        185.9102020263672,
+        3700.9658203125
+      ],
+      "areaHash": 3203660693,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          801.9637451171875,
+          180.18251037597656,
+          3721.172607421875
+        ],
+        "scale": 31.521135330200195,
+        "rotate": -0.03999999538064003
+      }
+    },
+    {
+      "flag": "Location_MarritaExchange",
+      "objectiveId": "location:Location_MarritaExchange",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MasazuBridge",
+      "objectiveId": "location:Location_MasazuBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MinakkareBridge",
+      "objectiveId": "location:Location_MinakkareBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MinakkareBridgeEast",
+      "objectiveId": "location:Location_MinakkareBridgeEast",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_MinakkareBridgeWest",
+      "objectiveId": "korok:A52",
+      "basis": "inside-area",
+      "at": [
+        3604.770263671875,
+        334.48394775390625,
+        -1008.6378784179688
+      ],
+      "areaHash": 3737609354,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          3591.521484375,
+          346.28875732421875,
+          -1020.129638671875
+        ],
+        "scale": 30.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_Mine",
+      "objectiveId": "chest:3951022814",
+      "basis": "inside-area",
+      "at": [
+        1580.125732421875,
+        531.9560546875,
+        -2818.756591796875
+      ],
+      "areaHash": 1845072016,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          1649.0281982421875,
+          502.10205078125,
+          -2816.88427734375
+        ],
+        "scale": 190.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_NantanCastle",
+      "objectiveId": "location:Location_NantanCastle",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_NishojiBridge",
+      "objectiveId": "location:Location_NishojiBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_NorthHatelHatago",
+      "objectiveId": "stable:Location_NorthHatelHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Oasis",
+      "objectiveId": "location:Location_Oasis",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_OrdinBridge",
+      "objectiveId": "location:Location_OrdinBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_OrdinFossil",
+      "objectiveId": "location:Location_OrdinFossil",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_OsanjoBridge",
+      "objectiveId": "location:Location_OsanjoBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_PostTownRuin",
+      "objectiveId": "location:Location_PostTownRuin",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_PowerFountain",
+      "objectiveId": "memory:slumbering-power",
+      "basis": "required-visit"
+    },
+    {
+      "flag": "Location_RemainsElectric",
+      "objectiveId": "temple:Electric_Relic",
+      "basis": "divine-beast"
+    },
+    {
+      "flag": "Location_RemainsFire",
+      "objectiveId": "temple:Fire_Relic",
+      "basis": "divine-beast"
+    },
+    {
+      "flag": "Location_RemainsWater",
+      "objectiveId": "temple:Water_Relic",
+      "basis": "divine-beast"
+    },
+    {
+      "flag": "Location_RemainsWind",
+      "objectiveId": "temple:Wind_Relic",
+      "basis": "divine-beast"
+    },
+    {
+      "flag": "Location_RirikendoBridge",
+      "objectiveId": "location:Location_RirikendoBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Rito",
+      "objectiveId": "location:Location_Rito",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_RitoHatago",
+      "objectiveId": "stable:Location_RitoHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_RiverSideHatago",
+      "objectiveId": "stable:Location_RiverSideHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_RonronCity",
+      "objectiveId": "chest:2377598779",
+      "basis": "inside-area",
+      "at": [
+        -31.149993896484375,
+        129.91107177734375,
+        211.6170654296875
+      ],
+      "areaHash": 310139583,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -48.5,
+          133.0,
+          175.0
+        ],
+        "scale": 70.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_SaihokuCastle",
+      "objectiveId": "location:Location_SaihokuCastle",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_SarjonBridge",
+      "objectiveId": "location:Location_SarjonBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_ShichijoBridge",
+      "objectiveId": "location:Location_ShichijoBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_ShigonDam",
+      "objectiveId": "korok:N16",
+      "basis": "inside-area",
+      "at": [
+        2705.439208984375,
+        203.10247802734375,
+        1164.945068359375
+      ],
+      "areaHash": 2487034683,
+      "area": {
+        "shape": "Box",
+        "at": [
+          2718.1865234375,
+          161.38726806640625,
+          1116.644775390625
+        ],
+        "scale": [
+          96.91602325439453,
+          79.72003173828125,
+          143.91427612304688
+        ],
+        "rotate": -0.15999984741210938
+      }
+    },
+    {
+      "flag": "Location_ShijoBridge",
+      "objectiveId": "korok:C23",
+      "basis": "inside-area",
+      "at": [
+        504.4538879394531,
+        123.33135986328125,
+        -493.468994140625
+      ],
+      "areaHash": 1642433715,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          517.107421875,
+          135.39151000976562,
+          -497.24395751953125
+        ],
+        "scale": 45.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_ShinyarkiVillage",
+      "objectiveId": "location:Location_ShinyarkiVillage",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_SnowStatue",
+      "objectiveId": "location:Location_SnowStatue",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_SojijiPark",
+      "objectiveId": "location:Location_SojijiPark",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_SotonkaBridge",
+      "objectiveId": "location:Location_SotonkaBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_SouthGerudoLegacy",
+      "objectiveId": "molduga:3538536935",
+      "basis": "inside-area",
+      "at": [
+        -4191.11572265625,
+        126.9088134765625,
+        3797.448486328125
+      ],
+      "areaHash": 4052313381,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -4152.7705078125,
+          113.588623046875,
+          3820.06640625
+        ],
+        "scale": 130.0,
+        "rotate": 0.04000002145767212
+      }
+    },
+    {
+      "flag": "Location_SouthMine",
+      "objectiveId": "location:Location_SouthMine",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_StartPoint",
+      "objectiveId": "location:Location_StartPoint",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_StonePillers",
+      "objectiveId": "memory:zeldas-resentment",
+      "basis": "required-visit"
+    },
+    {
+      "flag": "Location_SusukadiBridge",
+      "objectiveId": "location:Location_SusukadiBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TabantaBridge",
+      "objectiveId": "location:Location_TabantaBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TabantaBridgeHatago",
+      "objectiveId": "stable:Location_TabantaBridgeHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TabantaCrater",
+      "objectiveId": "location:Location_TabantaCrater",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TabantaHatago",
+      "objectiveId": "stable:Location_TabantaHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TabantaVillage",
+      "objectiveId": "korok:H67",
+      "basis": "inside-area",
+      "at": [
+        -2358.59521484375,
+        385.0072326660156,
+        -1872.80859375
+      ],
+      "areaHash": 116855151,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -2324.0,
+          377.0,
+          -1895.0
+        ],
+        "scale": 100.0,
+        "rotate": 0
+      }
+    },
+    {
+      "flag": "Location_TamourHatago",
+      "objectiveId": "stable:Location_TamourHatago",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TamourHatago2",
+      "objectiveId": "stable:Location_TamourHatago2",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TaserakaBridge",
+      "objectiveId": "location:Location_TaserakaBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_Taura",
+      "objectiveId": "location:Location_Taura",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TimesShrine",
+      "objectiveId": "location:Location_TimesShrine",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_ToriaBridge",
+      "objectiveId": "location:Location_ToriaBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TotsugeBridge",
+      "objectiveId": "location:Location_TotsugeBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_TurasuBridge",
+      "objectiveId": "location:Location_TurasuBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_UMiiVillage",
+      "objectiveId": "location:Location_UMiiVillage",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_UMiiVillageShopBougu",
+      "objectiveId": "quest:from-the-ground-up",
+      "basis": "construction"
+    },
+    {
+      "flag": "Location_UMiiVillageShopJewel",
+      "objectiveId": "quest:from-the-ground-up",
+      "basis": "construction"
+    },
+    {
+      "flag": "Location_UMiiVillageShopYadoya",
+      "objectiveId": "quest:from-the-ground-up",
+      "basis": "construction"
+    },
+    {
+      "flag": "Location_UMiiVillageShopYorozu",
+      "objectiveId": "quest:from-the-ground-up",
+      "basis": "construction"
+    },
+    {
+      "flag": "Location_ValleyVillage",
+      "objectiveId": "korok:T02",
+      "basis": "inside-area",
+      "at": [
+        -3792.612548828125,
+        283.47003173828125,
+        -2320.190673828125
+      ],
+      "areaHash": 2552763149,
+      "area": {
+        "shape": "Sphere",
+        "at": [
+          -3808.688720703125,
+          272.1695251464844,
+          -2302.079833984375
+        ],
+        "scale": 50.0,
+        "rotate": -1.2200002670288086
+      }
+    },
+    {
+      "flag": "Location_WeaponCureSpring",
+      "objectiveId": "fairy:Npc_DressFairy_00",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_WeaponCureSpring_02",
+      "objectiveId": "fairy:Npc_DressFairy_01",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_WeaponCureSpring_03",
+      "objectiveId": "fairy:Npc_DressFairy_02",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_WeaponCureSpring_04",
+      "objectiveId": "fairy:Npc_DressFairy_03",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_WetGarrison",
+      "objectiveId": "location:Location_WetGarrison",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_WhiteZora",
+      "objectiveId": "location:Location_WhiteZora",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_WisdomFountain",
+      "objectiveId": "location:Location_WiseFountain",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_XekuBridge",
+      "objectiveId": "location:Location_XekuBridge",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_YashinoLegacy",
+      "objectiveId": "location:Location_YashinoLegacy",
+      "basis": "explicit"
+    },
+    {
+      "flag": "Location_ZonauLegacy",
+      "objectiveId": "location:Location_ZonauLegacy",
+      "basis": "explicit"
+    }
+  ]
+}

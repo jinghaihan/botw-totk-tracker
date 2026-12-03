@@ -45,7 +45,7 @@ const points = computed(() => objectives.value.map(objective => gameLabels.local
 const catalogRows = computed(() => resolveRows(profile.value?.snapshot, catalog.value.map(gameLabels.localize), annotations.value))
 const rows = computed(() => {
   const byId = new Map(catalogRows.value.map(row => [row.point.id, row]))
-  return objectives.value.map(({ point }) => byId.get(point.id)!)
+  return objectives.value.map(({ point }, index) => ({ ...byId.get(point.id)!, point: points.value[index] }))
 })
 const current = computed(() => rows.value[selected.value])
 const lastStep = computed(() => selected.value >= rows.value.length - 1)

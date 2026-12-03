@@ -52,6 +52,12 @@
     },
     {
       "game": "botw",
+      "source": "https://github.com/zeldamods/radar/blob/68d8be79cdb703ad54e378e96e7d940f6eb2d6bd/content/map/MainField/Static.json",
+      "points": 323,
+      "note": "Discovery flag mapping and collection-route coverage; this count is not the map percentage denominator."
+    },
+    {
+      "game": "botw",
       "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
       "sha256": "04af7a496d71b85c6711430eda1dc0bba389324f0d1ca21c9832e46b3205cf50",
       "actors": 27

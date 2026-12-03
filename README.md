@@ -28,7 +28,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 
 Run `pnpm install` and `pnpm dev`. Select a BOTW profile and open **Route** from the main navigation. The route resumes at the first incomplete objective. Use **Complete and next** to save the current mark and advance, or mark it separately to stay on the current point. Selecting or playing the route never marks objectives automatically.
 
-The route covers all 900 Koroks, 120 base-game shrines, 16 DLC shrines, and 18 memories, alongside selected chests and other objectives. It shares progress with the map and checklist and filters Master Mode encounters. Completed adjacent objectives have solid connecting legs; pending legs remain dashed. Smoothed connections show objective order rather than terrain navigation.
+The route covers all 900 Koroks, 120 base-game shrines, 16 DLC shrines, and 18 memories, alongside selected chests and other objectives. Named-location visits are integrated into that order, including task stops such as the Northern Icehouse and Tarrey Town. A checked-in discovery audit associates every MainField map discovery field with an explicit stop, a required task visit, or a recorded objective inside its discovery area; these fields are not the official map-percentage denominator. The route shares progress with the map and checklist and filters Master Mode encounters. Completed adjacent objectives have solid connecting legs; pending legs remain dashed. Smoothed connections show objective order rather than terrain navigation. For location stops, enter the actual place at ground level and confirm its name appears in the game before marking it complete.
 
 ## Credits
 
