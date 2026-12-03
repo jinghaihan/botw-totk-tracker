@@ -163,7 +163,7 @@ function changeMode(profile: SaveProfile, mode: string) {
                 <span class="profile-manager-name">{{ profile.name }}</span>
               </button>
               <div class="profile-row-actions">
-                <AtlasSelect v-if="profile.game === 'botw' && !profile.snapshot" :model-value="profile.mode === 'master' ? 'master' : 'normal'" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" @update:model-value="changeMode(profile, $event)" />
+                <AtlasSelect v-if="profile.game === 'botw'" :model-value="profile.mode === 'unknown' ? '' : profile.mode" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" @update:model-value="changeMode(profile, $event)" />
                 <button class="button secondary" :disabled="busy" :aria-label="t('profile.rename-save')" @click="editName(profile)">
                   {{ t('profile.rename') }}
                 </button>

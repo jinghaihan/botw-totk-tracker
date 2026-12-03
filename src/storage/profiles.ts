@@ -95,8 +95,6 @@ export async function setProfileMode(id: string, mode: 'normal' | 'master') {
       throw new AppError('error.profile-missing')
     if (profile.game === 'totk' && mode === 'master')
       throw new AppError('error.totk-master-mode')
-    if (profile.snapshot)
-      throw new AppError('error.profile-mode-locked')
     await db.profiles.update(id, { mode, updatedAt: new Date().toISOString() })
   })
 }

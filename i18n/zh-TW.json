@@ -105,7 +105,6 @@
     "totk-missing-data-boundary": "無法找到 TOTK 存檔資料邊界。",
     "totk-missing-field": "目前的存檔缺少 {name}。",
     "hero-path-invalid": "足跡檔案格式無效，請重新選擇完整的存檔資料夾。",
-    "profile-mode-locked": "已匯入存檔的檔案不能修改遊戲模式。",
     "import-mode-mismatch": "存檔與目標檔案的遊戲模式不一致。"
   },
   "explore": {

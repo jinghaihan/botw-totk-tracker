@@ -84,7 +84,36 @@ describe('profile isolation', () => {
     expect(await listAnnotations(profile.id)).toHaveLength(1)
     await expect(saveProfile(snapshot(), profile.name, profile.id, 'normal')).rejects.toThrow('error.import-mode-mismatch')
     await saveProfile(snapshot(), profile.name, profile.id, 'master')
-    await expect(setProfileMode(profile.id, 'normal')).rejects.toThrow('error.profile-mode-locked')
     await expect(createProfile('totk', 'invalid', 'master')).rejects.toThrow('error.totk-master-mode')
+  })
+
+  for (const initialMode of ['normal', 'unknown'] as const) {
+    it(`changes imported ${initialMode} profiles in both directions without replacing their data`, async () => {
+      const heroPath = { segments: [{ layer: 'surface' as const, points: [[1, 2], [3, 4]] as [number, number][] }] }
+      const profile = await saveProfile(snapshot({ scalars: { 123: 1 } }), 'imported', undefined, initialMode, undefined, heroPath)
+      await db.profiles.update(profile.id, { updatedAt: '2020-01-01T00:00:00.000Z' })
+      await putAnnotation({ profileId: profile.id, pointId: 'lynel:1288562591', status: 'complete', updatedAt: profile.updatedAt })
+      const annotations = await listAnnotations(profile.id)
+      const view = { profileId: profile.id, categories: ['lynel'], status: 'incomplete' as const, layer: 'surface' as const, search: '' }
+      await db.views.put(view)
+
+      await setProfileMode(profile.id, 'master')
+      const master = await db.profiles.get(profile.id)
+      expect(master).toMatchObject({ ...profile, mode: 'master', updatedAt: expect.any(String) })
+      expect(master!.updatedAt > '2020-01-01T00:00:00.000Z').toBe(true)
+      await expect(saveProfile(snapshot(), profile.name, profile.id, 'normal')).rejects.toThrow('error.import-mode-mismatch')
+
+      await setProfileMode(profile.id, 'normal')
+      expect(await db.profiles.get(profile.id)).toMatchObject({ ...profile, mode: 'normal', updatedAt: expect.any(String) })
+      expect(await listAnnotations(profile.id)).toEqual(annotations)
+      expect(await db.views.get(profile.id)).toEqual(view)
+    })
+  }
+
+  it('rejects Master Mode for imported TOTK profiles and missing profiles', async () => {
+    const profile = await saveProfile(snapshot({ game: 'totk' }), 'totk')
+    await expect(setProfileMode(profile.id, 'master')).rejects.toThrow('error.totk-master-mode')
+    expect(await db.profiles.get(profile.id)).toEqual(profile)
+    await expect(setProfileMode('missing', 'master')).rejects.toThrow('error.profile-missing')
   })
 })

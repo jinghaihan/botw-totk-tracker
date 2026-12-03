@@ -105,7 +105,6 @@
     "totk-missing-data-boundary": "Could not locate the TOTK save data boundary.",
     "totk-missing-field": "This TOTK save is missing {name}.",
     "hero-path-invalid": "Invalid Hero’s Path data. Select the complete save folder again.",
-    "profile-mode-locked": "The game mode cannot be changed after importing a save.",
     "import-mode-mismatch": "The save and target profile have different game modes."
   },
   "explore": {

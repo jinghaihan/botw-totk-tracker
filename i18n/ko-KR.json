@@ -105,7 +105,6 @@
     "totk-missing-data-boundary": "TOTK 저장 데이터의 데이터 범위를 찾을 수 없습니다.",
     "totk-missing-field": "저장 데이터에 {name} 항목이 없습니다.",
     "hero-path-invalid": "발자국 데이터가 올바르지 않습니다. 전체 저장 폴더를 다시 선택해 주세요.",
-    "profile-mode-locked": "세이브 파일을 가져온 기록의 게임 모드는 변경할 수 없습니다.",
     "import-mode-mismatch": "세이브 파일과 대상 기록의 게임 모드가 다릅니다."
   },
   "explore": {

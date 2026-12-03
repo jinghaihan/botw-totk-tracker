@@ -105,7 +105,6 @@
     "totk-missing-data-boundary": "TOTK セーブデータの範囲を特定できません。",
     "totk-missing-field": "セーブデータに {name} がありません。",
     "hero-path-invalid": "足跡データが無効です。セーブデータのフォルダーを選び直してください。",
-    "profile-mode-locked": "セーブデータを読み込んだ記録のゲームモードは変更できません。",
     "import-mode-mismatch": "セーブデータと記録のゲームモードが一致しません。"
   },
   "explore": {
