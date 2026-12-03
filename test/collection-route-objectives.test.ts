@@ -1,6 +1,6 @@
-import type { CatalogPoint } from '@/domain/game'
+import type { CatalogPoint, PointStatus } from '@/domain/game'
 import { describe, expect, it } from 'vitest'
-import { routeObjectives } from '../src/games/collection-route/objectives'
+import { routeObjectives, routeResumeIndex } from '../src/games/collection-route/objectives'
 
 const catalog: CatalogPoint[] = [
   { id: 'start', category: 'korok', name: 'Start', at: [0, 0] },
@@ -31,5 +31,37 @@ describe('collection-route objectives', () => {
     expect(objective.point.at).toEqual([12, 34])
     expect(catalog[0].at).toEqual([0, 0])
     expect(objective.point.id).toBe('start')
+  })
+})
+
+describe('collection-route resume position', () => {
+  const row = (category: string, status: PointStatus = 'incomplete', extra: Partial<CatalogPoint> = {}) => ({
+    point: { id: category, name: category, category, ...extra },
+    status,
+  })
+
+  it('skips unfinished overworld and EX chests without changing their status', () => {
+    const rows = [row('korok', 'complete'), row('chest'), row('chest', 'incomplete', { key: 'MainField_TBox_Field_Iron_NoReaction_Aoc_1' }), row('shrine')]
+    expect(routeResumeIndex(rows)).toBe(3)
+    expect(rows[1].status).toBe('incomplete')
+    expect(rows[2].status).toBe('incomplete')
+  })
+
+  it('still resumes at unfinished shrine chests', () => {
+    expect(routeResumeIndex([row('chest'), row('chest', 'incomplete', { interior: true }), row('shrine')])).toBe(1)
+    expect(routeResumeIndex([row('chest'), row('chest', 'incomplete', { parentId: 'shrine:0' }), row('shrine')])).toBe(1)
+  })
+
+  it('resumes at an unfinished location before later required objectives', () => {
+    expect(routeResumeIndex([row('chest'), row('location'), row('korok')])).toBe(1)
+  })
+
+  it('stays at the last required objective when only optional chests remain', () => {
+    expect(routeResumeIndex([row('chest'), row('korok', 'complete'), row('shrine', 'complete'), row('chest')])).toBe(2)
+    expect(routeResumeIndex([row('korok', 'complete'), row('shrine', 'complete')])).toBe(1)
+  })
+
+  it('handles an empty route', () => {
+    expect(routeResumeIndex([])).toBe(0)
   })
 })

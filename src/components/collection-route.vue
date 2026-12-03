@@ -15,7 +15,7 @@ import { tileUrl, worldToMap } from '@/domain/coordinates'
 import { resolveRows } from '@/domain/exploration'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeGeometry } from '@/games/collection-route/geometry'
-import { routeObjectives } from '@/games/collection-route/objectives'
+import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import route from '@/games/collection-route/ordered.json'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
@@ -286,8 +286,7 @@ onMounted(async () => {
   drawCompletion()
   markers.addTo(map)
   detach = attachMapWheelZoom(map)
-  const first = rows.value.findIndex(row => row.status !== 'complete')
-  selected.value = first < 0 ? 0 : first
+  selected.value = routeResumeIndex(rows.value)
   const point = points.value[selected.value]
   if (point)
     map.setView(worldToMap(position(point)), 6, { animate: false })
