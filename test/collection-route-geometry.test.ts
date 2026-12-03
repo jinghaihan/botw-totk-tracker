@@ -2,12 +2,25 @@ import type { CatalogPoint } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { indexHeroPath } from '../src/domain/hero-path-playback'
-import { routeGeometry } from '../src/games/collection-route/geometry'
+import { routeGeometry, routeLegs, routePlayback } from '../src/games/collection-route/geometry'
 import route from '../src/games/collection-route/ordered.json'
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalogs/botw.json', import.meta.url), 'utf8')) as CatalogPoint[]
 
 describe('collection-route geometry', () => {
+  it('builds display geometry independently of dense playback samples', () => {
+    const anchors: [number, number][] = [[0, 0], [100, 0], [100, 100], [4000, 500], [4010, 500]]
+    const jumps = new Set([3])
+    const legs = routeLegs(anchors, jumps)
+    const playback = routePlayback(anchors, jumps, legs)
+    expect(legs).toEqual(routeGeometry(anchors, jumps).legs)
+    expect(playback).toEqual(expect.objectContaining({ offsets: [0, expect.any(Number), expect.any(Number), expect.any(Number), expect.any(Number)] }))
+    expect(legs.reduce((total, leg) => total + leg.points.length, 0)).toBeLessThan(playback.playback.length / 4)
+    anchors.forEach((anchor, index) => expect(playback.playback[playback.offsets[index]]).toEqual(anchor))
+    expect(playback.segments[0].end).toBe('warp')
+    expect(playback.segments[1].points[0]).toEqual(anchors[3])
+  })
+
   it('preserves every objective, including repeated positions', () => {
     const anchors: [number, number][] = [[0, 0], [100, 0], [100, 0], [100, 100]]
     const geometry = routeGeometry(anchors)

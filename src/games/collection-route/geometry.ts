@@ -1,4 +1,5 @@
 export type At = [number, number]
+export interface RouteLeg { from: number, to: number, points: At[] }
 
 const distance = (a: At, b: At) => Math.hypot(b[0] - a[0], b[1] - a[1])
 function unit(a: At, b: At): At {
@@ -7,7 +8,7 @@ function unit(a: At, b: At): At {
 }
 
 // Use neighboring objectives to soften turns, without claiming terrain navigation.
-export function routeGeometry(anchors: At[], jumps = new Set<number>()) {
+export function routeLegs(anchors: At[], jumps = new Set<number>()) {
   const tangent = (index: number): { direction: At, length: number } => {
     const at = anchors[index]
     let before = index - 1
@@ -46,19 +47,12 @@ export function routeGeometry(anchors: At[], jumps = new Set<number>()) {
     return { direction: unit([0, 0], [incoming[0] + outgoing[0], incoming[1] + outgoing[1]]), length: Math.min(distance(previous, at), distance(at, next)) }
   }
   const tangents = anchors.map((_, index) => tangent(index))
-  const legs: { from: number, to: number, points: At[] }[] = []
-  const playback: At[] = anchors.length ? [anchors[0]] : []
-  const offsets = anchors.length ? [0] : []
-  const starts = anchors.length ? [0] : []
+  const legs: RouteLeg[] = []
   for (let index = 1; index < anchors.length; index++) {
     const a = anchors[index - 1]
     const b = anchors[index]
-    if (jumps.has(index)) {
-      playback.push(b)
-      offsets.push(playback.length - 1)
-      starts.push(playback.length - 1)
+    if (jumps.has(index))
       continue
-    }
     const length = distance(a, b)
     const control = (at: At, direction: At, adjacent: number, sign: number): At => {
       const handle = Math.min(length, adjacent) * 0.28
@@ -73,14 +67,39 @@ export function routeGeometry(anchors: At[], jumps = new Set<number>()) {
       const t = step / count
       const u = 1 - t
       const at = (step === count ? b : [0, 1].map(axis => u ** 3 * a[axis] + 3 * u ** 2 * t * c1[axis] + 3 * u * t ** 2 * c2[axis] + t ** 3 * b[axis])) as At
-      const previous = points.at(-1)!
-      const subdivisions = Math.ceil(distance(previous, at) / 0.5)
-      for (let j = 1; j <= subdivisions; j++) playback.push([previous[0] + (at[0] - previous[0]) * j / subdivisions, previous[1] + (at[1] - previous[1]) * j / subdivisions])
       points.push(at)
     }
     legs.push({ from: index - 1, to: index, points })
+  }
+  return legs
+}
+
+export function routePlayback(anchors: At[], jumps: Set<number>, legs: RouteLeg[]) {
+  const playback: At[] = anchors.length ? [anchors[0]] : []
+  const offsets = anchors.length ? [0] : []
+  const starts = anchors.length ? [0] : []
+  let legIndex = 0
+  for (let index = 1; index < anchors.length; index++) {
+    if (jumps.has(index)) {
+      playback.push(anchors[index])
+      offsets.push(playback.length - 1)
+      starts.push(playback.length - 1)
+      continue
+    }
+    const points = legs[legIndex++].points
+    for (let i = 1; i < points.length; i++) {
+      const previous = points[i - 1]
+      const at = points[i]
+      const subdivisions = Math.ceil(distance(previous, at) / 0.5)
+      for (let j = 1; j <= subdivisions; j++) playback.push([previous[0] + (at[0] - previous[0]) * j / subdivisions, previous[1] + (at[1] - previous[1]) * j / subdivisions])
+    }
     offsets.push(playback.length - 1)
   }
   const segments = starts.map((start, index) => ({ layer: 'surface' as const, points: playback.slice(start, starts[index + 1] ?? playback.length), ...(index < starts.length - 1 ? { end: 'warp' as const } : {}) }))
-  return { legs, playback, offsets, segments }
+  return { playback, offsets, segments }
+}
+
+export function routeGeometry(anchors: At[], jumps = new Set<number>()) {
+  const legs = routeLegs(anchors, jumps)
+  return { legs, ...routePlayback(anchors, jumps, legs) }
 }

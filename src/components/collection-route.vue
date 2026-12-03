@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
 import type { CatalogPoint, PointAnnotation } from '@/domain/game'
-import type { HeroPath } from '@/games/hero-path'
+import type { RouteBounds } from '@/games/collection-route/viewport'
 import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
 import { liveQuery } from 'dexie'
@@ -12,14 +12,16 @@ import HeroPathPlayer from '@/components/hero-path-player.vue'
 import PointDetail from '@/components/point-detail.vue'
 import { useGameLabels } from '@/composables/game-labels'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
+import { useRouteList } from '@/composables/route-list'
 import { tileUrl, worldToMap } from '@/domain/coordinates'
 import { resolveRows } from '@/domain/exploration'
 import { categoryLabel } from '@/games/catalog'
 import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
-import { routeGeometry } from '@/games/collection-route/geometry'
+import { routeLegs as buildRouteLegs, routePlayback } from '@/games/collection-route/geometry'
 import { routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import route from '@/games/collection-route/ordered.json'
+import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
@@ -49,11 +51,13 @@ const error = ref(false)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
 const objectives = computed(() => routeObjectives(route.items, catalog.value, profile.value?.mode))
 const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
+const routeList = useRouteList(stops, () => points.value, () => compact.value)
 const catalogRows = computed(() => resolveRows(profile.value?.snapshot, catalog.value.map(gameLabels.localize), annotations.value))
 const rows = computed(() => {
   const byId = new Map(catalogRows.value.map(row => [row.point.id, row]))
   return objectives.value.map(({ point }, index) => ({ ...byId.get(point.id)!, point: points.value[index] }))
 })
+const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
 const current = computed(() => rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
 const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value))
@@ -79,16 +83,18 @@ const landmarkGroups = computed(() => {
   return new Set(markerGroups.value.flatMap((group, index) => group.indices.some(i => ids.has(points.value[i].id)) ? [index] : []))
 })
 const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
-const geometry = computed(() => routeGeometry(anchors.value, jumps.value))
-const path = computed<HeroPath>(() => ({ segments: geometry.value.segments }))
-const offsets = computed(() => geometry.value.offsets)
+const geometry = computed(() => buildRouteLegs(anchors.value, jumps.value))
+const playbackData = computed(() => routePlayback(anchors.value, jumps.value, geometry.value))
+const path = computed(() => showControls.value ? { segments: playbackData.value.segments } : undefined)
+const offsets = computed(() => showControls.value ? playbackData.value.offsets : [])
 const playback = useHeroPathPlayback(() => path.value, () => showControls.value)
 const { progress, playing, direction, speed } = playback
 let disposed = false
 let map: L.Map | undefined
 let trail: HeroPathLayer | undefined
 const outline = L.layerGroup()
-const routeLegs: L.Polyline[] = []
+const routeLegs: { line: L.Polyline, bounds: RouteBounds }[] = []
+let routeRenderer: L.SVG | undefined
 const routeCompletion: boolean[] = []
 let detach: (() => void) | undefined
 let unsubscribe: (() => void) | undefined
@@ -116,7 +122,7 @@ function choose(index: number, showDetail = false) {
     const point = points.value[index]
     if (point)
       map?.panInside(worldToMap(position(point)), { ...padding(), animate: false })
-    stops.value?.querySelector('.selected')?.scrollIntoView({ block: 'nearest' })
+    routeList.scrollTo(index)
   })
 }
 function inspectLandmark(id: string) {
@@ -277,25 +283,42 @@ function drawRoute() {
   outline.clearLayers()
   routeLegs.length = 0
   routeCompletion.length = 0
-  for (const leg of geometry.value.legs) {
-    routeLegs.push(L.polyline(leg.points.map(worldToMap), { className: 'ordered-route-leg', color: '#94e8b0', weight: 3, opacity: 0.65, dashArray: '7 8', lineCap: 'round', lineJoin: 'round', smoothFactor: 0.2, interactive: false }).addTo(outline))
+  for (const leg of geometry.value) {
+    routeLegs.push({ line: L.polyline(leg.points.map(worldToMap), { renderer: routeRenderer, className: 'ordered-route-leg', color: '#94e8b0', weight: 3, opacity: 0.65, dashArray: '7 8', lineCap: 'round', lineJoin: 'round', smoothFactor: 0.2, interactive: false }), bounds: routeBounds(leg.points) })
   }
   selected.value = Math.min(selected.value, Math.max(0, points.value.length - 1))
   drawPoints()
   drawCompletion()
+  drawVisibleRoute()
 }
 watch(geometry, drawRoute)
+function drawVisibleRoute() {
+  if (!map || !lineVisible.value)
+    return
+  const bounds = map.getBounds().pad(0.3)
+  const viewport: RouteBounds = [bounds.getWest(), -bounds.getNorth(), bounds.getEast(), -bounds.getSouth()]
+  let count = 0
+  for (const { line, bounds } of routeLegs) {
+    if (intersectsRouteBounds(viewport, bounds)) {
+      count++
+      if (!outline.hasLayer(line))
+        outline.addLayer(line)
+    }
+    else if (outline.hasLayer(line)) {
+      outline.removeLayer(line)
+    }
+  }
+  if (host.value)
+    host.value.dataset.visibleRouteLegs = String(count)
+}
 function drawCompletion() {
-  geometry.value.legs.forEach((leg, index) => {
+  geometry.value.forEach((leg, index) => {
     const complete = rows.value[leg.from]?.status === 'complete' && rows.value[leg.to]?.status === 'complete'
     if (routeCompletion[index] === complete)
       return
     routeCompletion[index] = complete
-    const line = routeLegs[index]
+    const line = routeLegs[index]?.line
     line?.setStyle({ dashArray: complete ? '' : '7 8', opacity: complete ? 0.95 : 0.65 })
-    const element = line?.getElement()
-    element?.classList.toggle('route-leg-complete', complete)
-    element?.classList.toggle('route-leg-pending', !complete)
   })
 }
 function resize() {
@@ -303,9 +326,10 @@ function resize() {
   if (!inspectedId.value)
     choose(selected.value)
 }
-function playRoute() {
+async function playRoute() {
   detailOpen.value = false
   showControls.value = true
+  await nextTick()
   playback.seek(0)
   playback.play(1)
 }
@@ -338,9 +362,13 @@ watch(rows, () => {
   drawCompletion()
 })
 watch(lineVisible, (value) => {
-  if (map && value)
+  if (map && value) {
+    drawVisibleRoute()
     outline.addTo(map)
-  else outline.remove()
+  }
+  else {
+    outline.remove()
+  }
 })
 onMounted(async () => {
   try {
@@ -358,9 +386,13 @@ onMounted(async () => {
   await nextTick()
   const crs = { ...L.CRS.Simple, transformation: new L.Transformation(1 / 64, 93.75, -1 / 64, 78.125) }
   map = L.map(host.value!, { crs, center: [-1750, -850], zoom: 6, zoomSnap: 0, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, zoomControl: false })
+  // Keep a drag buffer, and avoid adding or removing route layers on every frame.
+  map.on('moveend', drawVisibleRoute)
   map.on('moveend', drawPoints)
   map.createPane('route-background').style.zIndex = '150'
   map.createPane('hero-path').style.zIndex = '450'
+  map.createPane('route-lines').style.zIndex = '400'
+  routeRenderer = L.svg({ pane: 'route-lines', padding: 0.3 }).addTo(map)
   map.createPane('route-landmarks').style.zIndex = '500'
   landmarkLayer.addTo(map)
   L.imageOverlay('https://objmap.zeldamods.org/game_files/maptex/base.png', [[-5000, -6000], [5000, 6000]], { pane: 'route-background', interactive: false }).addTo(map)
@@ -445,8 +477,9 @@ onBeforeUnmount(() => {
         {{ t('route.failure') }}
       </p>
       <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" embedded @toggle-complete="toggle" />
-      <ol v-show="!compact || !detailOpen" ref="stops" class="ordered-stops">
-        <li v-for="(row, index) in rows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-point-id="row.point.id" :data-status="row.status" :aria-current="selected === index ? 'step' : undefined">
+      <ol v-show="!compact || !detailOpen" ref="stops" class="ordered-stops" @scroll="routeList.onScroll">
+        <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
+        <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, true)">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
@@ -456,6 +489,7 @@ onBeforeUnmount(() => {
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
           </button>
         </li>
+        <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.bottom}px` }" />
       </ol>
       <footer class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
         <template v-if="compact && detailOpen && inspectedId">
@@ -641,6 +675,7 @@ onBeforeUnmount(() => {
   margin: 0;
   list-style: none;
   overflow-y: auto;
+  overflow-anchor: none;
 }
 .ordered-row {
   display: flex;
