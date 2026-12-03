@@ -257,6 +257,7 @@
     "spear": "長槍"
   },
   "route": {
+    "landmarks": "地圖地標",
     "tab": "路線",
     "title": "收集路線",
     "fit": "查看全程",

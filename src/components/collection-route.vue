@@ -3,9 +3,10 @@ import type { ProgressRow } from '@/domain/exploration'
 import type { CatalogPoint, PointAnnotation } from '@/domain/game'
 import type { HeroPath } from '@/games/hero-path'
 import type { SaveProfile } from '@/storage/profiles'
-import { useMediaQuery } from '@vueuse/core'
+import { useLocalStorage, useMediaQuery } from '@vueuse/core'
 import { liveQuery } from 'dexie'
 import * as L from 'leaflet'
+import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
 import PointDetail from '@/components/point-detail.vue'
@@ -13,11 +14,14 @@ import { useGameLabels } from '@/composables/game-labels'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { tileUrl, worldToMap } from '@/domain/coordinates'
 import { resolveRows } from '@/domain/exploration'
-import { explorationIcons, pointIconName } from '@/games/category-icons'
+import { categoryLabel } from '@/games/catalog'
+import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeGeometry } from '@/games/collection-route/geometry'
+import { routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import route from '@/games/collection-route/ordered.json'
 import { HeroPathLayer } from '@/games/hero-path-layer'
+import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
 import { listAnnotations, putAnnotation } from '@/storage/profiles'
@@ -33,6 +37,9 @@ const catalog = shallowRef<CatalogPoint[]>([])
 const annotations = shallowRef<PointAnnotation[]>([])
 const selected = ref(0)
 const detailOpen = ref(false)
+const inspectedId = ref<string>()
+const landmarkMenuOpen = ref(false)
+const landmarkCategories = useLocalStorage<string[]>('wilds-atlas:route-landmarks', [...routeLandmarkCategories])
 const compact = useMediaQuery('(max-width: 760px)')
 const showControls = ref(false)
 const lineVisible = ref(true)
@@ -48,9 +55,11 @@ const rows = computed(() => {
   return objectives.value.map(({ point }, index) => ({ ...byId.get(point.id)!, point: points.value[index] }))
 })
 const current = computed(() => rows.value[selected.value])
+const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
+const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value))
 const lastStep = computed(() => selected.value >= rows.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
-const children = computed(() => catalogRows.value.filter(row => row.point.parentId === current.value?.point.id))
+const children = computed(() => catalogRows.value.filter(row => row.point.parentId === detailRow.value?.point.id))
 const done = computed(() => rows.value.filter(row => row.status === 'complete').length)
 const name = (point: CatalogPoint) => point.name
 const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
@@ -64,6 +73,10 @@ const markerGroups = computed(() => {
     else groups.push({ at, indices: [index] })
   })
   return groups
+})
+const landmarkGroups = computed(() => {
+  const ids = new Set(landmarks.value.map(row => row.point.id))
+  return new Set(markerGroups.value.flatMap((group, index) => group.indices.some(i => ids.has(points.value[i].id)) ? [index] : []))
 })
 const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
 const geometry = computed(() => routeGeometry(anchors.value, jumps.value))
@@ -81,6 +94,8 @@ let detach: (() => void) | undefined
 let unsubscribe: (() => void) | undefined
 const markers = L.layerGroup()
 const markerCache = new Map<number, { marker: L.Marker, content: string }>()
+const landmarkLayer = L.layerGroup()
+const landmarkCache = new Map<string, { marker: L.Marker, content: string }>()
 function padding() {
   return window.matchMedia('(max-width: 760px)').matches
     ? { paddingTopLeft: [24, 24] as L.PointTuple, paddingBottomRight: [24, (panel.value?.clientHeight ?? (host.value?.clientHeight ?? 600) * 0.46) + 24] as L.PointTuple }
@@ -91,16 +106,29 @@ function fit() {
     map?.fitBounds(L.latLngBounds(anchors.value.map(worldToMap)), { ...padding(), animate: false })
 }
 function choose(index: number, showDetail = false) {
+  inspectedId.value = undefined
   selected.value = index
   if (showDetail)
     detailOpen.value = true
   playback.pause()
-  drawMarkers()
+  drawPoints()
   nextTick(() => {
     const point = points.value[index]
     if (point)
       map?.panInside(worldToMap(position(point)), { ...padding(), animate: false })
     stops.value?.querySelector('.selected')?.scrollIntoView({ block: 'nearest' })
+  })
+}
+function inspectLandmark(id: string) {
+  inspectedId.value = id
+  detailOpen.value = true
+  landmarkMenuOpen.value = false
+  playback.pause()
+  drawLandmarks()
+  nextTick(() => {
+    const at = detailRow.value?.point.at
+    if (at)
+      map?.panInside(worldToMap(at), { ...padding(), animate: false })
   })
 }
 async function toggle(row: ProgressRow | undefined) {
@@ -152,7 +180,7 @@ function drawMarkers() {
     const active = group.indices.includes(selected.value)
     const at = worldToMap(group.at)
     const cached = markerCache.get(groupId)
-    if (!active && !bounds.contains(at)) {
+    if (!active && (!bounds.contains(at) || landmarkGroups.value.has(groupId))) {
       if (cached && markers.hasLayer(cached.marker))
         markers.removeLayer(cached.marker)
       return
@@ -186,6 +214,59 @@ function drawMarkers() {
       marker.addTo(markers)
   })
 }
+function drawLandmarks() {
+  if (!map)
+    return
+  const bounds = map.getBounds().pad(0.15)
+  const activeGroup = markerGroups.value.find(group => group.indices.includes(selected.value))
+  const activeIds = new Set(activeGroup?.indices.map(index => points.value[index].id))
+  const visible = landmarks.value.filter(row => !activeIds.has(row.point.id) && bounds.contains(worldToMap(row.point.at!)))
+  const visibleIds = new Set(visible.map(row => row.point.id))
+  for (const [id, { marker }] of landmarkCache) {
+    if (!visibleIds.has(id))
+      landmarkLayer.removeLayer(marker)
+  }
+  for (const row of visible) {
+    const { point, status } = row
+    const selected = inspectedId.value === point.id && detailOpen.value
+    const html = mapMarkerSvg('botw', point, status)
+    const className = `atlas-marker route-landmark-marker ${status}${selected ? ' selected' : ''}`
+    const content = className + html + point.name
+    const cached = landmarkCache.get(point.id)
+    if (cached?.content === content) {
+      if (!landmarkLayer.hasLayer(cached.marker))
+        cached.marker.addTo(landmarkLayer)
+      const element = cached.marker.getElement()
+      if (element)
+        element.dataset.pointId = point.id
+      continue
+    }
+    const marker = cached?.marker ?? L.marker(worldToMap(point.at!), { pane: 'route-landmarks' })
+    marker.setIcon(L.divIcon({ className, html, iconSize: [24, 28], iconAnchor: [12, 14] }))
+    marker.options.title = point.name
+    const label = document.createElement('span')
+    label.textContent = point.name
+    marker.unbindTooltip().bindTooltip(label, { permanent: point.category === 'village', direction: point.category === 'village' ? 'right' : 'top', className: 'route-landmark-label' })
+    marker.off('click').on('click', () => inspectLandmark(point.id))
+    marker.addTo(landmarkLayer)
+    const element = marker.getElement()
+    if (element) {
+      element.title = point.name
+      element.dataset.pointId = point.id
+    }
+    landmarkCache.set(point.id, { marker, content })
+  }
+}
+function drawPoints() {
+  drawMarkers()
+  drawLandmarks()
+}
+watch(landmarkCategories, drawPoints, { deep: true })
+watch(detailOpen, (open) => {
+  if (!open)
+    inspectedId.value = undefined
+  drawLandmarks()
+})
 function drawRoute() {
   if (!map)
     return
@@ -200,7 +281,7 @@ function drawRoute() {
     routeLegs.push(L.polyline(leg.points.map(worldToMap), { className: 'ordered-route-leg', color: '#94e8b0', weight: 3, opacity: 0.65, dashArray: '7 8', lineCap: 'round', lineJoin: 'round', smoothFactor: 0.2, interactive: false }).addTo(outline))
   }
   selected.value = Math.min(selected.value, Math.max(0, points.value.length - 1))
-  drawMarkers()
+  drawPoints()
   drawCompletion()
 }
 watch(geometry, drawRoute)
@@ -219,7 +300,8 @@ function drawCompletion() {
 }
 function resize() {
   map?.invalidateSize()
-  choose(selected.value)
+  if (!inspectedId.value)
+    choose(selected.value)
 }
 function playRoute() {
   detailOpen.value = false
@@ -246,13 +328,13 @@ watch(playback.position, () => {
   const index = next < 0 ? points.value.length - 1 : next
   if (selected.value !== index) {
     selected.value = index
-    drawMarkers()
+    drawPoints()
   }
 })
 watch(playback.warp, value => trail?.setWarp(value))
 watch(showControls, drawPlayback)
 watch(rows, () => {
-  drawMarkers()
+  drawPoints()
   drawCompletion()
 })
 watch(lineVisible, (value) => {
@@ -276,9 +358,11 @@ onMounted(async () => {
   await nextTick()
   const crs = { ...L.CRS.Simple, transformation: new L.Transformation(1 / 64, 93.75, -1 / 64, 78.125) }
   map = L.map(host.value!, { crs, center: [-1750, -850], zoom: 6, zoomSnap: 0, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, zoomControl: false })
-  map.on('moveend', drawMarkers)
+  map.on('moveend', drawPoints)
   map.createPane('route-background').style.zIndex = '150'
   map.createPane('hero-path').style.zIndex = '450'
+  map.createPane('route-landmarks').style.zIndex = '500'
+  landmarkLayer.addTo(map)
   L.imageOverlay('https://objmap.zeldamods.org/game_files/maptex/base.png', [[-5000, -6000], [5000, 6000]], { pane: 'route-background', interactive: false }).addTo(map)
   L.tileLayer(tileUrl('botw', 'surface'), { maxZoom: 9, maxNativeZoom: 7, noWrap: true, attribution: 'Map imagery © Nintendo · ZeldaMods' }).addTo(map)
   drawRoute()
@@ -313,15 +397,34 @@ onBeforeUnmount(() => {
     </p>
     <aside v-else ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen }">
       <header v-if="compact && detailOpen" class="route-detail-heading">
-        <button class="route-detail-back" :aria-label="t('mobile.back-to-list')" @click="detailOpen = false; choose(selected)">
+        <button class="route-detail-back" :aria-label="t('mobile.back-to-list')" @click="detailOpen = false">
           <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.title') }}
         </button>
-        <span>{{ t('route.step', { current: selected + 1, total: rows.length }) }}</span>
+        <span>{{ inspectedId ? t('route.landmarks') : t('route.step', { current: selected + 1, total: rows.length }) }}</span>
       </header>
       <header v-else class="route-heading">
         <div class="route-heading-row">
           <h2>{{ t('route.title') }}</h2>
           <div class="route-tools">
+            <PopoverRoot v-model:open="landmarkMenuOpen">
+              <PopoverTrigger as-child>
+                <button class="icon-button" :class="{ 'route-landmarks-enabled': landmarkCategories.length }" :aria-label="t('route.landmarks')" :title="t('route.landmarks')">
+                  <span class="i-lucide:layers" aria-hidden="true" />
+                </button>
+              </PopoverTrigger>
+              <PopoverPortal>
+                <PopoverContent class="route-landmark-menu" side="bottom" align="end" :side-offset="8" :collision-padding="12" :aria-label="t('route.landmarks')">
+                  <h3>{{ t('route.landmarks') }}</h3>
+                  <ToggleGroupRoot v-model="landmarkCategories" type="multiple" class="route-landmark-options" :aria-label="t('route.landmarks')">
+                    <ToggleGroupItem v-for="category in routeLandmarkCategories" :key="category" :value="category" class="route-landmark-option">
+                      <span :class="categoryIcon('botw', category)" aria-hidden="true" />
+                      <span>{{ categoryLabel('botw', category) }}</span>
+                      <span class="route-landmark-check i-lucide:check" aria-hidden="true" />
+                    </ToggleGroupItem>
+                  </ToggleGroupRoot>
+                </PopoverContent>
+              </PopoverPortal>
+            </PopoverRoot>
             <button class="icon-button" :aria-label="t('route.fit')" :title="t('route.fit')" @click="fit">
               <span class="i-lucide:scan" aria-hidden="true" />
             </button>
@@ -341,7 +444,7 @@ onBeforeUnmount(() => {
       <p v-if="error" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
-      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="current" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" embedded @toggle-complete="toggle" />
+      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" embedded @toggle-complete="toggle" />
       <ol v-show="!compact || !detailOpen" ref="stops" class="ordered-stops">
         <li v-for="(row, index) in rows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-point-id="row.point.id" :data-status="row.status" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, true)">
@@ -354,21 +457,29 @@ onBeforeUnmount(() => {
           </button>
         </li>
       </ol>
-      <footer class="route-navigation">
-        <button class="button secondary" :disabled="busy || selected === 0 || !rows.length" @click="choose(selected - 1)">
-          <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.previous') }}
-        </button>
-        <div class="route-step-actions">
-          <button v-if="compact && detailOpen" class="icon-button ordered-toggle" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
-            <span :class="current?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+      <footer class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
+        <template v-if="compact && detailOpen && inspectedId">
+          <button class="button primary" :disabled="busy" @click="toggle(detailRow)">
+            <span :class="detailRow?.status === 'complete' ? 'i-lucide:rotate-ccw' : 'i-lucide:check'" aria-hidden="true" />
+            {{ t(detailRow?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete') }}
           </button>
-          <button class="button primary route-next" :disabled="busy || !current || (lastStep && current.status === 'complete')" @click="completeAndNext">
-            {{ nextLabel }}<span class="i-lucide:arrow-right" aria-hidden="true" />
+        </template>
+        <template v-else>
+          <button class="button secondary" :disabled="busy || selected === 0 || !rows.length" @click="choose(selected - 1)">
+            <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.previous') }}
           </button>
-        </div>
+          <div class="route-step-actions">
+            <button v-if="compact && detailOpen" class="icon-button ordered-toggle" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
+              <span :class="current?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+            </button>
+            <button class="button primary route-next" :disabled="busy || !current || (lastStep && current.status === 'complete')" @click="completeAndNext">
+              {{ nextLabel }}<span class="i-lucide:arrow-right" aria-hidden="true" />
+            </button>
+          </div>
+        </template>
       </footer>
     </aside>
-    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="current" :profile-id="profile.id" :children="children" show-completion :busy="busy" @toggle-complete="toggle" />
+    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" show-completion :busy="busy" @toggle-complete="toggle" />
     <HeroPathPlayer v-if="showControls" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="showControls = false" />
   </section>
 </template>
@@ -428,6 +539,78 @@ onBeforeUnmount(() => {
   width: 30px;
   height: 30px;
   min-width: 30px;
+}
+.route-tools .route-landmarks-enabled {
+  color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent-strong) 10%, transparent);
+}
+.route-landmark-menu {
+  z-index: 70;
+  width: 208px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #24282bf7;
+  color: var(--ink);
+  box-shadow: 0 8px 28px #0005;
+}
+.route-landmark-menu h3 {
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.route-landmark-options {
+  display: grid;
+  gap: 2px;
+}
+.route-landmark-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+.route-landmark-option > span:first-child {
+  flex: none;
+  font-size: 18px;
+}
+.route-landmark-option .route-landmark-check {
+  margin-left: auto;
+  opacity: 0;
+}
+.route-landmark-option[data-state='on'] {
+  color: var(--ink);
+}
+.route-landmark-option[data-state='on'] > span:first-child {
+  color: var(--accent-strong);
+}
+.route-landmark-option[data-state='on'] .route-landmark-check {
+  color: var(--accent-strong);
+  opacity: 1;
+}
+.route-landmark-option:hover,
+.route-landmark-option:focus-visible {
+  background: #ffffff08;
+}
+.route-landmark-marker {
+  opacity: 0.85;
+}
+.route-landmark-marker.selected {
+  opacity: 1;
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+.route-landmark-label {
+  font-size: 11px;
 }
 .route-summary {
   margin-top: 8px;
@@ -557,6 +740,9 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
 }
+.route-landmark-navigation {
+  justify-content: flex-end;
+}
 .ordered-marker {
   color: #d8bd7f;
   background: transparent !important;
@@ -607,6 +793,10 @@ onBeforeUnmount(() => {
   color: #d5d4b8;
 }
 @media (max-width: 760px) {
+  .route-landmark-option {
+    min-height: 44px;
+    font-size: 14px;
+  }
   .route-panel {
     inset: auto 0 0;
     width: 100%;

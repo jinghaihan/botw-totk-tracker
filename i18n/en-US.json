@@ -257,6 +257,7 @@
     "spear": "Spear"
   },
   "route": {
+    "landmarks": "Map landmarks",
     "tab": "Route",
     "title": "Collection route",
     "fit": "Show full route",
