@@ -4,11 +4,100 @@ import { createProfile, db, listAnnotations, listProfiles, putAnnotation, savePr
 import { snapshot } from './helpers/snapshot'
 
 beforeEach(async () => {
-  await db.transaction('rw', [db.profiles, db.annotations, db.views], async () => {
-    for (const table of [db.profiles, db.annotations, db.views]) await table.clear()
+  await db.transaction('rw', [db.profiles, db.annotations, db.views, db.table('imports')], async () => {
+    for (const table of [db.profiles, db.annotations, db.views, db.table('imports')]) await table.clear()
   })
 })
 describe('portable backups', () => {
+  it('creates independent copies with the exact original name, including an 80-character name', async () => {
+    const name = 'A'.repeat(80)
+    const original = await createProfile('botw', name, 'master')
+    const backup = await exportBackup(original.id)
+    const [first] = await restoreBackup(backup)
+    const [second] = await restoreBackup(await exportBackup(first))
+    expect(new Set([original.id, first, second]).size).toBe(3)
+    expect((await listProfiles()).map(profile => profile.name)).toEqual([name, name, name])
+  })
+
+  it('replaces a selected profile completely while preserving its identity and other playthroughs', async () => {
+    const original = await createProfile('botw', 'Original master playthrough', 'master')
+    await putAnnotation({ profileId: original.id, pointId: 'chest:backup', status: 'complete', updatedAt: original.updatedAt })
+    await db.views.put({ profileId: original.id, categories: ['hinox'], status: 'incomplete', layer: 'surface', search: 'backup' })
+    const backup = await exportBackup(original.id)
+    const other = await createProfile('botw', 'Another playthrough', 'master')
+    await putAnnotation({ profileId: other.id, pointId: 'chest:other', status: 'complete', updatedAt: other.updatedAt })
+    await db.profiles.put({ ...original, name: 'Unwanted suffix', updatedAt: '2020-01-01T00:00:00.000Z', snapshot: snapshot(), heroPath: { segments: [] } })
+    await putAnnotation({ profileId: original.id, pointId: 'chest:stale', status: 'incomplete', updatedAt: original.updatedAt })
+    await db.views.put({ profileId: original.id, categories: ['chest'], status: 'all', layer: 'surface', search: 'stale' })
+    await db.table('imports').add({ profileId: original.id, importedAt: original.updatedAt })
+
+    expect(await restoreBackup(backup, { [original.id]: original.id })).toEqual([original.id])
+    expect(await db.profiles.count()).toBe(2)
+    const restored = await db.profiles.get(original.id)
+    expect(restored).toMatchObject({ id: original.id, name: original.name, game: 'botw', mode: 'master' })
+    expect(restored?.updatedAt).not.toBe('2020-01-01T00:00:00.000Z')
+    expect(restored?.snapshot).toBeUndefined()
+    expect(restored?.heroPath).toBeUndefined()
+    expect(await listAnnotations(original.id)).toEqual(backup.annotations)
+    expect(await db.views.get(original.id)).toEqual(backup.views[0])
+    expect(await db.table('imports').where('profileId').equals(original.id).count()).toBe(0)
+    expect(await db.profiles.get(other.id)).toEqual(other)
+    expect(await listAnnotations(other.id)).toHaveLength(1)
+
+    await putAnnotation({ profileId: original.id, pointId: 'chest:later', status: 'complete', updatedAt: original.updatedAt })
+    await restoreBackup(backup, { [original.id]: original.id })
+    expect(await db.profiles.count()).toBe(2)
+    expect(await listAnnotations(original.id)).toEqual(backup.annotations)
+  })
+
+  it('restores multiple profiles with a mix of existing and new targets', async () => {
+    const first = await createProfile('botw', 'BOTW', 'master')
+    const second = await createProfile('totk', 'TOTK')
+    await putAnnotation({ profileId: second.id, pointId: 'chest:totk', status: 'complete', updatedAt: second.updatedAt })
+    const backup = await exportBackup()
+    const ids = await restoreBackup(backup, { [first.id]: first.id, [second.id]: 'new' })
+    const restoredSecond = ids[backup.profiles.findIndex(profile => profile.id === second.id)]!
+    expect(ids).toContain(first.id)
+    expect(restoredSecond).not.toBe(second.id)
+    expect(await db.profiles.count()).toBe(3)
+    expect(await listAnnotations(restoredSecond)).toMatchObject([{ pointId: 'chest:totk', profileId: restoredSecond }])
+  })
+
+  it.each([
+    ['totk', 'normal', 'error.import-game-mismatch'],
+    ['botw', 'master', 'error.import-mode-mismatch'],
+  ] as const)('rejects an incompatible %s %s target without changing it', async (game, mode, message) => {
+    const source = await createProfile('botw', 'Source')
+    const target = await createProfile(game, 'Target', mode)
+    const backup = await exportBackup(source.id)
+    await expect(restoreBackup(backup, { [source.id]: target.id })).rejects.toThrow(message)
+    expect(await db.profiles.get(target.id)).toEqual(target)
+    expect(await db.profiles.count()).toBe(2)
+  })
+
+  it('rejects a missing target or multiple sources replacing the same target', async () => {
+    const first = await createProfile('botw', 'First')
+    const second = await createProfile('botw', 'Second')
+    const backup = await exportBackup()
+    await expect(restoreBackup(backup, { [first.id]: 'missing' })).rejects.toThrow('error.import-target-missing')
+    await expect(restoreBackup(backup, { [first.id]: first.id, [second.id]: first.id })).rejects.toThrow('error.backup-target-reused')
+    expect(await db.profiles.count()).toBe(2)
+    expect(await db.profiles.get(first.id)).toEqual(first)
+    expect(await db.profiles.get(second.id)).toEqual(second)
+  })
+
+  it('rolls back replacement and deletion when backup annotations collide', async () => {
+    const profile = await createProfile('botw', 'Original')
+    await putAnnotation({ profileId: profile.id, pointId: 'chest:backup', status: 'complete', updatedAt: profile.updatedAt })
+    const backup = await exportBackup(profile.id)
+    backup.annotations.push(backup.annotations[0]!)
+    await putAnnotation({ profileId: profile.id, pointId: 'chest:keep', status: 'complete', updatedAt: profile.updatedAt })
+    const before = await listAnnotations(profile.id)
+    await expect(restoreBackup(backup, { [profile.id]: profile.id })).rejects.toThrow()
+    expect(await db.profiles.get(profile.id)).toEqual(profile)
+    expect(await listAnnotations(profile.id)).toEqual(before)
+  })
+
   it('round-trips Hero’s Path and replaces it when a different save is imported', async () => {
     const path = { segments: [{ layer: 'surface' as const, points: [[1, 2], [3, 4]] as [number, number][] }] }
     const profile = await saveProfile(snapshot(), 'path', undefined, 'normal', undefined, path)

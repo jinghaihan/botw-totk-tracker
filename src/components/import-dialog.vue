@@ -10,7 +10,7 @@ import { readBotwHeroPath, readTotkHeroPath } from '@/games/hero-path'
 import { inspectSaveFolder } from '@/games/import-folder'
 import { readSave } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
-import { backupSchema, restoreBackup } from '@/storage/backup'
+import { backupSchema, isBackupTargetCompatible, restoreBackup } from '@/storage/backup'
 import { db, listAnnotations, saveProfile } from '@/storage/profiles'
 import AtlasSelect from './atlas-select.vue'
 
@@ -23,6 +23,8 @@ const folderInput = ref<HTMLInputElement>()
 const source = ref<ImportSource>('file')
 const filename = ref('')
 const backup = shallowRef<ReturnType<typeof backupSchema.parse>>()
+const backupTargets = ref<Record<string, string>>({})
+const backupReplacements = ref<Record<string, string>>({})
 const singleSave = shallowRef<GameSnapshot>()
 const groups = shallowRef<FolderSaveGroup[]>([])
 const selected = ref<Record<string, string>>({})
@@ -37,10 +39,24 @@ const busy = ref(false)
 const count = computed(() => groups.value.filter(group => enabled.value[group.id]).length)
 const gameLabel = (group: FolderSaveGroup) => group.game === 'botw' ? t('game.botw') : t('game.totk')
 const modeLabel = (group: FolderSaveGroup) => group.mode === 'master' ? t('game.master-mode') : t('game.normal-mode')
-const title = computed(() => backup.value ? t('import.restore-backup') : source.value === 'folder' ? t('import.folder') : t('import.save'))
+const title = computed(() => backup.value ? t('import.backup-import') : source.value === 'folder' ? t('import.folder') : t('import.save'))
+const backupAction = computed(() => {
+  const targets = backup.value?.profiles.map(profile => backupTargets.value[profile.id]) ?? []
+  return targets.every(target => target === 'new') ? t('import.backup-copy-action') : targets.every(target => target !== 'new') ? t('import.backup-replace-action') : t('import.backup-import')
+})
 function options(group: FolderSaveGroup) {
   const compatible = props.profiles.filter(profile => profile.game === group.game && (group.mode === 'unknown' || profile.mode === group.mode || (!profile.snapshot && profile.mode === 'unknown')))
   return [{ value: 'new', label: t('import.create-profile') }, ...compatible.map(profile => ({ value: profile.id, label: t('import.update-profile', { name: profile.name }) }))]
+}
+function backupOptions(profile: Pick<SaveProfile, 'game' | 'mode'>) {
+  return props.profiles.filter(target => isBackupTargetCompatible(profile, target)).map(target => ({ value: target.id, label: target.name }))
+}
+function backupReplacement(profile: Pick<SaveProfile, 'id'>) {
+  return props.profiles.find(target => target.id === backupReplacements.value[profile.id])
+}
+function changeBackupReplacement(profileId: string, targetId: string) {
+  backupReplacements.value[profileId] = targetId
+  backupTargets.value[profileId] = targetId
 }
 function chooseFile(from: ImportSource = 'file') {
   const input = from === 'folder' ? folderInput.value : fileInput.value
@@ -111,6 +127,8 @@ async function choose(event: Event) {
   filename.value = fromFolder ? '' : file.name
   groups.value = []
   backup.value = undefined
+  backupTargets.value = {}
+  backupReplacements.value = {}
   singleSave.value = undefined
   parsedFiles = new WeakMap()
   try {
@@ -126,6 +144,13 @@ async function choose(event: Event) {
         backup.value = undefined
         throw new AppError('error.backup-empty')
       }
+      backupTargets.value = Object.fromEntries(backup.value.profiles.map((profile) => {
+        const compatible = props.profiles.filter(target => isBackupTargetCompatible(profile, target))
+        const target = compatible.find(target => target.id === profile.id)
+          ?? (backup.value!.profiles.length === 1 ? compatible.find(target => target.id === props.activeId) : undefined)
+        backupReplacements.value[profile.id] = target?.id ?? compatible[0]?.id ?? ''
+        return [profile.id, target?.id ?? 'new']
+      }))
     }
     else {
       const snapshot = await parseSave(file, file.name)
@@ -154,7 +179,7 @@ async function save() {
   error.value = undefined
   try {
     if (backup.value) {
-      const [first] = await restoreBackup(backup.value)
+      const [first] = await restoreBackup(backup.value, backupTargets.value)
       if (first)
         emit('imported', first)
     }
@@ -208,11 +233,34 @@ async function save() {
       <DialogContent class="dialog-content folder-import" :aria-describedby="undefined" @interact-outside="busy && $event.preventDefault()" @escape-key-down="busy && $event.preventDefault()">
         <DialogTitle>{{ title }}</DialogTitle>
         <form v-if="backup || groups.length" @submit.prevent="save">
-          <ul v-if="backup" class="backup-profiles">
-            <li v-for="profile in backup.profiles" :key="profile.id">
-              {{ profile.name }}
-            </li>
-          </ul>
+          <div v-if="backup" class="backup-profiles">
+            <div v-for="profile in backup.profiles" :key="profile.id" class="backup-import-profile">
+              <p class="backup-summary">
+                <strong>{{ profile.name }}</strong>
+                <span>{{ t('import.backup-marks', { count: backup.annotations.filter(annotation => annotation.profileId === profile.id && annotation.status && !annotation.pointId.startsWith('custom:')).length }) }}</span>
+              </p>
+              <fieldset class="backup-choices" :aria-label="t('import.target')" :disabled="busy">
+                <label v-if="backupReplacement(profile)" class="backup-choice" :class="{ 'is-selected': backupTargets[profile.id] !== 'new' }">
+                  <input v-model="backupTargets[profile.id]" type="radio" :name="`backup-target-${profile.id}`" :value="backupReplacements[profile.id]">
+                  <span>
+                    <strong>{{ t(backupReplacements[profile.id] === activeId ? 'import.backup-replace-current' : 'import.backup-replace-existing') }}</strong>
+                    <small>{{ t('import.backup-replace-description', { name: backupReplacement(profile)!.name }) }}</small>
+                  </span>
+                </label>
+                <label class="backup-choice" :class="{ 'is-selected': backupTargets[profile.id] === 'new' }">
+                  <input v-model="backupTargets[profile.id]" type="radio" :name="`backup-target-${profile.id}`" value="new">
+                  <span>
+                    <strong>{{ t('import.backup-copy') }}</strong>
+                    <small>{{ t('import.backup-copy-description') }}</small>
+                  </span>
+                </label>
+              </fieldset>
+              <details v-if="backupOptions(profile).length > 1" class="backup-other-target">
+                <summary>{{ t('import.backup-other-target') }}</summary>
+                <AtlasSelect :model-value="backupReplacements[profile.id]" :label="t('import.target')" :options="backupOptions(profile)" :disabled="busy" @update:model-value="changeBackupReplacement(profile.id, $event)" />
+              </details>
+            </div>
+          </div>
           <div v-for="group in groups" :key="group.id" class="folder-save-group">
             <label class="folder-save-heading">
               <CheckboxRoot v-if="source === 'folder'" :model-value="enabled[group.id]" class="checkbox" :disabled="busy" @update:model-value="enabled[group.id] = $event === true"><CheckboxIndicator>✓</CheckboxIndicator></CheckboxRoot>
@@ -237,11 +285,11 @@ async function save() {
             {{ t(error.key, error.values) }}
           </p>
           <div class="dialog-actions">
-            <button type="button" class="button secondary" :disabled="busy" @click="chooseFile(source)">
-              {{ t(source === 'folder' ? 'import.reselect-folder' : 'import.reselect-file') }}
+            <button type="button" class="button secondary" :disabled="busy" @click="backup ? open = false : chooseFile(source)">
+              {{ t(backup ? 'common.cancel' : source === 'folder' ? 'import.reselect-folder' : 'import.reselect-file') }}
             </button>
             <button class="button primary" type="submit" :disabled="busy || previewing || (!backup && count === 0)">
-              {{ busy || previewing ? t('common.processing') : backup ? t('import.restore-backup') : count === 1 && groups.some(group => enabled[group.id] && targets[group.id] !== 'new') ? t('import.update-progress') : source === 'folder' ? t('import.save-count', { count }) : t('import.save') }}
+              {{ busy || previewing ? t('common.processing') : backup ? backupAction : count === 1 && groups.some(group => enabled[group.id] && targets[group.id] !== 'new') ? t('import.update-progress') : source === 'folder' ? t('import.save-count', { count }) : t('import.save') }}
             </button>
           </div>
         </form>
@@ -263,3 +311,83 @@ async function save() {
     </DialogPortal>
   </DialogRoot>
 </template>
+
+<style scoped>
+.backup-import-profile + .backup-import-profile {
+  margin-top: 24px;
+}
+.backup-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.backup-summary strong {
+  overflow-wrap: anywhere;
+}
+.backup-summary > span {
+  color: var(--muted);
+}
+.backup-choices {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.backup-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.backup-choice.is-selected {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
+}
+.backup-choice:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.backup-choice input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: var(--gold);
+}
+.backup-choice > span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.backup-choice strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.backup-choice small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.backup-other-target {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.backup-other-target summary {
+  cursor: pointer;
+}
+.backup-other-target :deep(.filter-trigger) {
+  width: 100%;
+  margin-top: 10px;
+}
+</style>

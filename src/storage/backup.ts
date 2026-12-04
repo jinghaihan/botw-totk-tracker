@@ -1,5 +1,6 @@
-import type { ProfileView } from './profiles'
+import type { ProfileView, SaveProfile } from './profiles'
 import { z } from 'zod'
+import { AppError } from '@/domain/errors'
 import { collectionSnapshot } from '@/domain/game'
 import { db } from './profiles'
 
@@ -65,14 +66,41 @@ export async function exportBackup(profileId?: string) {
   })
 }
 
-export async function restoreBackup(input: unknown) {
+export function isBackupTargetCompatible(source: Pick<SaveProfile, 'game' | 'mode'>, target: SaveProfile) {
+  return source.game === target.game && (source.mode === 'unknown' || target.mode === 'unknown' || source.mode === target.mode)
+}
+
+export async function restoreBackup(input: unknown, targets: Record<string, string> = {}) {
   const backup = backupSchema.parse(input)
-  const ids = new Map(backup.profiles.map(p => [p.id, crypto.randomUUID()]))
-  await db.transaction('rw', [db.profiles, db.annotations, db.views], async () => {
-    await db.profiles.bulkAdd(backup.profiles.map(p => ({
+  const ids = new Map(backup.profiles.map(p => [p.id, targets[p.id] && targets[p.id] !== 'new' ? targets[p.id]! : crypto.randomUUID()]))
+  if (new Set(ids.values()).size !== ids.size)
+    throw new AppError('error.backup-target-reused')
+  const legacyImports = db.table('imports')
+  await db.transaction('rw', [db.profiles, db.annotations, db.views, legacyImports], async () => {
+    const existing = new Map<string, SaveProfile>()
+    for (const profile of backup.profiles) {
+      if (!targets[profile.id] || targets[profile.id] === 'new')
+        continue
+      const targetId = ids.get(profile.id)!
+      const target = await db.profiles.get(targetId)
+      if (!target)
+        throw new AppError('error.import-target-missing')
+      if (target.game !== profile.game)
+        throw new AppError('error.import-game-mismatch')
+      if (!isBackupTargetCompatible(profile, target))
+        throw new AppError('error.import-mode-mismatch')
+      existing.set(targetId, target)
+    }
+    for (const targetId of existing.keys()) {
+      await db.annotations.where('profileId').equals(targetId).delete()
+      await db.views.delete(targetId)
+      await legacyImports.where('profileId').equals(targetId).delete()
+    }
+    await db.profiles.bulkPut(backup.profiles.map(p => ({
       ...p,
       id: ids.get(p.id)!,
-      name: `${p.name.slice(0, 74)} · 恢复`,
+      mode: p.mode === 'unknown' ? existing.get(ids.get(p.id)!)?.mode ?? p.mode : p.mode,
+      updatedAt: existing.has(ids.get(p.id)!) ? new Date().toISOString() : p.updatedAt,
       snapshot: p.snapshot && collectionSnapshot(p.snapshot),
     })))
     await db.annotations.bulkAdd(backup.annotations.filter(a => a.status && !a.pointId.startsWith('custom:')).map(a => ({ ...a, profileId: ids.get(a.profileId)!, completedAt: a.status === 'complete' ? a.completedAt ?? a.updatedAt : undefined })))

@@ -105,7 +105,8 @@
     "totk-missing-data-boundary": "Could not locate the TOTK save data boundary.",
     "totk-missing-field": "This TOTK save is missing {name}.",
     "hero-path-invalid": "Invalid Hero’s Path data. Select the complete save folder again.",
-    "import-mode-mismatch": "The save and target profile have different game modes."
+    "import-mode-mismatch": "The save and target profile have different game modes.",
+    "backup-target-reused": "Multiple backup profiles cannot replace the same profile. Choose different targets."
   },
   "explore": {
     "checklist": "Checklist",
@@ -152,7 +153,17 @@
     "newly-incomplete": "{count} marked incomplete",
     "replace-manual": "{count} manual marks replaced",
     "keep-manual": "{count} manual marks kept",
-    "update-progress": "Update progress"
+    "update-progress": "Update progress",
+    "backup-import": "Import backup",
+    "backup-marks": "{count} marks",
+    "backup-replace-current": "Replace current profile",
+    "backup-replace-existing": "Replace existing profile",
+    "backup-replace-description": "Replace the records in “{name}” with this backup.",
+    "backup-copy": "Save as a new profile",
+    "backup-copy-description": "Keep existing records and use the original backup name.",
+    "backup-other-target": "Choose another profile",
+    "backup-replace-action": "Replace and import",
+    "backup-copy-action": "Create and import"
   },
   "map": {
     "accessible-name": "Interactive Hyrule map; points can also be selected in the adjacent list",

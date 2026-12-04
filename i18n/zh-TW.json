@@ -105,7 +105,8 @@
     "totk-missing-data-boundary": "無法找到 TOTK 存檔資料邊界。",
     "totk-missing-field": "目前的存檔缺少 {name}。",
     "hero-path-invalid": "足跡檔案格式無效，請重新選擇完整的存檔資料夾。",
-    "import-mode-mismatch": "存檔與目標檔案的遊戲模式不一致。"
+    "import-mode-mismatch": "存檔與目標檔案的遊戲模式不一致。",
+    "backup-target-reused": "同一個檔案不能接收多份備份記錄，請選擇不同的匯入目標。"
   },
   "explore": {
     "checklist": "清單",
@@ -152,7 +153,17 @@
     "newly-incomplete": "變為未完成 {count} 項",
     "replace-manual": "覆蓋手動標記 {count} 項",
     "keep-manual": "保留手動標記 {count} 項",
-    "update-progress": "更新進度"
+    "update-progress": "更新進度",
+    "backup-import": "匯入備份",
+    "backup-marks": "{count} 筆標記",
+    "backup-replace-current": "覆蓋目前檔案",
+    "backup-replace-existing": "覆蓋現有檔案",
+    "backup-replace-description": "以備份取代「{name}」的記錄。",
+    "backup-copy": "另存為新檔案",
+    "backup-copy-description": "保留現有記錄，沿用備份原名。",
+    "backup-other-target": "選擇其他檔案",
+    "backup-replace-action": "覆蓋並匯入",
+    "backup-copy-action": "新增並匯入"
   },
   "map": {
     "accessible-name": "海拉魯互動地圖；也可在旁邊的列表選擇點位",

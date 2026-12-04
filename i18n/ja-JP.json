@@ -105,7 +105,8 @@
     "totk-missing-data-boundary": "TOTK セーブデータの範囲を特定できません。",
     "totk-missing-field": "セーブデータに {name} がありません。",
     "hero-path-invalid": "足跡データが無効です。セーブデータのフォルダーを選び直してください。",
-    "import-mode-mismatch": "セーブデータと記録のゲームモードが一致しません。"
+    "import-mode-mismatch": "セーブデータと記録のゲームモードが一致しません。",
+    "backup-target-reused": "複数のバックアップを同じプロフィールに復元できません。別の復元先を選択してください。"
   },
   "explore": {
     "checklist": "リスト",
@@ -152,7 +153,17 @@
     "newly-incomplete": "未完了に変更 {count} 件",
     "replace-manual": "手動マークを上書き {count} 件",
     "keep-manual": "手動マークを保持 {count} 件",
-    "update-progress": "進行状況を更新"
+    "update-progress": "進行状況を更新",
+    "backup-import": "バックアップをインポート",
+    "backup-marks": "{count}件のマーク",
+    "backup-replace-current": "現在のプロフィールを上書き",
+    "backup-replace-existing": "既存のプロフィールを上書き",
+    "backup-replace-description": "「{name}」の記録をバックアップで置き換えます。",
+    "backup-copy": "新しいプロフィールとして保存",
+    "backup-copy-description": "既存の記録を残し、バックアップの元の名前を使用します。",
+    "backup-other-target": "別のプロフィールを選択",
+    "backup-replace-action": "上書きしてインポート",
+    "backup-copy-action": "新規作成してインポート"
   },
   "map": {
     "accessible-name": "ハイラルの地図。隣のリストからも場所を選べます",
