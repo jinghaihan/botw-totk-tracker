@@ -214,7 +214,8 @@
     "tab": "수집",
     "trial-of-the-sword": "검의 시련",
     "imported-game-progress": "가져올 당시의 게임 진행 상황",
-    "back-to-overview": "수집 현황으로 돌아가기"
+    "back-to-overview": "수집 현황으로 돌아가기",
+    "empty-description": "저장 파일을 가져와 사당, 코로그, 탐색 기록을 확인하거나 새 프로필을 만들어 수동으로 기록하세요."
   },
   "status": {
     "chests-all-opened": "모두 획득",

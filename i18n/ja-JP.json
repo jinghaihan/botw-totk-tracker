@@ -214,7 +214,8 @@
     "tab": "収集",
     "trial-of-the-sword": "剣の試練",
     "imported-game-progress": "読み込み時のゲーム進行状況",
-    "back-to-overview": "収集状況に戻る"
+    "back-to-overview": "収集状況に戻る",
+    "empty-description": "セーブデータを読み込むと祠・コログ・探索記録を確認でき、新規プロフィールで手動管理もできます。"
   },
   "status": {
     "chests-all-opened": "回収済み",

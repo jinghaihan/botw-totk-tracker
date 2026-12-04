@@ -214,7 +214,8 @@
     "tab": "收集",
     "trial-of-the-sword": "剑之试炼",
     "imported-game-progress": "导入时的游戏进度",
-    "back-to-overview": "返回收集概览"
+    "back-to-overview": "返回收集概览",
+    "empty-description": "导入游戏存档即可查看神庙、克洛格与探索记录，或新建档案手动标记进度。"
   },
   "status": {
     "chests-all-opened": "已领完",

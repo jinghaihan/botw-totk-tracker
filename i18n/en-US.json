@@ -214,7 +214,8 @@
     "tab": "Collection",
     "trial-of-the-sword": "Trial of the Sword",
     "imported-game-progress": "Game progress at import",
-    "back-to-overview": "Back to overview"
+    "back-to-overview": "Back to overview",
+    "empty-description": "Import a save file to track shrines, Koroks, and exploration records, or create a profile to mark progress manually."
   },
   "status": {
     "chests-all-opened": "All chests opened",

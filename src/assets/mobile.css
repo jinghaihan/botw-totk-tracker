@@ -432,10 +432,12 @@
     font-size: 14px;
   }
   .journal-page {
+    display: flex;
+    flex-direction: column;
     padding: calc(88px + env(safe-area-inset-top)) 20px calc(90px + env(safe-area-inset-bottom));
   }
   .journal-heading {
-    margin-bottom: 24px;
+    margin-bottom: 12px;
   }
   .journal-heading > .button,
   .journal-heading .eyebrow {
@@ -445,6 +447,63 @@
     font-size: 26px;
   }
   .journal-heading p {
+    font-size: 13px;
+  }
+  .journal-empty {
+    flex: 1;
+    margin: 0 auto;
+    max-width: 300px;
+    padding: 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .journal-empty-badge {
+    width: auto;
+    height: auto;
+    margin-bottom: 14px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 32px;
+    opacity: 0.85;
+  }
+  .journal-empty h2 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .journal-empty p {
+    margin: 8px 0 22px;
+    max-width: 28ch;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .journal-empty-actions {
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .journal-empty-actions .button.primary {
+    min-width: 184px;
+    min-height: 42px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .journal-empty-actions .button.secondary {
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 0;
+    background: transparent;
+    color: #9da6b3;
     font-size: 13px;
   }
   .progress-card {

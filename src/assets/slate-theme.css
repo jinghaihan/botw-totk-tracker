@@ -272,6 +272,24 @@ html[data-game='botw'] .category-symbol {
 .journal-heading .eyebrow {
   color: #88919e;
 }
+.journal-empty {
+  background: radial-gradient(ellipse at 50% 0%, #d1bb8614 0%, transparent 68%), #24272c;
+  border-color: #c0b48338;
+  box-shadow:
+    0 18px 48px #0c0e1166,
+    inset 0 1px 0 #ebe2c40d;
+}
+.journal-empty-badge {
+  background: #d1bb8616;
+  border: 1px solid #d1bb8645;
+  color: #d4bf89;
+}
+.journal-empty h2 {
+  color: #e8e3cd;
+}
+.journal-empty p {
+  color: #939ca8;
+}
 .section-heading h2 {
   color: var(--ink);
 }

@@ -170,11 +170,20 @@ onMounted(async () => {
             </button>
           </header>
           <SaveContents v-if="current" :key="current.id" :profile="current" />
-          <TabsContent v-else value="progress" class="profile-manager-empty">
-            <p>{{ t('profile.empty') }}</p>
-            <button class="button primary" @click="managerOpen = true">
-              {{ t('profile.manage') }}
-            </button>
+          <TabsContent v-else value="progress" class="journal-empty">
+            <span class="journal-empty-badge" aria-hidden="true">
+              <span class="i-lucide:book-open" />
+            </span>
+            <h2>{{ t('profile.empty') }}</h2>
+            <p>{{ t('progress.empty-description') }}</p>
+            <div class="journal-empty-actions">
+              <button type="button" class="button primary" @click="importer?.chooseFile()">
+                <span class="i-lucide:upload" aria-hidden="true" />{{ t('import.save') }}
+              </button>
+              <button type="button" class="button secondary" @click="managerOpen = true">
+                <span class="i-lucide:settings-2" aria-hidden="true" />{{ t('profile.manage') }}
+              </button>
+            </div>
           </TabsContent>
         </div>
         <div v-if="busy" class="map-loading" role="status">

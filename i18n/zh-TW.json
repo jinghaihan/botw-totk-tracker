@@ -214,7 +214,8 @@
     "tab": "收集",
     "trial-of-the-sword": "劍之試煉",
     "imported-game-progress": "匯入時的遊戲進度",
-    "back-to-overview": "返回收集總覽"
+    "back-to-overview": "返回收集總覽",
+    "empty-description": "匯入遊戲存檔即可查看神廟、克洛格與探索記錄，或新增檔案手動標記進度。"
   },
   "status": {
     "chests-all-opened": "已領完",
