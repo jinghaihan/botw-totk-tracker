@@ -100,13 +100,16 @@ html[data-game='botw'] .header-tools {
 }
 .category-tiles button[aria-pressed='true'],
 html[data-game='botw'] .category-tiles button[aria-pressed='true'] {
-  background: #9ba2ad10;
-  border-color: #98a0ab2b;
-  color: #d4e2cc;
+  background: #d1bb8616;
+  border-color: #d1bb865c;
+  color: #f0e8d2;
+}
+.category-tiles button[aria-pressed='true'] small {
+  color: #b7b19b;
 }
 .category-symbol,
 html[data-game='botw'] .category-symbol {
-  color: var(--accent);
+  color: #8b939f;
 }
 .category-tiles small {
   color: #7a8492;
@@ -340,11 +343,15 @@ html[data-game='botw'] .category-symbol {
   --accent: #d1bb86;
   --accent-strong: #d1bb86;
 }
-.category-symbol,
-html[data-game='botw'] .category-symbol,
+.category-tiles button[aria-pressed='true'] .category-symbol,
+html[data-game='botw'] .category-tiles button[aria-pressed='true'] .category-symbol,
 .point-symbol,
 .point-row.complete .point-symbol {
-  color: #c9b786;
+  color: #d4bf89;
+}
+.category-symbol,
+html[data-game='botw'] .category-symbol {
+  color: #8b939f;
 }
 .panel-tabs button[data-state='active'] {
   border-bottom-color: #c4b080;
