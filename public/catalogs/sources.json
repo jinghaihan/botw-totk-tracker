@@ -6,7 +6,7 @@
       "game": "botw",
       "source": "https://raw.githubusercontent.com/jv-prado/hyrule-tracker/master/data/botw-world.json",
       "sha256": "2110bf326fcffe8465e2437b4675cd739f667621fd25c211e4318d62b62c70fe",
-      "points": 4223,
+      "points": 4234,
       "note": "Normalized flag semantics and shrine/chest relationships. Catalog coverage differs from official map percentage."
     },
     {
@@ -163,6 +163,13 @@
     {
       "source": "https://www.zeldadungeon.net/wiki/Lurelin_Village#Shopping_in_Lurelin_Village",
       "note": "Town shop inventory section checked against the published wiki article."
+    },
+    {
+      "game": "botw",
+      "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5ETBox&withMapNames=true&limit=-1",
+      "sha256": "685983182f7262848c95b066710500788fb9882eb69cb157700d6b649d18ec9e",
+      "points": 11,
+      "note": "Verified Master Mode chest placements and individual opening flags used by the collection route."
     }
   ]
 }

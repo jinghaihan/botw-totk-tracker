@@ -56,6 +56,9 @@
       "pointId": "korok:P02"
     },
     {
+      "pointId": "chest:2056288946"
+    },
+    {
       "pointId": "chest:2495402960"
     },
     {
@@ -119,6 +122,9 @@
       "pointId": "chest:3101039837"
     },
     {
+      "pointId": "chest:1272405920"
+    },
+    {
       "pointId": "chest:3729177928"
     },
     {
@@ -176,6 +182,9 @@
       "pointId": "chest:2990124756"
     },
     {
+      "pointId": "chest:1116013200"
+    },
+    {
       "pointId": "korok:P17"
     },
     {
@@ -183,6 +192,12 @@
     },
     {
       "pointId": "korok:P14"
+    },
+    {
+      "pointId": "chest:1633197501"
+    },
+    {
+      "pointId": "chest:3908874605"
     },
     {
       "pointId": "korok:C89"
@@ -247,6 +262,9 @@
       "pointId": "korok:D26"
     },
     {
+      "pointId": "chest:2215561456"
+    },
+    {
       "pointId": "chest:1930979206"
     },
     {
@@ -263,6 +281,9 @@
     },
     {
       "pointId": "korok:D35"
+    },
+    {
+      "pointId": "chest:3397386231"
     },
     {
       "pointId": "korok:D36"
@@ -346,6 +367,9 @@
       "pointId": "korok:D13"
     },
     {
+      "pointId": "chest:2719018821"
+    },
+    {
       "pointId": "chest:Dungeon029:771359327"
     },
     {
@@ -353,6 +377,9 @@
     },
     {
       "pointId": "shrine:Dungeon029"
+    },
+    {
+      "pointId": "chest:974581977"
     },
     {
       "pointId": "korok:D01"
@@ -374,6 +401,9 @@
     },
     {
       "pointId": "chest:1234441321"
+    },
+    {
+      "pointId": "chest:652873662"
     },
     {
       "pointId": "chest:Dungeon047:1203109046"
@@ -406,6 +436,9 @@
       "pointId": "chest:1567807835"
     },
     {
+      "pointId": "chest:520058780"
+    },
+    {
       "pointId": "korok:D56"
     },
     {
@@ -422,6 +455,13 @@
     },
     {
       "pointId": "chest:2437411730"
+    },
+    {
+      "pointId": "quest:misko-the-great-bandit",
+      "at": [
+        1950.6,
+        2612.7
+      ]
     },
     {
       "pointId": "chest:3451030460"
@@ -448,10 +488,16 @@
       "pointId": "korok:D51"
     },
     {
+      "pointId": "quest:wild-horses"
+    },
+    {
       "pointId": "korok:D19"
     },
     {
       "pointId": "korok:D18"
+    },
+    {
+      "pointId": "chest:4039997011"
     },
     {
       "pointId": "korok:D20",
@@ -462,6 +508,9 @@
     },
     {
       "pointId": "korok:D21"
+    },
+    {
+      "pointId": "quest:the-priceless-maracas"
     },
     {
       "pointId": "korok:D12"
