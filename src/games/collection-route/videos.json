@@ -367,12 +367,12 @@
     {
       "pointId": "chest:1122331722",
       "part": 1,
-      "time": 160
+      "time": 167
     },
     {
       "pointId": "chest:1335244483",
       "part": 1,
-      "time": 160
+      "time": 175
     },
     {
       "pointId": "korok:P10",
@@ -412,12 +412,12 @@
     {
       "pointId": "chest:Dungeon038:3375369818",
       "part": 1,
-      "time": 2006
+      "time": 2201
     },
     {
       "pointId": "shrine:Dungeon038",
       "part": 1,
-      "time": 2006
+      "time": 2281
     },
     {
       "pointId": "chest:1650509316",
@@ -427,7 +427,7 @@
     {
       "pointId": "chest:3746546895",
       "part": 1,
-      "time": 2465
+      "time": 2527
     },
     {
       "pointId": "chest:2029054705",
@@ -945,7 +945,7 @@
       "time": 2285
     },
     {
-      "pointId": "korok:D16",
+      "pointId": "korok:D01",
       "part": 6,
       "time": 2487
     },
@@ -970,7 +970,7 @@
       "time": 2751
     },
     {
-      "pointId": "korok:D17",
+      "pointId": "korok:D16",
       "part": 6,
       "time": 2813
     },
@@ -1215,9 +1215,29 @@
       "time": 517
     },
     {
-      "pointId": "korok:D01",
+      "pointId": "chest:3911656389",
+      "part": 9,
+      "time": 541
+    },
+    {
+      "pointId": "korok:D17",
       "part": 9,
       "time": 697
+    },
+    {
+      "pointId": "guardian:144669291",
+      "part": 9,
+      "time": 831
+    },
+    {
+      "pointId": "talus:1450825465",
+      "part": 9,
+      "time": 943
+    },
+    {
+      "pointId": "chest:2108624220",
+      "part": 9,
+      "time": 967
     },
     {
       "pointId": "chest:2746088988",
@@ -1970,7 +1990,7 @@
       "time": 2547
     },
     {
-      "pointId": "talus:1450825465",
+      "pointId": "talus:2009332164",
       "part": 17,
       "time": 2821
     },
