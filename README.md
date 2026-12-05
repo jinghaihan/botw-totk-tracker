@@ -17,7 +17,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Browse both maps without a save, or create a profile and mark progress by hand.
 - Track shrines, treasure chests, Koroks, quests, and other collection records. Updating a profile from a save preserves manual marks for points whose progress cannot be read from that save.
 - View shrine chest contents and mark each chest independently of shrine completion. Track records without map coordinates, such as compendium entries and recipes, from the collection page.
-- Follow a BOTW collection route from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation.
+- Follow a BOTW collection route from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation. Recorded objectives include direct video links to the matching part and timestamp; objectives without a recorded timestamp have no video link.
 - Open objective wiki guides directly from point details, including individual Korok sections and shop inventory tables.
 - Check Lynel weapon types and arrows in point details, or search for them in the checklist.
 - Find overworld Guardian Stalkers, Skywatchers, Turrets, and Decayed Guardians in BOTW, with separate filters and manual completion marks.

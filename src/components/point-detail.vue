@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId } from '@/domain/game'
+import type { RouteVideoGuide } from '@/games/collection-route/videos'
 import { DialogClose, DialogContent, DialogDescription, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import { coordinateLabel } from '@/domain/coordinates'
 import { categoryLabel, pointCategoryLabel, statusLabels } from '@/games/catalog'
@@ -8,7 +9,7 @@ import { categoryIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
 import { tr as t } from '@/modules/i18n'
 
-const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean }>()
+const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean, videoGuide?: RouteVideoGuide }>()
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow], back: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 const category = computed(() => props.row ? pointCategoryLabel(props.game, props.row.point) : '')
@@ -59,6 +60,12 @@ const openedChests = computed(() => props.children.filter(child => child.status 
           <span>{{ t('point.shrine-chests') }}</span>
           <span class="shrine-chests-total">{{ row.chests.total !== null ? `${row.chests.opened} / ${row.chests.total}` : t(row.chests.complete ? 'status.chests-all-opened' : 'status.chests-not-all-opened') }}</span>
         </div>
+        <a v-if="videoGuide" :href="videoGuide.url" target="_blank" rel="noopener noreferrer" class="detail-guide detail-video-guide">
+          <span class="i-lucide:circle-play" aria-hidden="true" />
+          {{ t('point.video-guide') }}
+          <small translate="no">P{{ videoGuide.part }} · {{ videoGuide.time }}</small>
+          <span class="i-lucide:external-link" aria-hidden="true" />
+        </a>
         <div v-if="guideUrl || returnToList || showCompletion" class="detail-main-actions">
           <button v-if="returnToList" class="detail-back" @click="emit('back')">
             <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('mobile.back-to-list') }}
@@ -75,3 +82,17 @@ const openedChests = computed(() => props.children.filter(child => child.status 
     </DialogPortal>
   </DialogRoot>
 </template>
+
+<style scoped>
+.detail-video-guide {
+  display: flex;
+  min-height: 44px;
+  margin: 8px 0 0;
+}
+.detail-video-guide small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+</style>

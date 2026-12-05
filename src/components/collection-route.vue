@@ -21,6 +21,7 @@ import { routeLegs as buildRouteLegs, routePlayback } from '@/games/collection-r
 import { routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import route from '@/games/collection-route/ordered.json'
+import { routeVideoGuide } from '@/games/collection-route/videos'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { mapMarkerSvg } from '@/games/map-marker'
@@ -60,6 +61,7 @@ const rows = computed(() => {
 const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
 const current = computed(() => rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
+const videoGuide = computed(() => routeVideoGuide(detailRow.value?.point.id))
 const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value))
 const lastStep = computed(() => selected.value >= rows.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
@@ -476,7 +478,7 @@ onBeforeUnmount(() => {
       <p v-if="error" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
-      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" embedded @toggle-complete="toggle" />
+      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" />
       <ol v-show="!compact || !detailOpen" ref="stops" class="ordered-stops" @scroll="routeList.onScroll">
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
         <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
@@ -513,7 +515,7 @@ onBeforeUnmount(() => {
         </template>
       </footer>
     </aside>
-    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" show-completion :busy="busy" @toggle-complete="toggle" />
+    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" />
     <HeroPathPlayer v-if="showControls" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="showControls = false" />
   </section>
 </template>
