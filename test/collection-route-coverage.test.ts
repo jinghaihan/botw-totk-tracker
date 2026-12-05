@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import discoveries from '../scripts/botw-discoveries.json'
 import { createProgressReader } from '../src/domain/completion'
-import { routeObjectives } from '../src/games/collection-route/objectives'
+import { routeObjectives, routeResumeIndex } from '../src/games/collection-route/objectives'
 import route from '../src/games/collection-route/ordered.json'
 import { snapshot } from './helpers/snapshot'
 
@@ -11,6 +11,21 @@ const catalog: CatalogPoint[] = JSON.parse(readFileSync('public/catalogs/botw.js
 const byId = new Map(catalog.map(point => [point.id, point]))
 
 describe('botw collection route discovery coverage', () => {
+  it('requires every individual shrine chest before its shrine completion', () => {
+    const indices = new Map(route.items.map((item, index) => [item.pointId, index]))
+    const chests = catalog.filter(point => point.category === 'chest' && point.interior)
+    expect(chests).toHaveLength(205)
+    for (const chest of chests) {
+      expect(indices.get(chest.id), chest.id).toBeDefined()
+      expect(indices.get(chest.id)!, chest.id).toBeLessThan(indices.get(chest.parentId!)!)
+    }
+    const objectives = routeObjectives(route.items, catalog, 'master')
+    const rows = objectives.map(({ point }) => ({ point, status: 'complete' as const }))
+    const index = rows.findIndex(row => row.point.id === 'chest:Dungeon050:3173256521')
+    const unfinished = rows.map((row, i) => i === index ? { ...row, status: 'incomplete' as const } : row)
+    expect(routeResumeIndex(unfinished)).toBe(index)
+  })
+
   for (const mode of ['normal', 'master'] as const) {
     it(`retains the recorded collectibles in ${mode} mode`, () => {
       const objectives = routeObjectives(route.items, catalog, mode)

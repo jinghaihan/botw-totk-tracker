@@ -189,7 +189,8 @@
     "mark-incomplete": "미완료로 표시",
     "shrine-chests": "사당 보물상자",
     "guide": "공략 보기",
-    "video-guide": "영상 보기"
+    "video-guide": "영상 보기",
+    "video-shrine-guide": "사당 공략 영상"
   },
   "profile": {
     "backup": "백업",

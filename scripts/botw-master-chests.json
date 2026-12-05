@@ -1,7 +1,7 @@
 {
   "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5ETBox&withMapNames=true&limit=-1",
   "sha256": "685983182f7262848c95b066710500788fb9882eb69cb157700d6b649d18ec9e",
-  "selection": "Master Mode chests independently matched to the filmed visits in parts 1–9 of BV1pPpJ6QEUb. This is not the complete Master Mode chest catalog.",
+  "selection": "Master Mode chests independently matched to filmed visits in BV1pPpJ6QEUb. This is not the complete Master Mode chest catalog.",
   "points": [
     {
       "id": "chest:2056288946",
@@ -153,6 +153,496 @@
       ],
       "layer": "surface",
       "key": "MainField_TBox_Field_Iron_4039997011",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2243965962",
+      "category": "chest",
+      "name": "Eightfold Longblade",
+      "at": [
+        2910.9,
+        1993.8
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2243965962",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2353666242",
+      "category": "chest",
+      "name": "Royal Broadsword",
+      "at": [
+        2675.5,
+        1385.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_2353666242",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:266157088",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        2103,
+        132
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_266157088",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1979810948",
+      "category": "chest",
+      "name": "Ice Rod",
+      "at": [
+        2087.5,
+        124
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1979810948",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:3790552559",
+      "category": "chest",
+      "name": "Zora Spear",
+      "at": [
+        2447,
+        -251
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3790552559",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2139859020",
+      "category": "chest",
+      "name": "Zora Sword",
+      "at": [
+        2696.5,
+        -361.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2139859020",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2674008497",
+      "category": "chest",
+      "name": "Silver Bow",
+      "at": [
+        2813.02,
+        -15.92
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2674008497",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2973433180",
+      "category": "chest",
+      "name": "Frostspear",
+      "at": [
+        3062.5,
+        12.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2973433180",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2534059605",
+      "category": "chest",
+      "name": "Silver Longsword",
+      "at": [
+        3081,
+        -472.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2534059605",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:20632817",
+      "category": "chest",
+      "name": "Silver Shield",
+      "at": [
+        2788,
+        -265
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_20632817",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2560994464",
+      "category": "chest",
+      "name": "Silverscale Spear",
+      "at": [
+        2284.5,
+        -247
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2560994464",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:3603745493",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        4049,
+        -305
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3603745493",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2714499651",
+      "category": "chest",
+      "name": "Frostblade",
+      "at": [
+        4013,
+        -333
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2714499651",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:695521123",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        -1592.9,
+        1000.8
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_695521123",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2276860653",
+      "category": "chest",
+      "name": "Knight's Claymore",
+      "at": [
+        -771.5,
+        300
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2276860653",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2973292086",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "at": [
+        319.78,
+        1292.52
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2973292086",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2772519871",
+      "category": "chest",
+      "name": "Royal Guard's Spear",
+      "at": [
+        491.84,
+        -508.22
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2772519871",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1370307555",
+      "category": "chest",
+      "name": "Falcon Bow",
+      "at": [
+        -1705,
+        -870
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1370307555",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:3054835428",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        -1726.56,
+        -879.62
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3054835428",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2961022681",
+      "category": "chest",
+      "name": "Radiant Shield",
+      "at": [
+        -1620.8,
+        1036.3
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_2961022681",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2123040883",
+      "category": "chest",
+      "name": "Royal Bow",
+      "at": [
+        -3056.3,
+        -572.7
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2123040883",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:3884079561",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        -3178.8,
+        -566
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3884079561",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1347548770",
+      "category": "chest",
+      "name": "Stone Smasher",
+      "at": [
+        2054.29,
+        -1363.96
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1347548770",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1099152663",
+      "category": "chest",
+      "name": "Great Frostblade",
+      "at": [
+        3026.5,
+        -1247.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1099152663",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:558118130",
+      "category": "chest",
+      "name": "Royal Claymore",
+      "at": [
+        3187,
+        -1422
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_558118130",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2945309755",
+      "category": "chest",
+      "name": "Knight's Broadsword",
+      "at": [
+        3610.5,
+        -1026
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_2945309755",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:914656641",
+      "category": "chest",
+      "name": "Stone Smasher",
+      "at": [
+        3689.4,
+        -991.8
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_914656641",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1378458810",
+      "category": "chest",
+      "name": "Great Flameblade",
+      "at": [
+        3697.5,
+        -880.8
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1378458810",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:3632983213",
+      "category": "chest",
+      "name": "Drillshaft",
+      "at": [
+        3860,
+        -1110
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3632983213",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1167469674",
+      "category": "chest",
+      "name": "Forest Dweller's Bow",
+      "at": [
+        1809,
+        3189.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1167469674",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1794283002",
+      "category": "chest",
+      "name": "Topaz",
+      "at": [
+        -3671.2,
+        1871.3
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1794283002",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:873002914",
+      "category": "chest",
+      "name": "Feathered Spear",
+      "at": [
+        -2204.5,
+        -2112.2
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_873002914",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:422501104",
+      "category": "chest",
+      "name": "Feathered Edge",
+      "at": [
+        -2950.2,
+        -2142.8
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_422501104",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1125107508",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        -2918.4,
+        -2119.4
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1125107508",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:848370940",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        1791.5,
+        3036
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_848370940",
       "detail": "Treasure Chest",
       "mode": "master",
       "rule": "boolean"

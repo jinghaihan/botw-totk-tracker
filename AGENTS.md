@@ -23,3 +23,4 @@
 - Order route visits by the source video's episode and timestamp. Do not insert stops based on geographic proximity, catalog coverage, or a desired completion count.
 - Every route objective must have a source timestamp in `src/games/collection-route/videos.json`. A timestamp alone does not establish the identity of a map point: check the filmed location and action against the stable catalog ID.
 - Keep unresolved omissions out of the route until the video establishes both the visit and its location. Keep map discovery coverage independent of video-route coverage.
+- The user requires every shrine-interior chest, including chests the video author skips or leaves full. For source-omitted shrine chests, use an explicit shrine-context link and place the checklist entry before shrine completion; never present that context as a filmed opening.
