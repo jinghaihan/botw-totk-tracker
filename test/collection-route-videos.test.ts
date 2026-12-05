@@ -70,6 +70,34 @@ describe('collection-route video guides', () => {
     expect(Number(url.searchParams.get('t'))).toBe(time - videos.leadSeconds)
   })
 
+  it.each([
+    ['chest:2056288946', 2, 185],
+    ['chest:1272405920', 3, 1581],
+    ['chest:1116013200', 4, 1547],
+    ['chest:1633197501', 4, 1873],
+    ['chest:3908874605', 4, 1887],
+    ['chest:2215561456', 5, 1621],
+    ['chest:2719018821', 6, 1945],
+    ['chest:974581977', 6, 2431],
+    ['chest:652873662', 7, 393],
+    ['chest:520058780', 7, 1839],
+    ['chest:4039997011', 8, 471],
+  ] as const)('includes the filmed Master Mode platform chest %s', (id, part, time) => {
+    expect(byId.get(id)?.mode).toBe('master')
+    expect(sourceById.get(id)).toEqual({ pointId: id, part, time })
+    expect(routeObjectives(route.items, catalog, 'normal').some(({ point }) => point.id === id)).toBe(false)
+    expect(routeObjectives(route.items, catalog, 'master').some(({ point }) => point.id === id)).toBe(true)
+  })
+
+  it('records the early quest completions at their filmed visits', () => {
+    expect(sourceById.get('quest:wild-horses')).toMatchObject({ part: 8, time: 101 })
+    expect(sourceById.get('quest:misko-the-great-bandit')).toMatchObject({ part: 7, time: 2388 })
+    expect(sourceById.get('quest:the-priceless-maracas')).toMatchObject({ part: 8, time: 996 })
+    const misko = routeObjectives(route.items, catalog, 'master').find(({ point }) => point.id === 'quest:misko-the-great-bandit')!
+    expect(misko.point.at).toEqual(byId.get('chest:2437411730')!.at)
+    expect(misko.point.at).not.toEqual(byId.get(misko.point.id)!.at)
+  })
+
   it('places the first shrine chest and completion at their filmed actions', () => {
     expect(sourceById.get('chest:Dungeon038:3375369818')).toMatchObject({ part: 1, time: 2201 })
     expect(sourceById.get('shrine:Dungeon038')).toMatchObject({ part: 1, time: 2281 })

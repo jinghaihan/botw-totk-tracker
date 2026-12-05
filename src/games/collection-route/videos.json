@@ -422,7 +422,7 @@
     {
       "pointId": "chest:1650509316",
       "part": 1,
-      "time": 2465
+      "time": 2487
     },
     {
       "pointId": "chest:3746546895",
@@ -432,12 +432,12 @@
     {
       "pointId": "chest:2029054705",
       "part": 1,
-      "time": 2556
+      "time": 2617
     },
     {
       "pointId": "chest:3791240011",
       "part": 1,
-      "time": 2556
+      "time": 2625
     },
     {
       "pointId": "korok:P01",
@@ -448,6 +448,11 @@
       "pointId": "korok:P02",
       "part": 1,
       "time": 2660
+    },
+    {
+      "pointId": "chest:2056288946",
+      "part": 2,
+      "time": 185
     },
     {
       "pointId": "chest:2495402960",
@@ -555,6 +560,11 @@
       "time": 1303
     },
     {
+      "pointId": "chest:1272405920",
+      "part": 3,
+      "time": 1581
+    },
+    {
       "pointId": "chest:3729177928",
       "part": 3,
       "time": 1631
@@ -650,6 +660,11 @@
       "time": 1151
     },
     {
+      "pointId": "chest:1116013200",
+      "part": 4,
+      "time": 1547
+    },
+    {
       "pointId": "korok:P17",
       "part": 4,
       "time": 1689
@@ -663,6 +678,16 @@
       "pointId": "korok:P14",
       "part": 4,
       "time": 1803
+    },
+    {
+      "pointId": "chest:1633197501",
+      "part": 4,
+      "time": 1873
+    },
+    {
+      "pointId": "chest:3908874605",
+      "part": 4,
+      "time": 1887
     },
     {
       "pointId": "korok:C89",
@@ -765,6 +790,11 @@
       "time": 1511
     },
     {
+      "pointId": "chest:2215561456",
+      "part": 5,
+      "time": 1621
+    },
+    {
       "pointId": "chest:1930979206",
       "part": 5,
       "time": 1697
@@ -793,6 +823,11 @@
       "pointId": "korok:D35",
       "part": 5,
       "time": 1939
+    },
+    {
+      "pointId": "chest:3397386231",
+      "part": 5,
+      "time": 2037
     },
     {
       "pointId": "korok:D36",
@@ -930,6 +965,11 @@
       "time": 1707
     },
     {
+      "pointId": "chest:2719018821",
+      "part": 6,
+      "time": 1945
+    },
+    {
       "pointId": "chest:Dungeon029:771359327",
       "part": 6,
       "time": 2240
@@ -943,6 +983,11 @@
       "pointId": "shrine:Dungeon029",
       "part": 6,
       "time": 2285
+    },
+    {
+      "pointId": "chest:974581977",
+      "part": 6,
+      "time": 2431
     },
     {
       "pointId": "korok:D01",
@@ -978,6 +1023,11 @@
       "pointId": "chest:1234441321",
       "part": 7,
       "time": 263
+    },
+    {
+      "pointId": "chest:652873662",
+      "part": 7,
+      "time": 393
     },
     {
       "pointId": "chest:Dungeon047:1203109046",
@@ -1030,6 +1080,11 @@
       "time": 1651
     },
     {
+      "pointId": "chest:520058780",
+      "part": 7,
+      "time": 1839
+    },
+    {
       "pointId": "korok:D56",
       "part": 7,
       "time": 2029
@@ -1058,6 +1113,11 @@
       "pointId": "chest:2437411730",
       "part": 7,
       "time": 2382
+    },
+    {
+      "pointId": "quest:misko-the-great-bandit",
+      "part": 7,
+      "time": 2388
     },
     {
       "pointId": "chest:3451030460",
@@ -1100,6 +1160,11 @@
       "time": 2665
     },
     {
+      "pointId": "quest:wild-horses",
+      "part": 8,
+      "time": 101
+    },
+    {
       "pointId": "korok:D19",
       "part": 8,
       "time": 303
@@ -1108,6 +1173,11 @@
       "pointId": "korok:D18",
       "part": 8,
       "time": 349
+    },
+    {
+      "pointId": "chest:4039997011",
+      "part": 8,
+      "time": 471
     },
     {
       "pointId": "korok:D20",
@@ -1123,6 +1193,11 @@
       "pointId": "korok:D21",
       "part": 8,
       "time": 873
+    },
+    {
+      "pointId": "quest:the-priceless-maracas",
+      "part": 8,
+      "time": 996
     },
     {
       "pointId": "korok:D12",

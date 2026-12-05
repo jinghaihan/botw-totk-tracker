@@ -1,0 +1,161 @@
+{
+  "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5ETBox&withMapNames=true&limit=-1",
+  "sha256": "685983182f7262848c95b066710500788fb9882eb69cb157700d6b649d18ec9e",
+  "selection": "Master Mode chests independently matched to the filmed visits in parts 1–9 of BV1pPpJ6QEUb. This is not the complete Master Mode chest catalog.",
+  "points": [
+    {
+      "id": "chest:2056288946",
+      "category": "chest",
+      "name": "Soldier's Broadsword",
+      "at": [
+        -613.4,
+        1563
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_2056288946",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1272405920",
+      "category": "chest",
+      "name": "Soldier’s Shield",
+      "at": [
+        -1060.29,
+        2021.44
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1272405920",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1116013200",
+      "category": "chest",
+      "name": "Knight's Claymore",
+      "at": [
+        -1111.5,
+        2132.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1116013200",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:1633197501",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        -1474.5,
+        1839.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1633197501",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:3908874605",
+      "category": "chest",
+      "name": "Golden Claymore",
+      "at": [
+        -1478.55,
+        1812.99
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3908874605",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2215561456",
+      "category": "chest",
+      "name": "Soldier’s Shield",
+      "at": [
+        268.6,
+        1636.2
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2215561456",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:2719018821",
+      "category": "chest",
+      "name": "Serpentine Spear",
+      "at": [
+        679.58,
+        995.68
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2719018821",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:974581977",
+      "category": "chest",
+      "name": "Throwing Spear",
+      "at": [
+        978.5,
+        968.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_974581977",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:652873662",
+      "category": "chest",
+      "name": "Shield of the Mind's Eye",
+      "at": [
+        1107.1,
+        1833.33
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_652873662",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:520058780",
+      "category": "chest",
+      "name": "Soldier's Claymore",
+      "at": [
+        1711,
+        2171
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_520058780",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:4039997011",
+      "category": "chest",
+      "name": "Boomerang",
+      "at": [
+        1804,
+        1525.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_4039997011",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean"
+    }
+  ]
+}
