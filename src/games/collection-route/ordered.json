@@ -20,13 +20,6 @@
       "pointId": "chest:946822747"
     },
     {
-      "pointId": "location:Location_TimesShrine",
-      "at": [
-        -813.55,
-        1978.16
-      ]
-    },
-    {
       "pointId": "chest:3063385243"
     },
     {
@@ -192,13 +185,6 @@
       "pointId": "korok:P14"
     },
     {
-      "pointId": "location:Location_GerudoCanyon_Entrance",
-      "at": [
-        -1665.0,
-        2028.0
-      ]
-    },
-    {
       "pointId": "korok:C89"
     },
     {
@@ -234,13 +220,6 @@
       "pointId": "chest:3486341949"
     },
     {
-      "pointId": "location:Location_PostTownRuin",
-      "at": [
-        -233.33,
-        1671.11
-      ]
-    },
-    {
       "pointId": "chest:1558154797"
     },
     {
@@ -260,13 +239,6 @@
     },
     {
       "pointId": "shrine:Dungeon007"
-    },
-    {
-      "pointId": "location:Location_EastPostTownRuin",
-      "at": [
-        17.56,
-        1560.67
-      ]
     },
     {
       "pointId": "chest:3222056974"
@@ -374,13 +346,6 @@
       "pointId": "korok:D13"
     },
     {
-      "pointId": "location:Location_ShichijoBridge",
-      "at": [
-        680.19,
-        977.87
-      ]
-    },
-    {
       "pointId": "chest:Dungeon029:771359327"
     },
     {
@@ -390,14 +355,7 @@
       "pointId": "shrine:Dungeon029"
     },
     {
-      "pointId": "location:Location_FlowerSandbank",
-      "at": [
-        853.6,
-        837.3
-      ]
-    },
-    {
-      "pointId": "korok:D16"
+      "pointId": "korok:D01"
     },
     {
       "pointId": "chest:484706126"
@@ -412,7 +370,7 @@
       "pointId": "korok:D25"
     },
     {
-      "pointId": "korok:D17"
+      "pointId": "korok:D16"
     },
     {
       "pointId": "chest:1234441321"
@@ -445,21 +403,7 @@
       "pointId": "chest:525020201"
     },
     {
-      "pointId": "location:Location_BigBrotherBridge",
-      "at": [
-        1673.11,
-        2032.82
-      ]
-    },
-    {
       "pointId": "chest:1567807835"
-    },
-    {
-      "pointId": "location:Location_LittleBrotherBridge",
-      "at": [
-        1714.18,
-        2149.55
-      ]
     },
     {
       "pointId": "korok:D56"
@@ -512,13 +456,6 @@
     {
       "pointId": "korok:D20",
       "jumpBefore": true
-    },
-    {
-      "pointId": "location:Location_KochuBridge",
-      "at": [
-        1785.0,
-        1532.91
-      ]
     },
     {
       "pointId": "chest:999953490"
@@ -581,14 +518,19 @@
       "pointId": "korok:D05"
     },
     {
-      "pointId": "location:Location_EzzuBridge",
-      "at": [
-        969.69,
-        942.83
-      ]
+      "pointId": "chest:3911656389"
     },
     {
-      "pointId": "korok:D01"
+      "pointId": "korok:D17"
+    },
+    {
+      "pointId": "guardian:144669291"
+    },
+    {
+      "pointId": "talus:1450825465"
+    },
+    {
+      "pointId": "chest:2108624220"
     },
     {
       "pointId": "chest:2746088988"
@@ -766,13 +708,6 @@
       "pointId": "korok:N47"
     },
     {
-      "pointId": "lab:Location_HatenoLabo",
-      "at": [
-        3777.71,
-        2127.36
-      ]
-    },
-    {
       "pointId": "korok:N59"
     },
     {
@@ -934,13 +869,6 @@
       "pointId": "memory:return-of-calamity-ganon"
     },
     {
-      "pointId": "location:Location_LanayruEastEntrance",
-      "at": [
-        3157.37,
-        1156.32
-      ]
-    },
-    {
       "pointId": "lynel:1492521341"
     },
     {
@@ -1047,13 +975,6 @@
       "pointId": "korok:N23"
     },
     {
-      "pointId": "location:Location_WiseFountain",
-      "at": [
-        3926.44,
-        1335.47
-      ]
-    },
-    {
       "pointId": "chest:Dungeon117:993230"
     },
     {
@@ -1073,7 +994,7 @@
       "pointId": "shrine:Dungeon112"
     },
     {
-      "pointId": "talus:1450825465",
+      "pointId": "talus:2009332164",
       "jumpBefore": true
     },
     {
@@ -1156,13 +1077,6 @@
       "pointId": "korok:C46"
     },
     {
-      "pointId": "location:Location_JogoBridge",
-      "at": [
-        823.57,
-        20.51
-      ]
-    },
-    {
       "pointId": "chest:13508045"
     },
     {
@@ -1190,24 +1104,10 @@
       "pointId": "chest:655889537"
     },
     {
-      "pointId": "location:Location_WetGarrison",
-      "at": [
-        1527.14,
-        -187.2
-      ]
-    },
-    {
       "pointId": "korok:Z30"
     },
     {
       "pointId": "korok:Z39"
-    },
-    {
-      "pointId": "location:Location_ChirakaVillage",
-      "at": [
-        1580.16,
-        312.15
-      ]
     },
     {
       "pointId": "korok:Z38"
@@ -1231,13 +1131,6 @@
       "pointId": "shrine:Dungeon070"
     },
     {
-      "pointId": "location:Location_SusukadiBridge",
-      "at": [
-        2344.5,
-        -247.89
-      ]
-    },
-    {
       "pointId": "chest:2342074180"
     },
     {
@@ -1251,13 +1144,6 @@
     },
     {
       "pointId": "chest:2372027614"
-    },
-    {
-      "pointId": "location:Location_RirikendoBridge",
-      "at": [
-        2875.32,
-        32.6
-      ]
     },
     {
       "pointId": "chest:358523342"
@@ -1362,13 +1248,6 @@
       "pointId": "chest:3167487135"
     },
     {
-      "pointId": "location:Location_DodoraBridge",
-      "at": [
-        3085.11,
-        8.17
-      ]
-    },
-    {
       "pointId": "korok:Z32"
     },
     {
@@ -1382,13 +1261,6 @@
     },
     {
       "pointId": "korok:Z34"
-    },
-    {
-      "pointId": "location:Location_EastDam",
-      "at": [
-        3662.87,
-        -156.73
-      ]
     },
     {
       "pointId": "korok:Z26"
@@ -1530,13 +1402,6 @@
       "pointId": "korok:C86"
     },
     {
-      "pointId": "location:Location_XekuBridge",
-      "at": [
-        -1678.0,
-        1615.0
-      ]
-    },
-    {
       "pointId": "korok:C87"
     },
     {
@@ -1567,13 +1432,6 @@
       "pointId": "korok:C66"
     },
     {
-      "pointId": "location:Location_SotonkaBridge",
-      "at": [
-        -1610.57,
-        1016.8
-      ]
-    },
-    {
       "pointId": "korok:C59"
     },
     {
@@ -1587,13 +1445,6 @@
     },
     {
       "pointId": "korok:C57"
-    },
-    {
-      "pointId": "location:Location_NishojiBridge",
-      "at": [
-        -1310.03,
-        786.85
-      ]
     },
     {
       "pointId": "korok:C60"
@@ -1651,13 +1502,6 @@
     },
     {
       "pointId": "korok:C53"
-    },
-    {
-      "pointId": "location:Location_BigTree",
-      "at": [
-        -1111.99,
-        430.91
-      ]
     },
     {
       "pointId": "korok:C47"
@@ -1772,13 +1616,6 @@
       "pointId": "korok:C83"
     },
     {
-      "pointId": "location:Location_FrontGatePosttown",
-      "at": [
-        -537.88,
-        1445.48
-      ]
-    },
-    {
       "pointId": "korok:C76"
     },
     {
@@ -1872,13 +1709,6 @@
       "pointId": "korok:C18"
     },
     {
-      "pointId": "location:Location_TaserakaBridge",
-      "at": [
-        1285.27,
-        -691.94
-      ]
-    },
-    {
       "pointId": "korok:C06"
     },
     {
@@ -1909,13 +1739,6 @@
       "pointId": "korok:C02"
     },
     {
-      "pointId": "location:Location_OsanjoBridge",
-      "at": [
-        398.29,
-        -1167.31
-      ]
-    },
-    {
       "pointId": "hinox:1287559097"
     },
     {
@@ -1926,13 +1749,6 @@
     },
     {
       "pointId": "korok:C10"
-    },
-    {
-      "pointId": "location:Location_ToriaBridge",
-      "at": [
-        270.29,
-        -711.89
-      ]
     },
     {
       "pointId": "korok:C17"
@@ -1950,13 +1766,6 @@
       "pointId": "korok:C32"
     },
     {
-      "pointId": "location:Location_CastleTownMark",
-      "at": [
-        -253.5,
-        -379.0
-      ]
-    },
-    {
       "pointId": "chest:1337874741"
     },
     {
@@ -1969,21 +1778,7 @@
       "pointId": "korok:C22"
     },
     {
-      "pointId": "location:Location_HyruleWater",
-      "at": [
-        -596.67,
-        -525.32
-      ]
-    },
-    {
       "pointId": "chest:2290729921"
-    },
-    {
-      "pointId": "location:Location_MasazuBridge",
-      "at": [
-        -613.17,
-        -666.89
-      ]
     },
     {
       "pointId": "korok:C15"
@@ -1993,13 +1788,6 @@
     },
     {
       "pointId": "chest:3010491383"
-    },
-    {
-      "pointId": "location:Location_Execution",
-      "at": [
-        -676.79,
-        -836.98
-      ]
     },
     {
       "pointId": "korok:C08"
@@ -2039,13 +1827,6 @@
     },
     {
       "pointId": "korok:C24"
-    },
-    {
-      "pointId": "location:Location_TotsugeBridge",
-      "at": [
-        -1087.79,
-        -474.61
-      ]
     },
     {
       "pointId": "korok:R27"
@@ -2157,13 +1938,6 @@
       "pointId": "korok:R74"
     },
     {
-      "pointId": "location:Location_SojijiPark",
-      "at": [
-        -1629.73,
-        688.02
-      ]
-    },
-    {
       "pointId": "memory:to-mount-lanayru"
     },
     {
@@ -2251,13 +2025,6 @@
       "pointId": "korok:R38"
     },
     {
-      "pointId": "location:Location_LeMarbeBridge",
-      "at": [
-        -1689.86,
-        130.84
-      ]
-    },
-    {
       "pointId": "korok:R48"
     },
     {
@@ -2334,13 +2101,6 @@
       "pointId": "chest:345113310"
     },
     {
-      "pointId": "location:Location_GameMarathon",
-      "at": [
-        -2638.0,
-        -1175.0
-      ]
-    },
-    {
       "pointId": "korok:R05"
     },
     {
@@ -2401,13 +2161,6 @@
     },
     {
       "pointId": "talus:464316212"
-    },
-    {
-      "pointId": "location:Location_TabantaCrater",
-      "at": [
-        -3931.32,
-        -1089.51
-      ]
     },
     {
       "pointId": "korok:T23"
@@ -2503,13 +2256,6 @@
       "pointId": "hinox:2853871544"
     },
     {
-      "pointId": "location:Location_BrosRock",
-      "at": [
-        -3994.79,
-        -1734.3
-      ]
-    },
-    {
       "pointId": "korok:T13"
     },
     {
@@ -2517,13 +2263,6 @@
     },
     {
       "pointId": "chest:3800808615"
-    },
-    {
-      "pointId": "location:Location_DragonMarsh",
-      "at": [
-        -4177.41,
-        -1717.5
-      ]
     },
     {
       "pointId": "chest:1574761993"
@@ -2694,13 +2433,6 @@
       "pointId": "korok:E40"
     },
     {
-      "pointId": "location:Location_DeathMountain_Entrance",
-      "at": [
-        2390.91,
-        -1316.35
-      ]
-    },
-    {
       "pointId": "korok:E41"
     },
     {
@@ -2774,13 +2506,6 @@
       "pointId": "quest:fireproof-lizard-roundup"
     },
     {
-      "pointId": "location:Location_SouthMine",
-      "at": [
-        1657.89,
-        -1973.85
-      ]
-    },
-    {
       "pointId": "korok:E19"
     },
     {
@@ -2797,13 +2522,6 @@
     },
     {
       "pointId": "chest:2717641349"
-    },
-    {
-      "pointId": "location:Location_GoronBridge",
-      "at": [
-        1648.2,
-        -2437.53
-      ]
     },
     {
       "pointId": "location:Location_Goron"
@@ -2892,13 +2610,6 @@
       "pointId": "chest:303953733"
     },
     {
-      "pointId": "location:Location_GameGutsCriff",
-      "at": [
-        2685.93,
-        -3471.15
-      ]
-    },
-    {
       "pointId": "korok:E05"
     },
     {
@@ -2943,13 +2654,6 @@
     },
     {
       "pointId": "shrine:Dungeon064"
-    },
-    {
-      "pointId": "location:Location_OrdinBridge",
-      "at": [
-        2210.35,
-        -2349.67
-      ]
     },
     {
       "pointId": "temple:Fire_Relic"
@@ -3002,31 +2706,10 @@
       "jumpBefore": true
     },
     {
-      "pointId": "location:Location_AkkareBigBridge",
-      "at": [
-        3009.35,
-        -1231.56
-      ]
-    },
-    {
-      "pointId": "location:Location_AkkareGarrison",
-      "at": [
-        3307.78,
-        -1235.52
-      ]
-    },
-    {
       "pointId": "hinox:1384742674"
     },
     {
       "pointId": "korok:A45"
-    },
-    {
-      "pointId": "location:Location_AkkareZhaiBridge",
-      "at": [
-        3161.6,
-        -1416.64
-      ]
     },
     {
       "pointId": "korok:A46"
@@ -3086,24 +2769,10 @@
       "pointId": "guardian:3458921750"
     },
     {
-      "pointId": "location:Location_MinakkareBridgeEast",
-      "at": [
-        3860.81,
-        -1095.11
-      ]
-    },
-    {
       "pointId": "korok:A51"
     },
     {
       "pointId": "korok:A52"
-    },
-    {
-      "pointId": "location:Location_MinakkareBridge",
-      "at": [
-        3686.27,
-        -1004.02
-      ]
     },
     {
       "pointId": "korok:A47"
@@ -3635,13 +3304,6 @@
       "pointId": "korok:L91"
     },
     {
-      "pointId": "location:Location_TurasuBridge",
-      "at": [
-        596.95,
-        3722.39
-      ]
-    },
-    {
       "pointId": "korok:L77"
     },
     {
@@ -3693,13 +3355,6 @@
       "pointId": "korok:L56"
     },
     {
-      "pointId": "location:Location_ZonauLegacy",
-      "at": [
-        889.86,
-        2937.35
-      ]
-    },
-    {
       "pointId": "korok:L58"
     },
     {
@@ -3727,24 +3382,10 @@
       "pointId": "shrine:Dungeon113"
     },
     {
-      "pointId": "location:Location_BraveFountain",
-      "at": [
-        879.5,
-        2388.0
-      ]
-    },
-    {
       "pointId": "korok:F23"
     },
     {
       "pointId": "chest:1174572224"
-    },
-    {
-      "pointId": "location:Location_SarjonBridge",
-      "at": [
-        1025.15,
-        3235.46
-      ]
     },
     {
       "pointId": "korok:F24"
@@ -4039,13 +3680,6 @@
       "pointId": "korok:F52"
     },
     {
-      "pointId": "location:Location_YashinoLegacy",
-      "at": [
-        3462.3,
-        3378.54
-      ]
-    },
-    {
       "pointId": "chest:Dungeon034:1223731997"
     },
     {
@@ -4059,13 +3693,6 @@
     },
     {
       "pointId": "shrine:Dungeon097"
-    },
-    {
-      "pointId": "location:Location_Cohorint",
-      "at": [
-        4621.61,
-        3685.43
-      ]
     },
     {
       "pointId": "korok:K35"
@@ -4086,13 +3713,6 @@
       "pointId": "quest:balloon-flight"
     },
     {
-      "pointId": "location:Location_ShinyarkiVillage",
-      "at": [
-        704.0,
-        -1251.5
-      ]
-    },
-    {
       "pointId": "korok:K32"
     },
     {
@@ -4100,13 +3720,6 @@
     },
     {
       "pointId": "tower:woodland-tower"
-    },
-    {
-      "pointId": "location:Location_HyrulePlace",
-      "at": [
-        811.73,
-        -1460.96
-      ]
     },
     {
       "pointId": "chest:64882599"
@@ -4152,13 +3765,6 @@
     },
     {
       "pointId": "stable:Location_HyruleWestHatago"
-    },
-    {
-      "pointId": "location:Location_MarritaExchange",
-      "at": [
-        -1781.57,
-        -1685.07
-      ]
     },
     {
       "pointId": "shrine:Dungeon092"
@@ -4219,13 +3825,6 @@
     },
     {
       "pointId": "korok:K03"
-    },
-    {
-      "pointId": "location:Location_OrdinFossil",
-      "at": [
-        1517.38,
-        -3703.94
-      ]
     },
     {
       "pointId": "korok:E01"
@@ -4416,13 +4015,6 @@
       "pointId": "korok:W58"
     },
     {
-      "pointId": "location:Location_NantanCastle",
-      "at": [
-        -1794.2,
-        3457.6
-      ]
-    },
-    {
       "pointId": "chest:Dungeon103:3735012660"
     },
     {
@@ -4449,13 +4041,6 @@
     {
       "pointId": "talus:372172601",
       "jumpBefore": true
-    },
-    {
-      "pointId": "location:Location_GerudoDesert_Entrance",
-      "at": [
-        -2924.12,
-        2329.39
-      ]
     },
     {
       "pointId": "memory:blades-of-the-yiga"
@@ -4552,13 +4137,6 @@
     {
       "pointId": "korok:G01",
       "jumpBefore": true
-    },
-    {
-      "pointId": "location:Location_SnowStatue",
-      "at": [
-        -4371.52,
-        516.98
-      ]
     },
     {
       "pointId": "korok:G04"
@@ -4726,13 +4304,6 @@
       "pointId": "korok:W51"
     },
     {
-      "pointId": "location:Location_GerudoFossil",
-      "at": [
-        -4863.96,
-        3804.65
-      ]
-    },
-    {
       "pointId": "chest:Dungeon003:3284159718"
     },
     {
@@ -4808,15 +4379,8 @@
       "pointId": "korok:W29"
     },
     {
-      "pointId": "location:Location_IceHouse",
-      "at": [
-        -3748.94,
-        2290.91
-      ],
+      "pointId": "chest:Dungeon107:3717856843",
       "jumpBefore": true
-    },
-    {
-      "pointId": "chest:Dungeon107:3717856843"
     },
     {
       "pointId": "shrine:Dungeon107"
@@ -4848,13 +4412,6 @@
     },
     {
       "pointId": "korok:G16"
-    },
-    {
-      "pointId": "location:Location_Assassin",
-      "at": [
-        -3562.0,
-        1337.5
-      ]
     },
     {
       "pointId": "chest:3331856446"
@@ -4889,25 +4446,11 @@
       "pointId": "quest:the-thunder-helm"
     },
     {
-      "pointId": "location:Location_GameZarashiRace",
-      "at": [
-        -3776.82,
-        3110.48
-      ]
-    },
-    {
       "pointId": "shrine:Dungeon093"
     },
     {
       "pointId": "minigame:mounted-obstacle-course",
       "jumpBefore": true
-    },
-    {
-      "pointId": "location:Location_GameYabusame",
-      "at": [
-        -210.76,
-        3484.7
-      ]
     },
     {
       "pointId": "minigame:mounted-archery"
@@ -4927,13 +4470,6 @@
     },
     {
       "pointId": "tower:hebra-tower"
-    },
-    {
-      "pointId": "location:Location_GameBalling",
-      "at": [
-        -2076.7,
-        -2080.9
-      ]
     },
     {
       "pointId": "korok:H57"
@@ -5032,13 +4568,6 @@
       "pointId": "korok:H23"
     },
     {
-      "pointId": "location:Location_KingfisherSpa",
-      "at": [
-        -4309.5,
-        -3495.0
-      ]
-    },
-    {
       "pointId": "korok:H07"
     },
     {
@@ -5061,13 +4590,6 @@
     },
     {
       "pointId": "korok:H39"
-    },
-    {
-      "pointId": "location:Location_KumSpa",
-      "at": [
-        -4093.5,
-        -2724.0
-      ]
     },
     {
       "pointId": "korok:H25"
@@ -5230,13 +4752,6 @@
       "pointId": "korok:H16"
     },
     {
-      "pointId": "location:Location_SaihokuCastle",
-      "at": [
-        -825.4,
-        -3532.0
-      ]
-    },
-    {
       "pointId": "chest:Dungeon116:2611637153"
     },
     {
@@ -5256,13 +4771,6 @@
     },
     {
       "pointId": "quest:stalhorse-pictured"
-    },
-    {
-      "pointId": "stable:Location_TabantaHatago",
-      "at": [
-        -1654.88,
-        -2572.16
-      ]
     },
     {
       "pointId": "korok:H52"
@@ -5310,20 +4818,6 @@
       "pointId": "korok:R20"
     },
     {
-      "pointId": "location:Location_TabantaBridge",
-      "at": [
-        -3116.78,
-        -581.71
-      ]
-    },
-    {
-      "pointId": "location:Location_GameBitalockGolf",
-      "at": [
-        -3119.2,
-        -627.77
-      ]
-    },
-    {
       "pointId": "korok:R12"
     },
     {
@@ -5367,13 +4861,6 @@
     },
     {
       "pointId": "chest:1378726307"
-    },
-    {
-      "pointId": "location:Location_UMiiVillage",
-      "at": [
-        3964.3,
-        -1612.21
-      ]
     },
     {
       "pointId": "quest:from-the-ground-up",
@@ -5435,15 +4922,8 @@
       "jumpBefore": true
     },
     {
-      "pointId": "location:Location_GarakishiVillage",
-      "at": [
-        3053.78,
-        -2299.47
-      ],
+      "pointId": "dlc-shrine:Dungeon132",
       "jumpBefore": true
-    },
-    {
-      "pointId": "dlc-shrine:Dungeon132"
     },
     {
       "pointId": "dlc-shrine:Dungeon131",
@@ -5508,15 +4988,8 @@
       "jumpBefore": true
     },
     {
-      "pointId": "location:Location_StartPoint",
-      "at": [
-        -1099.1,
-        1876.31
-      ],
+      "pointId": "quest:BalladOfHeroes",
       "jumpBefore": true
-    },
-    {
-      "pointId": "quest:BalladOfHeroes"
     },
     {
       "pointId": "hinox:73882430",
@@ -5526,21 +4999,7 @@
       "pointId": "chest:628080506"
     },
     {
-      "pointId": "location:Location_HyruleCastle_Room_5",
-      "at": [
-        -438.9,
-        -1071.97
-      ]
-    },
-    {
       "pointId": "korok:X01"
-    },
-    {
-      "pointId": "location:Location_HyruleCastle_Room_7",
-      "at": [
-        -232.12,
-        -1160.12
-      ]
     },
     {
       "pointId": "chest:1007253771"
@@ -5558,24 +5017,10 @@
       "pointId": "shrine:Dungeon089"
     },
     {
-      "pointId": "location:Location_HyruleCastle_Room_9",
-      "at": [
-        -173.31,
-        -1119.56
-      ]
-    },
-    {
       "pointId": "chest:611155917"
     },
     {
       "pointId": "chest:91802921"
-    },
-    {
-      "pointId": "location:Location_HyruleCastle_Room_3",
-      "at": [
-        -158.51,
-        -1090.1
-      ]
     },
     {
       "pointId": "chest:1467932802"
@@ -5608,21 +5053,7 @@
       "pointId": "chest:1018768719"
     },
     {
-      "pointId": "location:Location_HyruleCastle_Hall_2",
-      "at": [
-        -351.61,
-        -830.25
-      ]
-    },
-    {
       "pointId": "chest:3835931569"
-    },
-    {
-      "pointId": "location:Location_HyruleCastle_Room_6",
-      "at": [
-        -320.65,
-        -995.61
-      ]
     },
     {
       "pointId": "chest:199240618"
@@ -5646,13 +5077,6 @@
       "pointId": "korok:X07"
     },
     {
-      "pointId": "location:Location_HyruleCastle_Room_8",
-      "at": [
-        -383.72,
-        -995.87
-      ]
-    },
-    {
       "pointId": "korok:X13"
     },
     {
@@ -5669,13 +5093,6 @@
     },
     {
       "pointId": "korok:X11"
-    },
-    {
-      "pointId": "location:Location_HyruleCastle_Room_10",
-      "at": [
-        -136.62,
-        -963.62
-      ]
     },
     {
       "pointId": "chest:1397214346"
@@ -5710,13 +5127,6 @@
       "pointId": "korok:X04"
     },
     {
-      "pointId": "location:Location_HyruleCastle_Room_1",
-      "at": [
-        -120.04,
-        -845.83
-      ]
-    },
-    {
       "pointId": "korok:X20"
     },
     {
@@ -5730,13 +5140,6 @@
     },
     {
       "pointId": "lynel:2284947922"
-    },
-    {
-      "pointId": "location:Location_HyruleCastle_Room_0",
-      "at": [
-        -255.47,
-        -764.95
-      ]
     },
     {
       "pointId": "korok:X22"

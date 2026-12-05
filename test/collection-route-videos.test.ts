@@ -7,6 +7,8 @@ import { routeVideoGuide } from '@/games/collection-route/videos'
 import videos from '@/games/collection-route/videos.json'
 
 const catalog: CatalogPoint[] = JSON.parse(readFileSync('public/catalogs/botw.json', 'utf8'))
+const byId = new Map(catalog.map(point => [point.id, point]))
+const sourceById = new Map(videos.points.map(point => [point.pointId, point]))
 
 describe('collection-route video guides', () => {
   it('links the recorded Traveler bow chest to the correct part and approach', () => {
@@ -17,63 +19,87 @@ describe('collection-route video guides', () => {
     })
   })
 
-  it('does not invent a timestamp for added locations or unknown points', () => {
-    for (const id of [undefined, '', 'location:Location_TimesShrine', 'location:Location_UMiiVillage', 'unknown'])
+  it('does not invent a timestamp for withdrawn locations or unknown points', () => {
+    for (const id of [undefined, '', 'location:Location_TimesShrine', 'location:Location_UMiiVillage', 'location:Location_EzzuBridge', 'unknown'])
       expect(routeVideoGuide(id)).toBeUndefined()
   })
 
-  it('keeps the forest and cliff rock Koroks at their verified video visits', () => {
+  it('follows the filmed village exit, ridge fights, chest, and Twin Peaks approach', () => {
     const objectives = routeObjectives(route.items, catalog, 'master')
-    const forest = objectives[141].point
-    const cliff = objectives[192].point
-    expect([forest.id, forest.at]).toEqual(['korok:D56', [1886.2, 2418.7]])
-    expect(routeVideoGuide(forest.id)).toEqual({
-      url: 'https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=7&t=2014',
-      part: 7,
-      time: '33:34',
-    })
-    expect([cliff.id, cliff.at]).toEqual(['korok:D55', [1682.7, 2327.6]])
-    expect(routeVideoGuide(cliff.id)).toEqual({
-      url: 'https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=9&t=2288',
+    const index = objectives.findIndex(({ point }) => point.id === 'korok:D05')
+    expect(objectives.slice(index, index + 10).map(({ point }) => point.id)).toEqual([
+      'korok:D05',
+      'chest:3911656389',
+      'korok:D17',
+      'guardian:144669291',
+      'talus:1450825465',
+      'chest:2108624220',
+      'chest:2746088988',
+      'korok:D30',
+      'korok:D41',
+      'korok:D40',
+    ])
+    expect(objectives.slice(index, index + 10).every(objective => !objective.jumpBefore)).toBe(true)
+    expect(byId.get('chest:3911656389')).toMatchObject({ name: 'Topaz', at: [1707.9, 1079] })
+    expect(routeVideoGuide('chest:3911656389')).toEqual({
+      url: 'https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=9&t=526',
       part: 9,
-      time: '38:08',
+      time: '8:46',
     })
   })
 
   it.each([
-    [582, 'korok:C06', [506.9, -882.6], 28, '5:10', 310],
-    [584, 'korok:C13', [1265.2, -707.3], 28, '9:42', 582],
-    [1067, 'korok:L12', [625.2, 2305.9], 49, '3:20', 200],
-    [1156, 'korok:L20', [833.8, 2434.6], 51, '47:00', 2820],
-    [1462, 'korok:W36', [-4224.9, 2738.1], 68, '46:28', 2788],
-    [1468, 'korok:W25', [-4876.9, 2469.7], 69, '1:32', 92],
-  ] as const)('matches verified route visit %i to %s', (number, id, at, part, time, seconds) => {
-    const objective = routeObjectives(route.items, catalog, 'master')[number - 1]
-    expect([objective.point.id, objective.point.at]).toEqual([id, at])
-    expect(routeVideoGuide(id)).toEqual({
-      url: `https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=${part}&t=${seconds}`,
-      part,
-      time,
-    })
+    ['korok:D01', [954.4, 942.5], 6, 2487],
+    ['korok:D16', [1040.6, 1318.2], 6, 2813],
+    ['korok:D17', [1293.4, 1331.4], 9, 697],
+    ['korok:D56', [1886.2, 2418.7], 7, 2029],
+    ['korok:D55', [1682.7, 2327.6], 9, 2303],
+    ['korok:C06', [506.9, -882.6], 28, 325],
+    ['korok:C13', [1265.2, -707.3], 28, 597],
+    ['korok:L12', [625.2, 2305.9], 49, 215],
+    ['korok:L20', [833.8, 2434.6], 51, 2835],
+    ['korok:W36', [-4224.9, 2738.1], 68, 2803],
+    ['korok:W25', [-4876.9, 2469.7], 69, 107],
+    ['talus:1450825465', [1186.6, 1642.8], 9, 943],
+    ['talus:2009332164', [1465.9, 1328.9], 17, 2821],
+  ] as const)('keeps the verified map identity and visit for %s', (id, at, part, time) => {
+    expect(byId.get(id)?.at).toEqual(at)
+    expect(sourceById.get(id)).toEqual({ pointId: id, part, time })
+    const url = new URL(routeVideoGuide(id)!.url)
+    expect(Number(url.searchParams.get('p'))).toBe(part)
+    expect(Number(url.searchParams.get('t'))).toBe(time - videos.leadSeconds)
   })
 
-  it('has one bounded source timestamp per recorded route objective', () => {
-    const ids = new Set(route.items.map(item => item.pointId))
+  it('places the first shrine chest and completion at their filmed actions', () => {
+    expect(sourceById.get('chest:Dungeon038:3375369818')).toMatchObject({ part: 1, time: 2201 })
+    expect(sourceById.get('shrine:Dungeon038')).toMatchObject({ part: 1, time: 2281 })
+  })
+
+  it('requires one bounded source timestamp for every route objective in chronological order', () => {
+    const ids = route.items.map(item => item.pointId)
     const durations = new Map(videos.parts.map(part => [part.part, part.duration]))
-    expect(videos.points).toHaveLength(1690)
+    expect(new Set(ids).size).toBe(ids.length)
     expect(new Set(videos.points.map(point => point.pointId)).size).toBe(videos.points.length)
-    expect(videos.parts).toHaveLength(90)
-    for (const point of videos.points) {
-      expect(ids.has(point.pointId), point.pointId).toBe(true)
-      expect(point.time, point.pointId).toBeGreaterThanOrEqual(0)
-      expect(point.time, point.pointId).toBeLessThan(durations.get(point.part)!)
-      const url = new URL(routeVideoGuide(point.pointId)!.url)
+    expect(videos.points.map(point => point.pointId)).toEqual(ids)
+    expect(videos.parts.map(part => part.part)).toEqual(Array.from({ length: 90 }, (_, index) => index + 1))
+    let previous: { part: number, time: number } | undefined
+    for (const id of ids) {
+      const point = sourceById.get(id)
+      expect(point, id).toBeDefined()
+      expect(point!.time, id).toBeGreaterThanOrEqual(0)
+      expect(point!.time, id).toBeLessThan(durations.get(point!.part)!)
+      if (previous) {
+        expect(point!.part, id).toBeGreaterThanOrEqual(previous.part)
+        if (point!.part === previous.part)
+          expect(point!.time, id).toBeGreaterThanOrEqual(previous.time)
+      }
+      previous = point
+      const url = new URL(routeVideoGuide(id)!.url)
       expect(url.origin).toBe('https://www.bilibili.com')
-      expect(Number(url.searchParams.get('p'))).toBe(point.part)
+      expect(Number(url.searchParams.get('p'))).toBe(point!.part)
       expect(Number(url.searchParams.get('t'))).toBeGreaterThanOrEqual(0)
-      expect(Number(url.searchParams.get('t'))).toBeLessThanOrEqual(point.time)
+      expect(Number(url.searchParams.get('t'))).toBeLessThanOrEqual(point!.time)
     }
-    expect(route.items.filter(item => !routeVideoGuide(item.pointId))).toHaveLength(87)
   })
 
   it('keeps video identity after filtering Master Mode encounters', () => {

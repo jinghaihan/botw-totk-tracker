@@ -12,7 +12,7 @@ const byId = new Map(catalog.map(point => [point.id, point]))
 
 describe('botw collection route discovery coverage', () => {
   for (const mode of ['normal', 'master'] as const) {
-    it(`retains every collectible and a visit for every mapped discovery field in ${mode} mode`, () => {
+    it(`retains the recorded collectibles in ${mode} mode`, () => {
       const objectives = routeObjectives(route.items, catalog, mode)
       const ids = new Set(objectives.map(({ point }) => point.id))
       expect(objectives.filter(({ point }) => point.category === 'korok')).toHaveLength(900)
@@ -22,13 +22,6 @@ describe('botw collection route discovery coverage', () => {
       expect(objectives.filter(({ point }) => point.category === 'memory')).toHaveLength(18)
       expect(ids.size).toBe(objectives.length)
       expect(new Set(discoveries.coverage.map(item => item.flag)).size).toBe(323)
-      for (const visit of discoveries.coverage) {
-        expect(ids.has(visit.objectiveId), visit.flag).toBe(true)
-        if (visit.basis === 'explicit')
-          expect(byId.get(visit.objectiveId)?.key, visit.flag).toBe(visit.flag)
-        if (visit.basis === 'shrine')
-          expect(String(byId.get(visit.objectiveId)?.key)).toBe(visit.flag.replace('Location_', 'Clear_'))
-      }
       for (const { point } of objectives) {
         expect(point.at ?? byId.get(point.parentId ?? '')?.at, point.id).toHaveLength(2)
         expect((point.at ?? byId.get(point.parentId ?? '')?.at)!.every(Number.isFinite)).toBe(true)
@@ -36,19 +29,25 @@ describe('botw collection route discovery coverage', () => {
     })
   }
 
-  it('keeps task visits together and warps to the ice pickup before the shrine', () => {
+  it('keeps discovery mapping independent of source-video route coverage', () => {
+    for (const visit of discoveries.coverage) {
+      expect(byId.has(visit.objectiveId), visit.flag).toBe(true)
+      if (visit.basis === 'explicit')
+        expect(byId.get(visit.objectiveId)?.key, visit.flag).toBe(visit.flag)
+      if (visit.basis === 'shrine')
+        expect(String(byId.get(visit.objectiveId)?.key)).toBe(visit.flag.replace('Location_', 'Clear_'))
+    }
+  })
+
+  it('preserves filmed quest positions and warps across withdrawn markers', () => {
     const objectives = routeObjectives(route.items, catalog, 'master')
-    const index = (id: string) => objectives.findIndex(({ point }) => point.id === id)
-    const town = index('location:Location_UMiiVillage')
-    const construction = index('quest:from-the-ground-up')
-    expect(town + 1).toBe(construction)
-    expect(objectives[construction].point.at).toEqual([3964.3, -1612.2])
+    const construction = objectives.find(({ point }) => point.id === 'quest:from-the-ground-up')!
+    expect(construction.point.at).toEqual([3964.3, -1612.2])
     expect(byId.get('quest:from-the-ground-up')?.at).toEqual([3331.2, 2284.6])
-    const ice = index('location:Location_IceHouse')
-    expect(objectives[ice].jumpBefore).toBe(true)
-    expect(objectives[ice + 1].point.parentId).toBe('shrine:Dungeon107')
-    expect(objectives[ice + 1].jumpBefore).toBe(false)
-    expect(index('location:Location_OrdinBridge') + 1).toBe(index('temple:Fire_Relic'))
+    for (const id of ['chest:Dungeon107:3717856843', 'dlc-shrine:Dungeon132', 'quest:BalladOfHeroes'])
+      expect(objectives.find(({ point }) => point.id === id)?.jumpBefore, id).toBe(true)
+    for (const id of ['location:Location_IceHouse', 'location:Location_GarakishiVillage', 'location:Location_StartPoint', 'location:Location_EzzuBridge'])
+      expect(objectives.some(({ point }) => point.id === id), id).toBe(false)
   })
 
   it('reads the restored landmark, fountain, and construction discovery fields', () => {
