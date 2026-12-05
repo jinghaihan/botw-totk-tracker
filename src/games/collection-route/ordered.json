@@ -462,7 +462,7 @@
       ]
     },
     {
-      "pointId": "korok:D55"
+      "pointId": "korok:D56"
     },
     {
       "pointId": "chest:Dungeon015:1345302867"
@@ -624,7 +624,7 @@
       "pointId": "chest:449459230"
     },
     {
-      "pointId": "korok:D56"
+      "pointId": "korok:D55"
     },
     {
       "pointId": "korok:D57"
@@ -3441,7 +3441,7 @@
       "pointId": "chest:1254156027"
     },
     {
-      "pointId": "korok:L20"
+      "pointId": "korok:L12"
     },
     {
       "pointId": "korok:L17"
@@ -3718,7 +3718,7 @@
       "pointId": "korok:L19"
     },
     {
-      "pointId": "korok:L12"
+      "pointId": "korok:L20"
     },
     {
       "pointId": "chest:Dungeon113:50928817"
@@ -4693,7 +4693,7 @@
       "jumpBefore": true
     },
     {
-      "pointId": "korok:W25"
+      "pointId": "korok:W36"
     },
     {
       "pointId": "korok:W28"
@@ -4711,7 +4711,7 @@
       "pointId": "korok:W18"
     },
     {
-      "pointId": "korok:W36"
+      "pointId": "korok:W25"
     },
     {
       "pointId": "molduga:3098676163"

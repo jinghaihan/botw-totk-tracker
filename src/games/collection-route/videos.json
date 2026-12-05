@@ -1030,7 +1030,7 @@
       "time": 1651
     },
     {
-      "pointId": "korok:D55",
+      "pointId": "korok:D56",
       "part": 7,
       "time": 2029
     },
@@ -1275,7 +1275,7 @@
       "time": 2167
     },
     {
-      "pointId": "korok:D56",
+      "pointId": "korok:D55",
       "part": 9,
       "time": 2303
     },
@@ -5450,7 +5450,7 @@
       "time": 2791
     },
     {
-      "pointId": "korok:L20",
+      "pointId": "korok:L12",
       "part": 49,
       "time": 215
     },
@@ -5885,7 +5885,7 @@
       "time": 2725
     },
     {
-      "pointId": "korok:L12",
+      "pointId": "korok:L20",
       "part": 51,
       "time": 2835
     },
@@ -7360,7 +7360,7 @@
       "time": 2655
     },
     {
-      "pointId": "korok:W25",
+      "pointId": "korok:W36",
       "part": 68,
       "time": 2803
     },
@@ -7390,7 +7390,7 @@
       "time": 3297
     },
     {
-      "pointId": "korok:W36",
+      "pointId": "korok:W25",
       "part": 69,
       "time": 107
     },

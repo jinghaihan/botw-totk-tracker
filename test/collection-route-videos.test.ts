@@ -22,6 +22,39 @@ describe('collection-route video guides', () => {
       expect(routeVideoGuide(id)).toBeUndefined()
   })
 
+  it('keeps the forest and cliff rock Koroks at their verified video visits', () => {
+    const objectives = routeObjectives(route.items, catalog, 'master')
+    const forest = objectives[141].point
+    const cliff = objectives[192].point
+    expect([forest.id, forest.at]).toEqual(['korok:D56', [1886.2, 2418.7]])
+    expect(routeVideoGuide(forest.id)).toEqual({
+      url: 'https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=7&t=2014',
+      part: 7,
+      time: '33:34',
+    })
+    expect([cliff.id, cliff.at]).toEqual(['korok:D55', [1682.7, 2327.6]])
+    expect(routeVideoGuide(cliff.id)).toEqual({
+      url: 'https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=9&t=2288',
+      part: 9,
+      time: '38:08',
+    })
+  })
+
+  it.each([
+    [1067, 'korok:L12', [625.2, 2305.9], 49, '3:20', 200],
+    [1156, 'korok:L20', [833.8, 2434.6], 51, '47:00', 2820],
+    [1462, 'korok:W36', [-4224.9, 2738.1], 68, '46:28', 2788],
+    [1468, 'korok:W25', [-4876.9, 2469.7], 69, '1:32', 92],
+  ] as const)('matches verified route visit %i to %s', (number, id, at, part, time, seconds) => {
+    const objective = routeObjectives(route.items, catalog, 'master')[number - 1]
+    expect([objective.point.id, objective.point.at]).toEqual([id, at])
+    expect(routeVideoGuide(id)).toEqual({
+      url: `https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=${part}&t=${seconds}`,
+      part,
+      time,
+    })
+  })
+
   it('has one bounded source timestamp per recorded route objective', () => {
     const ids = new Set(route.items.map(item => item.pointId))
     const durations = new Map(videos.parts.map(part => [part.part, part.duration]))
