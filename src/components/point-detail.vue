@@ -62,7 +62,7 @@ const openedChests = computed(() => props.children.filter(child => child.status 
         </div>
         <a v-if="videoGuide" :href="videoGuide.url" target="_blank" rel="noopener noreferrer" class="detail-guide detail-video-guide">
           <span class="i-lucide:circle-play" aria-hidden="true" />
-          {{ t('point.video-guide') }}
+          {{ t(videoGuide.scope === 'shrine' ? 'point.video-shrine-guide' : 'point.video-guide') }}
           <small translate="no">P{{ videoGuide.part }} · {{ videoGuide.time }}</small>
           <span class="i-lucide:external-link" aria-hidden="true" />
         </a>

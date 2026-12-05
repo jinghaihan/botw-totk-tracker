@@ -11,6 +11,54 @@ const byId = new Map(catalog.map(point => [point.id, point]))
 const sourceById = new Map(videos.points.map(point => [point.pointId, point]))
 
 describe('collection-route video guides', () => {
+  it('labels source-omitted shrine chests as shrine context instead of a filmed pickup', () => {
+    const id = 'chest:Dungeon050:3173256521'
+    const source = sourceById.get(id)!
+    expect(source).toMatchObject({ scope: 'shrine', contextTime: 268 })
+    expect(source.time).toBe(sourceById.get('shrine:Dungeon050')!.time)
+    const guide = routeVideoGuide(id)!
+    expect(guide.scope).toBe('shrine')
+    expect(Number(new URL(guide.url).searchParams.get('t'))).toBe(253)
+    expect(routeVideoGuide('chest:Dungeon135:2691561845')?.scope).toBeUndefined()
+  })
+
+  it('distinguishes the filmed Woodland wooden chest from a distant Master Mode bow platform', () => {
+    expect(sourceById.has('chest:232214255')).toBe(false)
+    expect(sourceById.get('chest:956481320')).toMatchObject({ part: 57, time: 1287 })
+    expect(sourceById.get('chest:1319867852')).toMatchObject({ part: 57, time: 1309 })
+    for (const mode of ['normal', 'master'] as const)
+      expect(routeObjectives(route.items, catalog, mode).some(({ point }) => point.id === 'chest:956481320')).toBe(true)
+    expect(byId.get('chest:2945309755')).toMatchObject({ at: [3610.5, -1026], mode: 'master' })
+    expect(sourceById.get('chest:2945309755')).toMatchObject({ part: 44, time: 621 })
+  })
+
+  it('distinguishes the elevated Floria pool pair from the lower northern pool', () => {
+    expect(sourceById.get('chest:48319296')).toMatchObject({ part: 54, time: 1445 })
+    expect(sourceById.get('chest:1167755580')).toMatchObject({ part: 54, time: 1453 })
+    expect(sourceById.has('chest:3602720041')).toBe(false)
+    expect(byId.get('chest:1167755580')?.at).toEqual([1853.5, 3694])
+  })
+
+  it('uses the filmed stable arrival, boss defeat, and post-beast return locations', () => {
+    expect(sourceById.get('stable:Location_FaronHatago001')).toMatchObject({ part: 54, time: 0 })
+    expect(sourceById.get('stable:Location_GerudoHatago')).toMatchObject({ part: 63, time: 1512 })
+    expect(sourceById.get('chest:Dungeon024:114738522')).toMatchObject({ part: 14, time: 1919 })
+    expect(sourceById.get('hinox:3831867213')).toMatchObject({ part: 23, time: 1770 })
+    expect(sourceById.has('hinox:1925665429')).toBe(false)
+    const objectives = routeObjectives(route.items, catalog, 'master')
+    for (const [beast, village] of [
+      ['Water_Relic', 'WhiteZora'],
+      ['Wind_Relic', 'Rito'],
+      ['Fire_Relic', 'Goron'],
+      ['Electric_Relic', 'Gerudo'],
+    ]) {
+      const objective = objectives.find(({ point }) => point.id === `temple:${beast}`)!
+      expect(objective.jumpBefore).toBe(true)
+      expect(objective.point.at).toEqual(byId.get(`location:Location_${village}`)!.at)
+      expect(objective.point.at).not.toEqual(byId.get(objective.point.id)!.at)
+    }
+  })
+
   it('links the recorded Traveler bow chest to the correct part and approach', () => {
     expect(routeVideoGuide('chest:1675229188')).toEqual({
       url: 'https://www.bilibili.com/video/BV1pPpJ6QEUb/?p=7&t=790',

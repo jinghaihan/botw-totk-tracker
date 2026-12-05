@@ -189,7 +189,8 @@
     "mark-incomplete": "未クリアにする",
     "shrine-chests": "祠の宝箱",
     "guide": "攻略を見る",
-    "video-guide": "動画を見る"
+    "video-guide": "動画を見る",
+    "video-shrine-guide": "祠の攻略動画"
   },
   "profile": {
     "backup": "バックアップ",

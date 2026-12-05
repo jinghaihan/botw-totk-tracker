@@ -1,0 +1,3831 @@
+{
+  "source": "https://www.bilibili.com/video/BV1pPpJ6QEUb/",
+  "scope": {
+    "episodes": [
+      9,
+      90
+    ],
+    "originalRecordedEvents": 1504,
+    "routeEventsBefore": 1709,
+    "routeEventsAfter": 1918,
+    "addedEvents": 209,
+    "requiredShrineChests": 205,
+    "sourceContextOnlyShrineChests": 12
+  },
+  "method": "Four storyboard keyframes around each recorded event, compared with catalog puzzle type, an independently sourced terrain map, and the filmed approach and neighboring landmarks. Ambiguous rows require expanded clips, original map registration, or primary placement data. This is an event review, not continuous playback.",
+  "limitations": [
+    "Additional episode9-10 omissions found after the original event-keyframe review have been corrected. Existing-event review does not certify complete optional chest coverage.",
+    "Event keyframe review with targeted expanded intervals, not continuous playback of all73.6 hours.",
+    "Unproven omitted-loot identities are excluded. This audit does not certify complete optional overworld chest coverage.",
+    "Divine Beast and Final Trial interior loot is not represented by the shrine-chest model; no invented world coordinates are used.",
+    "Catalog completion flags and map-discovery coverage are independent of route coverage."
+  ],
+  "primaryPlacementSources": [
+    {
+      "url": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5ETBox&withMapNames=true&limit=-1",
+      "sha256": "685983182f7262848c95b066710500788fb9882eb69cb157700d6b649d18ec9e"
+    },
+    {
+      "url": "https://radar.zeldamods.org/objs/CDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "sha256": "5ababac8a12a82ac1f6f59f97df7d283ffac74e06c0872bf4a05af6e54a61116"
+    }
+  ],
+  "confirmedAdditions": [
+    {
+      "pointId": "chest:2243965962",
+      "part": 11,
+      "time": 1291,
+      "evidence": "Floating platform reached directly from Hateno Tower; Eightfold Longblade popup; unique matching primary Master Mode placement northeast of tower, above the stone bridge."
+    },
+    {
+      "pointId": "chest:3910200627",
+      "part": 12,
+      "time": 1393,
+      "evidence": "Dog-follow treasure beside the tree in Hateno pasture; Silver Rupee popup. Followed immediately by furnace-tree Korok N42; primary buried chest at the filmed pasture."
+    },
+    {
+      "pointId": "chest:2353666242",
+      "part": 14,
+      "time": 565,
+      "evidence": "Phalian Highlands river floating platform reached immediately after N20 stone circle; Royal Broadsword durability modifier shown; unique primary Master Mode Royal Broadsword placement in this area."
+    },
+    {
+      "pointId": "chest:266157088",
+      "part": 19,
+      "time": 2393,
+      "evidence": "Kincean Island balloon platforms shot down immediately after Z41; wooden chest opened on shoreline, Ruby acquisition and narration match the paired primary platform placements."
+    },
+    {
+      "pointId": "chest:1979810948",
+      "part": 19,
+      "time": 2421,
+      "evidence": "Second Kincean Island platform chest opened after the Ruby; elemental rod popup and narration, followed by bombable Mio's Wood Island cave. The primary Ice Rod placement scales to the filmed Blizzard Rod; it is not a wizard drop."
+    },
+    {
+      "pointId": "chest:3790552559",
+      "part": 20,
+      "time": 247,
+      "evidence": "First floating-platform Zora Spear on the road after Soh Kofi; discarded weapon from the chest, rainy river approach; primary platform west of the next road group."
+    },
+    {
+      "pointId": "chest:2139859020",
+      "part": 20,
+      "time": 417,
+      "evidence": "Roadside floating platform above the wooden fish-catching barrier, before burned-thorn Purple Rupee chest; Zora Sword attack modifier shown. Unique primary placement of this weapon in the area."
+    },
+    {
+      "pointId": "chest:2674008497",
+      "part": 20,
+      "time": 793,
+      "evidence": "Floating-platform Silver Bow collected before the pair of wooden-arrow/ice-arrow chests beneath the bridge. Distinct from the ordinary submerged Silver Bow farther east."
+    },
+    {
+      "pointId": "chest:2973433180",
+      "part": 20,
+      "time": 1179,
+      "evidence": "Metal chest lifted from the floating platform before the third Sidon bridge conversation; Frostspear popup/narration and primary platform at the bridge match."
+    },
+    {
+      "pointId": "quest:the-statues-bargain",
+      "part": 12,
+      "time": 649,
+      "evidence": "Horned statue exchange demonstrated, followed by explicit quest COMPLETE banner at 649."
+    },
+    {
+      "pointId": "quest:a-gift-for-my-beloved",
+      "part": 12,
+      "time": 1193,
+      "evidence": "Ten Restless Crickets handed to Manny outside Ton Pu Inn; 100-rupee reward and narration that quest is complete."
+    },
+    {
+      "pointId": "quest:the-heros-cache",
+      "part": 16,
+      "time": 234,
+      "atFrom": "chest:3557695569",
+      "evidence": "Gold Rupee taken from the isolated Kitano Bay pillar chest; explicit Hero's Cache COMPLETE banner. Completion occurs at the chest, not the quest giver."
+    },
+    {
+      "pointId": "quest:Fairy",
+      "part": 17,
+      "time": 1224,
+      "evidence": "Great Fairy photo shown to Pikango on the shrine approach; narration identifies the completed first village side quest, followed by memory hint dialogue."
+    },
+    {
+      "pointId": "quest:kokos-kitchen",
+      "part": 17,
+      "time": 1308,
+      "evidence": "Swift Carrot exchange at Koko's cooking pot; first cooking quest COMPLETE banner visible at 1308."
+    },
+    {
+      "pointId": "quest:cooking-with-koko",
+      "part": 17,
+      "time": 1320,
+      "evidence": "Goat Butter exchange follows first cooking completion at same pot; reward dialogue before transition to third recipe. Expanded source 1310–1326 and narration identify second recipe."
+    },
+    {
+      "pointId": "quest:koko-cuisine",
+      "part": 17,
+      "time": 1340,
+      "evidence": "Pumpkin/raw-meat recipe exchange and reward dialogue at same cooking pot; source 1332–1344 precedes fourth recipe."
+    },
+    {
+      "pointId": "quest:kokos-specialty",
+      "part": 17,
+      "time": 1374,
+      "evidence": "Courser Bee Honey delivered for the fourth recipe; reward dialogue and narrator closes Koko's four cooking challenges before finding Cottla."
+    },
+    {
+      "pointId": "quest:playtime-with-cottla",
+      "part": 17,
+      "time": 1458,
+      "evidence": "Cottla found behind Impa's house; explicit Playtime with Cottla COMPLETE banner at 1458."
+    },
+    {
+      "pointId": "quest:arrows-of-burning-heat",
+      "part": 17,
+      "time": 1554,
+      "evidence": "All torch stands lit beside the goddess statue; return to Curious Quiver shopkeeper and red-rupee reward after stated completion."
+    },
+    {
+      "pointId": "quest:flown-the-coop",
+      "part": 17,
+      "time": 1788,
+      "evidence": "All seven missing Cuccos returned, Cado's 50-rupee reward and Flown the Coop completion banner."
+    },
+    {
+      "pointId": "quest:by-fireflys-light",
+      "part": 17,
+      "time": 1884,
+      "evidence": "Five fireflies released inside Lasli's house at night; 50-rupee reward and concluding dialogue before The Stolen Heirloom segment."
+    },
+    {
+      "pointId": "quest:ex-strange-mask-rumors",
+      "part": 18,
+      "time": 1938,
+      "atFrom": "chest:4123439869",
+      "evidence": "Korok Mask taken from the EX chest in Lost Woods; explicit EX Strange Mask Rumors COMPLETE banner. Completion occurs in the woods, not Woodland Stable."
+    },
+    {
+      "pointId": "chest:3548323950",
+      "part": 10,
+      "time": 1685,
+      "evidence": "Cortla Lake submerged metal chest after the Wizzrobe; Purple Rupee popup. Source map at 1662 registered with 27 inliers spread over 25969 source pixels, north-up angle -0.3 degrees; chest projection lies on the nearby shoreline reached next. Not the different Purple Rupee north at the later Phalian segment."
+    },
+    {
+      "pointId": "talus:3688513041",
+      "part": 11,
+      "time": 690,
+      "evidence": "Luminous Talus fought on the grassy Fort Hateno–Hateno Tower approach after N35. Continuous storyboard 594–702 shows awakening, battle and collapse, followed by source map marking at 708. Distinct from the later Ovli Plain Talus at 2148."
+    },
+    {
+      "pointId": "talus:1063952470",
+      "part": 23,
+      "time": 1260,
+      "evidence": "Rare Talus fought west of Tal Tal Peak after the platform Frostblade. Storyboard 1182–1266 shows awakening and defeat; source map at 1176 independently registered with 19 broad inliers (hull area 85972), locating the adjacent basin before the descent."
+    },
+    {
+      "pointId": "chest:2534059605",
+      "part": 22,
+      "time": 117,
+      "evidence": "Wooden Master Mode platform beside the Veiled Falls ceremonial pedestal; unique Silver Longsword placement, opened before waterfall spear strike."
+    },
+    {
+      "pointId": "chest:20632817",
+      "part": 22,
+      "time": 783,
+      "evidence": "Master Mode platform over the letter-delivery river; wooden chest shown beside balloons before the letter boat continues downstream."
+    },
+    {
+      "pointId": "chest:2560994464",
+      "part": 22,
+      "time": 1089,
+      "evidence": "Master Mode platform at the western end of letter-delivery river; filmed Silverscale Spear chest immediately before the hollow-rock arrow chest."
+    },
+    {
+      "pointId": "chest:3603745493",
+      "part": 23,
+      "time": 1110,
+      "evidence": "Wooden balloon-platform chest above Tal Tal basin, followed by the submerged metal chest and the separate Frostblade platform to the west."
+    },
+    {
+      "pointId": "chest:2714499651",
+      "part": 23,
+      "time": 1155,
+      "evidence": "Master Mode metal chest on the adjacent Tal Tal basin platform, west of the wooden Sapphire platform; filmed Frostblade before map and basin Talus."
+    },
+    {
+      "pointId": "chest:695521123",
+      "part": 25,
+      "time": 1663,
+      "evidence": "Master Mode wooden balloon platform at road/river bend west of Mount Daphnes; balloons and bridge visible during Ruby pickup."
+    },
+    {
+      "pointId": "quest:luminous-stone-gathering",
+      "part": 21,
+      "time": 2253,
+      "evidence": "Ledo diamond reward at Domain bridge, COMPLETE visible and author trades collected luminous stones."
+    },
+    {
+      "pointId": "chest:1355194819",
+      "part": 22,
+      "time": 1099,
+      "evidence": "Hollow-rock wooden chest immediately west of Silverscale Spear platform at river waterline; filmed single Bomb Arrow and primary placement/content agree."
+    },
+    {
+      "pointId": "quest:lynel-safari",
+      "part": 22,
+      "time": 1725,
+      "evidence": "Laflat conversation and Lynel Safari COMPLETE in Zoras Domain, not a Silver Rupee chest."
+    },
+    {
+      "pointId": "quest:special-delivery",
+      "part": 22,
+      "time": 1745,
+      "evidence": "Domain letter-recipient turn-in, Special Delivery COMPLETE visible after Gold Rupee reward."
+    },
+    {
+      "pointId": "quest:zora-stone-monuments",
+      "part": 24,
+      "time": 1223,
+      "evidence": "Zora Stone Monuments COMPLETE visible after Jiahto Diamond reward in Domain."
+    },
+    {
+      "pointId": "chest:2276860653",
+      "part": 26,
+      "time": 1379,
+      "evidence": "Wooden floating platform directly beside Central Tower; burned balloons drop metal chest and filmed Royal Claymore is scaled Knights Claymore."
+    },
+    {
+      "pointId": "chest:2973292086",
+      "part": 27,
+      "time": 327,
+      "evidence": "Master Mode platform by eastern Outpost Ruins, south of Proxim Bridge; Royal Bow scales from primary Knights Bow, filmed ruins and bridge agree."
+    },
+    {
+      "pointId": "chest:2772519871",
+      "part": 27,
+      "time": 2459,
+      "evidence": "Metal chest on elevated Master Mode platform at east moat bank; Royal Guards Spear and registered P27 map2430 match platform location."
+    },
+    {
+      "pointId": "chest:2259596828",
+      "part": 27,
+      "time": 2477,
+      "evidence": "Submerged metal chest southwest of Royal Guards Spear platform, lifted onto Cryonis; filmed Royal Claymore scales from primary Soldiers Claymore."
+    },
+    {
+      "pointId": "chest:4230895209",
+      "part": 28,
+      "time": 1381,
+      "evidence": "Metal chest atop the small isolated rock east of castle moat, after tree-hole acorn and before campfire/parry practice; primary ledge and Shock Arrows match."
+    },
+    {
+      "pointId": "chest:3953433931",
+      "part": 29,
+      "time": 275,
+      "evidence": "Empty skull cave east of Ridgeland road before shrine; author fights Keese and lifts Silver Rupee chest, filmed cliff/road layout matches eastern skull cave."
+    },
+    {
+      "pointId": "chest:3286156217",
+      "part": 29,
+      "time": 749,
+      "evidence": "Wooden chest on small water platform in Lake Illumeni west of Thundra Plateau; Fire Arrows taken during flooded camp fight."
+    },
+    {
+      "pointId": "chest:1370307555",
+      "part": 29,
+      "time": 1261,
+      "evidence": "Falcon Bow Master Mode platform on north shore of Lake Illumeni beside Ridgeland Tower; final reload opening is1261, not initial1197 reward."
+    },
+    {
+      "pointId": "chest:3054835428",
+      "part": 29,
+      "time": 1271,
+      "evidence": "Second adjacent wooden Master Mode platform west of Falcon Bow platform, Sapphire chest opened after successful Falcon Bow reload."
+    },
+    {
+      "pointId": "chest:2961022681",
+      "part": 30,
+      "time": 149,
+      "evidence": "Master Mode metal platform chest beside western bridge at Regencia River; filmed Radiant Shield, bridge and registered map84 agree, not Gerudo-region lookalikes."
+    },
+    {
+      "pointId": "chest:2123040883",
+      "part": 33,
+      "time": 1417,
+      "evidence": "Wooden Master Mode platform against east end of Tabantha Great Bridge cliff, opened before bridge underside Korok; Royal Bow content and bridge geometry agree."
+    },
+    {
+      "pointId": "chest:3884079561",
+      "part": 33,
+      "time": 1621,
+      "evidence": "Wooden Master Mode platform at west end of Tabantha Great Bridge, Ruby opened after crossing bridge; east Royal Bow platform is distinct."
+    },
+    {
+      "pointId": "chest:88585716",
+      "part": 34,
+      "time": 209,
+      "evidence": "Ancient Columns upper ruins slope, second chest beside paired stone pillars before descending through cliff passage; Meteor Rod opened and left inside."
+    },
+    {
+      "pointId": "chest:1347548770",
+      "part": 38,
+      "time": 1285,
+      "evidence": "Master Mode floating metal platform just east of Eldin Tower; Stone Smasher chest opened while black Bokoblin falls, registered map1314 shows same tower ridge."
+    },
+    {
+      "pointId": "chest:2994892897",
+      "part": 38,
+      "time": 2435,
+      "evidence": "Metal chest on wooden lakeside enemy watchtower at southern Ferona Lake; source shows the emptied elevated chest after fighting, scaled Royal Claymore and lake outline agree with Knights Claymore placement."
+    },
+    {
+      "pointId": "chest:1099152663",
+      "part": 43,
+      "time": 427,
+      "evidence": "Master Mode floating platform beside Akkala Span; Great Frostblade opened and left inside, bridge and lower lake geometry distinguish location."
+    },
+    {
+      "pointId": "chest:558118130",
+      "part": 43,
+      "time": 689,
+      "evidence": "Master Mode floating platform on Akkala Citadel broken bridge after Skywatcher fight; Royal Claymore pickup and bridge cliff geometry match."
+    },
+    {
+      "pointId": "chest:2945309755",
+      "part": 44,
+      "time": 621,
+      "evidence": "Wooden balloon-platform chest at southern Akkala waterfall bridge; Royal Broadsword scales from Knights Broadsword, not the distant unscaled Royal Broadsword platform3257,-1878."
+    },
+    {
+      "pointId": "chest:914656641",
+      "part": 44,
+      "time": 683,
+      "evidence": "Master Mode metal chest alongside second Akkala waterfall bridge; Stone Smasher, bridge and cliff orientation match, distinct from Eldin Tower platform."
+    },
+    {
+      "pointId": "chest:1378458810",
+      "part": 44,
+      "time": 731,
+      "evidence": "Master Mode metal chest at inner bend below second waterfall bridge; Great Flameblade opened on Cryonis beside balloons."
+    },
+    {
+      "pointId": "chest:3253495359",
+      "part": 44,
+      "time": 765,
+      "evidence": "Normal submerged metal Silver Bow chest just east of Great Flameblade platform; source explicitly lifts it from underwater, distinct from northern Master Mode Silver Bow platform2160727846."
+    },
+    {
+      "pointId": "chest:3632983213",
+      "part": 44,
+      "time": 857,
+      "evidence": "Master Mode floating metal chest at third Akkala waterfall bridge; Drillshaft opened and left inside, same bridge corner and platform position in registered source map."
+    },
+    {
+      "pointId": "chest:164330944",
+      "part": 48,
+      "time": 2217,
+      "evidence": "Metal Silver Rupee chest beside northwestern lake island waterfall before the matching-block Korok; registered source map2376, rocky lip and island outline agree."
+    },
+    {
+      "pointId": "chest:3971790898",
+      "part": 48,
+      "time": 2243,
+      "evidence": "Second metal chest on eastern bank behind the matching-block puzzle in Lake Hylia inlet; Ice Arrows opened while transporting block between Cryonis platforms."
+    },
+    {
+      "pointId": "chest:472254805",
+      "part": 48,
+      "time": 2825,
+      "evidence": "Submerged metal chest in roofed Deya Village well beside overturned wagon; Eightfold Blade opening and unique well location match primary placement."
+    },
+    {
+      "pointId": "chest:3762803882",
+      "part": 49,
+      "time": 1161,
+      "evidence": "Western Lake Hylia three floating wooden chests before block-puzzle Korok: Arrow x10, Shock Arrow x5 and Fishing Harpoon form unique fixed primary trio."
+    },
+    {
+      "pointId": "chest:104119229",
+      "part": 49,
+      "time": 1171,
+      "evidence": "Second wooden chest in same western Lake Hylia trio, Shock Arrows popup/content establishes individual member."
+    },
+    {
+      "pointId": "chest:4092278495",
+      "part": 49,
+      "time": 1179,
+      "evidence": "Third wooden chest in same western Lake Hylia trio, Fishing Harpoon left inside; exact three-loot grouping distinguishes location."
+    },
+    {
+      "pointId": "chest:2785793685",
+      "part": 49,
+      "time": 1559,
+      "evidence": "Underwater metal Phrenic Bow chest next to Mei on southeastern edge of Lake Hylia island; filmed island outline and Mei conversation establish shore location."
+    },
+    {
+      "pointId": "chest:1833976329",
+      "part": 50,
+      "time": 1681,
+      "evidence": "Gold Rupee chest below stone arch immediately north of Mounted Archery Camp, lifted after fish shock and before returning to archery NPCs."
+    },
+    {
+      "pointId": "chest:3064461873",
+      "part": 51,
+      "time": 975,
+      "evidence": "Stone watchtower Shock Arrows chest above lakeside Korok stone-ring approach on west Faron ridge; tower geometry and subsequent lake ring agree."
+    },
+    {
+      "pointId": "chest:1167469674",
+      "part": 53,
+      "time": 1815,
+      "evidence": "Master Mode Forest Dwellers Bow chest on waterfall floating platform upstream of Shoda Sah; balloons, waterfall wall and unique regional platform content match."
+    },
+    {
+      "pointId": "chest:293873791",
+      "part": 55,
+      "time": 271,
+      "evidence": "Shock Arrows chest on wrecked wooden ship at Aris Beach, immediately after shore Silver Rupee and before palm-tree buried Opal; unique ship actor and filmed hull match."
+    },
+    {
+      "pointId": "chest:2425719185",
+      "part": 55,
+      "time": 357,
+      "evidence": "Buried Opal metal chest beside palm tree on Aris Beach, after wrecked ship; primary buried placement and filmed coastline agree."
+    },
+    {
+      "pointId": "chest:3226883364",
+      "part": 55,
+      "time": 1143,
+      "evidence": "Submerged Ice Arrows metal chest just off Martha coast below palm-cliff descent, after beach Korok; source offshore rock layout matches coastal placement."
+    },
+    {
+      "pointId": "chest:137887917",
+      "part": 55,
+      "time": 2199,
+      "evidence": "Buried Amber chest at Korne Beach palms after map2178 shows local beach, before Soka Point quest treasure group."
+    },
+    {
+      "pointId": "chest:2476528241",
+      "part": 55,
+      "time": 2269,
+      "evidence": "Sunken Treasure quest group at Palmorae shore: Sapphire chest, beside Thunderblade and Topaz chests; complete group contents and coastline establish location."
+    },
+    {
+      "pointId": "chest:1453896671",
+      "part": 55,
+      "time": 2287,
+      "evidence": "Same Palmorae quest treasure group, Thunderblade opened and left inside; not northern Master Mode Thunderblade platform."
+    },
+    {
+      "pointId": "chest:1767830151",
+      "part": 55,
+      "time": 2301,
+      "evidence": "Same Palmorae quest treasure group, final Topaz chest before Kilton; unique grouped contents match fixed primary actors."
+    },
+    {
+      "pointId": "chest:1101107709",
+      "part": 57,
+      "time": 803,
+      "evidence": "Ice Arrow x10 buried metal chest behind large tree directly outside Woodland Stable, opened before author points out nearby river dock."
+    },
+    {
+      "pointId": "chest:956481320",
+      "part": 57,
+      "time": 1287,
+      "evidence": "Two wooden chests on elevated Military Training Camp rock platform: filmed scaled Soldiers Bow (Royal Bow)1287 followed by Bomb Arrow x5 1309. Primary fixed pair956481320/1319867852 and rock-platform height/terrain match. Not the distant Knights Bow Master Mode platform232214255."
+    },
+    {
+      "pointId": "chest:662706173",
+      "part": 57,
+      "time": 1653,
+      "evidence": "Metal Ice Arrows chest on high wall overlooking Military Training Camp; source registered map1692 and wall/bank outline match fixed placement."
+    },
+    {
+      "pointId": "chest:1489808006",
+      "part": 58,
+      "time": 693,
+      "evidence": "Gold Rupee dog treasure at Serenne Stable; source explicitly feeds meat, follows dog and opens buried chest. Not mud-boulder loot or minigame reward."
+    },
+    {
+      "pointId": "chest:9268528",
+      "part": 58,
+      "time": 891,
+      "evidence": "Shock Arrows chest on elevated wooden camp platform southwest of Rowan Plain; paired with Silver Rupee and camp layout fits source approach from Serenne Stable."
+    },
+    {
+      "pointId": "chest:36541502",
+      "part": 58,
+      "time": 899,
+      "evidence": "Silver Rupee chest beside previous Shock Arrows in same wooden enemy camp; source opens both before leaving camp."
+    },
+    {
+      "pointId": "chest:2005265140",
+      "part": 58,
+      "time": 2313,
+      "evidence": "Typhlo Ruins Star Fragment chest on raised ruins platform between bird-statue route segments; unique interior-of-darkness Star Fragment and filmed stairs agree with primary placement."
+    },
+    {
+      "pointId": "chest:111780462",
+      "part": 59,
+      "time": 2309,
+      "evidence": "Amber metal chest used to propel Test of Wood raft and placed in tree hollow for Korok; source map2364 confirms unique trial pond position and chest use."
+    },
+    {
+      "pointId": "chest:1794283002",
+      "part": 66,
+      "time": 317,
+      "evidence": "Master Mode Topaz chest on floating platform above Southern Oasis sinkhole edge; source platform geometry, top-of-pillar view and unique primary pit position agree."
+    },
+    {
+      "pointId": "chest:3608319860",
+      "part": 69,
+      "time": 731,
+      "evidence": "Fire Arrow x10 fixed chest against rock southwest of Northern Icehouse before Dragons Exile; filmed rock face and primary placement agree, unlike dynamic Molduga chests."
+    },
+    {
+      "pointId": "chest:4220741153",
+      "part": 69,
+      "time": 1699,
+      "evidence": "Great Thunderblade fixed skull-camp chest at Dragons Exile; source two adjacent camps and next Diamond chest uniquely match camp pair."
+    },
+    {
+      "pointId": "chest:2358531767",
+      "part": 69,
+      "time": 1829,
+      "evidence": "Diamond skull chest at second adjacent Dragons Exile camp after Great Thunderblade camp, opened after clearing enemies."
+    },
+    {
+      "pointId": "chest:3943112210",
+      "part": 70,
+      "time": 983,
+      "evidence": "Sapphire chest at right side of North Gerudo Ruins, immediately before archway chest; filmed ruins side and paired sequence match."
+    },
+    {
+      "pointId": "chest:2816538790",
+      "part": 70,
+      "time": 1935,
+      "evidence": "Gerudo Spear fixed chest in Gerudo Highlands ruins alcove at base of pillar, after two arrow chests and before fake Octorok chest; filmed alcove and primary placement match."
+    },
+    {
+      "pointId": "chest:1748775430",
+      "part": 71,
+      "time": 743,
+      "evidence": "Mighty Bananas fixed chest in final Yiga training room after hidden corridor and before metal door; unique banana chest content and room location match."
+    },
+    {
+      "pointId": "chest:1129053593",
+      "part": 72,
+      "time": 87,
+      "evidence": "Daybreaker reward chest beside Scimitar of the Seven in Rijus throne room; source explicitly opens both after Divine Beast quest."
+    },
+    {
+      "pointId": "chest:873002914",
+      "part": 73,
+      "time": 683,
+      "evidence": "Master Mode Feathered Spear platform by lower Hebra/Tabantha pass; source balloons above snow river and distinctive cliff bridge establish platform."
+    },
+    {
+      "pointId": "chest:3034784848",
+      "part": 73,
+      "time": 1189,
+      "evidence": "Ice Arrows chest behind bombable rock on cliff above road approaching Lake Totori from east; source map1164 and cracked rock ledge agree."
+    },
+    {
+      "pointId": "chest:2095607697",
+      "part": 73,
+      "time": 1329,
+      "evidence": "Kite Shield chest inside ice pillar on Hebra Plunge lake shore; source visibly melts ice, distinct from Master Mode Kite Shield platform1766076031."
+    },
+    {
+      "pointId": "chest:422501104",
+      "part": 73,
+      "time": 1347,
+      "evidence": "Master Mode Feathered Edge chest on first wooden balloon platform northwest of melted Kite Shield ice pillar; source sequence and primary river placement match."
+    },
+    {
+      "pointId": "chest:1125107508",
+      "part": 73,
+      "time": 1367,
+      "evidence": "Sapphire chest on second nearby Master Mode platform east of Feathered Edge platform; source leaves first platform, opens separate chest then lands on bank."
+    },
+    {
+      "pointId": "chest:1845994126",
+      "part": 73,
+      "time": 2269,
+      "evidence": "Feathered Spear skull chest inside Hebra river cave; unique cave entrance and source map2328 establish normal chest, not earlier floating spear platform."
+    },
+    {
+      "pointId": "chest:3779189787",
+      "part": 73,
+      "time": 3151,
+      "evidence": "Royal Shield chest at icy cliff recess north of Kopeeki Snowfield, source map3198 and ice-wall ledge match primary placement."
+    },
+    {
+      "pointId": "chest:1082549397",
+      "part": 74,
+      "time": 189,
+      "evidence": "Ruby buried metal chest at Hebra west mountain entrance below pinwheel ledge; source map192 and buried snowy bank agree."
+    },
+    {
+      "pointId": "chest:4292386206",
+      "part": 74,
+      "time": 261,
+      "evidence": "Royal Bow scaled from Knights Bow in west Hebra snowfield wooden camp near mountain entrance; source Ruby/pinwheel/camp sequence and primary snowy basin match."
+    },
+    {
+      "pointId": "chest:3982980334",
+      "part": 74,
+      "time": 1583,
+      "evidence": "Royal Bow scaled from Knights Bow in metal chest at far-west Hebra cliff recess, distinct from earlier open snowfield camp; source rock alcove and map1674 agree."
+    },
+    {
+      "pointId": "chest:1857299176",
+      "part": 75,
+      "time": 531,
+      "evidence": "Ruby chest behind bombable rocks at stone snowfield hut, below Hebra west summit and after source map426; filmed hut and crackable recess match."
+    },
+    {
+      "pointId": "chest:562065515",
+      "part": 75,
+      "time": 637,
+      "evidence": "Fire Arrow x10 chest beside adjacent snowfield camp before ascending Hebra East Summit; paired hut/camp placement distinguishes primary actor."
+    },
+    {
+      "pointId": "chest:1166023328",
+      "part": 75,
+      "time": 1109,
+      "evidence": "Royal Shield skull chest beside wooden lookout on Hebra eastern snowfield; source shows chest opening after eating and primary camp placement agrees."
+    },
+    {
+      "pointId": "chest:Dungeon018:1203458803",
+      "part": 76,
+      "time": 3311,
+      "evidence": "Rok Uwog Small Key chest reached after burning barrel beneath pressure plate, then immediately used to open exit door; expanded source3260–3350 and unique shrine key actor agree."
+    },
+    {
+      "pointId": "chest:3425207363",
+      "part": 77,
+      "time": 1341,
+      "evidence": "Forest Dwellers Bow metal chest on first small hill west of North Tabantha Lynel; expanded1300–1390 shows opening and three-shot bow left before neighboring hill pinwheel."
+    },
+    {
+      "pointId": "chest:724255579",
+      "part": 77,
+      "time": 2973,
+      "evidence": "North Lomei Labyrinth Diamond chest in western interior alcove, first chest reached from top after entry map2940; unique Diamond actor and maze wall pattern match."
+    },
+    {
+      "pointId": "chest:2826512989",
+      "part": 77,
+      "time": 3011,
+      "evidence": "North Lomei Labyrinth Ice Arrows chest in southernmost corridor before moving east; source explicitly identifies south side and minimap corridor shape agrees."
+    },
+    {
+      "pointId": "chest:3405088721",
+      "part": 77,
+      "time": 3045,
+      "evidence": "North Lomei Labyrinth eastern alcove Edge of Duality chest beside sleeping Lizalfos, source explicitly traverses to east side and opens before sneakstrike."
+    },
+    {
+      "pointId": "chest:3549780177",
+      "part": 77,
+      "time": 3165,
+      "evidence": "North Lomei Labyrinth central corruption-side Gold Rupee chest, map3150 and corridor Malice eye/chest arrangement establish fixed actor."
+    },
+    {
+      "pointId": "chest:3031569224",
+      "part": 78,
+      "time": 2577,
+      "evidence": "Silver Rupee chest behind cracked rock on Tabantha canyon cliff route north of Serenne Stable; filmed rock wall, road bend and cave ore niche match fixed placement."
+    },
+    {
+      "pointId": "chest:3335843054",
+      "part": 89,
+      "time": 1087,
+      "evidence": "Ice Arrows metal chest lifted from water beside northwest castle waterfall before Zelda study/room exterior; waterfall basin and source wall approach match primary placement."
+    },
+    {
+      "pointId": "chest:1248915646",
+      "part": 89,
+      "time": 1171,
+      "evidence": "Ice Arrow x10 chest in northwest castle outer-wall seam; unique castle ten-arrow actor and filmed turret-to-wall route distinguish it from five-arrow chests."
+    },
+    {
+      "pointId": "chest:3759590144",
+      "part": 89,
+      "time": 1309,
+      "evidence": "Fire Arrow x5 chest atop northern castle turret, author lands on turret after guardian fight and opens visible chest before checking adjacent wall corner."
+    },
+    {
+      "pointId": "chest:2715435148",
+      "part": 89,
+      "time": 1527,
+      "evidence": "Ancient Arrow x3 chest atop castle library-entry turret; author explicitly identifies library route while opening turret chest, unique primary turret content matches."
+    },
+    {
+      "pointId": "hinox:1602515170",
+      "part": 19,
+      "time": 2310,
+      "evidence": "Moor Garrison Hinox defeated beside wagon and tree grove before Kincean platforms; expanded2220–2334 shows death, and source map2322 locates garrison."
+    },
+    {
+      "pointId": "hinox:3350013125",
+      "part": 15,
+      "time": 1516,
+      "evidence": "Hinox defeated in Lanayru Promenade eastern rocky basin below East Gate Lynel approach; source1518 death and map1530 locate basin."
+    },
+    {
+      "pointId": "hinox:4237208898",
+      "part": 77,
+      "time": 557,
+      "evidence": "Stalnox at western north-Hebra grove, after northern edge Korok and nighttime campfire; source skeleton/eye defeat557–570 and local woods/ice pillars match."
+    },
+    {
+      "pointId": "talus:481698249",
+      "part": 48,
+      "time": 2756,
+      "evidence": "Deya Village submerged Talus with rear ore, beside village well and ruins; source2748–2760 shows fight and defeat, map2766 confirms village."
+    },
+    {
+      "pointId": "talus:1943962273",
+      "part": 88,
+      "time": 1922,
+      "evidence": "East Passage castle cave Talus, after Pebblits and before updraft chest; source collapse1922 and tunnel walls establish unique subterranean actor."
+    },
+    {
+      "pointId": "hinox:4080554254",
+      "part": 57,
+      "time": 2081,
+      "evidence": "Royal Ancient Lab Ruins Hinox defeated after arriving on Royal White Stallion; source map2142 confirms ruins, not neighboring Rowan Plain Hinox already recorded2444."
+    },
+    {
+      "pointId": "chest:1319867852",
+      "part": 57,
+      "time": 1309,
+      "evidence": "Second wooden chest on same elevated Military Training Camp platform after Royal Bow, filmed Bomb Arrow x5 opening1309; unique primary bow/arrow pair and elevated rock platform match."
+    },
+    {
+      "pointId": "chest:303330436",
+      "part": 49,
+      "time": 181,
+      "evidence": "Iron chest lifted from Deya Village well; narrator names the village well and Royal Halberd. Primary well position and Soldier-to-Royal scaling match."
+    },
+    {
+      "pointId": "chest:3276934066",
+      "part": 51,
+      "time": 481,
+      "evidence": "First stone chest under the paired slabs on the Faron ridge; filmed Silver Rupee and slab arrangement match the primary paired placements."
+    },
+    {
+      "pointId": "chest:2178228879",
+      "part": 51,
+      "time": 497,
+      "evidence": "Second slab chest immediately northeast of the Silver Rupee; stone container and scaled Soldier-to-Royal Bow match the filmed ridge pair."
+    },
+    {
+      "pointId": "chest:1732049083",
+      "part": 51,
+      "time": 1781,
+      "evidence": "Iron chest in the jungle road alcove after the camp; Royal Claymore popup, approach from the southwest and Soldier-to-Royal scaling match the primary alcove."
+    },
+    {
+      "pointId": "chest:2008800968",
+      "part": 51,
+      "time": 1951,
+      "evidence": "Deep jungle pool chest lifted with Magnesis, not a floating platform. Filmed Royal Shield is the scaled Soldier Shield at the pool."
+    },
+    {
+      "pointId": "chest:1437174372",
+      "part": 51,
+      "time": 2215,
+      "evidence": "Iron chest on the round wooden jungle camp platform; Royal Halberd popup and filmed route northwestern approach match this scaled Soldier Spear."
+    },
+    {
+      "pointId": "chest:3421206150",
+      "part": 51,
+      "time": 2303,
+      "evidence": "Iron Silver Rupee chest at the next northern roadside camp after the round platform; filmed clearing and camp progression match."
+    },
+    {
+      "pointId": "chest:1057953325",
+      "part": 52,
+      "time": 267,
+      "evidence": "First of the two floating wooden chests below the Faron Tower waterfall; Fire Arrow x5, Cryonis approach and adjacent Amber chest establish the primary pair."
+    },
+    {
+      "pointId": "chest:2767370557",
+      "part": 52,
+      "time": 275,
+      "evidence": "Second floating wooden chest beside the Fire Arrow chest; Amber popup and the unique paired placements below the waterfall match."
+    },
+    {
+      "pointId": "chest:1924960938",
+      "part": 53,
+      "time": 1969,
+      "evidence": "Stone chest reached with Cryonis in the approach to Corta Lake waterfall; Royal Broadsword popup matches the primary scaled Soldier Sword."
+    },
+    {
+      "pointId": "chest:287602722",
+      "part": 53,
+      "time": 2029,
+      "evidence": "Wooden chest beneath the lower Corta waterfall enemy platform, before Shoda Sah; the lower pool elevation and subsequent Ice Arrow chest distinguish it from the upper lake Opal."
+    },
+    {
+      "pointId": "chest:201748986",
+      "part": 53,
+      "time": 2043,
+      "evidence": "Second wooden chest in the lower Corta waterfall pool before Shoda Sah; Ice Arrow x5 and adjacent Opal/Sapphire placements match the filmed three-chest group."
+    },
+    {
+      "pointId": "chest:848370940",
+      "part": 53,
+      "time": 2051,
+      "evidence": "Third wooden chest in the lower waterfall pool immediately before the side path to Shoda Sah; Sapphire popup, platform remnants and lower elevation distinguish the upper lake chest."
+    },
+    {
+      "pointId": "chest:716855822",
+      "part": 53,
+      "time": 2271,
+      "evidence": "First iron chest lifted on the west side of Uten Marsh after climbing the waterfall; Purple Rupee and adjacent Arrow x10 chest match the unique pair."
+    },
+    {
+      "pointId": "chest:2714343092",
+      "part": 53,
+      "time": 2283,
+      "evidence": "Second iron chest beside the west-bank Purple Rupee; Arrow x10 and the filmed Cryonis sequence establish the paired primary positions."
+    },
+    {
+      "pointId": "chest:2218779285",
+      "part": 53,
+      "time": 2351,
+      "evidence": "Iron Opal chest moved onto the column in Uten Marsh, after the Phrenic Bow; upper lake elevation and co-located Shock Arrow chest distinguish the lower pool Opal."
+    },
+    {
+      "pointId": "chest:3602332415",
+      "part": 53,
+      "time": 2363,
+      "evidence": "Iron Shock Arrow x5 chest opened on the same column after the Opal; the primary pair is separated by four metres in the upper marsh."
+    },
+    {
+      "pointId": "chest:2449442138",
+      "part": 53,
+      "time": 2423,
+      "evidence": "Wooden Ice Arrow x5 chest freed from the weighted slab on the east side of Uten Marsh; filmed balloon lifting and upper lake position distinguish the lower waterfall chest."
+    },
+    {
+      "pointId": "chest:2239436877",
+      "part": 54,
+      "time": 403,
+      "evidence": "Stone chest under Floria Bridge reached from the bridge edge; Forest Dwellers Sword popup and bridge underside match the normal placement, not the overhead Master Mode platform."
+    },
+    {
+      "pointId": "chest:4054147276",
+      "part": 54,
+      "time": 1359,
+      "evidence": "Wooden chest on the tree camp southeast of Floria Bridge; filmed Royal Claymore, platform geometry and Soldier-to-Royal scaling match the primary tree camp."
+    },
+    {
+      "pointId": "chest:48319296",
+      "part": 54,
+      "time": 1445,
+      "evidence": "Iron Ice Arrow x5 chest pulled onto Cryonis in the elevated pool north of the tree camp; the adjacent Royal Shield at the same elevation matches the filmed pair."
+    },
+    {
+      "pointId": "chest:1167755580",
+      "part": 54,
+      "time": 1453,
+      "evidence": "Royal Shield chest opened eight seconds after the Ice Arrow chest in the same elevated pool. The paired primary positions share elevation 218.6; the northern lower pool Shield is a different chest."
+    },
+    {
+      "pointId": "chest:2335430415",
+      "part": 55,
+      "time": 1951,
+      "evidence": "Royal Halberd chest on the coastal wreck camp east of the bays; filmed wooden wreck walkway and scaled Soldier Spear identify the primary camp."
+    },
+    {
+      "pointId": "chest:3184227158",
+      "part": 57,
+      "time": 1059,
+      "evidence": "Stone Sapphire chest in the lower cave reached on entering Military Training Camp; cave floor elevation distinguishes the high Master Mode platform and northern camp chest."
+    },
+    {
+      "pointId": "chest:1420026614",
+      "part": 57,
+      "time": 1173,
+      "evidence": "Stone Silver Rupee chest at the first lower training-camp wooden platform; source defeats the Bokoblin before proceeding uphill to the bow and bomb-arrow pair."
+    },
+    {
+      "pointId": "chest:1596209266",
+      "part": 57,
+      "time": 1409,
+      "evidence": "Stone Ruby chest on the upper wooden camp platform north of the bow/bomb-arrow pair; paired Silver chest and elevated camp geometry match."
+    },
+    {
+      "pointId": "chest:3383508387",
+      "part": 57,
+      "time": 1423,
+      "evidence": "Second stone chest on the upper training-camp platform after the Ruby; Silver Rupee popup and filmed wooden ramp establish the paired primary camp placements."
+    },
+    {
+      "pointId": "chest:1408506157",
+      "part": 66,
+      "time": 2875,
+      "evidence": "Enemy-lock chest in the cave camp in western Gerudo Highlands; Royal Claymore popup, cave entrance and snowy westward exit match the unique primary cave camp."
+    },
+    {
+      "pointId": "chest:1019895495",
+      "part": 66,
+      "time": 3067,
+      "evidence": "Iron Golden Bow chest under the snowy rock overhang below the enemy camp; filmed exterior overhang distinguishes the higher enemy-lock Golden Bow chest."
+    },
+    {
+      "pointId": "chest:3126858690",
+      "part": 67,
+      "time": 2989,
+      "evidence": "Wooden Arrow x10 chest on the narrow plank bridge across the Gerudo Highlands ravine; filmed bridge geometry and primary container agree."
+    },
+    {
+      "pointId": "chest:2859393028",
+      "part": 68,
+      "time": 3209,
+      "evidence": "Stone Gold Rupee chest inside the western desert pillar ruins; source pillar arrangement and far-west desert approach match this primary ruin chest."
+    },
+    {
+      "pointId": "chest:3382842697",
+      "part": 73,
+      "time": 395,
+      "evidence": "Iron Arrow x10 chest in the snowy ruined building with wooden roof and planks; the registered source map and filmed southeast approach match the primary ruin placement."
+    },
+    {
+      "pointId": "chest:3070830878",
+      "part": 73,
+      "time": 1037,
+      "evidence": "Enemy-lock Sapphire chest at the snowy watchtower camp southeast of the shrine; source clearing, watchtower and primary enemy-lock container match."
+    },
+    {
+      "pointId": "chest:1451704573",
+      "part": 74,
+      "time": 1927,
+      "evidence": "Enemy-lock Falcon Bow chest in the northwestern Hebra skull camp; filmed skull cave and primary enemy container distinguish ordinary stone and iron Falcon Bow chests."
+    },
+    {
+      "pointId": "chest:364857245",
+      "part": 75,
+      "time": 2397,
+      "evidence": "Iron Falcon Bow chest at the snowy Hebra camp after the Lizalfos fight; filmed iron container beside the bonfire and northern basin match the primary placement."
+    },
+    {
+      "pointId": "chest:3488762707",
+      "part": 77,
+      "time": 169,
+      "evidence": "Stone Shock Arrow x5 chest behind the bombable rock at the northwest Hebra cliff edge; source cliff line and map-boundary approach match the primary edge placement."
+    },
+    {
+      "pointId": "chest:3152531233",
+      "part": 77,
+      "time": 663,
+      "evidence": "Stone Bomb Arrow x10 chest thawed beneath the northwestern Hebra cliff updraft; ice block and primary lower cliff placement match the filmed descent."
+    },
+    {
+      "pointId": "chest:1035186669",
+      "part": 77,
+      "time": 3309,
+      "evidence": "Iron Royal Shield chest inside the North Lomei Labyrinth corridor, behind movable iron crates; filmed corridor and registered maze map establish the primary maze placement."
+    },
+    {
+      "pointId": "chest:3724791764",
+      "part": 81,
+      "time": 2317,
+      "evidence": "Wooden Ice Arrow x10 chest above the final One-Hit Obliterator camp on the southwest Plateau; filmed upper wooden platform beside the emerging shrine matches the primary camp."
+    },
+    {
+      "pointId": "chest:2142154964",
+      "part": 9,
+      "time": 2783,
+      "evidence": "Enemy-lock Fire Arrow x5 chest opened after defeating three Bokoblins in the wooded Mount Rozudo camp, before the two nearby Bokoblins and the Oakles Navel dive Korok. Primary enemy chest and filmed hollow tree, cooking fire and watchtower match."
+    },
+    {
+      "pointId": "chest:793213793",
+      "part": 10,
+      "time": 1395,
+      "evidence": "Stone Double Axe chest on the Fort Hateno marsh island after defeating three Bokoblins; filmed stone chest, marsh tree island and Guardian remains match the primary placement."
+    },
+    {
+      "pointId": "chest:2747618053",
+      "part": 10,
+      "time": 1517,
+      "evidence": "Enemy-lock Opal chest at the Fort Hateno marsh Bokoblin camp after the Double Axe island and Guardian Core demonstration. Filmed skull chest unlock, cooking pot and watchtower match the primary camp."
+    },
+    {
+      "pointId": "chest:4111773942",
+      "part": 9,
+      "time": 391,
+      "evidence": "Iron Silver Rupee chest on the summit immediately south of the D11 summit Korok; source opening391 and narration100 rupees, high ridge silhouette and primary summit elevation376.7 match."
+    },
+    {
+      "pointId": "chest:1039277961",
+      "part": 10,
+      "time": 2459,
+      "evidence": "Enemy-lock Opal chest in the eastern Fort Hateno valley camp after Kam Urog; source Bokoblin fight, watchtower, cooking fire and skull-chest opening2455-2459 match the primary enemy camp at2530,1844."
+    },
+    {
+      "pointId": "talus:3873221297",
+      "part": 9,
+      "time": 1763,
+      "evidence": "Second filmed Talus defeat in episode9, on the southern Dueling Peaks ledge after Shee Venath and before the D49 tree pickup. Source fight1728-1764, ledge terrain and primary southern placement1257.1,2176.5 match; distinct from the first Talus943 and the episode17 Talus."
+    }
+  ],
+  "shrineChestAdditions": [
+    {
+      "pointId": "chest:Dungeon006:4049467582",
+      "parentId": "shrine:Dungeon006",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon006:4049467582",
+        "part": 55,
+        "time": 2919
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon008:159148495",
+      "parentId": "shrine:Dungeon008",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon008:159148495",
+        "part": 37,
+        "time": 1217,
+        "scope": "shrine",
+        "contextTime": 1104
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon010:3287407663",
+      "parentId": "shrine:Dungeon010",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon010:3287407663",
+        "part": 63,
+        "time": 1803
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon019:1114850190",
+      "parentId": "shrine:Dungeon019",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon019:1114850190",
+        "part": 15,
+        "time": 609,
+        "scope": "shrine",
+        "contextTime": 509
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon019:896824088",
+      "parentId": "shrine:Dungeon019",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon019:896824088",
+        "part": 15,
+        "time": 609,
+        "scope": "shrine",
+        "contextTime": 509
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon026:1749408352",
+      "parentId": "shrine:Dungeon026",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon026:1749408352",
+        "part": 39,
+        "time": 2505
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon030:296010651",
+      "parentId": "shrine:Dungeon030",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon030:296010651",
+        "part": 67,
+        "time": 2149,
+        "scope": "shrine",
+        "contextTime": 1986
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon031:418217937",
+      "parentId": "shrine:Dungeon031",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon031:418217937",
+        "part": 38,
+        "time": 735,
+        "scope": "shrine",
+        "contextTime": 678
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon032:4223476174",
+      "parentId": "shrine:Dungeon032",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon032:4223476174",
+        "part": 65,
+        "time": 3043
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon037:3612472744",
+      "parentId": "shrine:Dungeon037",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon037:3612472744",
+        "part": 29,
+        "time": 2849,
+        "scope": "shrine",
+        "contextTime": 2833
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon040:2914122144",
+      "parentId": "shrine:Dungeon040",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon040:2914122144",
+        "part": 26,
+        "time": 509,
+        "scope": "shrine",
+        "contextTime": 108
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon043:294526304",
+      "parentId": "shrine:Dungeon043",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon043:294526304",
+        "part": 67,
+        "time": 963
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon046:2733670140",
+      "parentId": "shrine:Dungeon046",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon046:2733670140",
+        "part": 75,
+        "time": 2615
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon048:2075859436",
+      "parentId": "shrine:Dungeon048",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon048:2075859436",
+        "part": 43,
+        "time": 2300,
+        "scope": "shrine",
+        "contextTime": 2208
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon050:3173256521",
+      "parentId": "shrine:Dungeon050",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon050:3173256521",
+        "part": 54,
+        "time": 300,
+        "scope": "shrine",
+        "contextTime": 268
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon051:1297119120",
+      "parentId": "shrine:Dungeon051",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon051:1297119120",
+        "part": 74,
+        "time": 1097,
+        "scope": "shrine",
+        "contextTime": 960
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon055:2319591679",
+      "parentId": "shrine:Dungeon055",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon055:2319591679",
+        "part": 79,
+        "time": 963
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon055:3047743907",
+      "parentId": "shrine:Dungeon055",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon055:3047743907",
+        "part": 79,
+        "time": 933
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon056:2340212918",
+      "parentId": "shrine:Dungeon056",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon056:2340212918",
+        "part": 57,
+        "time": 667,
+        "scope": "shrine",
+        "contextTime": 590
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon056:309690636",
+      "parentId": "shrine:Dungeon056",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon056:309690636",
+        "part": 57,
+        "time": 473
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon060:32387787",
+      "parentId": "shrine:Dungeon060",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon060:32387787",
+        "part": 65,
+        "time": 1659
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon062:2591211974",
+      "parentId": "shrine:Dungeon062",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon062:2591211974",
+        "part": 77,
+        "time": 1505
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon062:654507101",
+      "parentId": "shrine:Dungeon062",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon062:654507101",
+        "part": 77,
+        "time": 1541
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon063:987962398",
+      "parentId": "shrine:Dungeon063",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon063:987962398",
+        "part": 68,
+        "time": 3043
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon066:215071769",
+      "parentId": "shrine:Dungeon066",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon066:215071769",
+        "part": 45,
+        "time": 912
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon069:582159315",
+      "parentId": "shrine:Dungeon069",
+      "basis": "required-shrine-checklist",
+      "video": {
+        "pointId": "chest:Dungeon069:582159315",
+        "part": 50,
+        "time": 637,
+        "scope": "shrine",
+        "contextTime": 561
+      },
+      "evidence": "Included by explicit user requirement to empty every shrine chest, independent of author choice. The video link is shrine context, not a claimed opening. The visit shares its parent completion checkpoint and is ordered before it."
+    },
+    {
+      "pointId": "chest:Dungeon076:1835622564",
+      "parentId": "shrine:Dungeon076",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon076:1835622564",
+        "part": 66,
+        "time": 1369
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon078:246330360",
+      "parentId": "shrine:Dungeon078",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon078:246330360",
+        "part": 63,
+        "time": 129
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon083:3776874027",
+      "parentId": "shrine:Dungeon083",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon083:3776874027",
+        "part": 34,
+        "time": 2124
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon086:289382806",
+      "parentId": "shrine:Dungeon086",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon086:289382806",
+        "part": 76,
+        "time": 2095
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon090:3298610380",
+      "parentId": "shrine:Dungeon090",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon090:3298610380",
+        "part": 65,
+        "time": 757
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon092:682054227",
+      "parentId": "shrine:Dungeon092",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon092:682054227",
+        "part": 58,
+        "time": 1151
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon093:3003260476",
+      "parentId": "shrine:Dungeon093",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon093:3003260476",
+        "part": 72,
+        "time": 933
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon094:3348821939",
+      "parentId": "shrine:Dungeon094",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon094:3348821939",
+        "part": 69,
+        "time": 474
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon110:1956105793",
+      "parentId": "shrine:Dungeon110",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon110:1956105793",
+        "part": 70,
+        "time": 517
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon118:1922807999",
+      "parentId": "shrine:Dungeon118",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon118:1922807999",
+        "part": 74,
+        "time": 2759
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon120:777293012",
+      "parentId": "dlc-shrine:Dungeon120",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon120:777293012",
+        "part": 81,
+        "time": 829
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon125:3263521738",
+      "parentId": "dlc-shrine:Dungeon125",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon125:3263521738",
+        "part": 84,
+        "time": 1368
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon131:4057292846",
+      "parentId": "dlc-shrine:Dungeon131",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon131:4057292846",
+        "part": 83,
+        "time": 1020
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon132:1630334883",
+      "parentId": "dlc-shrine:Dungeon132",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon132:1630334883",
+        "part": 83,
+        "time": 594
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon135:2691561845",
+      "parentId": "dlc-shrine:Dungeon135",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon135:2691561845",
+        "part": 81,
+        "time": 1828
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    },
+    {
+      "pointId": "chest:Dungeon135:3155326400",
+      "parentId": "dlc-shrine:Dungeon135",
+      "basis": "filmed-opening",
+      "video": {
+        "pointId": "chest:Dungeon135:3155326400",
+        "part": 81,
+        "time": 1716
+      },
+      "evidence": "Opening/location reviewed in expanded shrine source frames. A weapon can be left in the box in the source; the user requires taking it."
+    }
+  ],
+  "corrections": [
+    {
+      "pointId": "chest:Dungeon024:114738522",
+      "before": {
+        "pointId": "chest:Dungeon024:114738522",
+        "part": 14,
+        "time": 2016
+      },
+      "after": {
+        "pointId": "chest:Dungeon024:114738522",
+        "part": 14,
+        "time": 1919
+      },
+      "evidence": "Mezza Lo rear metal chest opening at1920, not shrine exit2016."
+    },
+    {
+      "pointId": "stable:Location_FaronHatago001",
+      "before": {
+        "pointId": "stable:Location_FaronHatago001",
+        "part": 54,
+        "time": 209
+      },
+      "after": {
+        "pointId": "stable:Location_FaronHatago001",
+        "part": 54,
+        "time": 0
+      },
+      "evidence": "Lakeside Stable is visible at episode54 opening before roof Korok, not Shai Utoh interior209."
+    },
+    {
+      "pointId": "stable:Location_GerudoHatago",
+      "before": {
+        "pointId": "stable:Location_GerudoHatago",
+        "part": 63,
+        "time": 1480
+      },
+      "after": {
+        "pointId": "stable:Location_GerudoHatago",
+        "part": 63,
+        "time": 1512
+      },
+      "evidence": "Gerudo Canyon Stable discovery title at1512, not canyon approach1480."
+    },
+    {
+      "pointId": "temple:Water_Relic",
+      "beforeAt": [
+        2970.2,
+        235.5
+      ],
+      "afterAt": [
+        3271.9,
+        -401.5
+      ],
+      "evidence": "Miphas Grace awarded after return to Domain entrance, not dormant Vah Ruta world position."
+    },
+    {
+      "pointId": "temple:Wind_Relic",
+      "beforeAt": [
+        -3614.1,
+        -1862.1
+      ],
+      "afterAt": [
+        -3618.1,
+        -1807.6
+      ],
+      "evidence": "Revalis Gale awarded on Rito Village platform after return, not dormant Vah Medoh marker."
+    },
+    {
+      "pointId": "temple:Fire_Relic",
+      "beforeAt": [
+        2451.9,
+        -2559.1
+      ],
+      "afterAt": [
+        1685.2,
+        -2467.5
+      ],
+      "evidence": "Daruks Protection awarded with Yunobo at Goron City after return, not dormant Rudania marker."
+    },
+    {
+      "pointId": "temple:Electric_Relic",
+      "beforeAt": [
+        -2110.2,
+        2617
+      ],
+      "afterAt": [
+        -3835,
+        2915
+      ],
+      "evidence": "Urbozas Fury awarded at Gerudo Town gate after return, not dormant Naboris marker."
+    },
+    {
+      "pointId": "quest:special-delivery",
+      "beforeAt": [
+        2754,
+        -83.5
+      ],
+      "afterAt": [
+        3271.9,
+        -401.5
+      ],
+      "evidence": "Quest turn-in is in Domain with letter recipient, not the starting river NPC."
+    }
+  ],
+  "eventFollowups": [
+    {
+      "pointId": "location:Location__Hateno",
+      "issue": "Part 12 starts at house; check earlier first entry at end of part 11 rather than accepting time zero as first discovery.",
+      "resolution": "P12 time zero is a filmed house/village visit, not a claim of first discovery; keep."
+    },
+    {
+      "pointId": "chest:Dungeon024:114738522",
+      "issue": "Part 14 time 2016 shows exit. Inspect earlier shrine interval for actual chest access timestamp.",
+      "resolution": "Corrected Mezza Lo opening from2016 to1919."
+    },
+    {
+      "pointId": "korok:N13",
+      "issue": "Boulder puzzle involves reload. Verify successful final attempt, not earlier failed attempt.",
+      "resolution": "P14 expanded2514-2610 confirms successful N13 pickup2586; keep2587."
+    },
+    {
+      "pointId": "chest:Dungeon023:1274382149",
+      "issue": "Optional weapon left in chest. Confirm filmed opening/rejection; do not confuse ground weapon with chest.",
+      "resolution": "Expanded Sheh Rata footage confirms Giant Boomerang chest opened and weapon left; user requires taking it."
+    },
+    {
+      "pointId": "hinox:3831867213",
+      "issue": "P23 time 1530 shows Lizalfos camp; the narrator proceeds to Hinox after 1558. Determine actual fight time.",
+      "resolution": "Corrected Hinox defeat to1770."
+    },
+    {
+      "pointId": "guardian-unmapped-P28",
+      "issue": "Filmed parry-practice kill after C04 around 1456–1550, and another fight near C17 around 1728. Match distinct primary actor IDs; no nearest-only assignment.",
+      "resolution": "Two P28 Guardian encounters remain without independently established primary actor identity; excluded, no nearest-only assignment."
+    },
+    {
+      "pointId": "chest:Dungeon040:unknown",
+      "issue": "Kaam Yatak has five possible chests; only four filmed existing entries reviewed. Inspect full shrine segment to determine whether fifth is actually shown; do not add it from catalog count.",
+      "resolution": "All five Kaam Yatak chests required; unfilmed Silver Rupee uses shrine-context link."
+    },
+    {
+      "pointId": "chest:1610-royalclaymore",
+      "issue": "P26 floating chest at1379, source Royal Claymore may be scaled primary Knight Claymore; correlate platform terrain.",
+      "resolution": "P26 Master Mode Claymore matched to filmed platform and primary scaled Knight Claymore; included in confirmed additions."
+    },
+    {
+      "pointId": "chest:599080023",
+      "issue": "P48 time1749 shortly after Great Eagle Bow popup at1740; inspect submerged Purple Rupee opening vs adjacent amiibo chest to avoid assuming popup belongs to this world chest.",
+      "resolution": "P48 Purple Rupee chest confirmed1749; preceding weapon popup is Giant Boomerang, not amiibo Great Eagle Bow."
+    },
+    {
+      "pointId": "temple:Fire_Relic",
+      "issue": "P41 time3609 is Daruk Protection at Goron City, not dormant beast coordinate. Override route anchor from actual filmed city return.",
+      "resolution": "All four beast completion visits anchored to filmed village returns with jumpBefore; dormant catalog coordinates remain unchanged."
+    },
+    {
+      "pointId": "korok:L37",
+      "issue": "P49 time2483 is mounting Giant Horse. Tree acorn appears earlier; inspect 2380–2460 and move timestamp to actual pickup.",
+      "resolution": "Expanded P49 acorn pickup2479 fits2483 anchor and15-second lead; keep."
+    },
+    {
+      "pointId": "stable:Location__FaronHatago001",
+      "issue": "P54 time209 is already inside Shai Utoh. Stable is visited on roof at start before F41 and Thunder Magnet, so move stable visit before those.",
+      "resolution": "Lakeside Stable moved to opening0, before roof Korok and shrine."
+    },
+    {
+      "pointId": "hinox:1925665429",
+      "issue": "P56 Eventide Island trial includes fight; Hinox route omission. Locate successful fight in 1400–2750, not generic boss counts.",
+      "resolution": "P56 expanded2430-2466 shows orb stolen from sleeping Hinox; no defeat, keep excluded."
+    },
+    {
+      "pointId": "chest:Dungeon090:unknown",
+      "issue": "P65 Moonlight Scimitar first-item popup at756; author says at757 he leaves the 30 attack weapon. Filmed opening is established, actual collection is not. Keep distinction in evidence.",
+      "resolution": "Moonlight Scimitar opening confirmed757; weapon left by author but required by user; included."
+    },
+    {
+      "pointId": "chest:Dungeon018:unknown",
+      "issue": "P76 Rok Uwog Small Key at3311 is visibly required for exit and absent from route; match primary interior chest.",
+      "resolution": "Rok Uwog Small Key chest primary identity matched; included with filmed3311 anchor."
+    }
+  ],
+  "omittedLootReview": [
+    {
+      "candidate": 28,
+      "part": 10,
+      "time": 1685,
+      "item": "Purple Rupee",
+      "decision": "existing",
+      "evidence": "Cortla Lake submerged chest, independently registered map and expanded opening already checked."
+    },
+    {
+      "candidate": 31,
+      "part": 11,
+      "time": 1291,
+      "item": "Eightfold Longblade",
+      "decision": "existing",
+      "evidence": "Hateno Tower bridge platform; expanded opening and road orientation checked."
+    },
+    {
+      "candidate": 32,
+      "part": 12,
+      "time": 1195,
+      "item": "Silver Rupee",
+      "decision": "reward",
+      "evidence": "Manny cricket quest reward; quest already added, not chest."
+    },
+    {
+      "candidate": 33,
+      "part": 12,
+      "time": 1393,
+      "item": "Silver Rupee",
+      "decision": "existing",
+      "evidence": "Hateno dog buried chest by tree; expanded opening checked."
+    },
+    {
+      "candidate": 34,
+      "part": 13,
+      "time": 63,
+      "item": "Bomb Arrow x5",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans amiibo at house, no fixed world chest."
+    },
+    {
+      "candidate": 36,
+      "part": 14,
+      "time": 565,
+      "item": "Royal Broadsword",
+      "decision": "existing",
+      "evidence": "Phalian Highlands Master Mode platform chest, expanded opening checked."
+    },
+    {
+      "candidate": 37,
+      "part": 16,
+      "time": 511,
+      "item": "Soldier's Claymore",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans amiibo while waiting at coast camp."
+    },
+    {
+      "candidate": 38,
+      "part": 17,
+      "time": 1785,
+      "item": "Purple Rupee",
+      "decision": "reward",
+      "evidence": "Flown the Coop reward, quest already added."
+    },
+    {
+      "candidate": 39,
+      "part": 17,
+      "time": 1883,
+      "item": "Purple Rupee",
+      "decision": "reward",
+      "evidence": "By Fireflys Light reward, quest already added."
+    },
+    {
+      "candidate": 42,
+      "part": 19,
+      "time": 2445,
+      "item": "Forest Dweller's Bow",
+      "decision": "ground",
+      "evidence": "Forest Dwellers Bow is a loose cave pickup at Mio Wood, not fixed chest."
+    },
+    {
+      "candidate": 43,
+      "part": 20,
+      "time": 247,
+      "item": "Zora Spear",
+      "decision": "existing",
+      "evidence": "Soh Kofi road platform chest, expanded opening checked."
+    },
+    {
+      "candidate": 44,
+      "part": 20,
+      "time": 417,
+      "item": "Zora Sword",
+      "decision": "existing",
+      "evidence": "Fish-barrier platform chest, expanded opening checked."
+    },
+    {
+      "candidate": 45,
+      "part": 20,
+      "time": 793,
+      "item": "Silver Bow",
+      "decision": "existing",
+      "evidence": "Silver Bow on wooden floating platform; not nearby submerged metal Silver Bow chest."
+    },
+    {
+      "candidate": 46,
+      "part": 20,
+      "time": 1179,
+      "item": "Frostspear",
+      "decision": "existing",
+      "evidence": "Frostspear platform beside third Sidon bridge conversation, registered source map checked."
+    },
+    {
+      "candidate": 47,
+      "part": 20,
+      "time": 2287,
+      "item": "Soldier's Claymore",
+      "decision": "amiibo",
+      "evidence": "Author scans amiibo before Ploymus Lynel, not fixed world chest."
+    },
+    {
+      "candidate": 53,
+      "part": 21,
+      "time": 745,
+      "item": "Ancient Core",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Ruta waterwheel Ancient Core; interior coordinates must not be interpreted as overworld coordinates.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 54,
+      "part": 21,
+      "time": 841,
+      "item": "Fire Arrow x10",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Ruta large-wheel Fire Arrows chest, primary interior placement 3875439170.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 55,
+      "part": 21,
+      "time": 939,
+      "item": "Knight's Halberd",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Ruta waterfall upper chest with Knights Halberd, primary 456917981; weapon left inside.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 56,
+      "part": 21,
+      "time": 995,
+      "item": "Ancient Shaft",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Ruta trunk-tip shaft chest, primary 1261793201.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 57,
+      "part": 21,
+      "time": 1213,
+      "item": "Silver Rupee",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Ruta rear exterior Silver Rupee chest before boss, primary 3527163403.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 58,
+      "part": 21,
+      "time": 2253,
+      "item": "Diamond",
+      "decision": "quest:luminous-stone-gathering",
+      "evidence": "Ledo diamond reward at Domain bridge, COMPLETE visible and author trades collected luminous stones."
+    },
+    {
+      "candidate": 59,
+      "part": 22,
+      "time": 117,
+      "item": "Silver Longsword",
+      "decision": "chest:2534059605",
+      "evidence": "Wooden Master Mode platform beside Veiled Falls ceremonial pedestal; Silver Longsword opened before waterfall spear strike, left inside."
+    },
+    {
+      "candidate": 60,
+      "part": 22,
+      "time": 783,
+      "item": "Silver Shield",
+      "decision": "chest:20632817",
+      "evidence": "Wooden Master Mode platform above the letter-delivery river bend; balloons and letter boat route establish fixed Silver Shield platform."
+    },
+    {
+      "candidate": 61,
+      "part": 22,
+      "time": 1089,
+      "item": "Silverscale Spear",
+      "decision": "chest:2560994464",
+      "evidence": "Western letter-delivery river platform, Silverscale Spear opened immediately before the hollow-rock wooden arrow chest."
+    },
+    {
+      "candidate": 62,
+      "part": 22,
+      "time": 1099,
+      "item": "Bomb Arrow",
+      "decision": "chest:1355194819",
+      "evidence": "Hollow-rock wooden chest immediately west of Silverscale Spear platform at river waterline; filmed single Bomb Arrow and primary placement/content agree."
+    },
+    {
+      "candidate": 63,
+      "part": 22,
+      "time": 1725,
+      "item": "Silver Rupee",
+      "decision": "quest:lynel-safari",
+      "evidence": "Laflat conversation and Lynel Safari COMPLETE in Zoras Domain, not a Silver Rupee chest."
+    },
+    {
+      "candidate": 64,
+      "part": 22,
+      "time": 1745,
+      "item": "Gold Rupee",
+      "decision": "quest:special-delivery",
+      "evidence": "Domain letter-recipient turn-in, Special Delivery COMPLETE visible after Gold Rupee reward."
+    },
+    {
+      "candidate": 65,
+      "part": 23,
+      "time": 1113,
+      "item": "Sapphire",
+      "decision": "chest:3603745493",
+      "evidence": "Wooden Sapphire balloon-platform chest above Tal Tal basin; followed by separate underwater metal chest then Frostblade platform to west."
+    },
+    {
+      "candidate": 66,
+      "part": 23,
+      "time": 1155,
+      "item": "Frostblade",
+      "decision": "chest:2714499651",
+      "evidence": "Adjacent metal Frostblade platform west of Sapphire platform in Tal Tal basin; filmed approach, height, content and primary placement match."
+    },
+    {
+      "candidate": 67,
+      "part": 23,
+      "time": 1825,
+      "item": "Knight's Bow",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans amiibo after Hinox, no fixed world chest."
+    },
+    {
+      "candidate": 68,
+      "part": 24,
+      "time": 1223,
+      "item": "Diamond",
+      "decision": "quest:zora-stone-monuments",
+      "evidence": "Zora Stone Monuments COMPLETE visible after Jiahto Diamond reward in Domain."
+    },
+    {
+      "candidate": 71,
+      "part": 25,
+      "time": 779,
+      "item": "Diamond",
+      "decision": "unresolved-exclude",
+      "evidence": "Two identical Diamond platform chests at Digdogg bridge are filmed, but individual order has not been established from camera orientation. Do not assign IDs by proximity.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 72,
+      "part": 25,
+      "time": 803,
+      "item": "Diamond",
+      "decision": "unresolved-exclude",
+      "evidence": "Second Digdogg bridge Diamond platform; individual same-loot order needs independent location proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 73,
+      "part": 25,
+      "time": 1061,
+      "item": "Silver Rupee",
+      "decision": "repeatable-reward",
+      "evidence": "Outskirt Stable raw gourmet meat sale; not evidence of a fixed chest or first quest completion."
+    },
+    {
+      "candidate": 75,
+      "part": 25,
+      "time": 1663,
+      "item": "Ruby",
+      "decision": "chest:695521123",
+      "evidence": "Wooden Master Mode platform beside western road/river bridge bend; Ruby opening and bridge geometry agree with primary placement."
+    },
+    {
+      "candidate": 76,
+      "part": 26,
+      "time": 1379,
+      "item": "Royal Claymore",
+      "decision": "chest:2276860653",
+      "evidence": "Wooden floating platform directly beside Central Tower; burned balloons drop metal chest and filmed Royal Claymore is scaled Knights Claymore."
+    },
+    {
+      "candidate": 77,
+      "part": 27,
+      "time": 327,
+      "item": "Royal Bow",
+      "decision": "chest:2973292086",
+      "evidence": "Master Mode platform by eastern Outpost Ruins, south of Proxim Bridge; Royal Bow scales from primary Knights Bow, filmed ruins and bridge agree."
+    },
+    {
+      "candidate": 79,
+      "part": 27,
+      "time": 2459,
+      "item": "Royal Guard's Spear",
+      "decision": "chest:2772519871",
+      "evidence": "Metal chest on elevated Master Mode platform at east moat bank; Royal Guards Spear and registered P27 map2430 match platform location."
+    },
+    {
+      "candidate": 80,
+      "part": 27,
+      "time": 2477,
+      "item": "Royal Claymore",
+      "decision": "chest:2259596828",
+      "evidence": "Submerged metal chest southwest of Royal Guards Spear platform, lifted onto Cryonis; filmed Royal Claymore scales from primary Soldiers Claymore."
+    },
+    {
+      "candidate": 82,
+      "part": 28,
+      "time": 277,
+      "item": "Knight's Shield",
+      "decision": "unresolved-exclude",
+      "evidence": "Riverbank Knights Shield chest is filmed but neighboring primary actor identity needs a closer location shot.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 83,
+      "part": 28,
+      "time": 1381,
+      "item": "Shock Arrow x5",
+      "decision": "chest:4230895209",
+      "evidence": "Metal chest atop the small isolated rock east of castle moat, after tree-hole acorn and before campfire/parry practice; primary ledge and Shock Arrows match."
+    },
+    {
+      "candidate": 86,
+      "part": 29,
+      "time": 275,
+      "item": "Silver Rupee",
+      "decision": "chest:3953433931",
+      "evidence": "Empty skull cave east of Ridgeland road before shrine; author fights Keese and lifts Silver Rupee chest, filmed cliff/road layout matches eastern skull cave."
+    },
+    {
+      "candidate": 87,
+      "part": 29,
+      "time": 749,
+      "item": "Fire Arrow x5",
+      "decision": "chest:3286156217",
+      "evidence": "Wooden chest on small water platform in Lake Illumeni west of Thundra Plateau; Fire Arrows taken during flooded camp fight."
+    },
+    {
+      "candidate": 88,
+      "part": 29,
+      "time": 1197,
+      "item": "Silver Rupee",
+      "decision": "minigame-reward",
+      "evidence": "Birdman flight challenge Silver Rupee reward, not fixed chest."
+    },
+    {
+      "candidate": 90,
+      "part": 29,
+      "time": 1261,
+      "item": "Falcon Bow",
+      "decision": "chest:1370307555",
+      "evidence": "Falcon Bow Master Mode platform on north shore of Lake Illumeni beside Ridgeland Tower; final reload opening is1261, not initial1197 reward."
+    },
+    {
+      "candidate": 91,
+      "part": 29,
+      "time": 1271,
+      "item": "Sapphire",
+      "decision": "chest:3054835428",
+      "evidence": "Second adjacent wooden Master Mode platform west of Falcon Bow platform, Sapphire chest opened after successful Falcon Bow reload."
+    },
+    {
+      "candidate": 92,
+      "part": 29,
+      "time": 1823,
+      "item": "Royal Broadsword",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans amiibo in forest; no fixed world chest."
+    },
+    {
+      "candidate": 93,
+      "part": 30,
+      "time": 149,
+      "item": "Radiant Shield",
+      "decision": "chest:2961022681",
+      "evidence": "Master Mode metal platform chest beside western bridge at Regencia River; filmed Radiant Shield, bridge and registered map84 agree, not Gerudo-region lookalikes."
+    },
+    {
+      "candidate": 94,
+      "part": 32,
+      "time": 485,
+      "item": "Amber",
+      "decision": "unresolved-exclude",
+      "evidence": "Wooden river chest is filmed; Amber has multiple nearby placements and the registered map is much later in episode. Keep out until matched.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 96,
+      "part": 33,
+      "time": 1417,
+      "item": "Royal Bow",
+      "decision": "chest:2123040883",
+      "evidence": "Wooden Master Mode platform against east end of Tabantha Great Bridge cliff, opened before bridge underside Korok; Royal Bow content and bridge geometry agree."
+    },
+    {
+      "candidate": 97,
+      "part": 33,
+      "time": 1621,
+      "item": "Ruby",
+      "decision": "chest:3884079561",
+      "evidence": "Wooden Master Mode platform at west end of Tabantha Great Bridge, Ruby opened after crossing bridge; east Royal Bow platform is distinct."
+    },
+    {
+      "candidate": 99,
+      "part": 34,
+      "time": 31,
+      "item": "Royal Claymore",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans amiibo before leaving Tabantha Great Bridge."
+    },
+    {
+      "candidate": 100,
+      "part": 34,
+      "time": 43,
+      "item": "Royal Bow",
+      "decision": "amiibo",
+      "evidence": "Second amiibo chest in same opening sequence, not a fixed Royal Bow chest."
+    },
+    {
+      "candidate": 102,
+      "part": 34,
+      "time": 209,
+      "item": "Meteor Rod",
+      "decision": "chest:88585716",
+      "evidence": "Ancient Columns upper ruins slope, second chest beside paired stone pillars before descending through cliff passage; Meteor Rod opened and left inside."
+    },
+    {
+      "candidate": 104,
+      "part": 36,
+      "time": 17,
+      "item": "Royal Claymore",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans amiibo at Rito Village episode start."
+    },
+    {
+      "candidate": 105,
+      "part": 36,
+      "time": 1139,
+      "item": "Sapphire",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Medoh tail Sapphire chest; primary404901059, not overworld Sapphire.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 106,
+      "part": 36,
+      "time": 1173,
+      "item": "Ancient Core",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Medoh cabin side Ancient Core chest; primary3937043794.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 107,
+      "part": 36,
+      "time": 1395,
+      "item": "Royal Bow",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Medoh western elevated cabin chest with Royal Bow scaled from Knights Bow3992374850; opened but left inside.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 108,
+      "part": 36,
+      "time": 1459,
+      "item": "Royal Claymore",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Medoh wing upper chest with Royal Claymore scaled from Knights Claymore1716309953.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 109,
+      "part": 36,
+      "time": 1593,
+      "item": "Giant Ancient Core",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Medoh beak exterior Giant Ancient Core1407963741.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 110,
+      "part": 36,
+      "time": 1697,
+      "item": "Ancient Shaft",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Medoh underside corruption chest Ancient Shaft1515121245.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 111,
+      "part": 37,
+      "time": 593,
+      "item": "Korok Leaf",
+      "decision": "npc-gift",
+      "evidence": "Kheel gives Korok Leaf in dialogue at Warblers Nest; not a chest."
+    },
+    {
+      "candidate": 112,
+      "part": 37,
+      "time": 1329,
+      "item": "Falcon Bow",
+      "decision": "unresolved-exclude",
+      "evidence": "Bareeda Naag exit cliff stone pillar Falcon Bow is filmed but candidates list excludes correct southern pillar; do not choose northern Falcon chest by distance.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 113,
+      "part": 38,
+      "time": 493,
+      "item": "Royal Bow",
+      "decision": "unresolved-exclude",
+      "evidence": "Cave camp Royal Bow pickup might be chest or ground equipment; identity not established by popup alone.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 115,
+      "part": 38,
+      "time": 1285,
+      "item": "Stone Smasher",
+      "decision": "chest:1347548770",
+      "evidence": "Master Mode floating metal platform just east of Eldin Tower; Stone Smasher chest opened while black Bokoblin falls, registered map1314 shows same tower ridge."
+    },
+    {
+      "candidate": 117,
+      "part": 38,
+      "time": 2435,
+      "item": "Royal Claymore",
+      "decision": "chest:2994892897",
+      "evidence": "Metal chest on wooden lakeside enemy watchtower at southern Ferona Lake; source shows the emptied elevated chest after fighting, scaled Royal Claymore and lake outline agree with Knights Claymore placement."
+    },
+    {
+      "candidate": 118,
+      "part": 39,
+      "time": 15,
+      "item": "Ruby",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans Twilight Bow amiibo at episode start."
+    },
+    {
+      "candidate": 119,
+      "part": 41,
+      "time": 17,
+      "item": "Ruby",
+      "decision": "amiibo",
+      "evidence": "Author explicitly scans Twilight Bow amiibo beside shrine at episode start."
+    },
+    {
+      "candidate": 120,
+      "part": 41,
+      "time": 2533,
+      "item": "Arrow x5",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Rudania first chamber paired Arrow x5 chests; identical adjacent loot requires interior orientation match before assigning individual IDs.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 122,
+      "part": 41,
+      "time": 2571,
+      "item": "Royal Bow",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Rudania Knights Bow scaled to Royal Bow after shooting ceiling corruption eye; distinguish80984099 vs3877021021 from room geometry.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 123,
+      "part": 41,
+      "time": 2631,
+      "item": "Ice Arrow x5",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Rudania Ice Arrows1739313242 beside Dragonbone Boko Club chest after first terminal.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 124,
+      "part": 41,
+      "time": 2947,
+      "item": "Ancient Core",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Rudania dorsal exterior Ancient Core572020553 reached by rotating beast.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 127,
+      "part": 43,
+      "time": 427,
+      "item": "Great Frostblade",
+      "decision": "chest:1099152663",
+      "evidence": "Master Mode floating platform beside Akkala Span; Great Frostblade opened and left inside, bridge and lower lake geometry distinguish location."
+    },
+    {
+      "candidate": 128,
+      "part": 43,
+      "time": 689,
+      "item": "Royal Claymore",
+      "decision": "chest:558118130",
+      "evidence": "Master Mode floating platform on Akkala Citadel broken bridge after Skywatcher fight; Royal Claymore pickup and bridge cliff geometry match."
+    },
+    {
+      "candidate": 130,
+      "part": 44,
+      "time": 421,
+      "item": "Ruby",
+      "decision": "unresolved-exclude",
+      "evidence": "Akkala waterfall Ruby chest is lifted from water near floating platforms; must distinguish fallen Master Mode platform chest from normal underwater Ruby. Do not choose nearest catalog loot.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 131,
+      "part": 44,
+      "time": 621,
+      "item": "Royal Broadsword",
+      "decision": "chest:2945309755",
+      "evidence": "Wooden balloon-platform chest at southern Akkala waterfall bridge; Royal Broadsword scales from Knights Broadsword, not the distant unscaled Royal Broadsword platform3257,-1878."
+    },
+    {
+      "candidate": 132,
+      "part": 44,
+      "time": 683,
+      "item": "Stone Smasher",
+      "decision": "chest:914656641",
+      "evidence": "Master Mode metal chest alongside second Akkala waterfall bridge; Stone Smasher, bridge and cliff orientation match, distinct from Eldin Tower platform."
+    },
+    {
+      "candidate": 133,
+      "part": 44,
+      "time": 731,
+      "item": "Great Flameblade",
+      "decision": "chest:1378458810",
+      "evidence": "Master Mode metal chest at inner bend below second waterfall bridge; Great Flameblade opened on Cryonis beside balloons."
+    },
+    {
+      "candidate": 134,
+      "part": 44,
+      "time": 765,
+      "item": "Silver Bow",
+      "decision": "chest:3253495359",
+      "evidence": "Normal submerged metal Silver Bow chest just east of Great Flameblade platform; source explicitly lifts it from underwater, distinct from northern Master Mode Silver Bow platform2160727846."
+    },
+    {
+      "candidate": 135,
+      "part": 44,
+      "time": 857,
+      "item": "Drillshaft",
+      "decision": "chest:3632983213",
+      "evidence": "Master Mode floating metal chest at third Akkala waterfall bridge; Drillshaft opened and left inside, same bridge corner and platform position in registered source map."
+    },
+    {
+      "candidate": 136,
+      "part": 44,
+      "time": 2003,
+      "item": "Topaz",
+      "decision": "unresolved-exclude",
+      "evidence": "Akkala lake Topaz chest filmed on Cryonis, but multiple nearby placements and an unvisited Master Mode platform need closer identification.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 137,
+      "part": 44,
+      "time": 2033,
+      "item": "Royal Halberd",
+      "decision": "unresolved-exclude",
+      "evidence": "Royal Halberd lifted from waterfall base; possible scaled Soldiers Halberd not represented in two-tier candidate list. Keep out until primary placement matched.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 138,
+      "part": 46,
+      "time": 311,
+      "item": "Royal Bow",
+      "decision": "unresolved-exclude",
+      "evidence": "Royal Bow in nighttime cave after fight: popup may be a loose weapon, not established fixed chest opening.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 139,
+      "part": 48,
+      "time": 2217,
+      "item": "Silver Rupee",
+      "decision": "chest:164330944",
+      "evidence": "Metal Silver Rupee chest beside northwestern lake island waterfall before the matching-block Korok; registered source map2376, rocky lip and island outline agree."
+    },
+    {
+      "candidate": 140,
+      "part": 48,
+      "time": 2243,
+      "item": "Ice Arrow x5",
+      "decision": "chest:3971790898",
+      "evidence": "Second metal chest on eastern bank behind the matching-block puzzle in Lake Hylia inlet; Ice Arrows opened while transporting block between Cryonis platforms."
+    },
+    {
+      "candidate": 141,
+      "part": 48,
+      "time": 2825,
+      "item": "Eightfold Blade",
+      "decision": "chest:472254805",
+      "evidence": "Submerged metal chest in roofed Deya Village well beside overturned wagon; Eightfold Blade opening and unique well location match primary placement."
+    },
+    {
+      "candidate": 143,
+      "part": 49,
+      "time": 181,
+      "item": "Royal Halberd",
+      "decision": "chest:303330436",
+      "evidence": "Iron chest lifted from Deya Village well; narrator names the village well and Royal Halberd. Primary well position and Soldier-to-Royal scaling match."
+    },
+    {
+      "candidate": 144,
+      "part": 49,
+      "time": 1161,
+      "item": "Arrow x10",
+      "decision": "chest:3762803882",
+      "evidence": "Western Lake Hylia three floating wooden chests before block-puzzle Korok: Arrow x10, Shock Arrow x5 and Fishing Harpoon form unique fixed primary trio."
+    },
+    {
+      "candidate": 145,
+      "part": 49,
+      "time": 1171,
+      "item": "Shock Arrow x5",
+      "decision": "chest:104119229",
+      "evidence": "Second wooden chest in same western Lake Hylia trio, Shock Arrows popup/content establishes individual member."
+    },
+    {
+      "candidate": 146,
+      "part": 49,
+      "time": 1179,
+      "item": "Fishing Harpoon",
+      "decision": "chest:4092278495",
+      "evidence": "Third wooden chest in same western Lake Hylia trio, Fishing Harpoon left inside; exact three-loot grouping distinguishes location."
+    },
+    {
+      "candidate": 147,
+      "part": 49,
+      "time": 1409,
+      "item": "Purple Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Lake Hylia small-island Purple Rupee chest filmed; two similar purple placements around island require closer north/south map orientation.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 148,
+      "part": 49,
+      "time": 1559,
+      "item": "Phrenic Bow",
+      "decision": "chest:2785793685",
+      "evidence": "Underwater metal Phrenic Bow chest next to Mei on southeastern edge of Lake Hylia island; filmed island outline and Mei conversation establish shore location."
+    },
+    {
+      "candidate": 150,
+      "part": 50,
+      "time": 1681,
+      "item": "Gold Rupee",
+      "decision": "chest:1833976329",
+      "evidence": "Gold Rupee chest below stone arch immediately north of Mounted Archery Camp, lifted after fish shock and before returning to archery NPCs."
+    },
+    {
+      "candidate": 151,
+      "part": 51,
+      "time": 481,
+      "item": "Silver Rupee",
+      "decision": "chest:3276934066",
+      "evidence": "First stone chest under the paired slabs on the Faron ridge; filmed Silver Rupee and slab arrangement match the primary paired placements."
+    },
+    {
+      "candidate": 152,
+      "part": 51,
+      "time": 497,
+      "item": "Royal Bow",
+      "decision": "chest:2178228879",
+      "evidence": "Second slab chest immediately northeast of the Silver Rupee; stone container and scaled Soldier-to-Royal Bow match the filmed ridge pair."
+    },
+    {
+      "candidate": 154,
+      "part": 51,
+      "time": 975,
+      "item": "Shock Arrow x5",
+      "decision": "chest:3064461873",
+      "evidence": "Stone watchtower Shock Arrows chest above lakeside Korok stone-ring approach on west Faron ridge; tower geometry and subsequent lake ring agree."
+    },
+    {
+      "candidate": 155,
+      "part": 51,
+      "time": 1675,
+      "item": "Sapphire",
+      "decision": "unresolved-exclude",
+      "evidence": "Sapphire candidate time1675 shows ongoing camp fight; no chest opening at that time. Requires later-frame review rather than accepting OCR alignment.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 156,
+      "part": 51,
+      "time": 1781,
+      "item": "Royal Claymore",
+      "decision": "chest:1732049083",
+      "evidence": "Iron chest in the jungle road alcove after the camp; Royal Claymore popup, approach from the southwest and Soldier-to-Royal scaling match the primary alcove."
+    },
+    {
+      "candidate": 157,
+      "part": 51,
+      "time": 1951,
+      "item": "Royal Shield",
+      "decision": "chest:2008800968",
+      "evidence": "Deep jungle pool chest lifted with Magnesis, not a floating platform. Filmed Royal Shield is the scaled Soldier Shield at the pool."
+    },
+    {
+      "candidate": 158,
+      "part": 51,
+      "time": 2215,
+      "item": "Royal Halberd",
+      "decision": "chest:1437174372",
+      "evidence": "Iron chest on the round wooden jungle camp platform; Royal Halberd popup and filmed route northwestern approach match this scaled Soldier Spear."
+    },
+    {
+      "candidate": 159,
+      "part": 51,
+      "time": 2303,
+      "item": "Silver Rupee",
+      "decision": "chest:3421206150",
+      "evidence": "Iron Silver Rupee chest at the next northern roadside camp after the round platform; filmed clearing and camp progression match."
+    },
+    {
+      "candidate": 160,
+      "part": 52,
+      "time": 267,
+      "item": "Fire Arrow x5",
+      "decision": "chest:1057953325",
+      "evidence": "First of the two floating wooden chests below the Faron Tower waterfall; Fire Arrow x5, Cryonis approach and adjacent Amber chest establish the primary pair."
+    },
+    {
+      "candidate": 161,
+      "part": 52,
+      "time": 275,
+      "item": "Amber",
+      "decision": "chest:2767370557",
+      "evidence": "Second floating wooden chest beside the Fire Arrow chest; Amber popup and the unique paired placements below the waterfall match."
+    },
+    {
+      "candidate": 162,
+      "part": 53,
+      "time": 1705,
+      "item": "Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Arrow popup timing precedes narrated slab chest opening; expand before identifying fixed actor.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 163,
+      "part": 53,
+      "time": 1815,
+      "item": "Forest Dweller's Bow",
+      "decision": "chest:1167469674",
+      "evidence": "Master Mode Forest Dwellers Bow chest on waterfall floating platform upstream of Shoda Sah; balloons, waterfall wall and unique regional platform content match."
+    },
+    {
+      "candidate": 164,
+      "part": 53,
+      "time": 1969,
+      "item": "Royal Broadsword",
+      "decision": "chest:1924960938",
+      "evidence": "Stone chest reached with Cryonis in the approach to Corta Lake waterfall; Royal Broadsword popup matches the primary scaled Soldier Sword."
+    },
+    {
+      "candidate": 165,
+      "part": 53,
+      "time": 2029,
+      "item": "Opal",
+      "decision": "chest:287602722",
+      "evidence": "Wooden chest beneath the lower Corta waterfall enemy platform, before Shoda Sah; the lower pool elevation and subsequent Ice Arrow chest distinguish it from the upper lake Opal."
+    },
+    {
+      "candidate": 166,
+      "part": 53,
+      "time": 2043,
+      "item": "Ice Arrow x5",
+      "decision": "chest:201748986",
+      "evidence": "Second wooden chest in the lower Corta waterfall pool before Shoda Sah; Ice Arrow x5 and adjacent Opal/Sapphire placements match the filmed three-chest group."
+    },
+    {
+      "candidate": 167,
+      "part": 53,
+      "time": 2051,
+      "item": "Sapphire",
+      "decision": "chest:848370940",
+      "evidence": "Third wooden chest in the lower waterfall pool immediately before the side path to Shoda Sah; Sapphire popup, platform remnants and lower elevation distinguish the upper lake chest."
+    },
+    {
+      "candidate": 168,
+      "part": 53,
+      "time": 2271,
+      "item": "Purple Rupee",
+      "decision": "chest:716855822",
+      "evidence": "First iron chest lifted on the west side of Uten Marsh after climbing the waterfall; Purple Rupee and adjacent Arrow x10 chest match the unique pair."
+    },
+    {
+      "candidate": 169,
+      "part": 53,
+      "time": 2283,
+      "item": "Arrow x10",
+      "decision": "chest:2714343092",
+      "evidence": "Second iron chest beside the west-bank Purple Rupee; Arrow x10 and the filmed Cryonis sequence establish the paired primary positions."
+    },
+    {
+      "candidate": 170,
+      "part": 53,
+      "time": 2351,
+      "item": "Opal",
+      "decision": "chest:2218779285",
+      "evidence": "Iron Opal chest moved onto the column in Uten Marsh, after the Phrenic Bow; upper lake elevation and co-located Shock Arrow chest distinguish the lower pool Opal."
+    },
+    {
+      "candidate": 171,
+      "part": 53,
+      "time": 2363,
+      "item": "Shock Arrow x5",
+      "decision": "chest:3602332415",
+      "evidence": "Iron Shock Arrow x5 chest opened on the same column after the Opal; the primary pair is separated by four metres in the upper marsh."
+    },
+    {
+      "candidate": 172,
+      "part": 53,
+      "time": 2423,
+      "item": "Ice Arrow x5",
+      "decision": "chest:2449442138",
+      "evidence": "Wooden Ice Arrow x5 chest freed from the weighted slab on the east side of Uten Marsh; filmed balloon lifting and upper lake position distinguish the lower waterfall chest."
+    },
+    {
+      "candidate": 174,
+      "part": 54,
+      "time": 403,
+      "item": "Forest Dweller's Sword",
+      "decision": "chest:2239436877",
+      "evidence": "Stone chest under Floria Bridge reached from the bridge edge; Forest Dwellers Sword popup and bridge underside match the normal placement, not the overhead Master Mode platform."
+    },
+    {
+      "candidate": 175,
+      "part": 54,
+      "time": 681,
+      "item": "Double Axe",
+      "decision": "ground",
+      "evidence": "Double Axe is displayed as a pickup during travel after inventory change, not evidence of a fixed chest opening."
+    },
+    {
+      "candidate": 176,
+      "part": 54,
+      "time": 1359,
+      "item": "Royal Claymore",
+      "decision": "chest:4054147276",
+      "evidence": "Wooden chest on the tree camp southeast of Floria Bridge; filmed Royal Claymore, platform geometry and Soldier-to-Royal scaling match the primary tree camp."
+    },
+    {
+      "candidate": 177,
+      "part": 54,
+      "time": 1445,
+      "item": "Ice Arrow x5",
+      "decision": "chest:48319296",
+      "evidence": "Iron Ice Arrow x5 chest pulled onto Cryonis in the elevated pool north of the tree camp; the adjacent Royal Shield at the same elevation matches the filmed pair."
+    },
+    {
+      "candidate": 178,
+      "part": 54,
+      "time": 1453,
+      "item": "Royal Shield",
+      "decision": "chest:1167755580",
+      "evidence": "Royal Shield chest opened eight seconds after the Ice Arrow chest in the same elevated pool. The paired primary positions share elevation 218.6; the northern lower pool Shield is a different chest."
+    },
+    {
+      "candidate": 180,
+      "part": 55,
+      "time": 171,
+      "item": "Silver Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Underwater Silver Rupee chest near southern coast rocks filmed; more than one coastal placement remains plausible.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 181,
+      "part": 55,
+      "time": 271,
+      "item": "Shock Arrow x5",
+      "decision": "chest:293873791",
+      "evidence": "Shock Arrows chest on wrecked wooden ship at Aris Beach, immediately after shore Silver Rupee and before palm-tree buried Opal; unique ship actor and filmed hull match."
+    },
+    {
+      "candidate": 182,
+      "part": 55,
+      "time": 357,
+      "item": "Opal",
+      "decision": "chest:2425719185",
+      "evidence": "Buried Opal metal chest beside palm tree on Aris Beach, after wrecked ship; primary buried placement and filmed coastline agree."
+    },
+    {
+      "candidate": 183,
+      "part": 55,
+      "time": 1143,
+      "item": "Ice Arrow x5",
+      "decision": "chest:3226883364",
+      "evidence": "Submerged Ice Arrows metal chest just off Martha coast below palm-cliff descent, after beach Korok; source offshore rock layout matches coastal placement."
+    },
+    {
+      "candidate": 184,
+      "part": 55,
+      "time": 1361,
+      "item": "Sapphire",
+      "decision": "unresolved-exclude",
+      "evidence": "Sapphire among offshore rocks filmed; two plausible neighboring bays remain, so do not assign by distance alone.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 185,
+      "part": 55,
+      "time": 1951,
+      "item": "Royal Halberd",
+      "decision": "chest:2335430415",
+      "evidence": "Royal Halberd chest on the coastal wreck camp east of the bays; filmed wooden wreck walkway and scaled Soldier Spear identify the primary camp."
+    },
+    {
+      "candidate": 186,
+      "part": 55,
+      "time": 2199,
+      "item": "Amber",
+      "decision": "chest:137887917",
+      "evidence": "Buried Amber chest at Korne Beach palms after map2178 shows local beach, before Soka Point quest treasure group."
+    },
+    {
+      "candidate": 187,
+      "part": 55,
+      "time": 2269,
+      "item": "Sapphire",
+      "decision": "chest:2476528241",
+      "evidence": "Sunken Treasure quest group at Palmorae shore: Sapphire chest, beside Thunderblade and Topaz chests; complete group contents and coastline establish location."
+    },
+    {
+      "candidate": 188,
+      "part": 55,
+      "time": 2287,
+      "item": "Thunderblade",
+      "decision": "chest:1453896671",
+      "evidence": "Same Palmorae quest treasure group, Thunderblade opened and left inside; not northern Master Mode Thunderblade platform."
+    },
+    {
+      "candidate": 189,
+      "part": 55,
+      "time": 2301,
+      "item": "Topaz",
+      "decision": "chest:1767830151",
+      "evidence": "Same Palmorae quest treasure group, final Topaz chest before Kilton; unique grouped contents match fixed primary actors."
+    },
+    {
+      "candidate": 190,
+      "part": 56,
+      "time": 945,
+      "item": "Purple Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Coastal camp Purple Rupee chest filmed, but current candidate map centers distant Tenoko island instead of actual shore camp. No guessed actor.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 191,
+      "part": 56,
+      "time": 1761,
+      "item": "Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Eventide trial Arrow chest inside hollow stump filmed; trial actor name/map and persistent flag need separate treatment.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 192,
+      "part": 56,
+      "time": 1861,
+      "item": "Soldier’s Bow",
+      "decision": "unresolved-exclude",
+      "evidence": "Eventide trial Soldiers Bow chest on camp platform filmed; current candidates are mainland placements, no nearest assignment.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 193,
+      "part": 56,
+      "time": 1967,
+      "item": "Arrow x10",
+      "decision": "existing",
+      "evidence": "Offshore Eventide repeatable Arrow chest is already represented by686576388; trial opening and later reloads are one persistent point, not multiple chests."
+    },
+    {
+      "candidate": 194,
+      "part": 56,
+      "time": 2305,
+      "item": "Knight's Broadsword",
+      "decision": "unresolved-exclude",
+      "evidence": "Eventide trial Knights Broadsword chest in hill ruins filmed; primary trial-only actor may differ from permanent world placement.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 195,
+      "part": 56,
+      "time": 3041,
+      "item": "Arrow x10",
+      "decision": "duplicate-reload",
+      "evidence": "Same Eventide repeatable offshore Arrow chest after trial, demonstrated by repeated load/save; do not add a second chest ID."
+    },
+    {
+      "candidate": 197,
+      "part": 57,
+      "time": 803,
+      "item": "Ice Arrow x10",
+      "decision": "chest:1101107709",
+      "evidence": "Ice Arrow x10 buried metal chest behind large tree directly outside Woodland Stable, opened before author points out nearby river dock."
+    },
+    {
+      "candidate": 198,
+      "part": 57,
+      "time": 1059,
+      "item": "Sapphire",
+      "decision": "chest:3184227158",
+      "evidence": "Stone Sapphire chest in the lower cave reached on entering Military Training Camp; cave floor elevation distinguishes the high Master Mode platform and northern camp chest."
+    },
+    {
+      "candidate": 199,
+      "part": 57,
+      "time": 1173,
+      "item": "Silver Rupee",
+      "decision": "chest:1420026614",
+      "evidence": "Stone Silver Rupee chest at the first lower training-camp wooden platform; source defeats the Bokoblin before proceeding uphill to the bow and bomb-arrow pair."
+    },
+    {
+      "candidate": 200,
+      "part": 57,
+      "time": 1287,
+      "item": "Royal Bow",
+      "decision": "chest:956481320",
+      "evidence": "Corrected after checking all weapon scaling tiers and the filmed two-chest group: ordinary Soldiers Bow956481320 scales to Royal Bow, paired with Bomb5 1319867852; the Master Mode Knights Bow candidate was geographically wrong and removed before release."
+    },
+    {
+      "candidate": 201,
+      "part": 57,
+      "time": 1409,
+      "item": "Ruby",
+      "decision": "chest:1596209266",
+      "evidence": "Stone Ruby chest on the upper wooden camp platform north of the bow/bomb-arrow pair; paired Silver chest and elevated camp geometry match."
+    },
+    {
+      "candidate": 202,
+      "part": 57,
+      "time": 1423,
+      "item": "Silver Rupee",
+      "decision": "chest:3383508387",
+      "evidence": "Second stone chest on the upper training-camp platform after the Ruby; Silver Rupee popup and filmed wooden ramp establish the paired primary camp placements."
+    },
+    {
+      "candidate": 203,
+      "part": 57,
+      "time": 1653,
+      "item": "Ice Arrow x5",
+      "decision": "chest:662706173",
+      "evidence": "Metal Ice Arrows chest on high wall overlooking Military Training Camp; source registered map1692 and wall/bank outline match fixed placement."
+    },
+    {
+      "candidate": 205,
+      "part": 58,
+      "time": 693,
+      "item": "Gold Rupee",
+      "decision": "chest:1489808006",
+      "evidence": "Gold Rupee dog treasure at Serenne Stable; source explicitly feeds meat, follows dog and opens buried chest. Not mud-boulder loot or minigame reward."
+    },
+    {
+      "candidate": 206,
+      "part": 58,
+      "time": 891,
+      "item": "Shock Arrow x5",
+      "decision": "chest:9268528",
+      "evidence": "Shock Arrows chest on elevated wooden camp platform southwest of Rowan Plain; paired with Silver Rupee and camp layout fits source approach from Serenne Stable."
+    },
+    {
+      "candidate": 207,
+      "part": 58,
+      "time": 899,
+      "item": "Silver Rupee",
+      "decision": "chest:36541502",
+      "evidence": "Silver Rupee chest beside previous Shock Arrows in same wooden enemy camp; source opens both before leaving camp."
+    },
+    {
+      "candidate": 208,
+      "part": 58,
+      "time": 1047,
+      "item": "Topaz",
+      "decision": "unresolved-exclude",
+      "evidence": "Topaz skull chest filmed at enemy camp, but castle/Rowan camp actor identity not independently established.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 209,
+      "part": 58,
+      "time": 2229,
+      "item": "Opal",
+      "decision": "unresolved-exclude",
+      "evidence": "Typhlo Ruins first Opal chest beside bird statue and Hinox approach; same-loot actors require exact blind-maze orientation.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 210,
+      "part": 58,
+      "time": 2313,
+      "item": "Star Fragment",
+      "decision": "chest:2005265140",
+      "evidence": "Typhlo Ruins Star Fragment chest on raised ruins platform between bird-statue route segments; unique interior-of-darkness Star Fragment and filmed stairs agree with primary placement."
+    },
+    {
+      "candidate": 211,
+      "part": 58,
+      "time": 2651,
+      "item": "Opal",
+      "decision": "unresolved-exclude",
+      "evidence": "Typhlo Ruins later Opal chest beside crates and Fire Chuchus filmed; same-loot actor identity unresolved.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 212,
+      "part": 59,
+      "time": 533,
+      "item": "Ruby",
+      "decision": "unresolved-exclude",
+      "evidence": "Ruby chest at northern Woodland camp tower filmed; map642 is nearby but same-loot camp distinction not established.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 213,
+      "part": 59,
+      "time": 2309,
+      "item": "Amber",
+      "decision": "chest:111780462",
+      "evidence": "Amber metal chest used to propel Test of Wood raft and placed in tree hollow for Korok; source map2364 confirms unique trial pond position and chest use."
+    },
+    {
+      "candidate": 247,
+      "part": 63,
+      "time": 543,
+      "item": "Radiant Shield",
+      "decision": "unresolved-exclude",
+      "evidence": "Master Mode platform Radiant Shield scales from Gerudo Shield; no candidate accepted until correct western cliff platform actor is established.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 248,
+      "part": 63,
+      "time": 685,
+      "item": "Ice Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Gerudo Canyon camp Ice Arrow chest filmed; candidate list shows unrelated Woodland actors due nearest known route anchor, so no ID assigned.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 249,
+      "part": 63,
+      "time": 895,
+      "item": "Royal Shield",
+      "decision": "unresolved-exclude",
+      "evidence": "Gerudo Canyon camp Royal Shield opened after fight; lower-tier scaling needs primary actor match.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 252,
+      "part": 64,
+      "time": 571,
+      "item": "Purple Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Purple Rupee chest while rescuing canyon NPCs filmed; several cliff ledges share loot and exact actor unresolved.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 253,
+      "part": 64,
+      "time": 855,
+      "item": "Royal Bow",
+      "decision": "unresolved-exclude",
+      "evidence": "Royal Bow skull chest in Gerudo Canyon filmed; primary scaled Soldiers Bow may not be in candidate list.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 254,
+      "part": 65,
+      "time": 1069,
+      "item": "Arrow x10",
+      "decision": "unresolved-exclude",
+      "evidence": "Buried Arrow chest east of Kara Kara Bazaar filmed; current candidates not independent location proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 255,
+      "part": 65,
+      "time": 1659,
+      "item": "Thunderblade",
+      "decision": "required-shrine-checklist",
+      "evidence": "Daqo Chisay Thunderblade chest opened then left inside, not an overworld Thunderblade chest.",
+      "resolution": "All 205 primary CDungeon chest flags are now individually required before their parent shrine completion; unfilmed openings have explicit shrine-context links."
+    },
+    {
+      "candidate": 256,
+      "part": 65,
+      "time": 3043,
+      "item": "Moonlight Scimitar",
+      "decision": "required-shrine-checklist",
+      "evidence": "Dako Tah Moonlight Scimitar chest in giant conductor puzzle opened but left inside; primary parent must be checked, not Suma Sahma or Kema Zoos.",
+      "resolution": "All 205 primary CDungeon chest flags are now individually required before their parent shrine completion; unfilmed openings have explicit shrine-context links."
+    },
+    {
+      "candidate": 257,
+      "part": 65,
+      "time": 3371,
+      "item": "Gerudo Spear",
+      "decision": "unresolved-exclude",
+      "evidence": "Gerudo Spear chest on skull camp lookout filmed, primary placement not independently matched.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 258,
+      "part": 66,
+      "time": 317,
+      "item": "Topaz",
+      "decision": "chest:1794283002",
+      "evidence": "Master Mode Topaz chest on floating platform above Southern Oasis sinkhole edge; source platform geometry, top-of-pillar view and unique primary pit position agree."
+    },
+    {
+      "candidate": 259,
+      "part": 66,
+      "time": 2875,
+      "item": "Royal Claymore",
+      "decision": "chest:1408506157",
+      "evidence": "Enemy-lock chest in the cave camp in western Gerudo Highlands; Royal Claymore popup, cave entrance and snowy westward exit match the unique primary cave camp."
+    },
+    {
+      "candidate": 260,
+      "part": 66,
+      "time": 3067,
+      "item": "Golden Bow",
+      "decision": "chest:1019895495",
+      "evidence": "Iron Golden Bow chest under the snowy rock overhang below the enemy camp; filmed exterior overhang distinguishes the higher enemy-lock Golden Bow chest."
+    },
+    {
+      "candidate": 261,
+      "part": 67,
+      "time": 115,
+      "item": "Silver Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Snowfield Silver Rupee metal chest filmed, several cliffs share same loot and map30 precedes approach.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 262,
+      "part": 67,
+      "time": 195,
+      "item": "Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Arrow chest on Gerudo Highlands cliff filmed; exact primary ledge not established.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 263,
+      "part": 67,
+      "time": 963,
+      "item": "Frostblade",
+      "decision": "required-shrine-checklist",
+      "evidence": "Kuh Takkar Frostblade chest behind flame gate opened, left inside; parent shrine identity established by ice-block puzzle.",
+      "resolution": "All 205 primary CDungeon chest flags are now individually required before their parent shrine completion; unfilmed openings have explicit shrine-context links."
+    },
+    {
+      "candidate": 264,
+      "part": 67,
+      "time": 2757,
+      "item": "Purple Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Snowfield Purple Rupee chest filmed, exact cliff actor unresolved.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 265,
+      "part": 67,
+      "time": 2989,
+      "item": "Arrow x10",
+      "decision": "chest:3126858690",
+      "evidence": "Wooden Arrow x10 chest on the narrow plank bridge across the Gerudo Highlands ravine; filmed bridge geometry and primary container agree."
+    },
+    {
+      "candidate": 267,
+      "part": 68,
+      "time": 3043,
+      "item": "Moonlight Scimitar",
+      "decision": "required-shrine-checklist",
+      "evidence": "Kema Zoos Moonlight Scimitar chest beside electric crystal gate; sphere conduction puzzle establishes shrine parent, weapon left inside.",
+      "resolution": "All 205 primary CDungeon chest flags are now individually required before their parent shrine completion; unfilmed openings have explicit shrine-context links."
+    },
+    {
+      "candidate": 268,
+      "part": 68,
+      "time": 3209,
+      "item": "Gold Rupee",
+      "decision": "chest:2859393028",
+      "evidence": "Stone Gold Rupee chest inside the western desert pillar ruins; source pillar arrangement and far-west desert approach match this primary ruin chest."
+    },
+    {
+      "candidate": 269,
+      "part": 69,
+      "time": 361,
+      "item": "Royal Shield",
+      "decision": "dynamic-drop",
+      "evidence": "Chest dropped by first defeated Molduga; no fixed MainField chest actor should be inferred."
+    },
+    {
+      "candidate": 270,
+      "part": 69,
+      "time": 369,
+      "item": "Royal Halberd",
+      "decision": "dynamic-drop",
+      "evidence": "Second Molduga reward chest in same fight, not fixed world Royal Halberd placement."
+    },
+    {
+      "candidate": 271,
+      "part": 69,
+      "time": 731,
+      "item": "Fire Arrow x10",
+      "decision": "chest:3608319860",
+      "evidence": "Fire Arrow x10 fixed chest against rock southwest of Northern Icehouse before Dragons Exile; filmed rock face and primary placement agree, unlike dynamic Molduga chests."
+    },
+    {
+      "candidate": 273,
+      "part": 69,
+      "time": 1699,
+      "item": "Great Thunderblade",
+      "decision": "chest:4220741153",
+      "evidence": "Great Thunderblade fixed skull-camp chest at Dragons Exile; source two adjacent camps and next Diamond chest uniquely match camp pair."
+    },
+    {
+      "candidate": 274,
+      "part": 69,
+      "time": 1829,
+      "item": "Diamond",
+      "decision": "chest:2358531767",
+      "evidence": "Diamond skull chest at second adjacent Dragons Exile camp after Great Thunderblade camp, opened after clearing enemies."
+    },
+    {
+      "candidate": 275,
+      "part": 69,
+      "time": 2391,
+      "item": "Gerudo Spear",
+      "decision": "dynamic-drop",
+      "evidence": "Gerudo Spear from final Molduga reward chest, explicitly identified in dialogue after defeating Molduga; not fixed placement."
+    },
+    {
+      "candidate": 276,
+      "part": 70,
+      "time": 983,
+      "item": "Sapphire",
+      "decision": "chest:3943112210",
+      "evidence": "Sapphire chest at right side of North Gerudo Ruins, immediately before archway chest; filmed ruins side and paired sequence match."
+    },
+    {
+      "candidate": 277,
+      "part": 70,
+      "time": 1783,
+      "item": "Purple Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Purple Rupee candidate time1783 shows weapon break/inventory, no chest opening; do not accept OCR timing.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 278,
+      "part": 70,
+      "time": 1905,
+      "item": "Ice Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Gerudo ruins Ice Arrows chests filmed among multiple same-loot crates; exact ID needs independent wall/column position.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 279,
+      "part": 70,
+      "time": 1935,
+      "item": "Gerudo Spear",
+      "decision": "chest:2816538790",
+      "evidence": "Gerudo Spear fixed chest in Gerudo Highlands ruins alcove at base of pillar, after two arrow chests and before fake Octorok chest; filmed alcove and primary placement match."
+    },
+    {
+      "candidate": 280,
+      "part": 71,
+      "time": 111,
+      "item": "Sapphire",
+      "decision": "loose-gem",
+      "evidence": "Yiga entrance burning-curtain alcove Sapphire is lying on floor, not a chest opening."
+    },
+    {
+      "candidate": 281,
+      "part": 71,
+      "time": 277,
+      "item": "Sapphire",
+      "decision": "unresolved-exclude",
+      "evidence": "Yiga first guard room Sapphire candidate may be chest or loose gem; fixed actor not established.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 282,
+      "part": 71,
+      "time": 341,
+      "item": "Topaz",
+      "decision": "unresolved-exclude",
+      "evidence": "Yiga upper corridor Topaz candidate has several nearby same-loot actors, no room orientation proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 283,
+      "part": 71,
+      "time": 743,
+      "item": "Mighty Bananas",
+      "decision": "chest:1748775430",
+      "evidence": "Mighty Bananas fixed chest in final Yiga training room after hidden corridor and before metal door; unique banana chest content and room location match."
+    },
+    {
+      "candidate": 285,
+      "part": 71,
+      "time": 769,
+      "item": "Topaz",
+      "decision": "unresolved-exclude",
+      "evidence": "Yiga final-room Topaz among four hidden metal chests; several identical Topaz placements require individual room-corner proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 286,
+      "part": 71,
+      "time": 777,
+      "item": "Ruby",
+      "decision": "unresolved-exclude",
+      "evidence": "Yiga final-room Ruby chest filmed, candidate identity not established from chest content alone.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 287,
+      "part": 71,
+      "time": 1477,
+      "item": "Golden Bow",
+      "decision": "unresolved-exclude",
+      "evidence": "Golden Bow pickup near desert camp may be loose equipment; no fixed chest proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 288,
+      "part": 71,
+      "time": 2357,
+      "item": "Ancient Shaft",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Naboris central cylinder Ancient Shaft2502766660, not overworld shaft chest.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 289,
+      "part": 71,
+      "time": 2379,
+      "item": "Royal Bow",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Naboris opposite cylinder Royal Bow scaled from Knights Bow2024040400.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 290,
+      "part": 71,
+      "time": 2795,
+      "item": "Topaz",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Naboris upper hump Topaz583928903 before two electrical spheres gate.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 291,
+      "part": 71,
+      "time": 3197,
+      "item": "Royal Shield",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Naboris neck passage Royal Shield scaled from Knights Shield890156340, after corruption eye.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 292,
+      "part": 72,
+      "time": 87,
+      "item": "Daybreaker",
+      "decision": "chest:1129053593",
+      "evidence": "Daybreaker reward chest beside Scimitar of the Seven in Rijus throne room; source explicitly opens both after Divine Beast quest."
+    },
+    {
+      "candidate": 293,
+      "part": 73,
+      "time": 395,
+      "item": "Arrow x10",
+      "decision": "chest:3382842697",
+      "evidence": "Iron Arrow x10 chest in the snowy ruined building with wooden roof and planks; the registered source map and filmed southeast approach match the primary ruin placement."
+    },
+    {
+      "candidate": 294,
+      "part": 73,
+      "time": 683,
+      "item": "Feathered Spear",
+      "decision": "chest:873002914",
+      "evidence": "Master Mode Feathered Spear platform by lower Hebra/Tabantha pass; source balloons above snow river and distinctive cliff bridge establish platform."
+    },
+    {
+      "candidate": 295,
+      "part": 73,
+      "time": 1037,
+      "item": "Sapphire",
+      "decision": "chest:3070830878",
+      "evidence": "Enemy-lock Sapphire chest at the snowy watchtower camp southeast of the shrine; source clearing, watchtower and primary enemy-lock container match."
+    },
+    {
+      "candidate": 296,
+      "part": 73,
+      "time": 1189,
+      "item": "Ice Arrow x5",
+      "decision": "chest:3034784848",
+      "evidence": "Ice Arrows chest behind bombable rock on cliff above road approaching Lake Totori from east; source map1164 and cracked rock ledge agree."
+    },
+    {
+      "candidate": 297,
+      "part": 73,
+      "time": 1329,
+      "item": "Kite Shield",
+      "decision": "chest:2095607697",
+      "evidence": "Kite Shield chest inside ice pillar on Hebra Plunge lake shore; source visibly melts ice, distinct from Master Mode Kite Shield platform1766076031."
+    },
+    {
+      "candidate": 298,
+      "part": 73,
+      "time": 1347,
+      "item": "Feathered Edge",
+      "decision": "chest:422501104",
+      "evidence": "Master Mode Feathered Edge chest on first wooden balloon platform northwest of melted Kite Shield ice pillar; source sequence and primary river placement match."
+    },
+    {
+      "candidate": 299,
+      "part": 73,
+      "time": 1367,
+      "item": "Sapphire",
+      "decision": "chest:1125107508",
+      "evidence": "Sapphire chest on second nearby Master Mode platform east of Feathered Edge platform; source leaves first platform, opens separate chest then lands on bank."
+    },
+    {
+      "candidate": 300,
+      "part": 73,
+      "time": 2269,
+      "item": "Feathered Spear",
+      "decision": "chest:1845994126",
+      "evidence": "Feathered Spear skull chest inside Hebra river cave; unique cave entrance and source map2328 establish normal chest, not earlier floating spear platform."
+    },
+    {
+      "candidate": 301,
+      "part": 73,
+      "time": 3151,
+      "item": "Royal Shield",
+      "decision": "chest:3779189787",
+      "evidence": "Royal Shield chest at icy cliff recess north of Kopeeki Snowfield, source map3198 and ice-wall ledge match primary placement."
+    },
+    {
+      "candidate": 302,
+      "part": 74,
+      "time": 189,
+      "item": "Ruby",
+      "decision": "chest:1082549397",
+      "evidence": "Ruby buried metal chest at Hebra west mountain entrance below pinwheel ledge; source map192 and buried snowy bank agree."
+    },
+    {
+      "candidate": 303,
+      "part": 74,
+      "time": 261,
+      "item": "Royal Bow",
+      "decision": "chest:4292386206",
+      "evidence": "Royal Bow scaled from Knights Bow in west Hebra snowfield wooden camp near mountain entrance; source Ruby/pinwheel/camp sequence and primary snowy basin match."
+    },
+    {
+      "candidate": 304,
+      "part": 74,
+      "time": 1583,
+      "item": "Royal Bow",
+      "decision": "chest:3982980334",
+      "evidence": "Royal Bow scaled from Knights Bow in metal chest at far-west Hebra cliff recess, distinct from earlier open snowfield camp; source rock alcove and map1674 agree."
+    },
+    {
+      "candidate": 305,
+      "part": 74,
+      "time": 1927,
+      "item": "Falcon Bow",
+      "decision": "chest:1451704573",
+      "evidence": "Enemy-lock Falcon Bow chest in the northwestern Hebra skull camp; filmed skull cave and primary enemy container distinguish ordinary stone and iron Falcon Bow chests."
+    },
+    {
+      "candidate": 307,
+      "part": 75,
+      "time": 531,
+      "item": "Ruby",
+      "decision": "chest:1857299176",
+      "evidence": "Ruby chest behind bombable rocks at stone snowfield hut, below Hebra west summit and after source map426; filmed hut and crackable recess match."
+    },
+    {
+      "candidate": 308,
+      "part": 75,
+      "time": 637,
+      "item": "Fire Arrow x10",
+      "decision": "chest:562065515",
+      "evidence": "Fire Arrow x10 chest beside adjacent snowfield camp before ascending Hebra East Summit; paired hut/camp placement distinguishes primary actor."
+    },
+    {
+      "candidate": 309,
+      "part": 75,
+      "time": 1109,
+      "item": "Royal Shield",
+      "decision": "chest:1166023328",
+      "evidence": "Royal Shield skull chest beside wooden lookout on Hebra eastern snowfield; source shows chest opening after eating and primary camp placement agrees."
+    },
+    {
+      "candidate": 310,
+      "part": 75,
+      "time": 1213,
+      "item": "Ice Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Ice Arrows cliff chest under overhang filmed, several Hebra ledges remain plausible.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 311,
+      "part": 75,
+      "time": 2051,
+      "item": "Sapphire",
+      "decision": "unresolved-exclude",
+      "evidence": "Sapphire chest in Hebra snowfield enemy camp filmed; map1986 precedes fighting and does not independently prove exact actor.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 312,
+      "part": 75,
+      "time": 2397,
+      "item": "Falcon Bow",
+      "decision": "chest:364857245",
+      "evidence": "Iron Falcon Bow chest at the snowy Hebra camp after the Lizalfos fight; filmed iron container beside the bonfire and northern basin match the primary placement."
+    },
+    {
+      "candidate": 313,
+      "part": 75,
+      "time": 2615,
+      "item": "Great Frostblade",
+      "decision": "required-shrine-checklist",
+      "evidence": "Shada Naw Great Frostblade chest in wind/block shrine, opened and left inside; not Master Mode overworld Frostblade.",
+      "resolution": "All 205 primary CDungeon chest flags are now individually required before their parent shrine completion; unfilmed openings have explicit shrine-context links."
+    },
+    {
+      "candidate": 314,
+      "part": 76,
+      "time": 2095,
+      "item": "Royal Claymore",
+      "decision": "required-shrine-checklist",
+      "evidence": "Goma Asa Royal Claymore reward chest in major strength trial, opened but weapon left inside.",
+      "resolution": "All 205 primary CDungeon chest flags are now individually required before their parent shrine completion; unfilmed openings have explicit shrine-context links."
+    },
+    {
+      "candidate": 315,
+      "part": 76,
+      "time": 2947,
+      "item": "Ice Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Ice Arrows buried chest on north Hebra ridge filmed; source map3084 is much later after descending, exact ridge actor unresolved.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 316,
+      "part": 76,
+      "time": 3311,
+      "item": "Small Key",
+      "decision": "chest:Dungeon018:1203458803",
+      "evidence": "Rok Uwog Small Key chest reached after burning barrel beneath pressure plate, then immediately used to open exit door; expanded source3260–3350 and unique shrine key actor agree."
+    },
+    {
+      "candidate": 317,
+      "part": 77,
+      "time": 169,
+      "item": "Shock Arrow x5",
+      "decision": "chest:3488762707",
+      "evidence": "Stone Shock Arrow x5 chest behind the bombable rock at the northwest Hebra cliff edge; source cliff line and map-boundary approach match the primary edge placement."
+    },
+    {
+      "candidate": 318,
+      "part": 77,
+      "time": 663,
+      "item": "Bomb Arrow x10",
+      "decision": "chest:3152531233",
+      "evidence": "Stone Bomb Arrow x10 chest thawed beneath the northwestern Hebra cliff updraft; ice block and primary lower cliff placement match the filmed descent."
+    },
+    {
+      "candidate": 319,
+      "part": 77,
+      "time": 761,
+      "item": "Fire Arrow x5",
+      "decision": "uncertain-popup",
+      "evidence": "Fire Arrow candidate coincides with combat, burning weapon and buff inventory; not sufficient proof of fixed chest opening."
+    },
+    {
+      "candidate": 320,
+      "part": 77,
+      "time": 1253,
+      "item": "Royal Shield",
+      "decision": "unresolved-exclude",
+      "evidence": "Royal Shield candidate in snowfield camp follows fight, but fixed chest versus enemy equipment and primary actor need closer proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 321,
+      "part": 77,
+      "time": 1341,
+      "item": "Forest Dweller's Bow",
+      "decision": "chest:3425207363",
+      "evidence": "Forest Dwellers Bow metal chest on first small hill west of North Tabantha Lynel; expanded1300–1390 shows opening and three-shot bow left before neighboring hill pinwheel."
+    },
+    {
+      "candidate": 322,
+      "part": 77,
+      "time": 2781,
+      "item": "Royal Halberd",
+      "decision": "unresolved-exclude",
+      "evidence": "Royal Halberd chest on north cliff ledge filmed; primary scaled weapon may be lower tier, no nearest candidate assignment.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 323,
+      "part": 77,
+      "time": 2885,
+      "item": "Silver Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Silver Rupee chest on cliff west of North Lomei Labyrinth filmed; two neighboring silver ledges require exact location proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 324,
+      "part": 77,
+      "time": 2973,
+      "item": "Diamond",
+      "decision": "chest:724255579",
+      "evidence": "North Lomei Labyrinth Diamond chest in western interior alcove, first chest reached from top after entry map2940; unique Diamond actor and maze wall pattern match."
+    },
+    {
+      "candidate": 325,
+      "part": 77,
+      "time": 3011,
+      "item": "Ice Arrow x5",
+      "decision": "chest:2826512989",
+      "evidence": "North Lomei Labyrinth Ice Arrows chest in southernmost corridor before moving east; source explicitly identifies south side and minimap corridor shape agrees."
+    },
+    {
+      "candidate": 326,
+      "part": 77,
+      "time": 3045,
+      "item": "Edge of Duality",
+      "decision": "chest:3405088721",
+      "evidence": "North Lomei Labyrinth eastern alcove Edge of Duality chest beside sleeping Lizalfos, source explicitly traverses to east side and opens before sneakstrike."
+    },
+    {
+      "candidate": 327,
+      "part": 77,
+      "time": 3165,
+      "item": "Gold Rupee",
+      "decision": "chest:3549780177",
+      "evidence": "North Lomei Labyrinth central corruption-side Gold Rupee chest, map3150 and corridor Malice eye/chest arrangement establish fixed actor."
+    },
+    {
+      "candidate": 328,
+      "part": 77,
+      "time": 3309,
+      "item": "Royal Shield",
+      "decision": "chest:1035186669",
+      "evidence": "Iron Royal Shield chest inside the North Lomei Labyrinth corridor, behind movable iron crates; filmed corridor and registered maze map establish the primary maze placement."
+    },
+    {
+      "candidate": 329,
+      "part": 78,
+      "time": 1367,
+      "item": "Red Rupee",
+      "decision": "minigame-reward",
+      "evidence": "Pondos snowball bowling Red Rupee consolation reward, not chest."
+    },
+    {
+      "candidate": 330,
+      "part": 78,
+      "time": 2451,
+      "item": "Ice Arrow x5",
+      "decision": "unresolved-exclude",
+      "evidence": "Ice Arrows cliff chest approaching Tabantha canyon filmed; no independent ledge placement identity from earlier source map.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 331,
+      "part": 78,
+      "time": 2577,
+      "item": "Silver Rupee",
+      "decision": "chest:3031569224",
+      "evidence": "Silver Rupee chest behind cracked rock on Tabantha canyon cliff route north of Serenne Stable; filmed rock wall, road bend and cave ore niche match fixed placement."
+    },
+    {
+      "candidate": 332,
+      "part": 79,
+      "time": 643,
+      "item": "Purple Rupee",
+      "decision": "npc-reward",
+      "evidence": "Goron challenge NPC pays Purple Rupee after heat endurance demonstration; no fixed chest."
+    },
+    {
+      "candidate": 333,
+      "part": 79,
+      "time": 963,
+      "item": "Great Thunderblade",
+      "decision": "required-shrine-checklist",
+      "evidence": "Joloo Nah Great Thunderblade chest beside fan puzzle, opened and weapon left inside.",
+      "resolution": "All 205 primary CDungeon chest flags are now individually required before their parent shrine completion; unfilmed openings have explicit shrine-context links."
+    },
+    {
+      "candidate": 340,
+      "part": 81,
+      "time": 1635,
+      "item": "Arrow x10",
+      "decision": "unresolved-exclude",
+      "evidence": "One-Hit Obliterator camp Arrow chest filmed; primary mode-specific placement must be verified instead of assigning ordinary nearby Arrow chest.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 341,
+      "part": 81,
+      "time": 2317,
+      "item": "Ice Arrow x10",
+      "decision": "chest:3724791764",
+      "evidence": "Wooden Ice Arrow x10 chest above the final One-Hit Obliterator camp on the southwest Plateau; filmed upper wooden platform beside the emerging shrine matches the primary camp."
+    },
+    {
+      "candidate": 342,
+      "part": 86,
+      "time": 341,
+      "item": "Cobble Crusher",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Final Trial fire room Cobble Crusher3964443978, not overworld Goron weapon chest.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 343,
+      "part": 86,
+      "time": 843,
+      "item": "Zora Spear",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Final Trial water room Zora Spear2495386238, opened and left inside.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 344,
+      "part": 86,
+      "time": 963,
+      "item": "Bomb Arrow x5",
+      "decision": "excluded-unsupported-beast-interior",
+      "evidence": "Final Trial electric room Bomb Arrows3675721223 pulled down using Magnesis, not overworld arrow chest.",
+      "resolution": "Filmed Divine Beast or Final Trial interior loot; local interior coordinates have no supported persistent route parent. Excluded rather than mapped to the dormant beast world marker. Not part of the 205 CDungeon shrine chests."
+    },
+    {
+      "candidate": 348,
+      "part": 89,
+      "time": 535,
+      "item": "Purple Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Castle Town first Purple Rupee chest filmed; several streets share same loot and exact ruined house actor unresolved.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 349,
+      "part": 89,
+      "time": 639,
+      "item": "Purple Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Second Castle Town Purple Rupee chest filmed; do not assign by same-loot proximity without street-corner proof.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 350,
+      "part": 89,
+      "time": 1009,
+      "item": "Silver Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Silver Rupee chest behind cracked outer-castle wall filmed; two nearby wall placements remain plausible.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 351,
+      "part": 89,
+      "time": 1087,
+      "item": "Ice Arrow x5",
+      "decision": "chest:3335843054",
+      "evidence": "Ice Arrows metal chest lifted from water beside northwest castle waterfall before Zelda study/room exterior; waterfall basin and source wall approach match primary placement."
+    },
+    {
+      "candidate": 352,
+      "part": 89,
+      "time": 1171,
+      "item": "Ice Arrow x10",
+      "decision": "chest:1248915646",
+      "evidence": "Ice Arrow x10 chest in northwest castle outer-wall seam; unique castle ten-arrow actor and filmed turret-to-wall route distinguish it from five-arrow chests."
+    },
+    {
+      "candidate": 353,
+      "part": 89,
+      "time": 1309,
+      "item": "Fire Arrow x5",
+      "decision": "chest:3759590144",
+      "evidence": "Fire Arrow x5 chest atop northern castle turret, author lands on turret after guardian fight and opens visible chest before checking adjacent wall corner."
+    },
+    {
+      "candidate": 354,
+      "part": 89,
+      "time": 1327,
+      "item": "Shock Arrow x5",
+      "decision": "uncertain-popup",
+      "evidence": "Shock Arrows OCR conflicts with narrated Ice Arrows at wall corner; no actor assignment from inconsistent loot reading."
+    },
+    {
+      "candidate": 355,
+      "part": 89,
+      "time": 1449,
+      "item": "Silver Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Castle outer-wall Silver Rupee chest filmed; neighboring same-loot actors only about30m apart, source orientation insufficient to select one.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 356,
+      "part": 89,
+      "time": 1527,
+      "item": "Ancient Arrow x3",
+      "decision": "chest:2715435148",
+      "evidence": "Ancient Arrow x3 chest atop castle library-entry turret; author explicitly identifies library route while opening turret chest, unique primary turret content matches."
+    },
+    {
+      "candidate": 358,
+      "part": 89,
+      "time": 2161,
+      "item": "Ice Arrow x5",
+      "decision": "uncertain-timing",
+      "evidence": "Ice Arrow candidate time2161 precedes narrated chest opening2169–2172, after Guardian loot; no fixed chest assignment from that popup."
+    },
+    {
+      "candidate": 359,
+      "part": 89,
+      "time": 2805,
+      "item": "Bomb Arrow x5",
+      "decision": "cooking-action",
+      "evidence": "Bomb Arrow candidate2805 coincides with weapon inventory then shooting fire arrow to create campfire; no chest opening proof at that time."
+    },
+    {
+      "candidate": 360,
+      "part": 90,
+      "time": 625,
+      "item": "Silver Rupee",
+      "decision": "npc-reward",
+      "evidence": "Korok Forest quest reward after handing over photograph, not Silver Rupee chest."
+    },
+    {
+      "candidate": 361,
+      "part": 90,
+      "time": 971,
+      "item": "Silver Rupee",
+      "decision": "unresolved-exclude",
+      "evidence": "Two chests before Guardian fight near reservoir are filmed, but Silver Rupee actor identity not established by distant candidate map.",
+      "secondPass": "Reviewed expanded three-tier equipment candidates, source keyframes, terrain and registered source maps. Candidate identity remains unproven; excluded rather than assigned by proximity."
+    },
+    {
+      "candidate": 29,
+      "part": 10,
+      "time": 2459,
+      "item": "Opal",
+      "decision": "chest:1039277961",
+      "evidence": "Reclassified from incorrect pickup decision after expanded footage2382-2496 shows enemy-lock chest opened at2455-2459."
+    }
+  ],
+  "status": "event-review-complete-optional-chest-coverage-not-certified",
+  "acceptedScope": "The user prioritizes shrine and Korok collection and accepts best-effort optional overworld chest coverage. Every shrine-interior chest remains individually required.",
+  "earlyTimelineReview": {
+    "episodes": [
+      9,
+      10
+    ],
+    "storyboardIntervalSeconds": 6,
+    "viewedSheets": [
+      "9-00",
+      "9-01",
+      "9-02",
+      "9-03",
+      "9-04",
+      "9-05",
+      "9-06",
+      "9-07",
+      "9-08",
+      "10-00",
+      "10-01",
+      "10-02",
+      "10-03",
+      "10-04",
+      "10-05",
+      "10-06",
+      "10-07"
+    ],
+    "confirmedAdditionalChests": 5,
+    "confirmedAdditionalBosses": 1,
+    "limitation": "Full six-second timeline storyboard reviewed alongside source transcript and expanded openings. Not continuous frame-by-frame playback."
+  }
+}
