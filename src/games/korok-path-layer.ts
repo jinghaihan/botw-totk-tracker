@@ -2,9 +2,9 @@ import type { ProgressRow } from '@/domain/exploration'
 import * as L from 'leaflet'
 import { worldToMap } from '@/domain/coordinates'
 import { tr } from '@/modules/i18n'
-import '@/assets/korok-races.css'
+import '@/assets/korok-paths.css'
 
-export class KorokRaceLayer {
+export class KorokPathLayer {
   private layer = L.layerGroup()
   private renderer: L.SVG
 
@@ -17,34 +17,34 @@ export class KorokRaceLayer {
     this.layer.clearLayers()
     const bounds = this.map.getBounds().pad(0.15)
     for (const { point, status } of rows) {
-      if (!point.korokRace)
+      if (!point.korokPath)
         continue
       const selected = point.id === selectedId
-      const start = worldToMap(point.korokRace.start)
-      if (!selected && (this.map.getZoom() < 6 || !bounds.contains(start)))
+      const start = worldToMap(point.korokPath.points[0])
+      if (!selected && (this.map.getZoom() < 6 || !bounds.intersects(L.latLngBounds(point.korokPath.points.map(worldToMap)))))
         continue
       const label = document.createElement('span')
-      label.textContent = `${point.name} · ${tr('race.start')}`
-      const goal = worldToMap(point.korokRace.goal)
+      label.textContent = `${point.name} · ${tr(`${point.korokPath.kind}.start`)}`
+      const goal = worldToMap(point.korokPath.points[point.korokPath.points.length - 1])
       // Zelda Dungeon uses one seed marker plus a white path, with no second collectible icon.
       // https://github.com/zeldadungeon/maps/blob/develop/src/common/ZDMarker.ts
-      const path = L.polyline([start, goal], { renderer: this.renderer, color: '#ffffff', weight: 3, opacity: status === 'complete' ? 0.5 : 1 }).addTo(this.layer)
-      path.bindTooltip(label, { sticky: true, className: 'korok-race-label' })
+      const path = L.polyline(point.korokPath.points.map(worldToMap), { renderer: this.renderer, color: '#ffffff', weight: 3, opacity: status === 'complete' ? 0.5 : 1 }).addTo(this.layer)
+      path.bindTooltip(label, { sticky: true, className: 'korok-path-label' })
       path.on('click', () => this.select(point.id))
       const element = path.getElement()
       if (element) {
-        element.setAttribute('data-race-start', point.id)
+        element.setAttribute('data-korok-path', point.id)
         element.setAttribute('aria-label', label.textContent)
       }
       if (!selected)
         continue
-      L.tooltip({ permanent: true, direction: 'top', offset: [0, -8], className: 'korok-race-label' })
+      L.tooltip({ permanent: true, direction: 'auto', offset: [0, 0], className: 'korok-path-label' })
         .setLatLng(start)
-        .setContent(label)
+        .setContent(tr(`${point.korokPath.kind}.start`))
         .addTo(this.layer)
-      L.tooltip({ permanent: true, direction: 'bottom', offset: [0, 20], className: 'korok-race-label' })
+      L.tooltip({ permanent: true, direction: 'auto', offset: [0, 0], className: 'korok-path-label' })
         .setLatLng(goal)
-        .setContent(tr('race.goal'))
+        .setContent(tr(`${point.korokPath.kind}.goal`))
         .addTo(this.layer)
     }
   }

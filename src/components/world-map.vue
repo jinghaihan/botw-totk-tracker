@@ -8,7 +8,7 @@ import { coordinateLabel, mapToWorld, tileUrl, worldToMap } from '@/domain/coord
 import { pointCategoryLabel } from '@/games/catalog'
 import { isExChest } from '@/games/chests'
 import { HeroPathLayer } from '@/games/hero-path-layer'
-import { KorokRaceLayer } from '@/games/korok-race-layer'
+import { KorokPathLayer } from '@/games/korok-path-layer'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
@@ -32,7 +32,7 @@ let observer: ResizeObserver | undefined
 let alive = true
 let focusMarker: L.CircleMarker | undefined
 let trail: HeroPathLayer | undefined
-let raceLayer: KorokRaceLayer | undefined
+let korokPathLayer: KorokPathLayer | undefined
 let detachWheelZoom: (() => void) | undefined
 const compact = useMediaQuery('(max-width: 760px)')
 const pointsVisible = ref(true)
@@ -142,9 +142,9 @@ function updatePointVisibility() {
       layer.addTo(map)
   }
 }
-function drawRaces() {
+function drawKorokPaths() {
   const selected = props.rows.find(row => row.point.at && props.focus && row.point.at.every((value, index) => value === props.focus![index]))
-  raceLayer?.draw(props.heroPathVisible && !pointsVisible.value ? [] : props.rows, selected?.point.id)
+  korokPathLayer?.draw(props.heroPathVisible && !pointsVisible.value ? [] : props.rows, selected?.point.id)
 }
 function resetView() {
   map?.setView([0, 0], 3.5)
@@ -170,26 +170,26 @@ function locate() {
   if (props.focusOffset)
     map.panBy([0, props.focusOffset], { animate: false })
   focusMarker = L.circleMarker(worldToMap(props.focus), { radius: 15, color: '#e2cb8e', fillOpacity: 0, weight: 2, interactive: false }).addTo(map)
-  const selected = props.rows.find(row => row.point.korokRace && row.point.at?.every((value, index) => value === props.focus![index]))
-  if (selected?.point.korokRace) {
-    map.fitBounds(L.latLngBounds([selected.point.korokRace.start, selected.point.korokRace.goal].map(worldToMap)), { paddingTopLeft: [compact.value ? 24 : props.panelOpen ? 380 : 24, 85], paddingBottomRight: [60, compact.value ? 200 : 60], maxZoom: Math.max(map.getZoom(), 6), animate: false })
+  const selected = props.rows.find(row => row.point.korokPath && row.point.at?.every((value, index) => value === props.focus![index]))
+  if (selected?.point.korokPath) {
+    map.fitBounds(L.latLngBounds(selected.point.korokPath.points.map(worldToMap)), { paddingTopLeft: [compact.value ? 24 : props.panelOpen ? 380 : 24, 85], paddingBottomRight: [60, compact.value ? 200 : 60], maxZoom: map.getMaxZoom(), animate: false })
   }
-  drawRaces()
+  drawKorokPaths()
 }
 watch(() => [props.game, props.layer], base)
 watch(() => props.rows, markers)
-watch(() => props.rows, drawRaces)
+watch(() => props.rows, drawKorokPaths)
 watch(() => [props.heroPath, props.heroPathVisible], () => {
   if (!props.heroPathVisible)
     controlsOpen.value = false
   drawHeroPath()
   updatePointVisibility()
-  drawRaces()
+  drawKorokPaths()
 })
 watch(() => props.layer, layer => trail?.setLayer(layer))
 watch(pointsVisible, () => {
   updatePointVisibility()
-  drawRaces()
+  drawKorokPaths()
 })
 watch(playback.position, (position) => {
   trail?.setPosition(position)
@@ -213,8 +213,8 @@ onMounted(async () => {
   map = L.map(host.value, { crs, center: [0, 0], zoom: 3.5, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, preferCanvas: true, zoomControl: false, maxBoundsViscosity: 0.8 })
   updatePanBounds()
   map.on('zoomend', updatePanBounds)
-  map.on('moveend zoomend', drawRaces)
-  raceLayer = new KorokRaceLayer(map, id => emit('select', id))
+  map.on('moveend zoomend', drawKorokPaths)
+  korokPathLayer = new KorokPathLayer(map, id => emit('select', id))
   detachWheelZoom = attachMapWheelZoom(map)
   map.createPane('atlas-background').style.zIndex = '150'
   const pathPane = map.createPane('hero-path')
@@ -237,7 +237,7 @@ onMounted(async () => {
   }).addTo(map)
   base()
   markers()
-  drawRaces()
+  drawKorokPaths()
   drawHeroPath()
   locate()
   observer = new ResizeObserver(() => {
