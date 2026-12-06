@@ -100,12 +100,6 @@
     },
     {
       "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Static.json",
-      "sha256": "5c1bd661348396cfa3bb2a7abd9d8644b9f499cab93dceaec93792e157ae6db5",
-      "note": "X05 links to the balloon target FldObj_KorokTarget_A_01."
-    },
-    {
-      "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Dynamic.json",
       "sha256": "937f1cbd85a4357aba06f6333d980c98871c61da107a9e712c531d3fde66dbad",
       "note": "X06 is the independently examined light at height 517."
@@ -173,219 +167,489 @@
     },
     {
       "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/develop/public/botw/markers/seeds.json",
+      "sha256": "b1a86f83fee21d122d3340b271465ce4e2c6ec0d06e548d64e78c509acfd91bb",
+      "note": "White-path types and coverage from Zelda Dungeon. Exact coordinates and activation order come from linked game actors."
+    },
+    {
+      "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-1/A-1_Static.json",
       "sha256": "c698b9564d72918eb7b676ac930fa345d56d4636dfeb35ff21b86647de229abc",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-2/A-2_Static.json",
+      "sha256": "1d786869d7971dbb7be65cb08bf5a88e42c362e260bb74155cf6f3e9b4accc5b",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-3/A-3_Static.json",
+      "sha256": "857c92bbdb67041b1f7c10cee137c4a71b12ef024dd201d63c16fe0db8f0b4bf",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-4/A-4_Static.json",
+      "sha256": "6b02d3156e659b2329873680a35d30ecf4b174f7eeba880236dcdd064a5546ea",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-5/A-5_Static.json",
       "sha256": "454bb44bb986df20c8cc1fd50a0b32c40ea79cbf77cfa2f2e7853007ee116838",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-6/A-6_Static.json",
       "sha256": "494e73a162a0efbc6d672868972b0552a21562f78e89931c381cdd2e5619c6ac",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-7/A-7_Static.json",
       "sha256": "85b340c872848c1b7a02a76aff20bb914f17f98053e9d61500cacc2594574803",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-8/A-8_Static.json",
+      "sha256": "e9da2d5ee2b9aade5d71f80e91974abfb9670e889c6a7698385a875964d015d9",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-1/B-1_Static.json",
+      "sha256": "10072750f99f7fee432a98068e12b6e2241ca7f3d7201d4bb6fca49057f4734a",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-2/B-2_Static.json",
+      "sha256": "6a21e0680b82198fc74316a81916fa36b9c9025985b2af220b9256fe96fa017e",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-3/B-3_Static.json",
       "sha256": "35a7138ac287253e10314cb2202461a0987d4a33629f23c9ba6389bbc0f35720",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-4/B-4_Static.json",
       "sha256": "8cf62c8ed40a5aafdec1f6628fffdb291be0f2f70b3dcda7b7823f560f584763",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-5/B-5_Static.json",
+      "sha256": "ca91e7228fa4dae195f67edc1a0f86bc19627e679523b0c30f85002581a54c61",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-6/B-6_Static.json",
+      "sha256": "f626d7388c511f0a265f1b24f8c61d1fbc82ea4f18c8866663d30f388d3bf6e9",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-7/B-7_Static.json",
       "sha256": "791cb0310b66820807a7435a3f7fbb0acd6346f3e63e496b4d8ec936c203d44d",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-8/B-8_Static.json",
+      "sha256": "a9adba2507e2be76e5207f0e5efa4e09aa92b9630509f09bf46f13bb009d0fce",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-1/C-1_Static.json",
+      "sha256": "0229c629b642678a8b2503b8667508f36f2b57ec9c6bcc1769ccaed582915d81",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-2/C-2_Static.json",
       "sha256": "5810f7e613bfc96117e2c8200c00487224a35c5580c530f6080715d8a9ae3c25",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-3/C-3_Static.json",
       "sha256": "4a38250c81c18d40be30b5f8a2b14ec58b16d3d01937da0dbede8641da3b694c",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-4/C-4_Static.json",
       "sha256": "0e4684347e56182ea08a21219c4569b209c3172a739a13aa14d17b9ffdb6d7f7",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-5/C-5_Static.json",
       "sha256": "ff7ba82a6ba44e33eaa0eef47b8989a759f683657180d85055f534aea1b4234b",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-6/C-6_Static.json",
       "sha256": "2b319fb3f32b2634aabf8ba2f72eab038eee08b1af5b3b02058b51a9e2dbd6cd",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-7/C-7_Static.json",
       "sha256": "0d849a8dcae1579b8c63baf4a87d98269991d91595a2c38a20b045f8a5e17aed",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-3/D-3_Static.json",
-      "sha256": "5967a2a136f98afe6fd1edf0396e3a4f509481a177c8a6cfd9d171c237c676f2",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
-      "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-6/D-6_Static.json",
-      "sha256": "a22ad90a56082d69032fe89b66aaca8c132895ee957b6fe7a45c11ae482d6653",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-8/D-8_Static.json",
-      "sha256": "872f442891ad6faa6dc30fd686b8b7bc1a80d745643a2a47f87737871f271ffd",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Static.json",
-      "sha256": "5c1bd661348396cfa3bb2a7abd9d8644b9f499cab93dceaec93792e157ae6db5",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-7/E-7_Static.json",
-      "sha256": "87d154cdaed607ed8adc54d52162d92a8836d8aa8a3c743932704554fee361d3",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-8/E-8_Static.json",
-      "sha256": "613d0c2037ded25d422a0c5302f922ac93288742b6af79b3bbeaa7c5877fc9ed",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-8/F-8_Static.json",
-      "sha256": "c316457d7559ec5535c5d2be966b93f9b5ac82b50ece831d9f0234775480973e",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-2/G-2_Static.json",
-      "sha256": "2f8e0e91407d1e96001b74375e4f44d42b6f48bdfa0963796b4380aa836c274c",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-3/G-3_Static.json",
-      "sha256": "1f75c20b0ab8d89fbd249ce6e302544fe306bfc63eccf6de79c529192198afa5",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-4/G-4_Static.json",
-      "sha256": "8ac924766b058e9977146c28ceca3e242365c2c09d91d22d4cfb4560e6b2b7e0",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-7/G-7_Static.json",
-      "sha256": "333f3b9408b7a1c608c04d07ec18a8b3bc31bd3e57400160a1f0c2c04b2c5754",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-8/G-8_Static.json",
-      "sha256": "17d1c3fd29be24f61589ba4028f62613b03f7e23dbf253c748c5694b5302102a",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-3/H-3_Static.json",
-      "sha256": "2d4e91d70ed6dc1856e68194bfb6c3d17ec0411d7bd240db8654ebe4644389c3",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-4/H-4_Static.json",
-      "sha256": "856706ab3339afdbac0a8f235415f1c2ae507f3b0aa36cb4195d53777acf2281",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
-      "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-6/I-6_Static.json",
-      "sha256": "15f7f4c4308fcbe4eb6349dae216ae42db55cab13111a9aa38f9070846fc50b8",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
-      "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-2/J-2_Static.json",
-      "sha256": "275d4d5fd9083d25c41e3b0743c42359df7c96e5daa482ef1b5d4ac69dc3dab8",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
-      "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-6/J-6_Static.json",
-      "sha256": "290415ec5ebd342d044bef71524b0ebca27c2b9fe0efb92e5e22c2f0b0bbe44e",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
-    },
-    {
-      "game": "botw",
-      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-7/J-7_Static.json",
-      "sha256": "9f562df10b0c8b7b8c9ad0081e8302d297b2de7121f76e304355b8ec701e9688",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     },
     {
       "game": "botw",
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-8/C-8_Static.json",
       "sha256": "2e53a43f214113233235cfc2238e753a64b1f50aec2c3b60ed0cab819465cb9e",
-      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-1/D-1_Static.json",
+      "sha256": "4fe9a69a93d82437a7e3b715bafee05430eaf46332ddf3200097117ca22bec96",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-2/D-2_Static.json",
+      "sha256": "95627f5d969e46665e93d9f432fe36ed96cfc401e0589feaf62ecb358634b900",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-3/D-3_Static.json",
+      "sha256": "5967a2a136f98afe6fd1edf0396e3a4f509481a177c8a6cfd9d171c237c676f2",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
+      "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-5/D-5_Static.json",
+      "sha256": "12426e7a4b707c14024a85689a0a064f60030d41d8c183d5b2dfbbc828f5089b",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-6/D-6_Static.json",
+      "sha256": "a22ad90a56082d69032fe89b66aaca8c132895ee957b6fe7a45c11ae482d6653",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-7/D-7_Static.json",
+      "sha256": "4733ac370897c2a7a219c4aa1e48a7d1018f29e87607f6d74db584849e2af41f",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-8/D-8_Static.json",
+      "sha256": "872f442891ad6faa6dc30fd686b8b7bc1a80d745643a2a47f87737871f271ffd",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-1/E-1_Static.json",
+      "sha256": "28e3199c275013290608eec0f9b7f7e2c2e1412e9216ead2df5a0496701fb8dc",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-2/E-2_Static.json",
+      "sha256": "aa356fe3d51c8f720a67120df2d55b5ab79e22b51861319521d84ffd050aac28",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-3/E-3_Static.json",
+      "sha256": "97fc5f7076f9ee0a97f47f2d613d3cdef815117dea269ac99cd37236b16032c0",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Static.json",
+      "sha256": "5c1bd661348396cfa3bb2a7abd9d8644b9f499cab93dceaec93792e157ae6db5",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-5/E-5_Static.json",
+      "sha256": "e8b2e00cbb17581904c5fcc80ab6e1143d21a01ab9333ebaa9856c7f6927805d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-6/E-6_Static.json",
+      "sha256": "58ed1326f662a36cfb06813ae30ce03c80351f7eca641becff8ed7ff93000f06",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-7/E-7_Static.json",
+      "sha256": "87d154cdaed607ed8adc54d52162d92a8836d8aa8a3c743932704554fee361d3",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-8/E-8_Static.json",
+      "sha256": "613d0c2037ded25d422a0c5302f922ac93288742b6af79b3bbeaa7c5877fc9ed",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-1/F-1_Static.json",
+      "sha256": "3259a5a4ad7594f1bf962109d1428b1b852fbb43a7d674aa899813e9d2c8f9e6",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-2/F-2_Static.json",
+      "sha256": "28fdfbd4a55e7e9d9d6ae975ddd3683162c80a1a61993be28426b3c25090e140",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-3/F-3_Static.json",
+      "sha256": "1f7c93294e76bddf380a2126d1420cdc2531de8d8698890dd5241ca83a62d5ca",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-4/F-4_Static.json",
+      "sha256": "ddc6e543bac4beb7c5c0a935e3ec4ef8b2b677aff63f144a42b3f4e75a3e48e6",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-5/F-5_Static.json",
+      "sha256": "73f0d073aa570167e354b7049450cf97616f8bddcd8262a97343c587d614590c",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-6/F-6_Static.json",
+      "sha256": "4ee53b3b11df461975a52660ba6148cfd01e845f4f2ccc742cf2f78e34b23de1",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+      "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-8/F-8_Static.json",
+      "sha256": "c316457d7559ec5535c5d2be966b93f9b5ac82b50ece831d9f0234775480973e",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-1/G-1_Static.json",
+      "sha256": "4b09b349f9b1977b17b76d985fca68f8d0ffa87165df3a576871b649f4698720",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-2/G-2_Static.json",
+      "sha256": "2f8e0e91407d1e96001b74375e4f44d42b6f48bdfa0963796b4380aa836c274c",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-3/G-3_Static.json",
+      "sha256": "1f75c20b0ab8d89fbd249ce6e302544fe306bfc63eccf6de79c529192198afa5",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-4/G-4_Static.json",
+      "sha256": "8ac924766b058e9977146c28ceca3e242365c2c09d91d22d4cfb4560e6b2b7e0",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-5/G-5_Static.json",
+      "sha256": "f55404f06654c90672388e5030efb68d9c8aeabd3010fc61d64643e6ff791d12",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-6/G-6_Static.json",
+      "sha256": "b1a815fc2228d264d34c3c76bbc787914421e9269cfeecb49e6edc2de8bb4baf",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-7/G-7_Static.json",
+      "sha256": "333f3b9408b7a1c608c04d07ec18a8b3bc31bd3e57400160a1f0c2c04b2c5754",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-8/G-8_Static.json",
+      "sha256": "17d1c3fd29be24f61589ba4028f62613b03f7e23dbf253c748c5694b5302102a",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-1/H-1_Static.json",
+      "sha256": "233bc33ae3b7b6cb5bcf6f8bc177ccddc89b615db9a008a493fec4bdba52e204",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-2/H-2_Static.json",
+      "sha256": "675f9201bbac118451cc1edfbd42ad9e64f6584322595d0600aec428afa1d09d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-3/H-3_Static.json",
+      "sha256": "2d4e91d70ed6dc1856e68194bfb6c3d17ec0411d7bd240db8654ebe4644389c3",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-4/H-4_Static.json",
+      "sha256": "856706ab3339afdbac0a8f235415f1c2ae507f3b0aa36cb4195d53777acf2281",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-5/H-5_Static.json",
+      "sha256": "d52337a1fce4fec8636daac5802e22c3ddefad2b2dd6d65cb3d635dd96867fce",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-6/H-6_Static.json",
+      "sha256": "c48edac3a4d7a0eeb0ace98a52ca857e265153b1526b1cb00e4045b9b47614eb",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-7/H-7_Static.json",
+      "sha256": "618364041b439fadbb1948ec2b40bff6c19ee5f07a83d0cfcc2860a7a5e4e79d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-8/H-8_Static.json",
+      "sha256": "abada8bd2ed809fdaad93ecd06441a713d5787b337cf97f11bf7d463936c99c0",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
+      "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-2/I-2_Static.json",
+      "sha256": "e52ae148ba83c52044e2ae5293908bd989657724596647c357a82db114e6b8b7",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-3/I-3_Static.json",
+      "sha256": "19069b294cad9741e2532216d438c81ed4cbccf116c2e6d1a9b8b29d017f9081",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-4/I-4_Static.json",
+      "sha256": "7023dcd8983e1e710cad4faa13972ac1bd4b8c80219a28d1a74606b366a2d568",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-5/I-5_Static.json",
+      "sha256": "19df08a353dd0fa89c00d224a1ee1606f00460c38e2b39cfb510490f766ecc82",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-6/I-6_Static.json",
+      "sha256": "15f7f4c4308fcbe4eb6349dae216ae42db55cab13111a9aa38f9070846fc50b8",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-7/I-7_Static.json",
+      "sha256": "a7e04ae8cbe1d86a7f9670b789c71faec2218141d229f79a9322193aceb82268",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-8/I-8_Static.json",
+      "sha256": "75612dfae05b3a156a1c7e23857cccd0ffe4123a30abf2821b6a15bd52aa4f57",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
+      "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-2/J-2_Static.json",
+      "sha256": "275d4d5fd9083d25c41e3b0743c42359df7c96e5daa482ef1b5d4ac69dc3dab8",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
+      "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-4/J-4_Static.json",
+      "sha256": "acdbce681b28defe8af35897706583ea76c9cafcbbc9c48aca0cfda88a08cd17",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-5/J-5_Static.json",
+      "sha256": "33406cc7b77877644678beceb6973e59d8962cee8b89496b59d9f05bb65900ea",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-6/J-6_Static.json",
+      "sha256": "290415ec5ebd342d044bef71524b0ebca27c2b9fe0efb92e5e22c2f0b0bbe44e",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-7/J-7_Static.json",
+      "sha256": "9f562df10b0c8b7b8c9ad0081e8302d297b2de7121f76e304355b8ec701e9688",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-8/J-8_Static.json",
+      "sha256": "15b03e28cb9cf676570e0336d6e3e69258f901ea1bec44a5ea9371b8a16fcd73",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
     }
   ]
 }

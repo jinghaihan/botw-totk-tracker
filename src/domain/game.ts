@@ -25,7 +25,7 @@ export interface CatalogPoint {
   aliases?: string[]
   layer?: MapLayer
   at?: [number, number]
-  korokRace?: { start: [number, number], goal: [number, number] }
+  korokPath?: { kind: 'race' | 'flowers', points: [number, number][] }
   key?: string | number
   values?: string[]
   detail?: string

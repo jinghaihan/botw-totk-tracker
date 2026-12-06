@@ -16,7 +16,7 @@ const point = z.object({
   key: z.union([z.string(), z.number()]).optional(),
   layer: z.enum(['surface', 'sky', 'depths']).optional(),
   at: z.tuple([z.number(), z.number()]).optional(),
-  korokRace: z.object({ start: z.tuple([z.number(), z.number()]), goal: z.tuple([z.number(), z.number()]) }).optional(),
+  korokPath: z.object({ kind: z.enum(['race', 'flowers']), points: z.array(z.tuple([z.number(), z.number()])).min(2) }).optional(),
   rule: z.enum(['positive', 'boolean', 'guid', 'enum', 'manual']).optional(),
   values: z.array(z.string()).optional(),
   detail: z.string().optional(),

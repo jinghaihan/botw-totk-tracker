@@ -24,7 +24,7 @@ import route from '@/games/collection-route/ordered.json'
 import { routeVideoGuide } from '@/games/collection-route/videos'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
-import { KorokRaceLayer } from '@/games/korok-race-layer'
+import { KorokPathLayer } from '@/games/korok-path-layer'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
@@ -70,8 +70,8 @@ const children = computed(() => catalogRows.value.filter(row => row.point.parent
 const done = computed(() => rows.value.filter(row => row.status === 'complete').length)
 const name = (point: CatalogPoint) => point.name
 const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
-const anchors = computed(() => objectives.value.map(({ point }) => point.korokRace?.goal ?? position(point)))
-const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => point.korokRace ? [[index, point.korokRace.start] as const] : [])))
+const anchors = computed(() => objectives.value.map(({ point }) => point.korokPath?.points.at(-1) ?? position(point)))
+const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => point.korokPath ? [[index, point.korokPath.points.slice(0, -1)] as const] : [])))
 const markerGroups = computed(() => {
   const groups: { at: [number, number], indices: number[] }[] = []
   anchors.value.forEach((at, index) => {
@@ -97,7 +97,7 @@ const { progress, playing, direction, speed } = playback
 let disposed = false
 let map: L.Map | undefined
 let trail: HeroPathLayer | undefined
-let raceLayer: KorokRaceLayer | undefined
+let korokPathLayer: KorokPathLayer | undefined
 const outline = L.layerGroup()
 const routeLegs: { line: L.Polyline, bounds: RouteBounds }[] = []
 let routeRenderer: L.SVG | undefined
@@ -126,8 +126,8 @@ function choose(index: number, showDetail = false) {
   drawPoints()
   nextTick(() => {
     const point = points.value[index]
-    if (point?.korokRace)
-      map?.fitBounds(L.latLngBounds([point.korokRace.start, point.korokRace.goal].map(worldToMap)), { ...padding(), maxZoom: Math.max(map.getZoom(), 6), animate: false })
+    if (point?.korokPath)
+      map?.fitBounds(L.latLngBounds(point.korokPath.points.map(worldToMap)), { ...padding(), maxZoom: map.getMaxZoom(), animate: false })
     else if (point)
       map?.panInside(worldToMap(position(point)), { ...padding(), animate: false })
     routeList.scrollTo(index)
@@ -274,7 +274,7 @@ function drawLandmarks() {
 function drawPoints() {
   drawMarkers()
   drawLandmarks()
-  raceLayer?.draw(rows.value, inspectedId.value ? undefined : current.value?.point.id)
+  korokPathLayer?.draw(rows.value, inspectedId.value ? undefined : current.value?.point.id)
 }
 watch(landmarkCategories, drawPoints, { deep: true })
 watch(detailOpen, (open) => {
@@ -404,7 +404,7 @@ onMounted(async () => {
   routeRenderer = L.svg({ pane: 'route-lines', padding: 0.3 }).addTo(map)
   map.createPane('route-landmarks').style.zIndex = '500'
   landmarkLayer.addTo(map)
-  raceLayer = new KorokRaceLayer(map, (id) => {
+  korokPathLayer = new KorokPathLayer(map, (id) => {
     const index = points.value.findIndex(point => point.id === id)
     if (index >= 0)
       choose(index, true)

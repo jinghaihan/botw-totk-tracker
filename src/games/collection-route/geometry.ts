@@ -105,7 +105,7 @@ export function routeGeometry(anchors: At[], jumps = new Set<number>()) {
 }
 
 // Approach points belong to the same objective and never create checklist stops.
-export function routeApproachGeometry(anchors: At[], jumps: Set<number>, approaches: Map<number, At>) {
+export function routeApproachGeometry(anchors: At[], jumps: Set<number>, approaches: Map<number, At[]>) {
   const expanded: At[] = []
   const owners: number[] = []
   const ends: number[] = []
@@ -114,8 +114,8 @@ export function routeApproachGeometry(anchors: At[], jumps: Set<number>, approac
     if (jumps.has(index))
       expandedJumps.add(expanded.length)
     const approach = approaches.get(index)
-    if (approach) {
-      expanded.push(approach)
+    for (const waypoint of approach ?? []) {
+      expanded.push(waypoint)
       owners.push(index)
     }
     expanded.push(at)

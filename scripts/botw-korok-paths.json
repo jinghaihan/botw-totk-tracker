@@ -1,0 +1,3613 @@
+{
+  "sources": [
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/develop/public/botw/markers/seeds.json",
+      "sha256": "b1a86f83fee21d122d3340b271465ce4e2c6ec0d06e548d64e78c509acfd91bb",
+      "note": "White-path types and coverage from Zelda Dungeon. Exact coordinates and activation order come from linked game actors."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-1/A-1_Static.json",
+      "sha256": "c698b9564d72918eb7b676ac930fa345d56d4636dfeb35ff21b86647de229abc",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-2/A-2_Static.json",
+      "sha256": "1d786869d7971dbb7be65cb08bf5a88e42c362e260bb74155cf6f3e9b4accc5b",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-3/A-3_Static.json",
+      "sha256": "857c92bbdb67041b1f7c10cee137c4a71b12ef024dd201d63c16fe0db8f0b4bf",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-4/A-4_Static.json",
+      "sha256": "6b02d3156e659b2329873680a35d30ecf4b174f7eeba880236dcdd064a5546ea",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-5/A-5_Static.json",
+      "sha256": "454bb44bb986df20c8cc1fd50a0b32c40ea79cbf77cfa2f2e7853007ee116838",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-6/A-6_Static.json",
+      "sha256": "494e73a162a0efbc6d672868972b0552a21562f78e89931c381cdd2e5619c6ac",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-7/A-7_Static.json",
+      "sha256": "85b340c872848c1b7a02a76aff20bb914f17f98053e9d61500cacc2594574803",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-8/A-8_Static.json",
+      "sha256": "e9da2d5ee2b9aade5d71f80e91974abfb9670e889c6a7698385a875964d015d9",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-1/B-1_Static.json",
+      "sha256": "10072750f99f7fee432a98068e12b6e2241ca7f3d7201d4bb6fca49057f4734a",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-2/B-2_Static.json",
+      "sha256": "6a21e0680b82198fc74316a81916fa36b9c9025985b2af220b9256fe96fa017e",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-3/B-3_Static.json",
+      "sha256": "35a7138ac287253e10314cb2202461a0987d4a33629f23c9ba6389bbc0f35720",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-4/B-4_Static.json",
+      "sha256": "8cf62c8ed40a5aafdec1f6628fffdb291be0f2f70b3dcda7b7823f560f584763",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-5/B-5_Static.json",
+      "sha256": "ca91e7228fa4dae195f67edc1a0f86bc19627e679523b0c30f85002581a54c61",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-6/B-6_Static.json",
+      "sha256": "f626d7388c511f0a265f1b24f8c61d1fbc82ea4f18c8866663d30f388d3bf6e9",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-7/B-7_Static.json",
+      "sha256": "791cb0310b66820807a7435a3f7fbb0acd6346f3e63e496b4d8ec936c203d44d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-8/B-8_Static.json",
+      "sha256": "a9adba2507e2be76e5207f0e5efa4e09aa92b9630509f09bf46f13bb009d0fce",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-1/C-1_Static.json",
+      "sha256": "0229c629b642678a8b2503b8667508f36f2b57ec9c6bcc1769ccaed582915d81",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-2/C-2_Static.json",
+      "sha256": "5810f7e613bfc96117e2c8200c00487224a35c5580c530f6080715d8a9ae3c25",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-3/C-3_Static.json",
+      "sha256": "4a38250c81c18d40be30b5f8a2b14ec58b16d3d01937da0dbede8641da3b694c",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-4/C-4_Static.json",
+      "sha256": "0e4684347e56182ea08a21219c4569b209c3172a739a13aa14d17b9ffdb6d7f7",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-5/C-5_Static.json",
+      "sha256": "ff7ba82a6ba44e33eaa0eef47b8989a759f683657180d85055f534aea1b4234b",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-6/C-6_Static.json",
+      "sha256": "2b319fb3f32b2634aabf8ba2f72eab038eee08b1af5b3b02058b51a9e2dbd6cd",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-7/C-7_Static.json",
+      "sha256": "0d849a8dcae1579b8c63baf4a87d98269991d91595a2c38a20b045f8a5e17aed",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-8/C-8_Static.json",
+      "sha256": "2e53a43f214113233235cfc2238e753a64b1f50aec2c3b60ed0cab819465cb9e",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-1/D-1_Static.json",
+      "sha256": "4fe9a69a93d82437a7e3b715bafee05430eaf46332ddf3200097117ca22bec96",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-2/D-2_Static.json",
+      "sha256": "95627f5d969e46665e93d9f432fe36ed96cfc401e0589feaf62ecb358634b900",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-3/D-3_Static.json",
+      "sha256": "5967a2a136f98afe6fd1edf0396e3a4f509481a177c8a6cfd9d171c237c676f2",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
+      "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-5/D-5_Static.json",
+      "sha256": "12426e7a4b707c14024a85689a0a064f60030d41d8c183d5b2dfbbc828f5089b",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-6/D-6_Static.json",
+      "sha256": "a22ad90a56082d69032fe89b66aaca8c132895ee957b6fe7a45c11ae482d6653",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-7/D-7_Static.json",
+      "sha256": "4733ac370897c2a7a219c4aa1e48a7d1018f29e87607f6d74db584849e2af41f",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-8/D-8_Static.json",
+      "sha256": "872f442891ad6faa6dc30fd686b8b7bc1a80d745643a2a47f87737871f271ffd",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-1/E-1_Static.json",
+      "sha256": "28e3199c275013290608eec0f9b7f7e2c2e1412e9216ead2df5a0496701fb8dc",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-2/E-2_Static.json",
+      "sha256": "aa356fe3d51c8f720a67120df2d55b5ab79e22b51861319521d84ffd050aac28",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-3/E-3_Static.json",
+      "sha256": "97fc5f7076f9ee0a97f47f2d613d3cdef815117dea269ac99cd37236b16032c0",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Static.json",
+      "sha256": "5c1bd661348396cfa3bb2a7abd9d8644b9f499cab93dceaec93792e157ae6db5",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-5/E-5_Static.json",
+      "sha256": "e8b2e00cbb17581904c5fcc80ab6e1143d21a01ab9333ebaa9856c7f6927805d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-6/E-6_Static.json",
+      "sha256": "58ed1326f662a36cfb06813ae30ce03c80351f7eca641becff8ed7ff93000f06",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-7/E-7_Static.json",
+      "sha256": "87d154cdaed607ed8adc54d52162d92a8836d8aa8a3c743932704554fee361d3",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-8/E-8_Static.json",
+      "sha256": "613d0c2037ded25d422a0c5302f922ac93288742b6af79b3bbeaa7c5877fc9ed",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-1/F-1_Static.json",
+      "sha256": "3259a5a4ad7594f1bf962109d1428b1b852fbb43a7d674aa899813e9d2c8f9e6",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-2/F-2_Static.json",
+      "sha256": "28fdfbd4a55e7e9d9d6ae975ddd3683162c80a1a61993be28426b3c25090e140",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-3/F-3_Static.json",
+      "sha256": "1f7c93294e76bddf380a2126d1420cdc2531de8d8698890dd5241ca83a62d5ca",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-4/F-4_Static.json",
+      "sha256": "ddc6e543bac4beb7c5c0a935e3ec4ef8b2b677aff63f144a42b3f4e75a3e48e6",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-5/F-5_Static.json",
+      "sha256": "73f0d073aa570167e354b7049450cf97616f8bddcd8262a97343c587d614590c",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-6/F-6_Static.json",
+      "sha256": "4ee53b3b11df461975a52660ba6148cfd01e845f4f2ccc742cf2f78e34b23de1",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+      "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-8/F-8_Static.json",
+      "sha256": "c316457d7559ec5535c5d2be966b93f9b5ac82b50ece831d9f0234775480973e",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-1/G-1_Static.json",
+      "sha256": "4b09b349f9b1977b17b76d985fca68f8d0ffa87165df3a576871b649f4698720",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-2/G-2_Static.json",
+      "sha256": "2f8e0e91407d1e96001b74375e4f44d42b6f48bdfa0963796b4380aa836c274c",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-3/G-3_Static.json",
+      "sha256": "1f75c20b0ab8d89fbd249ce6e302544fe306bfc63eccf6de79c529192198afa5",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-4/G-4_Static.json",
+      "sha256": "8ac924766b058e9977146c28ceca3e242365c2c09d91d22d4cfb4560e6b2b7e0",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-5/G-5_Static.json",
+      "sha256": "f55404f06654c90672388e5030efb68d9c8aeabd3010fc61d64643e6ff791d12",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-6/G-6_Static.json",
+      "sha256": "b1a815fc2228d264d34c3c76bbc787914421e9269cfeecb49e6edc2de8bb4baf",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-7/G-7_Static.json",
+      "sha256": "333f3b9408b7a1c608c04d07ec18a8b3bc31bd3e57400160a1f0c2c04b2c5754",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-8/G-8_Static.json",
+      "sha256": "17d1c3fd29be24f61589ba4028f62613b03f7e23dbf253c748c5694b5302102a",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-1/H-1_Static.json",
+      "sha256": "233bc33ae3b7b6cb5bcf6f8bc177ccddc89b615db9a008a493fec4bdba52e204",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-2/H-2_Static.json",
+      "sha256": "675f9201bbac118451cc1edfbd42ad9e64f6584322595d0600aec428afa1d09d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-3/H-3_Static.json",
+      "sha256": "2d4e91d70ed6dc1856e68194bfb6c3d17ec0411d7bd240db8654ebe4644389c3",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-4/H-4_Static.json",
+      "sha256": "856706ab3339afdbac0a8f235415f1c2ae507f3b0aa36cb4195d53777acf2281",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-5/H-5_Static.json",
+      "sha256": "d52337a1fce4fec8636daac5802e22c3ddefad2b2dd6d65cb3d635dd96867fce",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-6/H-6_Static.json",
+      "sha256": "c48edac3a4d7a0eeb0ace98a52ca857e265153b1526b1cb00e4045b9b47614eb",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-7/H-7_Static.json",
+      "sha256": "618364041b439fadbb1948ec2b40bff6c19ee5f07a83d0cfcc2860a7a5e4e79d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-8/H-8_Static.json",
+      "sha256": "abada8bd2ed809fdaad93ecd06441a713d5787b337cf97f11bf7d463936c99c0",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
+      "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-2/I-2_Static.json",
+      "sha256": "e52ae148ba83c52044e2ae5293908bd989657724596647c357a82db114e6b8b7",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-3/I-3_Static.json",
+      "sha256": "19069b294cad9741e2532216d438c81ed4cbccf116c2e6d1a9b8b29d017f9081",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-4/I-4_Static.json",
+      "sha256": "7023dcd8983e1e710cad4faa13972ac1bd4b8c80219a28d1a74606b366a2d568",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-5/I-5_Static.json",
+      "sha256": "19df08a353dd0fa89c00d224a1ee1606f00460c38e2b39cfb510490f766ecc82",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-6/I-6_Static.json",
+      "sha256": "15f7f4c4308fcbe4eb6349dae216ae42db55cab13111a9aa38f9070846fc50b8",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-7/I-7_Static.json",
+      "sha256": "a7e04ae8cbe1d86a7f9670b789c71faec2218141d229f79a9322193aceb82268",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-8/I-8_Static.json",
+      "sha256": "75612dfae05b3a156a1c7e23857cccd0ffe4123a30abf2821b6a15bd52aa4f57",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
+      "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-2/J-2_Static.json",
+      "sha256": "275d4d5fd9083d25c41e3b0743c42359df7c96e5daa482ef1b5d4ac69dc3dab8",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
+      "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-4/J-4_Static.json",
+      "sha256": "acdbce681b28defe8af35897706583ea76c9cafcbbc9c48aca0cfda88a08cd17",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-5/J-5_Static.json",
+      "sha256": "33406cc7b77877644678beceb6973e59d8962cee8b89496b59d9f05bb65900ea",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-6/J-6_Static.json",
+      "sha256": "290415ec5ebd342d044bef71524b0ebca27c2b9fe0efb92e5e22c2f0b0bbe44e",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-7/J-7_Static.json",
+      "sha256": "9f562df10b0c8b7b8c9ad0081e8302d297b2de7121f76e304355b8ec701e9688",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-8/J-8_Static.json",
+      "sha256": "15b03e28cb9cf676570e0336d6e3e69258f901ea1bec44a5ea9371b8a16fcd73",
+      "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    }
+  ],
+  "points": {
+    "korok:H24": {
+      "kind": "flowers",
+      "points": [
+        [
+          -4201.4,
+          -3117.9
+        ],
+        [
+          -4205.6,
+          -3121.5
+        ],
+        [
+          -4230.3,
+          -3126.5
+        ],
+        [
+          -4228.9,
+          -3132.7
+        ],
+        [
+          -4227.9,
+          -3135
+        ]
+      ],
+      "actors": [
+        465280872,
+        3504819405,
+        1450393187,
+        2637163974,
+        1260261929
+      ],
+      "korokActor": 3780330715,
+      "marker": "Seed838",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-1"
+      ]
+    },
+    "korok:H07": {
+      "kind": "race",
+      "points": [
+        [
+          -4251.8,
+          -3590.2
+        ],
+        [
+          -4167.2,
+          -3615.9
+        ]
+      ],
+      "actors": [
+        1929044565,
+        1091939378
+      ],
+      "korokActor": 4022716825,
+      "marker": "Seed664",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-1"
+      ]
+    },
+    "korok:T01": {
+      "kind": "flowers",
+      "points": [
+        [
+          -4063.4,
+          -2285.9
+        ],
+        [
+          -4048.4,
+          -2299.7
+        ],
+        [
+          -4043.1,
+          -2307.4
+        ],
+        [
+          -4031.3,
+          -2322.2
+        ],
+        [
+          -4022,
+          -2349.9
+        ]
+      ],
+      "actors": [
+        1583750426,
+        2503659199,
+        330218513,
+        3639766964,
+        247697499
+      ],
+      "korokActor": 2760820393,
+      "marker": "Seed777",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-2"
+      ]
+    },
+    "korok:H39": {
+      "kind": "flowers",
+      "points": [
+        [
+          -4204.8,
+          -2782.2
+        ],
+        [
+          -4216.4,
+          -2769.8
+        ],
+        [
+          -4216.6,
+          -2766.2
+        ],
+        [
+          -4211.1,
+          -2755.2
+        ],
+        [
+          -4209.6,
+          -2735.4
+        ],
+        [
+          -4201.1,
+          -2719.5
+        ],
+        [
+          -4197.9,
+          -2709.4
+        ],
+        [
+          -4196.8,
+          -2699
+        ],
+        [
+          -4197.7,
+          -2689.5
+        ],
+        [
+          -4193.4,
+          -2681
+        ]
+      ],
+      "actors": [
+        2378836402,
+        1184299543,
+        3082832066,
+        2090638183,
+        4259627291,
+        918033086,
+        2955698192,
+        2070983605,
+        1718977293,
+        1091751479
+      ],
+      "korokActor": 2092993004,
+      "marker": "Seed837",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-2"
+      ]
+    },
+    "korok:T06": {
+      "kind": "race",
+      "points": [
+        [
+          -4495.7,
+          -2510.3
+        ],
+        [
+          -4396.8,
+          -2049.9
+        ]
+      ],
+      "actors": [
+        4133648426,
+        629629855
+      ],
+      "korokActor": 2875183771,
+      "marker": "Seed778",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-2"
+      ]
+    },
+    "korok:T16": {
+      "kind": "flowers",
+      "points": [
+        [
+          -3973.1,
+          -1695
+        ],
+        [
+          -3968.9,
+          -1671.4
+        ],
+        [
+          -4015.8,
+          -1684.3
+        ],
+        [
+          -4044.1,
+          -1686.6
+        ],
+        [
+          -4064.4,
+          -1679
+        ]
+      ],
+      "actors": [
+        3017358646,
+        363738754,
+        608578591,
+        2184259499,
+        2991778237
+      ],
+      "korokActor": 3779803099,
+      "marker": "Seed280",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-3"
+      ]
+    },
+    "korok:G02": {
+      "kind": "race",
+      "points": [
+        [
+          -4208,
+          266.7
+        ],
+        [
+          -4183.7,
+          291.1
+        ]
+      ],
+      "actors": [
+        1667455592,
+        1351357455
+      ],
+      "korokActor": 993744813,
+      "marker": "Seed512",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-5"
+      ]
+    },
+    "korok:G05": {
+      "kind": "race",
+      "points": [
+        [
+          -4276.3,
+          610.6
+        ],
+        [
+          -4325.4,
+          698.3
+        ]
+      ],
+      "actors": [
+        586761373,
+        286657274
+      ],
+      "korokActor": 2057390424,
+      "marker": "Seed509",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-5"
+      ]
+    },
+    "korok:G08": {
+      "kind": "flowers",
+      "points": [
+        [
+          -4382,
+          782.5
+        ],
+        [
+          -4372.3,
+          783.5
+        ],
+        [
+          -4369.9,
+          783.5
+        ],
+        [
+          -4364.1,
+          783.5
+        ],
+        [
+          -4362,
+          783.5
+        ],
+        [
+          -4359.1,
+          783.5
+        ],
+        [
+          -4357.2,
+          783.5
+        ],
+        [
+          -4353.4,
+          783.5
+        ],
+        [
+          -4347,
+          783.5
+        ],
+        [
+          -4343.2,
+          780.6
+        ]
+      ],
+      "actors": [
+        168259399,
+        2893047027,
+        1513624602,
+        4233043886,
+        2776455907,
+        51007831,
+        853691338,
+        2492809342,
+        1362263792,
+        2535047183
+      ],
+      "korokActor": 2250578196,
+      "marker": "Seed510",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-5"
+      ]
+    },
+    "korok:W06": {
+      "kind": "flowers",
+      "points": [
+        [
+          -4349.5,
+          1828
+        ],
+        [
+          -4345.3,
+          1832.5
+        ],
+        [
+          -4353.4,
+          1834.5
+        ],
+        [
+          -4352,
+          1826
+        ],
+        [
+          -4353.4,
+          1837
+        ]
+      ],
+      "actors": [
+        2114932573,
+        3042155768,
+        868740694,
+        4170923507,
+        782942748
+      ],
+      "korokActor": 2229769454,
+      "marker": "Seed594",
+      "referenceOrderMatches": false,
+      "cells": [
+        "A-6"
+      ]
+    },
+    "korok:G11": {
+      "kind": "race",
+      "points": [
+        [
+          -4388.9,
+          1218.4
+        ],
+        [
+          -4210,
+          1133.5
+        ]
+      ],
+      "actors": [
+        1942484041,
+        2686644220
+      ],
+      "korokActor": 1474527610,
+      "marker": "Seed878",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-6"
+      ]
+    },
+    "korok:W28": {
+      "kind": "race",
+      "points": [
+        [
+          -4384.6,
+          2575.8
+        ],
+        [
+          -4373.9,
+          2587.1
+        ]
+      ],
+      "actors": [
+        506465199,
+        4066609602
+      ],
+      "korokActor": 1090454606,
+      "marker": "Seed590",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-7"
+      ]
+    },
+    "korok:W47": {
+      "kind": "flowers",
+      "points": [
+        [
+          -4171.3,
+          3059
+        ],
+        [
+          -4174.6,
+          3065.6
+        ],
+        [
+          -4186.8,
+          3064.5
+        ],
+        [
+          -4190.1,
+          3083.8
+        ],
+        [
+          -4195.2,
+          3090.2
+        ]
+      ],
+      "actors": [
+        1102207590,
+        2330888643,
+        209386349,
+        3341166792,
+        286775079
+      ],
+      "korokActor": 3143270869,
+      "marker": "Seed255",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-8"
+      ]
+    },
+    "korok:H03": {
+      "kind": "flowers",
+      "points": [
+        [
+          -4084.9,
+          -3717.7
+        ],
+        [
+          -4056.6,
+          -3726.4
+        ],
+        [
+          -4020.8,
+          -3712.1
+        ],
+        [
+          -4004,
+          -3693.8
+        ],
+        [
+          -3961.4,
+          -3720.9
+        ]
+      ],
+      "actors": [
+        1656781436,
+        3300356552,
+        4116671317,
+        1395155169,
+        1665904375
+      ],
+      "korokActor": 810709137,
+      "marker": "Seed691",
+      "referenceOrderMatches": true,
+      "cells": [
+        "A-1"
+      ]
+    },
+    "korok:T17": {
+      "kind": "race",
+      "points": [
+        [
+          -3782.5,
+          -1798.6
+        ],
+        [
+          -3696.7,
+          -1684.1
+        ]
+      ],
+      "actors": [
+        77066153,
+        3614635036
+      ],
+      "korokActor": 959088135,
+      "marker": "Seed101",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-3"
+      ]
+    },
+    "korok:T37": {
+      "kind": "race",
+      "points": [
+        [
+          -3647.1,
+          -436.3
+        ],
+        [
+          -3675,
+          -393.3
+        ]
+      ],
+      "actors": [
+        2123772688,
+        1299807607
+      ],
+      "korokActor": 377746506,
+      "marker": "Seed676",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-4"
+      ]
+    },
+    "korok:T30": {
+      "kind": "race",
+      "points": [
+        [
+          -3692.1,
+          -792.1
+        ],
+        [
+          -3661.4,
+          -828.8
+        ]
+      ],
+      "actors": [
+        160498566,
+        981356001
+      ],
+      "korokActor": 1636091100,
+      "marker": "Seed768",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-4"
+      ]
+    },
+    "korok:R35": {
+      "kind": "race",
+      "points": [
+        [
+          -3822.2,
+          -170.9
+        ],
+        [
+          -3828.8,
+          -118.4
+        ]
+      ],
+      "actors": [
+        3885982378,
+        3564121293
+      ],
+      "korokActor": 2408228336,
+      "marker": "Seed746",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-4"
+      ]
+    },
+    "korok:T34": {
+      "kind": "race",
+      "points": [
+        [
+          -3018.7,
+          -585.1
+        ],
+        [
+          -3212.9,
+          -574
+        ]
+      ],
+      "actors": [
+        1490477988,
+        2335438865
+      ],
+      "korokActor": 3540012681,
+      "marker": "Seed745",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-4"
+      ]
+    },
+    "korok:W43": {
+      "kind": "flowers",
+      "points": [
+        [
+          -3466.8,
+          2956.8
+        ],
+        [
+          -3498.9,
+          2952.6
+        ],
+        [
+          -3480.8,
+          2986.1
+        ],
+        [
+          -3469.9,
+          2926.1
+        ],
+        [
+          -3437,
+          2979.1
+        ]
+      ],
+      "actors": [
+        2536111792,
+        1551183125,
+        3672203195,
+        297634846,
+        3347870705
+      ],
+      "korokActor": 1841374467,
+      "marker": "Seed253",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-7"
+      ]
+    },
+    "korok:W37": {
+      "kind": "flowers",
+      "points": [
+        [
+          -3063.6,
+          2905.9
+        ],
+        [
+          -3073,
+          2902.2
+        ],
+        [
+          -3079.6,
+          2897.5
+        ],
+        [
+          -3093.9,
+          2889.3
+        ],
+        [
+          -3106,
+          2881.9
+        ]
+      ],
+      "actors": [
+        3761163814,
+        728898947,
+        2917560109,
+        1723513992,
+        2961916775
+      ],
+      "korokActor": 449189269,
+      "marker": "Seed252",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-7"
+      ]
+    },
+    "korok:W29": {
+      "kind": "race",
+      "points": [
+        [
+          -3757.1,
+          2446
+        ],
+        [
+          -3751.8,
+          2531.6
+        ]
+      ],
+      "actors": [
+        1519464119,
+        3066211546
+      ],
+      "korokActor": 3408673367,
+      "marker": "Seed274",
+      "referenceOrderMatches": true,
+      "cells": [
+        "B-7"
+      ]
+    },
+    "korok:H49": {
+      "kind": "race",
+      "points": [
+        [
+          -2941.3,
+          -2483.4
+        ],
+        [
+          -2883.8,
+          -2398
+        ]
+      ],
+      "actors": [
+        1564039291,
+        2396799950
+      ],
+      "korokActor": 3796948896,
+      "marker": "Seed805",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-2"
+      ]
+    },
+    "korok:H56": {
+      "kind": "flowers",
+      "points": [
+        [
+          -2723.2,
+          -2263.2
+        ],
+        [
+          -2729.8,
+          -2264.8
+        ],
+        [
+          -2737.8,
+          -2263.8
+        ],
+        [
+          -2743,
+          -2258.2
+        ],
+        [
+          -2750.3,
+          -2255
+        ]
+      ],
+      "actors": [
+        941861323,
+        4102662485,
+        2047258294,
+        3064770088,
+        1112045751
+      ],
+      "korokActor": 3872040196,
+      "marker": "Seed321",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-2"
+      ]
+    },
+    "korok:H70": {
+      "kind": "flowers",
+      "points": [
+        [
+          -2376.8,
+          -1790.9
+        ],
+        [
+          -2370.3,
+          -1778.3
+        ],
+        [
+          -2370.8,
+          -1764.2
+        ],
+        [
+          -2359.1,
+          -1757.9
+        ],
+        [
+          -2338.2,
+          -1728.2
+        ]
+      ],
+      "actors": [
+        2654681906,
+        944517254,
+        161753627,
+        2949849519,
+        2679173049
+      ],
+      "korokActor": 3433640415,
+      "marker": "Seed854",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-3"
+      ]
+    },
+    "korok:H73": {
+      "kind": "race",
+      "points": [
+        [
+          -2772.7,
+          -1472.7
+        ],
+        [
+          -2826.3,
+          -1580.1
+        ]
+      ],
+      "actors": [
+        3034051830,
+        1731391299
+      ],
+      "korokActor": 4164980717,
+      "marker": "Seed749",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-3"
+      ]
+    },
+    "korok:R30": {
+      "kind": "race",
+      "points": [
+        [
+          -2458.8,
+          -276
+        ],
+        [
+          -2547.8,
+          -306.3
+        ]
+      ],
+      "actors": [
+        2323221350,
+        3113665793
+      ],
+      "korokActor": 2046521464,
+      "marker": "Seed762",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-4"
+      ]
+    },
+    "korok:R23": {
+      "kind": "flowers",
+      "points": [
+        [
+          -2052.1,
+          -507.6
+        ],
+        [
+          -2052.1,
+          -495.1
+        ],
+        [
+          -2055.4,
+          -483.2
+        ],
+        [
+          -2031.4,
+          -506.9
+        ],
+        [
+          -2030.2,
+          -545.8
+        ]
+      ],
+      "actors": [
+        3507602093,
+        2003224857,
+        1183765380,
+        3774470192,
+        3499759142
+      ],
+      "korokActor": 2206451776,
+      "marker": "Seed756",
+      "referenceOrderMatches": false,
+      "cells": [
+        "C-4"
+      ]
+    },
+    "korok:R61": {
+      "kind": "flowers",
+      "points": [
+        [
+          -2288.9,
+          413.6
+        ],
+        [
+          -2281,
+          430.6
+        ],
+        [
+          -2263.9,
+          440.5
+        ],
+        [
+          -2257.3,
+          452.5
+        ],
+        [
+          -2248.4,
+          463.1
+        ]
+      ],
+      "actors": [
+        799756454,
+        3841426179,
+        1650717101,
+        2839486984,
+        2131680743
+      ],
+      "korokActor": 3577973525,
+      "marker": "Seed042",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-5"
+      ]
+    },
+    "korok:R62": {
+      "kind": "race",
+      "points": [
+        [
+          -2187.6,
+          573.4
+        ],
+        [
+          -2175.1,
+          463.4
+        ]
+      ],
+      "actors": [
+        162249564,
+        977597755
+      ],
+      "korokActor": 3182217296,
+      "marker": "Seed492",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-5"
+      ]
+    },
+    "korok:G32": {
+      "kind": "race",
+      "points": [
+        [
+          -2395.8,
+          1915.5
+        ],
+        [
+          -2429.1,
+          1921.3
+        ]
+      ],
+      "actors": [
+        1402601148,
+        2155668745
+      ],
+      "korokActor": 2515119845,
+      "marker": "Seed507",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-6"
+      ]
+    },
+    "korok:G35": {
+      "kind": "race",
+      "points": [
+        [
+          -2603.7,
+          2126.6
+        ],
+        [
+          -2697.3,
+          2105.1
+        ]
+      ],
+      "actors": [
+        491225736,
+        782814447
+      ],
+      "korokActor": 642507168,
+      "marker": "Seed211",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-7"
+      ]
+    },
+    "korok:W23": {
+      "kind": "race",
+      "points": [
+        [
+          -2103.9,
+          2297.2
+        ],
+        [
+          -2066.7,
+          2397
+        ]
+      ],
+      "actors": [
+        2200114987,
+        2966182220
+      ],
+      "korokActor": 3090117635,
+      "marker": "Seed584",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-7"
+      ]
+    },
+    "korok:W63": {
+      "kind": "race",
+      "points": [
+        [
+          -2591.2,
+          3543.4
+        ],
+        [
+          -2448.4,
+          3751.9
+        ]
+      ],
+      "actors": [
+        1868027396,
+        2198099049
+      ],
+      "korokActor": 3901382303,
+      "marker": "Seed172",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-8"
+      ]
+    },
+    "korok:R09": {
+      "kind": "race",
+      "points": [
+        [
+          -1892.1,
+          -1235.1
+        ],
+        [
+          -1856,
+          -1192.5
+        ]
+      ],
+      "actors": [
+        3469512015,
+        4246979368
+      ],
+      "korokActor": 1151365424,
+      "marker": "Seed633",
+      "referenceOrderMatches": true,
+      "cells": [
+        "D-3"
+      ]
+    },
+    "korok:R10": {
+      "kind": "flowers",
+      "points": [
+        [
+          -1234.3,
+          -1094.3
+        ],
+        [
+          -1265.7,
+          -1047.6
+        ],
+        [
+          -1272.4,
+          -1035.5
+        ],
+        [
+          -1235.6,
+          -1004.9
+        ],
+        [
+          -1226.6,
+          -1001.8
+        ]
+      ],
+      "actors": [
+        1895075361,
+        3598943637,
+        3882589960,
+        1092392124,
+        1904171690
+      ],
+      "korokActor": 577144012,
+      "marker": "Seed744",
+      "referenceOrderMatches": true,
+      "cells": [
+        "D-3"
+      ]
+    },
+    "korok:R18": {
+      "kind": "race",
+      "points": [
+        [
+          -1984.9,
+          -624.1
+        ],
+        [
+          -1964.7,
+          -584.2
+        ]
+      ],
+      "actors": [
+        1214987420,
+        2072277755
+      ],
+      "korokActor": 3488513756,
+      "marker": "Seed757",
+      "referenceOrderMatches": true,
+      "cells": [
+        "D-4"
+      ]
+    },
+    "korok:R45": {
+      "kind": "flowers",
+      "points": [
+        [
+          -1181.3,
+          -237.2
+        ],
+        [
+          -1195.5,
+          -233.8
+        ],
+        [
+          -1194.8,
+          -236.6
+        ],
+        [
+          -1172.2,
+          -232.4
+        ],
+        [
+          -1148.4,
+          -223.1
+        ]
+      ],
+      "actors": [
+        491087958,
+        3140641762,
+        2329573759,
+        749564619,
+        483310813
+      ],
+      "korokActor": 1339515579,
+      "marker": "Seed402",
+      "referenceOrderMatches": false,
+      "cells": [
+        "D-4"
+      ]
+    },
+    "korok:R25": {
+      "kind": "race",
+      "points": [
+        [
+          -1787.7,
+          -378
+        ],
+        [
+          -1631.5,
+          -515.2
+        ]
+      ],
+      "actors": [
+        910030860,
+        97695339
+      ],
+      "korokActor": 2981673548,
+      "marker": "Seed284",
+      "referenceOrderMatches": true,
+      "cells": [
+        "D-4"
+      ]
+    },
+    "korok:R26": {
+      "kind": "race",
+      "points": [
+        [
+          -989.9,
+          -541
+        ],
+        [
+          -1115.6,
+          -528.6
+        ]
+      ],
+      "actors": [
+        447133464,
+        692713855
+      ],
+      "korokActor": 112511260,
+      "marker": "Seed765",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-4"
+      ]
+    },
+    "korok:C38": {
+      "kind": "flowers",
+      "points": [
+        [
+          -1094.6,
+          196.7
+        ],
+        [
+          -1105.7,
+          216.9
+        ],
+        [
+          -1101.1,
+          233.8
+        ],
+        [
+          -1125.4,
+          238.3
+        ],
+        [
+          -1154.5,
+          245
+        ]
+      ],
+      "actors": [
+        1852054937,
+        3356694061,
+        4193979568,
+        1603012356,
+        1877985554
+      ],
+      "korokActor": 1022760820,
+      "marker": "Seed132",
+      "referenceOrderMatches": true,
+      "cells": [
+        "D-5"
+      ]
+    },
+    "korok:C73": {
+      "kind": "race",
+      "points": [
+        [
+          -1173.6,
+          1166
+        ],
+        [
+          -1190,
+          1116.7
+        ]
+      ],
+      "actors": [
+        3935099528,
+        963232061
+      ],
+      "korokActor": 2690380187,
+      "marker": "Seed118",
+      "referenceOrderMatches": true,
+      "cells": [
+        "D-6"
+      ]
+    },
+    "korok:W58": {
+      "kind": "race",
+      "points": [
+        [
+          -2018.3,
+          3437.2
+        ],
+        [
+          -1996.6,
+          3619.7
+        ]
+      ],
+      "actors": [
+        3438423718,
+        4280115393
+      ],
+      "korokActor": 2879961570,
+      "marker": "Seed249",
+      "referenceOrderMatches": true,
+      "cells": [
+        "C-8"
+      ]
+    },
+    "korok:X25": {
+      "kind": "flowers",
+      "points": [
+        [
+          -257.1,
+          -589.5
+        ],
+        [
+          -250.1,
+          -583.9
+        ],
+        [
+          -246.7,
+          -579.3
+        ],
+        [
+          -243,
+          -585.4
+        ],
+        [
+          -237.5,
+          -585
+        ],
+        [
+          -237.7,
+          -590.7
+        ],
+        [
+          -237.5,
+          -597.9
+        ],
+        [
+          -237.5,
+          -610.9
+        ],
+        [
+          -233.5,
+          -624.3
+        ],
+        [
+          -230.7,
+          -630.7
+        ]
+      ],
+      "actors": [
+        2801705029,
+        1783931099,
+        3010769527,
+        2145301225,
+        2011872641,
+        3141582111,
+        902806268,
+        4184193634,
+        4087395195,
+        3731126088
+      ],
+      "korokActor": 1410368125,
+      "marker": "Seed790",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-4"
+      ]
+    },
+    "korok:C27": {
+      "kind": "race",
+      "points": [
+        [
+          -296.7,
+          -261.9
+        ],
+        [
+          -253.8,
+          -425.7
+        ]
+      ],
+      "actors": [
+        3624228704,
+        199249109
+      ],
+      "korokActor": 3748954375,
+      "marker": "Seed780",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-4"
+      ]
+    },
+    "korok:X10": {
+      "kind": "race",
+      "points": [
+        [
+          -254,
+          -1044.5
+        ],
+        [
+          -254,
+          -994.6
+        ]
+      ],
+      "actors": [
+        2434519385,
+        3792195094
+      ],
+      "korokActor": 2546320076,
+      "marker": "Seed355",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-4"
+      ]
+    },
+    "korok:C63": {
+      "kind": "flowers",
+      "points": [
+        [
+          -587.1,
+          875.6
+        ],
+        [
+          -601.7,
+          860.8
+        ],
+        [
+          -617,
+          861.4
+        ],
+        [
+          -632.3,
+          874
+        ],
+        [
+          -643.3,
+          876.9
+        ]
+      ],
+      "actors": [
+        2137780525,
+        3642555033,
+        3908362244,
+        1317268400,
+        2128618918
+      ],
+      "korokActor": 771357632,
+      "marker": "Seed652",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-5"
+      ]
+    },
+    "korok:P04": {
+      "kind": "flowers",
+      "points": [
+        [
+          -997.5,
+          1660.8
+        ],
+        [
+          -988.5,
+          1650.9
+        ],
+        [
+          -979.8,
+          1646.6
+        ],
+        [
+          -978.5,
+          1633.3
+        ],
+        [
+          -966.5,
+          1626.8
+        ]
+      ],
+      "actors": [
+        3695659472,
+        283986254,
+        2657242797,
+        1388858931,
+        2787940524
+      ],
+      "korokActor": 44975391,
+      "marker": "Seed023",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-6"
+      ]
+    },
+    "korok:L08": {
+      "kind": "race",
+      "points": [
+        [
+          -668.8,
+          2392.4
+        ],
+        [
+          -609.8,
+          2390.7
+        ]
+      ],
+      "actors": [
+        1024212414,
+        4008257035
+      ],
+      "korokActor": 4111462616,
+      "marker": "Seed553",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-7"
+      ]
+    },
+    "korok:L30": {
+      "kind": "flowers",
+      "points": [
+        [
+          -5.8,
+          2580.1
+        ],
+        [
+          -11.4,
+          2577.6
+        ],
+        [
+          -10.7,
+          2581.5
+        ],
+        [
+          -5.4,
+          2584.1
+        ],
+        [
+          -12,
+          2582.2
+        ]
+      ],
+      "actors": [
+        1362498964,
+        2644251914,
+        320017129,
+        3753448055,
+        727565544
+      ],
+      "korokActor": 2413762907,
+      "marker": "Seed238",
+      "referenceOrderMatches": false,
+      "cells": [
+        "E-7"
+      ]
+    },
+    "korok:L80": {
+      "kind": "race",
+      "points": [
+        [
+          -597.9,
+          3845.3
+        ],
+        [
+          -657.8,
+          3851.8
+        ]
+      ],
+      "actors": [
+        2169493712,
+        1386922853
+      ],
+      "korokActor": 219442737,
+      "marker": "Seed273",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-8"
+      ]
+    },
+    "korok:L47": {
+      "kind": "race",
+      "points": [
+        [
+          -276.8,
+          3316.5
+        ],
+        [
+          -387.6,
+          3151.6
+        ]
+      ],
+      "actors": [
+        600221635,
+        4028873846
+      ],
+      "korokActor": 2946306338,
+      "marker": "Seed230",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-8"
+      ]
+    },
+    "korok:L64": {
+      "kind": "flowers",
+      "points": [
+        [
+          -209.3,
+          3444.9
+        ],
+        [
+          -210.2,
+          3399.5
+        ],
+        [
+          -205.1,
+          3370.5
+        ],
+        [
+          -217.4,
+          3353.3
+        ],
+        [
+          -227.5,
+          3344.2
+        ]
+      ],
+      "actors": [
+        628368069,
+        3923649115,
+        1733371320,
+        2885362982,
+        1595929529
+      ],
+      "korokActor": 4221382154,
+      "marker": "Seed463",
+      "referenceOrderMatches": true,
+      "cells": [
+        "E-8"
+      ]
+    },
+    "korok:D36": {
+      "kind": "flowers",
+      "points": [
+        [
+          468.3,
+          1717.4
+        ],
+        [
+          475.2,
+          1749.5
+        ],
+        [
+          499.3,
+          1783.3
+        ],
+        [
+          506.5,
+          1803.8
+        ],
+        [
+          514.5,
+          1791
+        ]
+      ],
+      "actors": [
+        782934348,
+        3791692242,
+        1821353521,
+        2686822063,
+        1421963312
+      ],
+      "korokActor": 4030967171,
+      "marker": "Seed007",
+      "referenceOrderMatches": true,
+      "cells": [
+        "F-6"
+      ]
+    },
+    "korok:L05": {
+      "kind": "flowers",
+      "points": [
+        [
+          316.1,
+          2161.9
+        ],
+        [
+          334.4,
+          2161.1
+        ],
+        [
+          358.6,
+          2164.1
+        ],
+        [
+          376.9,
+          2150.9
+        ],
+        [
+          399,
+          2151
+        ]
+      ],
+      "actors": [
+        2676120605,
+        972380073,
+        136138036,
+        2926200448,
+        2651424918
+      ],
+      "korokActor": 3440400112,
+      "marker": "Seed278",
+      "referenceOrderMatches": true,
+      "cells": [
+        "F-7"
+      ]
+    },
+    "korok:L65": {
+      "kind": "race",
+      "points": [
+        [
+          546.3,
+          3580.3
+        ],
+        [
+          271.7,
+          3289.6
+        ]
+      ],
+      "actors": [
+        3576515268,
+        3871474851
+      ],
+      "korokActor": 707729943,
+      "marker": "Seed085",
+      "referenceOrderMatches": true,
+      "cells": [
+        "F-8"
+      ]
+    },
+    "korok:L55": {
+      "kind": "flowers",
+      "points": [
+        [
+          693.9,
+          3059.2
+        ],
+        [
+          679,
+          3061.2
+        ],
+        [
+          678.7,
+          3088.6
+        ],
+        [
+          698.4,
+          3081.7
+        ],
+        [
+          694.4,
+          3072.4
+        ]
+      ],
+      "actors": [
+        2821412013,
+        1686197299,
+        3926807504,
+        648303438,
+        3527443921
+      ],
+      "korokActor": 1992448098,
+      "marker": "Seed109",
+      "referenceOrderMatches": true,
+      "cells": [
+        "F-8"
+      ]
+    },
+    "korok:L72": {
+      "kind": "race",
+      "points": [
+        [
+          894.8,
+          3476.7
+        ],
+        [
+          963.3,
+          3371.1
+        ]
+      ],
+      "actors": [
+        3283239654,
+        274159955
+      ],
+      "korokActor": 3700933592,
+      "marker": "Seed524",
+      "referenceOrderMatches": true,
+      "cells": [
+        "F-8"
+      ]
+    },
+    "korok:E14": {
+      "kind": "race",
+      "points": [
+        [
+          1610.2,
+          -2544.7
+        ],
+        [
+          1725.3,
+          -2553.9
+        ]
+      ],
+      "actors": [
+        3616712918,
+        3833456305
+      ],
+      "korokActor": 1840487990,
+      "marker": "Seed702",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-2"
+      ]
+    },
+    "korok:E17": {
+      "kind": "race",
+      "points": [
+        [
+          1915.7,
+          -2382.1
+        ],
+        [
+          1867.9,
+          -2400.7
+        ]
+      ],
+      "actors": [
+        1318844780,
+        2104801035
+      ],
+      "korokActor": 4105883532,
+      "marker": "Seed731",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-2"
+      ]
+    },
+    "korok:E25": {
+      "kind": "race",
+      "points": [
+        [
+          1527.4,
+          -1887.4
+        ],
+        [
+          1544.3,
+          -1837.2
+        ]
+      ],
+      "actors": [
+        1132470687,
+        1886351352
+      ],
+      "korokActor": 3190071149,
+      "marker": "Seed819",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-3"
+      ]
+    },
+    "korok:Z02": {
+      "kind": "race",
+      "points": [
+        [
+          1585.3,
+          -719.3
+        ],
+        [
+          1398,
+          -856.3
+        ]
+      ],
+      "actors": [
+        1662300790,
+        2968627651
+      ],
+      "korokActor": 2251374971,
+      "marker": "Seed237",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-4"
+      ]
+    },
+    "korok:Z13": {
+      "kind": "race",
+      "points": [
+        [
+          2089.3,
+          -327.3
+        ],
+        [
+          1832.7,
+          -535.6
+        ]
+      ],
+      "actors": [
+        396373186,
+        609182373
+      ],
+      "korokActor": 2490721015,
+      "marker": "Seed442",
+      "referenceOrderMatches": true,
+      "cells": [
+        "H-4"
+      ]
+    },
+    "korok:D39": {
+      "kind": "flowers",
+      "points": [
+        [
+          981.4,
+          1837.2
+        ],
+        [
+          995.8,
+          1836.6
+        ],
+        [
+          1006.3,
+          1828.5
+        ],
+        [
+          1033.9,
+          1807.9
+        ],
+        [
+          1047.5,
+          1787
+        ]
+      ],
+      "actors": [
+        488056634,
+        3518834596,
+        1597120583,
+        2476220633,
+        1736242758
+      ],
+      "korokActor": 3288214517,
+      "marker": "Seed004",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-6"
+      ]
+    },
+    "korok:F10": {
+      "kind": "flowers",
+      "points": [
+        [
+          1378.7,
+          2767.8
+        ],
+        [
+          1361.4,
+          2758.8
+        ],
+        [
+          1371.1,
+          2743.8
+        ],
+        [
+          1370.4,
+          2742.9
+        ],
+        [
+          1372.9,
+          2748
+        ]
+      ],
+      "actors": [
+        1735600915,
+        2883136397,
+        626404462,
+        3925617904,
+        488176239
+      ],
+      "korokActor": 3113887708,
+      "marker": "Seed514",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-7"
+      ]
+    },
+    "korok:F02": {
+      "kind": "race",
+      "points": [
+        [
+          1131.8,
+          2327.6
+        ],
+        [
+          1188.6,
+          2476.7
+        ]
+      ],
+      "actors": [
+        3070921471,
+        1693421898
+      ],
+      "korokActor": 2640143091,
+      "marker": "Seed570",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-7"
+      ]
+    },
+    "korok:F16": {
+      "kind": "race",
+      "points": [
+        [
+          1559.3,
+          2896.8
+        ],
+        [
+          1562.6,
+          2898.3
+        ]
+      ],
+      "actors": [
+        1235850937,
+        2588708108
+      ],
+      "korokActor": 1677622965,
+      "marker": "Seed452",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-7"
+      ]
+    },
+    "korok:F23": {
+      "kind": "flowers",
+      "points": [
+        [
+          1013,
+          3212.9
+        ],
+        [
+          1012.9,
+          3222.7
+        ],
+        [
+          999.9,
+          3234.5
+        ],
+        [
+          1007.5,
+          3247.8
+        ],
+        [
+          1012.1,
+          3255.1
+        ]
+      ],
+      "actors": [
+        2381797236,
+        729832640,
+        443041373,
+        3156168169,
+        2356970495
+      ],
+      "korokActor": 3747962265,
+      "marker": "Seed527",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-8"
+      ]
+    },
+    "korok:F19": {
+      "kind": "race",
+      "points": [
+        [
+          1777,
+          3057.7
+        ],
+        [
+          1785.5,
+          3009.1
+        ]
+      ],
+      "actors": [
+        3909085900,
+        991621497
+      ],
+      "korokActor": 2263906631,
+      "marker": "Seed161",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-8"
+      ]
+    },
+    "korok:F28": {
+      "kind": "flowers",
+      "points": [
+        [
+          1737.6,
+          3204
+        ],
+        [
+          1754.1,
+          3198.5
+        ],
+        [
+          1766.5,
+          3195.1
+        ],
+        [
+          1788.8,
+          3210.6
+        ],
+        [
+          1803.7,
+          3220.2
+        ]
+      ],
+      "actors": [
+        3931775142,
+        653271096,
+        2826905563,
+        1691690821,
+        2419192282
+      ],
+      "korokActor": 884157545,
+      "marker": "Seed242",
+      "referenceOrderMatches": true,
+      "cells": [
+        "G-8"
+      ]
+    },
+    "korok:E33": {
+      "kind": "race",
+      "points": [
+        [
+          2330.1,
+          -1486.4
+        ],
+        [
+          2407.3,
+          -1613.6
+        ]
+      ],
+      "actors": [
+        1747909987,
+        1539420932
+      ],
+      "korokActor": 3859942761,
+      "marker": "Seed296",
+      "referenceOrderMatches": true,
+      "cells": [
+        "H-3"
+      ]
+    },
+    "korok:E45": {
+      "kind": "race",
+      "points": [
+        [
+          2374.5,
+          -807.5
+        ],
+        [
+          2275,
+          -720.1
+        ]
+      ],
+      "actors": [
+        500230161,
+        775923318
+      ],
+      "korokActor": 2651170340,
+      "marker": "Seed821",
+      "referenceOrderMatches": true,
+      "cells": [
+        "H-4"
+      ]
+    },
+    "korok:N10": {
+      "kind": "flowers",
+      "points": [
+        [
+          2308.3,
+          750.5
+        ],
+        [
+          2308.8,
+          731.4
+        ],
+        [
+          2306.2,
+          715.5
+        ],
+        [
+          2292.7,
+          701.6
+        ],
+        [
+          2288.5,
+          702.2
+        ]
+      ],
+      "actors": [
+        4244255719,
+        1519204435,
+        1801790158,
+        3440519546,
+        4252100460
+      ],
+      "korokActor": 2926065930,
+      "marker": "Seed084",
+      "referenceOrderMatches": true,
+      "cells": [
+        "H-5"
+      ]
+    },
+    "korok:F12": {
+      "kind": "flowers",
+      "points": [
+        [
+          2043.6,
+          2660.8
+        ],
+        [
+          2054.1,
+          2705.8
+        ],
+        [
+          2092.8,
+          2692.7
+        ],
+        [
+          2112.5,
+          2710.1
+        ],
+        [
+          2105.2,
+          2723.8
+        ]
+      ],
+      "actors": [
+        3708944277,
+        297533195,
+        2671048936,
+        1402927222,
+        2809802473
+      ],
+      "korokActor": 66646874,
+      "marker": "Seed241",
+      "referenceOrderMatches": true,
+      "cells": [
+        "H-7"
+      ]
+    },
+    "korok:F22": {
+      "kind": "flowers",
+      "points": [
+        [
+          2947.6,
+          3003.2
+        ],
+        [
+          2952,
+          2989.7
+        ],
+        [
+          2962.1,
+          2982.3
+        ],
+        [
+          2955.6,
+          2973.7
+        ],
+        [
+          2950.3,
+          2965.6
+        ],
+        [
+          2967.2,
+          2948.4
+        ],
+        [
+          2968.2,
+          2965.2
+        ],
+        [
+          2972.1,
+          2975.8
+        ],
+        [
+          2974.8,
+          2989.4
+        ],
+        [
+          2951.5,
+          3003.3
+        ]
+      ],
+      "actors": [
+        873188304,
+        4171352910,
+        562158050,
+        3979073916,
+        3844068884,
+        699782794,
+        2805649769,
+        1804653047,
+        1633016046,
+        1284578525
+      ],
+      "korokActor": 3336956392,
+      "marker": "Seed420",
+      "referenceOrderMatches": false,
+      "cells": [
+        "H-7"
+      ]
+    },
+    "korok:F45": {
+      "kind": "flowers",
+      "points": [
+        [
+          2947.3,
+          3436
+        ],
+        [
+          2948.6,
+          3435.4
+        ],
+        [
+          2950.2,
+          3435
+        ],
+        [
+          2942.4,
+          3435.8
+        ],
+        [
+          2941.7,
+          3430.5
+        ]
+      ],
+      "actors": [
+        1506600093,
+        2506548227,
+        468313056,
+        3611550590,
+        598160865
+      ],
+      "korokActor": 2267408466,
+      "marker": "Seed516",
+      "referenceOrderMatches": true,
+      "cells": [
+        "H-8"
+      ]
+    },
+    "korok:A05": {
+      "kind": "race",
+      "points": [
+        [
+          3170.8,
+          -3317.5
+        ],
+        [
+          3152.6,
+          -3328.3
+        ]
+      ],
+      "actors": [
+        3455817464,
+        4262779039
+      ],
+      "korokActor": 1465600658,
+      "marker": "Seed403",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-1"
+      ]
+    },
+    "korok:Z24": {
+      "kind": "flowers",
+      "points": [
+        [
+          2984.4,
+          -177.1
+        ],
+        [
+          3014.5,
+          -182.2
+        ],
+        [
+          3031.1,
+          -168.8
+        ],
+        [
+          3048.2,
+          -165.5
+        ],
+        [
+          3059.1,
+          -158.3
+        ],
+        [
+          3068.4,
+          -157.8
+        ],
+        [
+          3081.9,
+          -160.4
+        ],
+        [
+          3088.5,
+          -162.4
+        ],
+        [
+          3090.2,
+          -160.7
+        ],
+        [
+          3084.8,
+          -166.9
+        ]
+      ],
+      "actors": [
+        2241519247,
+        1321602346,
+        3213934591,
+        1959554138,
+        4122228262,
+        1055450499,
+        3095172909,
+        1931494536,
+        1847948336,
+        1229076746
+      ],
+      "korokActor": 1955626705,
+      "marker": "Seed465",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-4"
+      ]
+    },
+    "korok:Z53": {
+      "kind": "flowers",
+      "points": [
+        [
+          3509.6,
+          519.3
+        ],
+        [
+          3488.9,
+          536.1
+        ],
+        [
+          3492.3,
+          560.7
+        ],
+        [
+          3471.1,
+          547.4
+        ],
+        [
+          3455.1,
+          550.5
+        ]
+      ],
+      "actors": [
+        160135852,
+        2952556824,
+        2652138373,
+        946036785,
+        134262311
+      ],
+      "korokActor": 1528393793,
+      "marker": "Seed482",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-5"
+      ]
+    },
+    "korok:N39": {
+      "kind": "race",
+      "points": [
+        [
+          3736,
+          1687
+        ],
+        [
+          3526,
+          1710.6
+        ]
+      ],
+      "actors": [
+        1218097107,
+        2071323060
+      ],
+      "korokActor": 3755199878,
+      "marker": "Seed335",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-6"
+      ]
+    },
+    "korok:N17": {
+      "kind": "race",
+      "points": [
+        [
+          3439.1,
+          1100.8
+        ],
+        [
+          3432.9,
+          1150.3
+        ]
+      ],
+      "actors": [
+        1067294533,
+        208851234
+      ],
+      "korokActor": 2832530704,
+      "marker": "Seed339",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-6"
+      ]
+    },
+    "korok:N59": {
+      "kind": "flowers",
+      "points": [
+        [
+          3372.4,
+          2301.2
+        ],
+        [
+          3391.5,
+          2305.1
+        ],
+        [
+          3420.1,
+          2319.4
+        ],
+        [
+          3444.1,
+          2342.2
+        ],
+        [
+          3459.5,
+          2344
+        ],
+        [
+          3470.8,
+          2347.6
+        ],
+        [
+          3468.3,
+          2364.6
+        ],
+        [
+          3453.8,
+          2384.8
+        ],
+        [
+          3440.9,
+          2392.3
+        ],
+        [
+          3425.1,
+          2390.7
+        ]
+      ],
+      "actors": [
+        1425125356,
+        4068910168,
+        80663729,
+        2730090245,
+        4220230216,
+        1576833532,
+        1813285729,
+        3395518677,
+        264552027,
+        3387883684
+      ],
+      "korokActor": 3637762495,
+      "marker": "Seed059",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-7"
+      ]
+    },
+    "korok:F50": {
+      "kind": "flowers",
+      "points": [
+        [
+          3079.7,
+          3643.2
+        ],
+        [
+          3093.3,
+          3659.5
+        ],
+        [
+          3082.7,
+          3705.2
+        ],
+        [
+          3061.2,
+          3659
+        ],
+        [
+          3027.3,
+          3653.9
+        ]
+      ],
+      "actors": [
+        2761892913,
+        48770949,
+        855651608,
+        2507620012,
+        2769612986
+      ],
+      "korokActor": 4128059100,
+      "marker": "Seed404",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-8"
+      ]
+    },
+    "korok:A14": {
+      "kind": "race",
+      "points": [
+        [
+          4252.4,
+          -3134.5
+        ],
+        [
+          4344.1,
+          -3178.4
+        ]
+      ],
+      "actors": [
+        274468462,
+        4228877315
+      ],
+      "korokActor": 3225537006,
+      "marker": "Seed640",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-1"
+      ]
+    },
+    "korok:A28": {
+      "kind": "race",
+      "points": [
+        [
+          4069,
+          -2462.3
+        ],
+        [
+          4181,
+          -2540.4
+        ]
+      ],
+      "actors": [
+        1656812966,
+        1362082753
+      ],
+      "korokActor": 1193735031,
+      "marker": "Seed239",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-2"
+      ]
+    },
+    "korok:A38": {
+      "kind": "flowers",
+      "points": [
+        [
+          4112.7,
+          -1634
+        ],
+        [
+          4101.7,
+          -1635.7
+        ],
+        [
+          4097,
+          -1637.6
+        ],
+        [
+          4094,
+          -1634.6
+        ],
+        [
+          4095.9,
+          -1630.7
+        ]
+      ],
+      "actors": [
+        3628605224,
+        2118063260,
+        1339493889,
+        3919578549,
+        3653487523
+      ],
+      "korokActor": 2329548229,
+      "marker": "Seed046",
+      "referenceOrderMatches": true,
+      "cells": [
+        "I-3"
+      ]
+    },
+    "korok:A35": {
+      "kind": "flowers",
+      "points": [
+        [
+          4385.6,
+          -1548
+        ],
+        [
+          4433.3,
+          -1577.7
+        ],
+        [
+          4493.9,
+          -1609.9
+        ],
+        [
+          4502.1,
+          -1654.6
+        ],
+        [
+          4526.4,
+          -1695.1
+        ],
+        [
+          4553.3,
+          -1725
+        ],
+        [
+          4578,
+          -1756.8
+        ],
+        [
+          4602,
+          -1791.7
+        ],
+        [
+          4617.2,
+          -1812.5
+        ],
+        [
+          4635.9,
+          -1836.4
+        ]
+      ],
+      "actors": [
+        4205870050,
+        837593159,
+        3233421970,
+        199674167,
+        2325648203,
+        1103249646,
+        3344314944,
+        202039781,
+        286249309,
+        912825447
+      ],
+      "korokActor": 196795324,
+      "marker": "Seed351",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-3"
+      ]
+    },
+    "korok:Z01": {
+      "kind": "flowers",
+      "points": [
+        [
+          4668.8,
+          -1290.6
+        ],
+        [
+          4661.6,
+          -1313.5
+        ],
+        [
+          4667.1,
+          -1330.7
+        ],
+        [
+          4683.9,
+          -1340.4
+        ],
+        [
+          4704.8,
+          -1352.9
+        ]
+      ],
+      "actors": [
+        3902394312,
+        1324270716,
+        2131156705,
+        3648116053,
+        3910277955
+      ],
+      "korokActor": 3121333541,
+      "marker": "Seed350",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-3"
+      ]
+    },
+    "korok:A44": {
+      "kind": "race",
+      "points": [
+        [
+          4349.1,
+          -1496.9
+        ],
+        [
+          4356.8,
+          -1528.1
+        ]
+      ],
+      "actors": [
+        2067440883,
+        1221978772
+      ],
+      "korokActor": 425273904,
+      "marker": "Seed353",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-3"
+      ]
+    },
+    "korok:Z20": {
+      "kind": "flowers",
+      "points": [
+        [
+          4083.1,
+          -424.8
+        ],
+        [
+          4114.9,
+          -438.1
+        ],
+        [
+          4153.3,
+          -436.5
+        ],
+        [
+          4151.6,
+          -415.3
+        ],
+        [
+          4139.2,
+          -409.9
+        ]
+      ],
+      "actors": [
+        1653605560,
+        3303477004,
+        4111406481,
+        1400380965,
+        1662767155
+      ],
+      "korokActor": 805441109,
+      "marker": "Seed474",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-4"
+      ]
+    },
+    "korok:Z59": {
+      "kind": "flowers",
+      "points": [
+        [
+          4483.8,
+          637
+        ],
+        [
+          4497.5,
+          637.9
+        ],
+        [
+          4517.6,
+          630.7
+        ],
+        [
+          4544.7,
+          640.4
+        ],
+        [
+          4568.1,
+          646.3
+        ]
+      ],
+      "actors": [
+        1360935654,
+        2588076355,
+        483826669,
+        3616163912,
+        29079463
+      ],
+      "korokActor": 2885083477,
+      "marker": "Seed491",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-5"
+      ]
+    },
+    "korok:Z61": {
+      "kind": "flowers",
+      "points": [
+        [
+          4512.3,
+          980.8
+        ],
+        [
+          4526.4,
+          1009
+        ],
+        [
+          4502.8,
+          1016.5
+        ],
+        [
+          4473.2,
+          1010.4
+        ],
+        [
+          4497.5,
+          1016.7
+        ]
+      ],
+      "actors": [
+        2413159636,
+        698543968,
+        407565821,
+        3191733833,
+        2388537439
+      ],
+      "korokActor": 3712478777,
+      "marker": "Seed089",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-5"
+      ]
+    },
+    "korok:N44": {
+      "kind": "flowers",
+      "points": [
+        [
+          4131.1,
+          2002
+        ],
+        [
+          4142.2,
+          2008.3
+        ],
+        [
+          4151.5,
+          1992.5
+        ],
+        [
+          4173.4,
+          1980.3
+        ],
+        [
+          4190.4,
+          1984.7
+        ],
+        [
+          4200.1,
+          1979.9
+        ],
+        [
+          4213.9,
+          1979.8
+        ],
+        [
+          4229.5,
+          1983.1
+        ],
+        [
+          4246.4,
+          1983.6
+        ],
+        [
+          4271.5,
+          1980.5
+        ]
+      ],
+      "actors": [
+        899290411,
+        2481790623,
+        1705340534,
+        3285345730,
+        2598379663,
+        1016539963,
+        226439590,
+        2869443090,
+        1856963740,
+        2827270755
+      ],
+      "korokActor": 3115869048,
+      "marker": "Seed375",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-6"
+      ]
+    },
+    "korok:N32": {
+      "kind": "race",
+      "points": [
+        [
+          4079.8,
+          1716.7
+        ],
+        [
+          4282.7,
+          1655.7
+        ]
+      ],
+      "actors": [
+        1558139577,
+        1865424094
+      ],
+      "korokActor": 3160306273,
+      "marker": "Seed367",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-6"
+      ]
+    },
+    "korok:N57": {
+      "kind": "flowers",
+      "points": [
+        [
+          4594.9,
+          2520.4
+        ],
+        [
+          4622.9,
+          2470.2
+        ],
+        [
+          4632.4,
+          2436.1
+        ],
+        [
+          4651.3,
+          2412.5
+        ],
+        [
+          4658.9,
+          2379.9
+        ]
+      ],
+      "actors": [
+        2534508718,
+        1548573451,
+        3671665061,
+        293992960,
+        3350463983
+      ],
+      "korokActor": 1845056285,
+      "marker": "Seed198",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-7"
+      ]
+    },
+    "korok:N62": {
+      "kind": "flowers",
+      "points": [
+        [
+          4126.2,
+          2542.4
+        ],
+        [
+          4116.1,
+          2561.6
+        ],
+        [
+          4132.3,
+          2563.1
+        ],
+        [
+          4137.8,
+          2575.7
+        ],
+        [
+          4111.5,
+          2586.7
+        ]
+      ],
+      "actors": [
+        3478291605,
+        1764069153,
+        1489868220,
+        4273643016,
+        3470348318
+      ],
+      "korokActor": 2646642296,
+      "marker": "Seed377",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-7"
+      ]
+    },
+    "korok:N66": {
+      "kind": "race",
+      "points": [
+        [
+          4016.9,
+          2971.4
+        ],
+        [
+          4083.6,
+          2973.3
+        ]
+      ],
+      "actors": [
+        4035673505,
+        3278123974
+      ],
+      "korokActor": 1469044075,
+      "marker": "Seed090",
+      "referenceOrderMatches": true,
+      "cells": [
+        "J-7"
+      ]
+    }
+  }
+}

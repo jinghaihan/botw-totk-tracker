@@ -31,22 +31,22 @@ const openedChests = computed(() => props.children.filter(child => child.status 
         </div>
         <DialogDescription class="detail-meta">
           <span><template v-if="row.point.name !== category">{{ category }} · </template>{{ region }}</span>
-          <span v-if="row.point.at && !row.point.korokRace" class="detail-coordinates" translate="no">
+          <span v-if="row.point.at && !row.point.korokPath" class="detail-coordinates" translate="no">
             <span class="i-lucide:crosshair" aria-hidden="true" />{{ coordinateLabel(row.point.at) }}
           </span>
         </DialogDescription>
         <p v-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
           {{ row.point.detail }}
         </p>
-        <dl v-if="row.point.korokRace" class="detail-equipment detail-race">
+        <dl v-if="row.point.korokPath" class="detail-equipment detail-korok-path">
           <div>
-            <dt>{{ t('race.start') }}</dt><dd translate="no">
-              {{ coordinateLabel(row.point.korokRace.start) }}
+            <dt>{{ t(`${row.point.korokPath.kind}.start`) }}</dt><dd translate="no">
+              {{ coordinateLabel(row.point.korokPath.points[0]) }}
             </dd>
           </div>
           <div>
-            <dt>{{ t('race.goal') }}</dt><dd translate="no">
-              {{ coordinateLabel(row.point.korokRace.goal) }}
+            <dt>{{ t(`${row.point.korokPath.kind}.goal`) }}</dt><dd translate="no">
+              {{ coordinateLabel(row.point.korokPath.points[row.point.korokPath.points.length - 1]) }}
             </dd>
           </div>
         </dl>

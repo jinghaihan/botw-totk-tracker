@@ -288,5 +288,9 @@
   "race": {
     "start": "Start (stump)",
     "goal": "Finish (ring)"
+  },
+  "flowers": {
+    "start": "Start (first flower)",
+    "goal": "Finish (last flower)"
   }
 }
