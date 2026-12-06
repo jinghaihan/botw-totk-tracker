@@ -9,6 +9,7 @@ const mapLocations = new Set(totkGroups.LOCATIONS_VISITED)
 const botwNames = JSON.parse(await readFile('public/labels/botw-en-US.json', 'utf8')).ids
 const lynelEquipment = JSON.parse(await readFile(new URL('./lynel-equipment.json', import.meta.url), 'utf8'))
 const korokGuides = JSON.parse(await readFile(new URL('./botw-korok-guides.json', import.meta.url), 'utf8'))
+const korokRaces = JSON.parse(await readFile(new URL('./botw-korok-races.json', import.meta.url), 'utf8'))
 const guideOverrides = JSON.parse(await readFile(new URL('./guide-overrides.json', import.meta.url), 'utf8'))
 const guardians = JSON.parse(await readFile(new URL('./botw-guardians.json', import.meta.url), 'utf8'))
 const botwDiscoveries = JSON.parse(await readFile(new URL('./botw-discoveries.json', import.meta.url), 'utf8'))
@@ -119,6 +120,12 @@ for (const game of ['botw', 'totk']) {
       p.rule = 'manual'
     if (game === 'botw') {
       if (p.category === 'korok') {
+        if (p.detail === 'Goal Ring (Race)') {
+          const race = korokRaces.points[p.id]
+          if (!race)
+            throw new Error(`Missing BOTW Korok race start: ${p.id}`)
+          p.korokRace = { start: race.start, goal: race.goal }
+        }
         const marker = korokGuides.markers[p.id]
         if (korokGuides.unresolved[p.id]) {
           delete p.guide
@@ -237,4 +244,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery', points: 1, note: 'Monster Gallery location marker.' }, { game: 'botw', source: guardians.source, revision: guardians.revision, points: guardians.points.length, note: 'MainField Guardian actors, grouped by variant; excludes scenery and shrine interiors. Manual completion only.' }, { game: 'botw', source: botwDiscoveries.source, points: botwDiscoveries.coverage.length, note: 'Discovery flag mapping and collection-route coverage; this count is not the map percentage denominator.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources, { game: 'botw', source: botwMasterChests.source, sha256: botwMasterChests.sha256, points: botwMasterChests.points.length, note: 'Verified Master Mode chest placements and individual opening flags used by the collection route.' }] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery', points: 1, note: 'Monster Gallery location marker.' }, { game: 'botw', source: guardians.source, revision: guardians.revision, points: guardians.points.length, note: 'MainField Guardian actors, grouped by variant; excludes scenery and shrine interiors. Manual completion only.' }, { game: 'botw', source: botwDiscoveries.source, points: botwDiscoveries.coverage.length, note: 'Discovery flag mapping and collection-route coverage; this count is not the map percentage denominator.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...korokRaces.sources, ...guideOverrides.sources, { game: 'botw', source: botwMasterChests.source, sha256: botwMasterChests.sha256, points: botwMasterChests.points.length, note: 'Verified Master Mode chest placements and individual opening flags used by the collection route.' }] }, null, 2)}\n`)

@@ -31,13 +31,25 @@ const openedChests = computed(() => props.children.filter(child => child.status 
         </div>
         <DialogDescription class="detail-meta">
           <span><template v-if="row.point.name !== category">{{ category }} · </template>{{ region }}</span>
-          <span v-if="row.point.at" class="detail-coordinates" translate="no">
+          <span v-if="row.point.at && !row.point.korokRace" class="detail-coordinates" translate="no">
             <span class="i-lucide:crosshair" aria-hidden="true" />{{ coordinateLabel(row.point.at) }}
           </span>
         </DialogDescription>
         <p v-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
           {{ row.point.detail }}
         </p>
+        <dl v-if="row.point.korokRace" class="detail-equipment detail-race">
+          <div>
+            <dt>{{ t('race.start') }}</dt><dd translate="no">
+              {{ coordinateLabel(row.point.korokRace.start) }}
+            </dd>
+          </div>
+          <div>
+            <dt>{{ t('race.goal') }}</dt><dd translate="no">
+              {{ coordinateLabel(row.point.korokRace.goal) }}
+            </dd>
+          </div>
+        </dl>
         <dl v-if="row.point.equipmentLabel" class="detail-equipment">
           <div><dt>{{ t('equipment.weapon-type') }}</dt><dd>{{ row.point.equipmentLabel.weapon }}</dd></div>
           <div><dt>{{ t('equipment.arrows') }}</dt><dd>{{ row.point.equipmentLabel.arrow }}</dd></div>

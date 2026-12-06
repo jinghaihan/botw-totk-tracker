@@ -170,6 +170,222 @@
       "sha256": "685983182f7262848c95b066710500788fb9882eb69cb157700d6b649d18ec9e",
       "points": 46,
       "note": "Verified Master Mode chest placements and individual opening flags used by the collection route."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-1/A-1_Static.json",
+      "sha256": "c698b9564d72918eb7b676ac930fa345d56d4636dfeb35ff21b86647de229abc",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-5/A-5_Static.json",
+      "sha256": "454bb44bb986df20c8cc1fd50a0b32c40ea79cbf77cfa2f2e7853007ee116838",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-6/A-6_Static.json",
+      "sha256": "494e73a162a0efbc6d672868972b0552a21562f78e89931c381cdd2e5619c6ac",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-7/A-7_Static.json",
+      "sha256": "85b340c872848c1b7a02a76aff20bb914f17f98053e9d61500cacc2594574803",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-3/B-3_Static.json",
+      "sha256": "35a7138ac287253e10314cb2202461a0987d4a33629f23c9ba6389bbc0f35720",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-4/B-4_Static.json",
+      "sha256": "8cf62c8ed40a5aafdec1f6628fffdb291be0f2f70b3dcda7b7823f560f584763",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-7/B-7_Static.json",
+      "sha256": "791cb0310b66820807a7435a3f7fbb0acd6346f3e63e496b4d8ec936c203d44d",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-2/C-2_Static.json",
+      "sha256": "5810f7e613bfc96117e2c8200c00487224a35c5580c530f6080715d8a9ae3c25",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-3/C-3_Static.json",
+      "sha256": "4a38250c81c18d40be30b5f8a2b14ec58b16d3d01937da0dbede8641da3b694c",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-4/C-4_Static.json",
+      "sha256": "0e4684347e56182ea08a21219c4569b209c3172a739a13aa14d17b9ffdb6d7f7",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-5/C-5_Static.json",
+      "sha256": "ff7ba82a6ba44e33eaa0eef47b8989a759f683657180d85055f534aea1b4234b",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-6/C-6_Static.json",
+      "sha256": "2b319fb3f32b2634aabf8ba2f72eab038eee08b1af5b3b02058b51a9e2dbd6cd",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-7/C-7_Static.json",
+      "sha256": "0d849a8dcae1579b8c63baf4a87d98269991d91595a2c38a20b045f8a5e17aed",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-3/D-3_Static.json",
+      "sha256": "5967a2a136f98afe6fd1edf0396e3a4f509481a177c8a6cfd9d171c237c676f2",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
+      "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-6/D-6_Static.json",
+      "sha256": "a22ad90a56082d69032fe89b66aaca8c132895ee957b6fe7a45c11ae482d6653",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-8/D-8_Static.json",
+      "sha256": "872f442891ad6faa6dc30fd686b8b7bc1a80d745643a2a47f87737871f271ffd",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Static.json",
+      "sha256": "5c1bd661348396cfa3bb2a7abd9d8644b9f499cab93dceaec93792e157ae6db5",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-7/E-7_Static.json",
+      "sha256": "87d154cdaed607ed8adc54d52162d92a8836d8aa8a3c743932704554fee361d3",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-8/E-8_Static.json",
+      "sha256": "613d0c2037ded25d422a0c5302f922ac93288742b6af79b3bbeaa7c5877fc9ed",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-8/F-8_Static.json",
+      "sha256": "c316457d7559ec5535c5d2be966b93f9b5ac82b50ece831d9f0234775480973e",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-2/G-2_Static.json",
+      "sha256": "2f8e0e91407d1e96001b74375e4f44d42b6f48bdfa0963796b4380aa836c274c",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-3/G-3_Static.json",
+      "sha256": "1f75c20b0ab8d89fbd249ce6e302544fe306bfc63eccf6de79c529192198afa5",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-4/G-4_Static.json",
+      "sha256": "8ac924766b058e9977146c28ceca3e242365c2c09d91d22d4cfb4560e6b2b7e0",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-7/G-7_Static.json",
+      "sha256": "333f3b9408b7a1c608c04d07ec18a8b3bc31bd3e57400160a1f0c2c04b2c5754",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/G-8/G-8_Static.json",
+      "sha256": "17d1c3fd29be24f61589ba4028f62613b03f7e23dbf253c748c5694b5302102a",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-3/H-3_Static.json",
+      "sha256": "2d4e91d70ed6dc1856e68194bfb6c3d17ec0411d7bd240db8654ebe4644389c3",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-4/H-4_Static.json",
+      "sha256": "856706ab3339afdbac0a8f235415f1c2ae507f3b0aa36cb4195d53777acf2281",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
+      "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-6/I-6_Static.json",
+      "sha256": "15f7f4c4308fcbe4eb6349dae216ae42db55cab13111a9aa38f9070846fc50b8",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
+      "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-2/J-2_Static.json",
+      "sha256": "275d4d5fd9083d25c41e3b0743c42359df7c96e5daa482ef1b5d4ac69dc3dab8",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
+      "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-6/J-6_Static.json",
+      "sha256": "290415ec5ebd342d044bef71524b0ebca27c2b9fe0efb92e5e22c2f0b0bbe44e",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-7/J-7_Static.json",
+      "sha256": "9f562df10b0c8b7b8c9ad0081e8302d297b2de7121f76e304355b8ec701e9688",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-8/C-8_Static.json",
+      "sha256": "2e53a43f214113233235cfc2238e753a64b1f50aec2c3b60ed0cab819465cb9e",
+      "note": "Race goal Reference links identify the Korok save actor and its starting stump; coordinates are X/Z."
     }
   ]
 }
