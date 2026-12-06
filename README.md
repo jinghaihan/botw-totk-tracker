@@ -30,6 +30,8 @@ Run `pnpm install` and `pnpm dev`. Select a BOTW profile and open **Route** from
 
 The route covers all 900 Koroks, 120 base-game shrines, 16 DLC shrines, and 18 memories, alongside selected chests and other objectives. Named-location visits are integrated into that order, including task stops such as the Northern Icehouse and Tarrey Town. A checked-in discovery audit associates every MainField map discovery field with an explicit stop, a required task visit, or a recorded objective inside its discovery area; these fields are not the official map-percentage denominator. The route shares progress with the map and checklist and filters Master Mode encounters. Completed adjacent objectives have solid connecting legs; pending legs remain dashed. Smoothed connections show objective order rather than terrain navigation. For location stops, enter the actual place at ground level and confirm its name appears in the game before marking it complete.
 
+Race Koroks show a white line from the starting stump to the finish, with both coordinates in the details. The route visits the stump before the finish while keeping one collection objective and its existing completion record. All 46 starting positions are matched through the game's goal-to-stump actor references.
+
 ## Credits
 
 - [Ajiao's BOTW 100% collection walkthrough](https://www.bilibili.com/video/BV1pPpJ6QEUb) — reference for collection-route ordering, matched to the tracker's existing map points.

@@ -284,5 +284,9 @@
     "failure": "Could not load or save progress. Try again.",
     "shrine-chest": "Shrine chest",
     "imported": "Save progress"
+  },
+  "race": {
+    "start": "Start (stump)",
+    "goal": "Finish (ring)"
   }
 }
