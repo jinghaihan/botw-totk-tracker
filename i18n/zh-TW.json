@@ -195,7 +195,9 @@
     "shrine-chests": "神廟寶箱",
     "guide": "查看攻略",
     "video-guide": "查看影片",
-    "video-shrine-guide": "查看神廟影片"
+    "video-shrine-guide": "查看神廟影片",
+    "divine-beast-chests": "神獸寶箱",
+    "final-trial-chests": "最終考驗寶箱"
   },
   "profile": {
     "backup": "備份",
@@ -289,7 +291,9 @@
     "complete-next": "完成並下一步",
     "failure": "讀取或儲存失敗，請重試。",
     "shrine-chest": "神廟內寶箱",
-    "imported": "存檔進度"
+    "imported": "存檔進度",
+    "divine-beast-chest": "神獸內寶箱",
+    "final-trial-chest": "最終考驗內寶箱"
   },
   "race": {
     "start": "起點（樹樁）",

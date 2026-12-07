@@ -195,7 +195,9 @@
     "shrine-chests": "사당 보물상자",
     "guide": "공략 보기",
     "video-guide": "영상 보기",
-    "video-shrine-guide": "사당 공략 영상"
+    "video-shrine-guide": "사당 공략 영상",
+    "divine-beast-chests": "신수 보물상자",
+    "final-trial-chests": "최후의 시련 보물상자"
   },
   "profile": {
     "backup": "백업",
@@ -289,7 +291,9 @@
     "complete-next": "완료하고 다음으로",
     "failure": "불러오기 또는 저장에 실패했습니다. 다시 시도해 주세요.",
     "shrine-chest": "사당 보물 상자",
-    "imported": "저장 데이터 진행도"
+    "imported": "저장 데이터 진행도",
+    "divine-beast-chest": "신수 내부 보물상자",
+    "final-trial-chest": "최후의 시련 내부 보물상자"
   },
   "race": {
     "start": "출발점 (그루터기)",

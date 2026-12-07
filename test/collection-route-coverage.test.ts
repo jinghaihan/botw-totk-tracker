@@ -13,7 +13,7 @@ const byId = new Map(catalog.map(point => [point.id, point]))
 describe('botw collection route discovery coverage', () => {
   it('requires every individual shrine chest before its shrine completion', () => {
     const indices = new Map(route.items.map((item, index) => [item.pointId, index]))
-    const chests = catalog.filter(point => point.category === 'chest' && point.interior)
+    const chests = catalog.filter(point => point.category === 'chest' && point.interior && !point.parentId?.startsWith('temple:'))
     expect(chests).toHaveLength(205)
     for (const chest of chests) {
       expect(indices.get(chest.id), chest.id).toBeDefined()

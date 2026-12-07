@@ -21,11 +21,11 @@ describe('taksaru 2.05 collection route', () => {
     expect([...seeds].sort((a, b) => a - b)).toEqual(Array.from({ length: 900 }, (_, i) => i + 1))
     // The source visits 776 before 774 and 775; its numbering is not a sort key.
     expect(seeds.slice(seeds.indexOf(773), seeds.indexOf(777))).toEqual([773, 776, 774, 775])
-    for (const [category, count] of Object.entries({ shrine: 136, tower: 15, memory: 18, hinox: 40, talus: 40, molduga: 4, temple: 4 }))
+    for (const [category, count] of Object.entries({ shrine: 136, tower: 15, memory: 18, hinox: 40, talus: 40, molduga: 4, temple: 5 }))
       expect(objectives.filter(({ point }) => point.category === category), category).toHaveLength(count)
     for (const { point } of objectives) {
       expect(point.at ?? byId.get(point.parentId ?? '')?.at, point.id).toHaveLength(2)
-      expect(taksaruArticleGuide(point.id)?.url, point.id).toMatch(/\/76921\/\d+-[a-z0-9-]+$/)
+      expect(taksaruArticleGuide(point.id)?.url, point.id).toMatch(point.parentId === 'temple:FinalTrial' ? /\/wiki\/Final_Trial$/ : point.parentId?.startsWith('temple:') ? /\/vah-(?:ruta|medoh|rudania|naboris)-dungeon\/$/ : /\/76921\/\d+-[a-z0-9-]+$/)
       expect(point.guide, point.id).toBe(taksaruArticleGuide(point.id)?.url)
     }
   })
@@ -50,7 +50,30 @@ describe('taksaru 2.05 collection route', () => {
         expect(taksaruArticleGuide(chest.id)?.scope).toBe('shrine')
       }
     }
-    expect(objectives.filter(({ point }) => point.interior)).toHaveLength(205)
+    expect(objectives.filter(({ point }) => point.interior && !point.parentId?.startsWith('temple:'))).toHaveLength(205)
+  })
+
+  it('requires every Divine Beast and Final Trial chest before dungeon completion', () => {
+    const indices = new Map(objectives.map(({ point }, index) => [point.id, index]))
+    const totals = { Water_Relic: 7, Wind_Relic: 8, Fire_Relic: 11, Electric_Relic: 9, FinalTrial: 7 }
+    for (const [beast, total] of Object.entries(totals)) {
+      const parentId = `temple:${beast}`
+      const children = catalog.filter(point => point.parentId === parentId)
+      expect(children).toHaveLength(total)
+      const end = indices.get(parentId)!
+      expect(objectives.slice(end - total, end).map(({ point }) => point.id)).toEqual(children.map(point => point.id))
+      for (const chest of children) {
+        expect(chest.at).toBeUndefined()
+        expect(taksaruArticleGuide(chest.id)?.scope).toBe(beast === 'FinalTrial' ? 'final-trial' : 'divine-beast')
+        expect(chest.key).toMatch(/^MainFieldDungeon_TBox_Dungeon_/)
+        expect(chest.rule).toBe('boolean')
+      }
+    }
+    const rows = taksaruRows(objectives.map(({ point }) => point), resolveRows(undefined, catalog, []))
+    const firstChest = rows.findIndex(row => row.point.parentId === 'temple:Water_Relic')
+    const marked: typeof rows = rows.map(row => ({ ...row, status: 'complete' }))
+    marked[firstChest] = { ...marked[firstChest]!, status: 'incomplete' }
+    expect(routeResumeIndex(marked)).toBe(firstChest)
   })
 
   it('retains explicit warp destinations instead of drawing cross-map walks', () => {

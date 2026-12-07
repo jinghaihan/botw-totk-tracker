@@ -511,7 +511,7 @@ onBeforeUnmount(() => {
           <button class="ordered-point" @click="choose(index, true)">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
-            <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior">{{ t('route.shrine-chest') }}</small></span>
+            <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>
           </button>
           <button class="icon-button ordered-toggle" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(row)">
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />

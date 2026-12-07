@@ -16,6 +16,7 @@ const category = computed(() => props.row ? pointCategoryLabel(props.game, props
 const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.region ?? t('game.hyrule'))
 const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
 const openedChests = computed(() => props.children.filter(child => child.status === 'complete').length)
+const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' ? 'point.final-trial-chests' : props.row?.point.category === 'temple' && props.game === 'botw' ? 'point.divine-beast-chests' : 'point.shrine-chests'))
 </script>
 
 <template>
@@ -54,9 +55,9 @@ const openedChests = computed(() => props.children.filter(child => child.status 
           <div><dt>{{ t('equipment.weapon-type') }}</dt><dd>{{ row.point.equipmentLabel.weapon }}</dd></div>
           <div><dt>{{ t('equipment.arrows') }}</dt><dd>{{ row.point.equipmentLabel.arrow }}</dd></div>
         </dl>
-        <section v-if="children.length" class="shrine-chests" :aria-label="t('point.shrine-chests')">
+        <section v-if="children.length" class="shrine-chests" :aria-label="chestLabel">
           <div v-if="children.length > 1" class="shrine-chests-heading">
-            <h3>{{ t('point.shrine-chests') }}</h3>
+            <h3>{{ chestLabel }}</h3>
             <span>{{ openedChests }} / {{ children.length }}</span>
           </div>
           <div v-for="child in children" :key="child.point.id" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">

@@ -1,0 +1,442 @@
+{
+  "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+  "sha256": "cf105c49b679444ec201f17d675f8f374ede013b826da409fdd3a452965eeb95",
+  "flagSource": "https://raw.githubusercontent.com/leoetlino/botw/master/GameData/Flag/revival_bool_data.yml",
+  "flagSha256": "83af9e5fc5429c32324f5a2ba853155d52658d210b3f3cd52a206691f7178580",
+  "parents": [
+    {
+      "id": "temple:FinalTrial",
+      "category": "temple",
+      "name": "Final Trial",
+      "at": [
+        -1099.1,
+        1876.3
+      ],
+      "key": "Clear_FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    }
+  ],
+  "points": [
+    {
+      "id": "chest:RemainsWater:703988891",
+      "category": "chest",
+      "name": "Ancient Spring",
+      "key": "MainFieldDungeon_TBox_Dungeon_Iron_703988891",
+      "interior": true,
+      "parentId": "temple:Water_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWater:3527163403",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3527163403",
+      "interior": true,
+      "parentId": "temple:Water_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWater:3875439170",
+      "category": "chest",
+      "name": "Fire Arrow x10",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3875439170",
+      "interior": true,
+      "parentId": "temple:Water_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWater:4271575548",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_4271575548",
+      "interior": true,
+      "parentId": "temple:Water_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWater:456917981",
+      "category": "chest",
+      "name": "Knight's Halberd",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_456917981",
+      "interior": true,
+      "parentId": "temple:Water_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWater:1261793201",
+      "category": "chest",
+      "name": "Ancient Shaft",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_1261793201",
+      "interior": true,
+      "parentId": "temple:Water_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWater:3777321501",
+      "category": "chest",
+      "name": "Ice Arrow x10",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3777321501",
+      "interior": true,
+      "parentId": "temple:Water_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:404901059",
+      "category": "chest",
+      "name": "Sapphire",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_404901059",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:3937043794",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3937043794",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:388540865",
+      "category": "chest",
+      "name": "Bomb Arrow x5",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_388540865",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:1515121245",
+      "category": "chest",
+      "name": "Ancient Shaft",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_1515121245",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:1346994567",
+      "category": "chest",
+      "name": "Ice Arrow x10",
+      "key": "MainFieldDungeon_TBox_Dungeon_Wood_1346994567",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:3992374850",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3992374850",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:1716309953",
+      "category": "chest",
+      "name": "Knight's Claymore",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_1716309953",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsWind:1407963741",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_1407963741",
+      "interior": true,
+      "parentId": "temple:Wind_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:654620011",
+      "category": "chest",
+      "name": "Ancient Screw",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_654620011",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:421030062",
+      "category": "chest",
+      "name": "Torch",
+      "key": "MainFieldDungeon_TBox_Dungeon_Wood_421030062",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:551066994",
+      "category": "chest",
+      "name": "Dragonbone Boko Club",
+      "key": "MainFieldDungeon_TBox_Dungeon_Wood_551066994",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:1739313242",
+      "category": "chest",
+      "name": "Ice Arrow x5",
+      "key": "MainFieldDungeon_TBox_Dungeon_Wood_1739313242",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:3877021021",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "MainFieldDungeon_TBox_Dungeon_Wood_3877021021",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:142838264",
+      "category": "chest",
+      "name": "Arrow x5",
+      "key": "MainFieldDungeon_TBox_Dungeon_Wood_142838264",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:935051534",
+      "category": "chest",
+      "name": "Arrow x5",
+      "key": "MainFieldDungeon_TBox_Dungeon_Wood_935051534",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:2574653140",
+      "category": "chest",
+      "name": "Ancient Gear",
+      "key": "MainFieldDungeon_TBox_Dungeon_Iron_2574653140",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:80984099",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_80984099",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:572020553",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_572020553",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsFire:4082461528",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_4082461528",
+      "interior": true,
+      "parentId": "temple:Fire_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:3029802873",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "MainFieldDungeon_TBox_Dungeon_Iron_Hanged_3029802873",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:3535181875",
+      "category": "chest",
+      "name": "Bomb Arrow x5",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3535181875",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:1107920290",
+      "category": "chest",
+      "name": "Ancient Spring",
+      "key": "MainFieldDungeon_TBox_Dungeon_Iron_1107920290",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:2502766660",
+      "category": "chest",
+      "name": "Ancient Shaft",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_2502766660",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:2024040400",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_2024040400",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:890156340",
+      "category": "chest",
+      "name": "Knight's Shield",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_890156340",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:543487524",
+      "category": "chest",
+      "name": "Ancient Gear",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_543487524",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:1439251665",
+      "category": "chest",
+      "name": "Ancient Screw",
+      "key": "MainFieldDungeon_TBox_Dungeon_Iron_1439251665",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:RemainsElectric:583928903",
+      "category": "chest",
+      "name": "Topaz",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_583928903",
+      "interior": true,
+      "parentId": "temple:Electric_Relic",
+      "rule": "boolean",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "id": "chest:FinalTrial:3964443978",
+      "category": "chest",
+      "name": "Cobble Crusher",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3964443978",
+      "interior": true,
+      "parentId": "temple:FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "id": "chest:FinalTrial:3768423375",
+      "category": "chest",
+      "name": "Gerudo Scimitar",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_3768423375",
+      "interior": true,
+      "parentId": "temple:FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "id": "chest:FinalTrial:1443111722",
+      "category": "chest",
+      "name": "Gerudo Shield",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_1443111722",
+      "interior": true,
+      "parentId": "temple:FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "id": "chest:FinalTrial:3675721223",
+      "category": "chest",
+      "name": "Bomb Arrow x5",
+      "key": "MainFieldDungeon_TBox_Dungeon_Iron_FinalTrial_3675721223",
+      "interior": true,
+      "parentId": "temple:FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "id": "chest:FinalTrial:2364301542",
+      "category": "chest",
+      "name": "Swallow Bow",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_2364301542",
+      "interior": true,
+      "parentId": "temple:FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "id": "chest:FinalTrial:1773704879",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_1773704879",
+      "interior": true,
+      "parentId": "temple:FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "id": "chest:FinalTrial:2495386238",
+      "category": "chest",
+      "name": "Zora Spear",
+      "key": "MainFieldDungeon_TBox_Dungeon_Stone_2495386238",
+      "interior": true,
+      "parentId": "temple:FinalTrial",
+      "rule": "boolean",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    }
+  ]
+}

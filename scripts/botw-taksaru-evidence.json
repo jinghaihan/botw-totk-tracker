@@ -2,7 +2,7 @@
   "source": "https://gamefaqs.gamespot.com/switch/189707-the-legend-of-zelda-breath-of-the-wild/faqs/76921",
   "version": "2.05",
   "updated": "2024-03-26",
-  "method": "Article bullet order and current 2.05 maps matched to stable catalog IDs. Shrine-interior chests are required user scope and use parent-shrine context. No stops are added merely to fill map coverage.",
+  "method": "Article bullet order and current 2.05 maps matched to stable catalog IDs. Shrine, Divine Beast and Final Trial interior chests are required user scope and use explicit parent context. Divine Beast chest placements and individual opening flags are verified against game data, with separate dungeon walkthrough links. No stops are added merely to fill map coverage.",
   "chapters": [
     {
       "chapter": 1,
@@ -5706,6 +5706,76 @@
       "phase": "accept"
     },
     {
+      "pointId": "chest:RemainsWater:703988891",
+      "catalogId": "chest:RemainsWater:703988891",
+      "chapter": 6,
+      "node": 34,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Water_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWater:3527163403",
+      "catalogId": "chest:RemainsWater:3527163403",
+      "chapter": 6,
+      "node": 34,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Water_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWater:3875439170",
+      "catalogId": "chest:RemainsWater:3875439170",
+      "chapter": 6,
+      "node": 34,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Water_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWater:4271575548",
+      "catalogId": "chest:RemainsWater:4271575548",
+      "chapter": 6,
+      "node": 34,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Water_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWater:456917981",
+      "catalogId": "chest:RemainsWater:456917981",
+      "chapter": 6,
+      "node": 34,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Water_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWater:1261793201",
+      "catalogId": "chest:RemainsWater:1261793201",
+      "chapter": 6,
+      "node": 34,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Water_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWater:3777321501",
+      "catalogId": "chest:RemainsWater:3777321501",
+      "chapter": 6,
+      "node": 34,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Water_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-ruta-dungeon/"
+    },
+    {
       "pointId": "temple:Water_Relic",
       "catalogId": "temple:Water_Relic",
       "chapter": 6,
@@ -9100,6 +9170,86 @@
       ]
     },
     {
+      "pointId": "chest:RemainsWind:404901059",
+      "catalogId": "chest:RemainsWind:404901059",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWind:3937043794",
+      "catalogId": "chest:RemainsWind:3937043794",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWind:388540865",
+      "catalogId": "chest:RemainsWind:388540865",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWind:1515121245",
+      "catalogId": "chest:RemainsWind:1515121245",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWind:1346994567",
+      "catalogId": "chest:RemainsWind:1346994567",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWind:3992374850",
+      "catalogId": "chest:RemainsWind:3992374850",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWind:1716309953",
+      "catalogId": "chest:RemainsWind:1716309953",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsWind:1407963741",
+      "catalogId": "chest:RemainsWind:1407963741",
+      "chapter": 9,
+      "node": 43,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Wind_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-medoh-dungeon/"
+    },
+    {
       "pointId": "temple:Wind_Relic",
       "catalogId": "temple:Wind_Relic",
       "chapter": 9,
@@ -10413,6 +10563,116 @@
         644.64,
         683.52
       ]
+    },
+    {
+      "pointId": "chest:RemainsFire:654620011",
+      "catalogId": "chest:RemainsFire:654620011",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:421030062",
+      "catalogId": "chest:RemainsFire:421030062",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:551066994",
+      "catalogId": "chest:RemainsFire:551066994",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:1739313242",
+      "catalogId": "chest:RemainsFire:1739313242",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:3877021021",
+      "catalogId": "chest:RemainsFire:3877021021",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:142838264",
+      "catalogId": "chest:RemainsFire:142838264",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:935051534",
+      "catalogId": "chest:RemainsFire:935051534",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:2574653140",
+      "catalogId": "chest:RemainsFire:2574653140",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:80984099",
+      "catalogId": "chest:RemainsFire:80984099",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:572020553",
+      "catalogId": "chest:RemainsFire:572020553",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsFire:4082461528",
+      "catalogId": "chest:RemainsFire:4082461528",
+      "chapter": 10,
+      "node": 93,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Fire_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-rudania-dungeon/"
     },
     {
       "pointId": "temple:Fire_Relic",
@@ -11909,6 +12169,96 @@
         718.67,
         262.01
       ]
+    },
+    {
+      "pointId": "chest:RemainsElectric:3029802873",
+      "catalogId": "chest:RemainsElectric:3029802873",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:3535181875",
+      "catalogId": "chest:RemainsElectric:3535181875",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:1107920290",
+      "catalogId": "chest:RemainsElectric:1107920290",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:2502766660",
+      "catalogId": "chest:RemainsElectric:2502766660",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:2024040400",
+      "catalogId": "chest:RemainsElectric:2024040400",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:890156340",
+      "catalogId": "chest:RemainsElectric:890156340",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:543487524",
+      "catalogId": "chest:RemainsElectric:543487524",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:1439251665",
+      "catalogId": "chest:RemainsElectric:1439251665",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
+    },
+    {
+      "pointId": "chest:RemainsElectric:583928903",
+      "catalogId": "chest:RemainsElectric:583928903",
+      "chapter": 12,
+      "node": 51,
+      "basis": "divine-beast-context",
+      "parentId": "temple:Electric_Relic",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/vah-naboris-dungeon/"
     },
     {
       "pointId": "temple:Electric_Relic",
@@ -16065,6 +16415,84 @@
         735.84,
         288.78
       ]
+    },
+    {
+      "pointId": "chest:FinalTrial:3964443978",
+      "catalogId": "chest:FinalTrial:3964443978",
+      "chapter": 17,
+      "node": 16,
+      "basis": "final-trial-context",
+      "parentId": "temple:FinalTrial",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "pointId": "chest:FinalTrial:3768423375",
+      "catalogId": "chest:FinalTrial:3768423375",
+      "chapter": 17,
+      "node": 16,
+      "basis": "final-trial-context",
+      "parentId": "temple:FinalTrial",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "pointId": "chest:FinalTrial:1443111722",
+      "catalogId": "chest:FinalTrial:1443111722",
+      "chapter": 17,
+      "node": 16,
+      "basis": "final-trial-context",
+      "parentId": "temple:FinalTrial",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "pointId": "chest:FinalTrial:3675721223",
+      "catalogId": "chest:FinalTrial:3675721223",
+      "chapter": 17,
+      "node": 16,
+      "basis": "final-trial-context",
+      "parentId": "temple:FinalTrial",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "pointId": "chest:FinalTrial:2364301542",
+      "catalogId": "chest:FinalTrial:2364301542",
+      "chapter": 17,
+      "node": 16,
+      "basis": "final-trial-context",
+      "parentId": "temple:FinalTrial",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "pointId": "chest:FinalTrial:1773704879",
+      "catalogId": "chest:FinalTrial:1773704879",
+      "chapter": 17,
+      "node": 16,
+      "basis": "final-trial-context",
+      "parentId": "temple:FinalTrial",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "pointId": "chest:FinalTrial:2495386238",
+      "catalogId": "chest:FinalTrial:2495386238",
+      "chapter": 17,
+      "node": 16,
+      "basis": "final-trial-context",
+      "parentId": "temple:FinalTrial",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "guide": "https://zeldawiki.wiki/wiki/Final_Trial"
+    },
+    {
+      "pointId": "temple:FinalTrial",
+      "catalogId": "temple:FinalTrial",
+      "chapter": 17,
+      "node": 16,
+      "basis": "article",
+      "source": "https://gamefaqs.gamespot.com/switch/189707-the-legend-of-zelda-breath-of-the-wild/faqs/76921/17-lanayru-2"
     },
     {
       "pointId": "korok:Z08",

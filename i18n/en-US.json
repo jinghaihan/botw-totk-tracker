@@ -195,7 +195,9 @@
     "shrine-chests": "Shrine chests",
     "guide": "Objective guide",
     "video-guide": "Watch video",
-    "video-shrine-guide": "Watch shrine walkthrough"
+    "video-shrine-guide": "Watch shrine walkthrough",
+    "divine-beast-chests": "Divine Beast chests",
+    "final-trial-chests": "Final Trial chests"
   },
   "profile": {
     "backup": "Back up",
@@ -289,7 +291,9 @@
     "complete-next": "Complete and next",
     "failure": "Could not load or save progress. Try again.",
     "shrine-chest": "Shrine chest",
-    "imported": "Save progress"
+    "imported": "Save progress",
+    "divine-beast-chest": "Divine Beast chest",
+    "final-trial-chest": "Final Trial chest"
   },
   "race": {
     "start": "Start (stump)",
