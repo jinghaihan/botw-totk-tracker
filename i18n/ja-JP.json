@@ -195,7 +195,9 @@
     "shrine-chests": "祠の宝箱",
     "guide": "攻略を見る",
     "video-guide": "動画を見る",
-    "video-shrine-guide": "祠の攻略動画"
+    "video-shrine-guide": "祠の攻略動画",
+    "divine-beast-chests": "神獣の宝箱",
+    "final-trial-chests": "最終試練の宝箱"
   },
   "profile": {
     "backup": "バックアップ",
@@ -289,7 +291,9 @@
     "complete-next": "完了して次へ",
     "failure": "読み込みまたは保存に失敗しました。もう一度お試しください。",
     "shrine-chest": "祠の宝箱",
-    "imported": "セーブデータの進捗"
+    "imported": "セーブデータの進捗",
+    "divine-beast-chest": "神獣内の宝箱",
+    "final-trial-chest": "最終試練内の宝箱"
   },
   "race": {
     "start": "スタート（切り株）",

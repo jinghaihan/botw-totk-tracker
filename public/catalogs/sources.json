@@ -6,7 +6,7 @@
       "game": "botw",
       "source": "https://raw.githubusercontent.com/jv-prado/hyrule-tracker/master/data/botw-world.json",
       "sha256": "2110bf326fcffe8465e2437b4675cd739f667621fd25c211e4318d62b62c70fe",
-      "points": 4269,
+      "points": 4312,
       "note": "Normalized flag semantics and shrine/chest relationships. Catalog coverage differs from official map percentage."
     },
     {
@@ -650,6 +650,15 @@
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-8/J-8_Static.json",
       "sha256": "15b03e28cb9cf676570e0336d6e3e69258f901ea1bec44a5ea9371b8a16fcd73",
       "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "sha256": "cf105c49b679444ec201f17d675f8f374ede013b826da409fdd3a452965eeb95",
+      "flagSource": "https://raw.githubusercontent.com/leoetlino/botw/master/GameData/Flag/revival_bool_data.yml",
+      "flagSha256": "83af9e5fc5429c32324f5a2ba853155d52658d210b3f3cd52a206691f7178580",
+      "points": 43,
+      "note": "Four Divine Beast interiors and the Final Trial, chest contents, verified individual opening flags and parent IDs."
     }
   ]
 }

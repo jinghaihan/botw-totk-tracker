@@ -72,8 +72,14 @@ describe('bundled catalogs', () => {
       for (const point of read(game).filter(point => point.guide)) {
         expect(pointGuideUrl(point.guide), `${game}/${point.id}`).toBe(point.guide)
         const url = new URL(point.guide!)
-        expect(url.origin).toBe('https://www.zeldadungeon.net')
-        expect(url.pathname).toMatch(/^\/wiki\//)
+        if (point.parentId === 'temple:FinalTrial' || point.id === 'temple:FinalTrial') {
+          expect(url.origin).toBe('https://zeldawiki.wiki')
+          expect(url.pathname).toBe('/wiki/Final_Trial')
+        }
+        else {
+          expect(url.origin).toBe('https://www.zeldadungeon.net')
+          expect(url.pathname).toMatch(point.parentId?.startsWith('temple:') ? /^\/breath-of-the-wild-walkthrough\/vah-[a-z]+-dungeon\/$/ : /^\/wiki\//)
+        }
         expect(url.search).toBe('')
       }
     }
@@ -138,7 +144,7 @@ describe('bundled catalogs', () => {
   it('links all 205 BOTW shrine chests to the 136 shrines and their opening flags', () => {
     const catalog = read('botw')
     const shrineIds = new Set(catalog.filter(point => point.category === 'shrine').map(point => point.id))
-    const chests = catalog.filter(point => point.category === 'chest' && point.interior)
+    const chests = catalog.filter(point => point.category === 'chest' && point.parentId && shrineIds.has(point.parentId))
     expect(chests).toHaveLength(205)
     expect(new Set(chests.map(point => point.parentId)).size).toBe(136)
     expect(chests.every(point => shrineIds.has(point.parentId!) && String(point.key).startsWith('CDungeon_TBox_'))).toBe(true)

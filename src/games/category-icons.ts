@@ -1,5 +1,6 @@
 import type { CatalogPoint, GameId } from '../domain/game'
 import explorationIcons from '../assets/icons/hyrule.json'
+import { isExChest } from './chests'
 
 type ExplorationIcon = keyof typeof explorationIcons.icons
 
@@ -88,13 +89,15 @@ export function categoryIcon(game: GameId, category: string) {
   return `i-hyrule:${categoryIconName(game, category)}`
 }
 
-export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values'>): ExplorationIcon {
+export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key'>): ExplorationIcon {
+  if (isExChest(game, point))
+    return 'ex-chest'
   if (game === 'totk' && point.category === 'korok' && point.rule === 'enum' && point.values?.includes('Clear'))
     return 'korok-carry'
   const icon = Object.hasOwn(pointIcons, point.id) ? pointIcons[point.id] : undefined
   return icon ?? categoryIconName(game, point.category)
 }
 
-export function pointIcon(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values'>) {
+export function pointIcon(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key'>) {
   return `i-hyrule:${pointIconName(game, point)}`
 }

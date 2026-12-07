@@ -99,6 +99,20 @@ describe('exploration filters', () => {
     const manualRows = resolveRows(undefined, points, annotations)
     expect(manualRows[0]?.chests).toEqual({ opened: 1, total: 2, complete: false })
   })
+
+  it('reads a Divine Beast opening flag and keeps chest progress separate from Beast completion', () => {
+    // Verified against GameData/Flag/revival_bool_data.yml in leoetlino/botw.
+    const points: CatalogPoint[] = [
+      { id: 'temple:Electric_Relic', name: 'Vah Naboris', category: 'temple', at: [0, 0], key: 1 },
+      { id: 'chest:RemainsElectric:543487524', name: 'Ancient Gear', category: 'chest', interior: true, parentId: 'temple:Electric_Relic', key: 'MainFieldDungeon_TBox_Dungeon_Stone_543487524', rule: 'boolean' },
+    ]
+    const rows = resolveRows(snapshot({ scalars: { 1: 0, 1530433189: 1 } }), points, [])
+    expect(rows[1]?.status).toBe('complete')
+    expect(rows[0]).toMatchObject({ status: 'incomplete', chests: { opened: 1, total: 1, complete: true } })
+    expect(filterRows(rows, view).map(row => row.point.id)).toEqual(['temple:Electric_Relic'])
+    const corrected = resolveRows(snapshot({ scalars: { 1: 1, 1530433189: 1 } }), points, [{ profileId: 'a', pointId: points[1]!.id, status: 'incomplete', updatedAt: '2026-12-07T00:00:00Z' }])
+    expect(corrected[0]).toMatchObject({ status: 'complete', chests: { opened: 0, total: 1, complete: false } })
+  })
 })
 
 it('shows points as unfinished when browsing without a save', () => {

@@ -52,14 +52,14 @@ export function resolveRows(snapshot: GameSnapshot | undefined, points: CatalogP
     return row
   })
   for (const row of rows) {
-    if (row.point.category !== 'shrine')
+    if (row.point.category !== 'shrine' && row.point.category !== 'temple')
       continue
     const contents = children.get(row.point.id) ?? []
     if (contents.length) {
       const opened = contents.filter(row => row.status === 'complete').length
       row.chests = { total: contents.length, opened, complete: opened === contents.length }
     }
-    else if (reader) {
+    else if (reader && row.point.category === 'shrine') {
       row.chests = reader.shrineChests(row.point, [])
     }
   }

@@ -8,7 +8,8 @@ export interface TaksaruItem extends RouteItem {
   reference: string
   korok?: number
   phase?: 'accept'
-  scope?: 'shrine'
+  scope?: 'shrine' | 'divine-beast' | 'final-trial'
+  guide?: string
   warpFrom?: string
   note?: string
   region?: string
@@ -17,7 +18,7 @@ export interface TaksaruItem extends RouteItem {
 export interface RouteArticleGuide {
   url: string
   chapter: number
-  scope?: 'shrine'
+  scope?: 'shrine' | 'divine-beast' | 'final-trial'
   phase?: 'accept'
   korok?: number
   note?: string
@@ -33,7 +34,7 @@ export function taksaruArticleGuide(id?: string): RouteArticleGuide | undefined 
   const chapter = taksaru.chapters.find(chapter => chapter.id === item?.chapter)
   if (!item || !chapter)
     return undefined
-  return { ...item, url: `${taksaru.source}/${chapter.slug}` }
+  return { ...item, url: item.guide ?? `${taksaru.source}/${chapter.slug}` }
 }
 
 export function taksaruCatalog(catalog: CatalogPoint[]) {

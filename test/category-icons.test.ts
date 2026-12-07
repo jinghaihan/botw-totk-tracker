@@ -2,10 +2,28 @@ import type { CatalogPoint, GameId } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
+import { isExChest } from '@/games/chests'
+import { mapMarkerSvg } from '@/games/map-marker'
 
 const catalog = (game: GameId): CatalogPoint[] => JSON.parse(readFileSync(`public/catalogs/${game}.json`, 'utf8'))
 
 describe('game-asset exploration icons', () => {
+  it('uses the purple EX chest in both map markers and point icons', () => {
+    const chests = catalog('botw').filter(point => isExChest('botw', point))
+    expect(chests).toHaveLength(24)
+    for (const chest of chests) {
+      expect(pointIconName('botw', chest)).toBe('ex-chest')
+      for (const status of ['complete', 'incomplete'] as const) {
+        const marker = mapMarkerSvg('botw', chest, status)
+        expect(marker).toContain('fill="#b28cde"')
+        expect(marker).toContain('class="atlas-marker-ex"')
+        expect(marker.includes('atlas-marker-check')).toBe(status === 'complete')
+      }
+    }
+    expect(pointIconName('botw', { id: 'ordinary', category: 'chest' })).toBe('chest')
+    expect(pointIconName('totk', chests[0]!)).toBe('chest')
+    expect(categoryIcon('botw', 'chest')).toBe('i-hyrule:chest')
+  })
   it('distinguishes each Guardian variant in category filters and map markers', () => {
     for (const variant of ['stalker', 'skywatcher', 'turret', 'decayed']) {
       const category = `guardian-${variant}`
@@ -16,7 +34,7 @@ describe('game-asset exploration icons', () => {
     }
   })
   it('uses a different game icon for each Divine Beast and temple', () => {
-    for (const [game, count] of [['botw', 4], ['totk', 5]] as const) {
+    for (const [game, count] of [['botw', 5], ['totk', 5]] as const) {
       const names = catalog(game).filter(point => point.category === 'temple').map(point => pointIconName(game, point))
       expect(new Set(names).size).toBe(count)
       expect(names.every(name => Object.hasOwn(explorationIcons.icons, name))).toBe(true)
