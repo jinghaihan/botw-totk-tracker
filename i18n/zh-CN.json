@@ -293,7 +293,8 @@
     "shrine-chest": "神庙内宝箱",
     "imported": "存档进度",
     "divine-beast-chest": "神兽内宝箱",
-    "final-trial-chest": "最终试练内宝箱"
+    "final-trial-chest": "最终试练内宝箱",
+    "return": "返回路线"
   },
   "race": {
     "start": "起点（树桩）",

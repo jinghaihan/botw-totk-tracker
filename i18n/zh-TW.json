@@ -293,7 +293,8 @@
     "shrine-chest": "神廟內寶箱",
     "imported": "存檔進度",
     "divine-beast-chest": "神獸內寶箱",
-    "final-trial-chest": "最終考驗內寶箱"
+    "final-trial-chest": "最終考驗內寶箱",
+    "return": "返回路線"
   },
   "race": {
     "start": "起點（樹樁）",
