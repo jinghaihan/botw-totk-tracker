@@ -46,7 +46,7 @@ const inspectedId = ref<string>()
 const landmarkMenuOpen = ref(false)
 const landmarkCategories = useLocalStorage<string[]>('wilds-atlas:route-landmarks', [...routeLandmarkCategories])
 const compact = useMediaQuery('(max-width: 760px)')
-const panelOpen = ref(true)
+const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const panelCollapsed = computed(() => !compact.value && !panelOpen.value)
 const showControls = ref(false)
 const lineVisible = ref(true)
@@ -446,7 +446,8 @@ onBeforeUnmount(() => {
     <p v-if="loading" class="map-loading" role="status">
       {{ t('common.loading') }}
     </p>
-    <aside v-else ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen, 'route-panel-collapsed': panelCollapsed }">
+    <aside v-else v-show="compact || panelOpen" ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen }">
+      <slot v-if="!compact" name="drawer-top" />
       <header v-if="compact && detailOpen" class="route-detail-heading">
         <button class="route-detail-back" :aria-label="t('mobile.back-to-list')" @click="detailOpen = false">
           <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.title') }}
@@ -481,9 +482,6 @@ onBeforeUnmount(() => {
             </button>
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
-            </button>
-            <button v-if="!compact" type="button" class="icon-button panel-collapse" :aria-expanded="panelOpen" :aria-label="panelOpen ? t('route.collapse') : t('route.expand')" :title="panelOpen ? t('route.collapse') : t('route.expand')" @click="panelOpen = !panelOpen">
-              <span :class="panelOpen ? 'i-lucide:panel-left-close' : 'i-lucide:panel-left-open'" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -557,27 +555,21 @@ onBeforeUnmount(() => {
 .route-panel {
   position: absolute;
   z-index: 25;
-  top: 80px;
-  left: 20px;
-  bottom: 20px;
-  width: 320px;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 336px;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-surface);
-  background: #202327f7;
-  box-shadow: 0 4px 20px #0003;
+  border-right: 1px solid #c0b4832b;
+  background: #1e2125f2;
+  box-shadow: 4px 0 24px #080a0d55;
+  backdrop-filter: blur(16px);
   overflow: hidden;
 }
-.route-panel-collapsed {
-  bottom: auto;
-}
 .route-heading {
-  padding: 14px 16px 12px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
-}
-.route-panel-collapsed .route-heading {
-  border-bottom: 0;
 }
 .route-heading-row,
 .route-summary,
@@ -848,8 +840,8 @@ onBeforeUnmount(() => {
 .collection-route .hero-path-player {
   z-index: 30;
   bottom: 20px;
-  left: calc(50% + 170px);
-  width: min(460px, calc(100% - 420px));
+  left: calc(50% + 168px);
+  width: min(460px, calc(100% - 396px));
 }
 .collection-route.route-collapsed .hero-path-player {
   left: 50%;
@@ -873,7 +865,9 @@ onBeforeUnmount(() => {
     width: 100%;
     height: 46%;
     border-radius: 14px 14px 0 0;
-    border-width: 1px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 20px #0003;
     background: #202327;
   }
   .route-heading {

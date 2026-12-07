@@ -6,7 +6,7 @@
   position: absolute;
   z-index: 22;
   bottom: 16px;
-  left: calc(50% - 30px);
+  left: 50%;
   transform: translateX(-50%);
   width: min(460px, calc(100% - 120px));
   padding: 4px 6px;
@@ -21,8 +21,8 @@
   backdrop-filter: blur(16px);
 }
 .path-panel-open .hero-path-player {
-  left: calc(50% + 130px);
-  width: min(460px, calc(100% - 420px));
+  left: calc(50% + 168px);
+  width: min(460px, calc(100% - 396px));
 }
 .hero-path-timeline {
   display: flex;

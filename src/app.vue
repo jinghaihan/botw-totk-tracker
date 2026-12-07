@@ -18,7 +18,17 @@ const CollectionRoute = defineAsyncComponent(() => import('@/components/collecti
 const profiles = shallowRef<SaveProfile[]>([])
 const activeId = useLocalStorage('wilds-atlas:active-profile', '')
 const current = computed(() => profiles.value.find(p => p.id === activeId.value))
-const snapshot = computed(() => current.value?.snapshot)
+const progressSubtitle = computed(() => {
+  const profile = current.value
+  if (!profile)
+    return ''
+  if (profile.game !== 'botw' || profile.mode === 'unknown')
+    return profile.name
+  const modeLabel = t(profile.mode === 'master' ? 'game.master-mode' : 'game.normal-mode')
+  return profile.name.toLocaleLowerCase().includes(modeLabel.toLocaleLowerCase())
+    ? profile.name
+    : `${profile.name} · ${modeLabel}`
+})
 const options = computed(() => profiles.value.map(p => ({ value: p.id, label: p.name })))
 const gameName = computed(() => current.value?.game === 'totk' ? t('game.totk') : current.value?.game === 'botw' ? t('game.botw') : t('game.hyrule-adventure'))
 const error = shallowRef<AppError>()
@@ -55,6 +65,7 @@ async function download() {
 useHead(() => ({ title: t('app.title'), htmlAttrs: { 'data-game': game.value } }))
 
 const managerOpen = ref(false)
+const panelOpen = ref(true)
 const urlParams = useUrlSearchParams('history')
 const compact = useMediaQuery('(max-width: 760px)')
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
@@ -107,37 +118,50 @@ onMounted(async () => {
   <div class="atlas-app" :class="{ 'is-map': tab !== 'progress' }" :data-game="game">
     <a class="skip-link" href="#atlas-main">{{ t('app.skip-to-content') }}</a>
     <TabsRoot v-model="tab" class="app-frame">
-      <header class="atlas-header">
-        <div class="header-main">
-          <AtlasSelect v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-          <TabsList v-if="!compact" class="atlas-navigation" :aria-label="t('profile.contents')">
-            <TabsTrigger value="atlas" :aria-label="t('map.title')">
-              <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
-            </TabsTrigger>
-            <TabsTrigger v-if="hasRoute" value="route" :aria-label="t('route.tab')">
-              <span class="i-lucide:route" aria-hidden="true" /><span>{{ t('route.tab') }}</span>
-            </TabsTrigger>
-            <TabsTrigger value="progress" :aria-label="t('progress.tab')">
-              <span class="i-lucide:book-open" aria-hidden="true" /><span>{{ t('progress.tab') }}</span>
-            </TabsTrigger>
-          </TabsList>
-        </div>
-        <div v-if="!compact" class="header-tools">
-          <LanguageToggle class="toolbar-control" />
-          <button class="toolbar-control" :aria-label="t('profile.manage')" :title="t('profile.manage')" @click="managerOpen = true">
-            <span class="i-lucide:settings-2" aria-hidden="true" />
-          </button>
-          <button class="toolbar-control" :aria-label="t('profile.export')" :title="t('profile.export')" :disabled="exporting || !profiles.length" @click="download">
-            <span class="i-lucide:save" aria-hidden="true" />
-          </button>
-          <button class="toolbar-control" :aria-label="t('import.open-picker')" :title="t('import.open-picker')" @click="importer?.chooseFile()">
+      <aside v-if="!compact" class="atlas-rail" :aria-label="t('profile.contents')">
+        <TabsList class="rail-nav" :aria-label="t('profile.contents')">
+          <TabsTrigger value="atlas" :aria-label="t('map.title')" @click="tab === 'atlas' && !panelOpen && (panelOpen = true)">
+            <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
+          </TabsTrigger>
+          <TabsTrigger v-if="hasRoute" value="route" :aria-label="t('route.tab')" @click="tab === 'route' && !panelOpen && (panelOpen = true)">
+            <span class="i-lucide:route" aria-hidden="true" /><span>{{ t('route.tab') }}</span>
+          </TabsTrigger>
+          <TabsTrigger value="progress" :aria-label="t('progress.tab')">
+            <span class="i-lucide:book-open" aria-hidden="true" /><span>{{ t('progress.tab') }}</span>
+          </TabsTrigger>
+        </TabsList>
+        <button
+          v-if="(tab === 'atlas' || tab === 'route') && !panelOpen"
+          type="button"
+          class="rail-tool rail-expand"
+          :aria-label="tab === 'route' ? t('route.expand') : t('explore.expand')"
+          :title="tab === 'route' ? t('route.expand') : t('explore.expand')"
+          @click="panelOpen = true"
+        >
+          <span class="i-lucide:panel-left-open" aria-hidden="true" />
+        </button>
+        <div class="rail-tools">
+          <button type="button" class="rail-tool" :aria-label="t('import.open-picker')" :title="t('import.open-picker')" @click="importer?.chooseFile()">
             <span class="i-lucide:upload" aria-hidden="true" />
           </button>
-          <button class="toolbar-control" :aria-label="t('import.folder')" :title="t('import.folder')" @click="importer?.chooseFile('folder')">
+          <button type="button" class="rail-tool" :aria-label="t('import.folder')" :title="t('import.folder')" @click="importer?.chooseFile('folder')">
             <span class="i-lucide:folder-open" aria-hidden="true" />
           </button>
+          <button type="button" class="rail-tool" :aria-label="t('profile.export')" :title="t('profile.export')" :disabled="exporting || !profiles.length" @click="download">
+            <span class="i-lucide:save" aria-hidden="true" />
+          </button>
+          <button type="button" class="rail-tool" :aria-label="t('profile.manage')" :title="t('profile.manage')" @click="managerOpen = true">
+            <span class="i-lucide:settings-2" aria-hidden="true" />
+          </button>
+          <span class="rail-divider" aria-hidden="true" />
+          <LanguageToggle class="rail-tool" side="right" />
         </div>
-        <div v-if="compact" class="mobile-header-actions">
+      </aside>
+      <header v-if="compact" class="atlas-header">
+        <div class="header-main">
+          <AtlasSelect v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+        </div>
+        <div class="mobile-header-actions">
           <button v-if="tab === 'atlas' || tab === 'checklist'" class="mobile-filter-button" @click="explorer?.openFilters()">
             <span class="i-lucide:sliders-horizontal" aria-hidden="true" />{{ t('mobile.filters') }}
           </button>
@@ -151,22 +175,37 @@ onMounted(async () => {
           {{ t(error.key, error.values) }}
         </p>
         <TabsContent v-if="!busy || current" value="atlas" class="map-page" force-mount :hidden="tab !== 'atlas' && tab !== 'checklist'">
-          <ExplorerPanel ref="explorer" :key="explorerKey" :mobile-page="tab" :active="(tab === 'atlas' || tab === 'checklist') && !managerOpen && !importOpen && !moreOpen" :profile="current" :game="game" :mode="mode" @navigate="tab = $event" @profile-created="acceptManualProfile" />
+          <ExplorerPanel ref="explorer" :key="explorerKey" v-model:panel-open="panelOpen" :mobile-page="tab" :active="(tab === 'atlas' || tab === 'checklist') && !managerOpen && !importOpen && !moreOpen" :profile="current" :game="game" :mode="mode" @navigate="tab = $event" @profile-created="acceptManualProfile">
+            <template v-if="!compact" #drawer-top>
+              <div class="drawer-top">
+                <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                <button type="button" class="icon-button panel-collapse" :aria-label="t('explore.collapse')" :title="t('explore.collapse')" @click="panelOpen = false">
+                  <span class="i-lucide:panel-left-close" aria-hidden="true" />
+                </button>
+              </div>
+            </template>
+          </ExplorerPanel>
         </TabsContent>
         <TabsContent v-if="tab === 'route' && current && hasRoute && !busy" value="route" class="map-page route-page">
-          <CollectionRoute :key="current.id" :profile="current" />
+          <CollectionRoute :key="current.id" v-model:panel-open="panelOpen" :profile="current">
+            <template v-if="!compact" #drawer-top>
+              <div class="drawer-top">
+                <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                <button type="button" class="icon-button panel-collapse" :aria-label="t('route.collapse')" :title="t('route.collapse')" @click="panelOpen = false">
+                  <span class="i-lucide:panel-left-close" aria-hidden="true" />
+                </button>
+              </div>
+            </template>
+          </CollectionRoute>
         </TabsContent>
         <div v-if="tab === 'progress' && !busy" class="journal-page">
           <header class="journal-heading">
             <div>
               <span class="eyebrow">{{ gameName }}</span><h1>{{ t('progress.tab') }}</h1><p v-if="current">
-                {{ current.name }}<template v-if="snapshot && current.mode !== 'unknown'">
-                  · {{ current.mode === 'master' ? t('game.master-mode') : t('game.normal-mode') }}
-                </template>
+                {{ progressSubtitle }}
               </p>
-            </div><button class="button secondary" @click="tab = 'atlas'">
-              <span class="i-lucide:arrow-up-right" aria-hidden="true" />{{ t('map.back') }}
-            </button>
+            </div>
+            <AtlasSelect v-if="!compact && profiles.length" v-model="activeId" class="journal-profile" :label="t('profile.switch')" :options="options" />
           </header>
           <SaveContents v-if="current" :key="current.id" :profile="current" />
           <TabsContent v-else value="progress" class="journal-empty">
