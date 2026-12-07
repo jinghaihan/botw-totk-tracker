@@ -595,6 +595,7 @@ onBeforeUnmount(() => {
   line-height: 1.4;
 }
 .route-tools {
+  flex: none;
   gap: 4px;
 }
 .route-tools .icon-button {
