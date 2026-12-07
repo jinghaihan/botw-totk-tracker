@@ -20,8 +20,7 @@ import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
-import route from '@/games/collection-route/ordered.json'
-import { routeVideoGuide } from '@/games/collection-route/videos'
+import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
@@ -54,18 +53,15 @@ const busy = ref(false)
 const loading = ref(true)
 const error = ref(false)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
-const objectives = computed(() => routeObjectives(route.items, catalog.value, profile.value?.mode))
+const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(catalog.value.map(gameLabels.localize)), profile.value?.mode))
 const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
 const routeList = useRouteList(stops, () => points.value, () => compact.value)
 const catalogRows = computed(() => resolveRows(profile.value?.snapshot, catalog.value.map(gameLabels.localize), annotations.value))
-const rows = computed(() => {
-  const byId = new Map(catalogRows.value.map(row => [row.point.id, row]))
-  return objectives.value.map(({ point }, index) => ({ ...byId.get(point.id)!, point: points.value[index] }))
-})
+const rows = computed(() => taksaruRows(points.value, catalogRows.value, annotations.value))
 const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
 const current = computed(() => rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
-const videoGuide = computed(() => routeVideoGuide(detailRow.value?.point.id))
+const videoGuide = computed(() => undefined)
 const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value))
 const lastStep = computed(() => selected.value >= rows.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
@@ -74,7 +70,11 @@ const done = computed(() => rows.value.filter(row => row.status === 'complete').
 const name = (point: CatalogPoint) => point.name
 const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
 const anchors = computed(() => objectives.value.map(({ point }) => point.korokPath?.points.at(-1) ?? position(point)))
-const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => point.korokPath ? [[index, point.korokPath.points.slice(0, -1)] as const] : [])))
+const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => {
+  const via = taksaruApproach(point.id, byId.value)
+  const path = [...via, ...point.korokPath?.points.slice(0, -1) ?? []]
+  return path.length ? [[index, path] as const] : []
+})))
 const markerGroups = computed(() => {
   const groups: { at: [number, number], indices: number[] }[] = []
   anchors.value.forEach((at, index) => {

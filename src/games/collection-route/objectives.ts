@@ -24,7 +24,7 @@ export function routeObjectives(items: RouteItem[], catalog: CatalogPoint[], mod
 }
 
 export function routeResumeIndex(rows: Pick<ProgressRow, 'point' | 'status'>[]) {
-  const required = ({ point }: Pick<ProgressRow, 'point'>) => point.category !== 'chest' || !!point.interior || !!point.parentId || isExChest('botw', point)
+  const required = ({ point }: Pick<ProgressRow, 'point'>) => !point.id.startsWith('route:') && (point.category !== 'chest' || !!point.interior || !!point.parentId || isExChest('botw', point))
   const first = rows.findIndex(row => required(row) && row.status !== 'complete')
   if (first >= 0)
     return first
