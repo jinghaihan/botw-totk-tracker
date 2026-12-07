@@ -294,7 +294,12 @@
     "imported": "存档进度",
     "divine-beast-chest": "神兽内宝箱",
     "final-trial-chest": "最终试练内宝箱",
-    "return": "返回路线"
+    "return": "返回路线",
+    "search": "搜索路线目录",
+    "search-placeholder": "搜索名称或步骤编号…",
+    "search-no-results": "未找到匹配步骤",
+    "search-previous": "上一个匹配",
+    "search-next": "下一个匹配"
   },
   "race": {
     "start": "起点（树桩）",

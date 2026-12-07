@@ -294,7 +294,12 @@
     "imported": "存檔進度",
     "divine-beast-chest": "神獸內寶箱",
     "final-trial-chest": "最終考驗內寶箱",
-    "return": "返回路線"
+    "return": "返回路線",
+    "search": "搜尋路線目錄",
+    "search-placeholder": "搜尋名稱或步驟編號…",
+    "search-no-results": "找不到相符步驟",
+    "search-previous": "上一個相符項目",
+    "search-next": "下一個相符項目"
   },
   "race": {
     "start": "起點（樹樁）",

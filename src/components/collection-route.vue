@@ -20,6 +20,7 @@ import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
+import { routeSearchIndex, searchRoute } from '@/games/collection-route/search'
 import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
@@ -38,6 +39,7 @@ const gameLabels = useGameLabels('botw')
 const host = ref<HTMLElement>()
 const panel = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
+const search = ref('')
 const catalog = shallowRef<CatalogPoint[]>([])
 const annotations = shallowRef<PointAnnotation[]>([])
 const selected = ref(0)
@@ -58,6 +60,10 @@ const activeCatalog = computed(() => catalog.value.filter(point => !point.mode |
 const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(activeCatalog.value.map(gameLabels.localize)), profile.value?.mode ?? props.mode))
 const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
 const routePointIds = computed(() => new Set(points.value.map(point => point.id)))
+const searchIndex = computed(() => routeSearchIndex(points.value))
+const searching = computed(() => !!search.value.trim())
+const searchMatches = computed(() => searching.value ? searchRoute(searchIndex.value, search.value) : [])
+const matchPosition = computed(() => searchMatches.value.indexOf(selected.value))
 const routeList = useRouteList(stops, () => points.value, () => compact.value)
 const catalogRows = computed(() => resolveRows(profile.value?.snapshot, activeCatalog.value.map(gameLabels.localize), annotations.value))
 const rows = computed(() => taksaruRows(points.value, catalogRows.value))
@@ -135,6 +141,30 @@ function choose(index: number, showDetail = false, recenter = true) {
     routeList.scrollTo(index)
   })
 }
+function locateMatch(direction: number) {
+  const matches = searchMatches.value
+  if (!matches.length)
+    return
+  const index = matchPosition.value < 0 ? direction > 0 ? 0 : matches.length - 1 : (matchPosition.value + direction + matches.length) % matches.length
+  choose(matches[index])
+}
+function searchKeydown(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229)
+    return
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    locateMatch(event.shiftKey ? -1 : 1)
+  }
+  else if (event.key === 'Escape') {
+    event.preventDefault()
+    event.stopPropagation()
+    search.value = ''
+  }
+}
+watch(searchMatches, (matches) => {
+  if (matches.length)
+    choose(matches[0])
+})
 function inspectLandmark(id: string) {
   inspectedId.value = id
   detailOpen.value = true
@@ -529,6 +559,24 @@ onBeforeUnmount(() => {
         <div class="route-progress">
           <i :style="{ width: `${done / Math.max(1, rows.length) * 100}%` }" />
         </div>
+        <label class="atlas-search route-search">
+          <span class="i-lucide:search" aria-hidden="true" />
+          <input v-model="search" name="route-search" autocomplete="off" spellcheck="false" :aria-label="t('route.search')" :placeholder="t('route.search-placeholder')" @keydown="searchKeydown">
+          <button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''">
+            <span class="i-lucide:x" aria-hidden="true" />
+          </button>
+        </label>
+        <div v-if="searching" class="route-search-navigation">
+          <span role="status">{{ searchMatches.length ? `${matchPosition + 1} / ${searchMatches.length}` : t('route.search-no-results') }}</span>
+          <div class="route-search-actions">
+            <button type="button" class="icon-button" :disabled="!searchMatches.length" :aria-label="t('route.search-previous')" :title="t('route.search-previous')" @click="locateMatch(-1)">
+              <span class="i-lucide:chevron-up" aria-hidden="true" />
+            </button>
+            <button type="button" class="icon-button" :disabled="!searchMatches.length" :aria-label="t('route.search-next')" :title="t('route.search-next')" @click="locateMatch(1)">
+              <span class="i-lucide:chevron-down" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </header>
       <p v-if="error && !panelCollapsed" role="alert" class="error-message">
         {{ t('route.failure') }}
@@ -626,6 +674,27 @@ onBeforeUnmount(() => {
 .route-tools {
   flex: none;
   gap: 4px;
+}
+.route-search {
+  margin: 12px 0 0;
+}
+.route-search-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.route-search-actions {
+  display: flex;
+  gap: 4px;
+}
+.route-search-actions .icon-button {
+  width: 30px;
+  height: 30px;
 }
 .route-tools .icon-button {
   width: 30px;
@@ -897,6 +966,21 @@ onBeforeUnmount(() => {
   color: #d5d4b8;
 }
 @media (max-width: 760px) {
+  .route-search {
+    height: 44px;
+  }
+  .route-search input {
+    font-size: 16px;
+  }
+  .route-search .icon-button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .route-search-actions .icon-button {
+    width: 44px;
+    height: 44px;
+  }
   .route-landmark-option {
     min-height: 44px;
     font-size: 14px;

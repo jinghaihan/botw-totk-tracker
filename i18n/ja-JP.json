@@ -294,7 +294,12 @@
     "imported": "セーブデータの進捗",
     "divine-beast-chest": "神獣内の宝箱",
     "final-trial-chest": "最終試練内の宝箱",
-    "return": "ルートに戻る"
+    "return": "ルートに戻る",
+    "search": "ルート一覧を検索",
+    "search-placeholder": "名前または手順番号で検索…",
+    "search-no-results": "一致する手順がありません",
+    "search-previous": "前の一致項目",
+    "search-next": "次の一致項目"
   },
   "race": {
     "start": "スタート（切り株）",
