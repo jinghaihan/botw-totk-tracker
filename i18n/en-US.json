@@ -281,7 +281,6 @@
     "title": "Collection route",
     "collapse": "Collapse route panel",
     "expand": "Expand route panel",
-    "fit": "Show full route",
     "play": "Play route order",
     "done": "completed",
     "step": "Step {current} / {total}",

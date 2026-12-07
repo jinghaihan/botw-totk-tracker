@@ -41,7 +41,6 @@ Race Koroks show a white line from the starting stump to the finish, with both c
 ## Credits
 
 - [taksaru's BOTW spoiler-free walkthrough](https://gamefaqs.gamespot.com/switch/189707-the-legend-of-zelda-breath-of-the-wild/faqs/76921/introduction) — current collection-route order, version 2.05, updated March 26, 2024. Walkthrough text and maps remain on GameFAQs; the tracker stores catalog references and source evidence.
-- [Ajiao's BOTW 100% collection walkthrough](https://www.bilibili.com/video/BV1pPpJ6QEUb) — source for the previous route and retained video-audit data.
 - [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) and [LucieTheFool/boomerang-tracker](https://github.com/LucieTheFool/boomerang-tracker) contributors — community map metadata, adapted under the MIT license.
 - [ZeldaMods BOTW Object Map](https://objmap.zeldamods.org/) and [TOTK Object Map](https://objmap-totk.zeldamods.org/) — map imagery and game-data research.
 - [Zelda Dungeon maps](https://github.com/zeldadungeon/maps) and [botw-unexplored](https://github.com/lud99/botw-unexplored) — Korok marker IDs and wiki destination references; walkthrough text and images remain on the external site.

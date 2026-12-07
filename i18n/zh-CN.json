@@ -281,7 +281,6 @@
     "title": "收集路线",
     "collapse": "收起路线面板",
     "expand": "展开路线面板",
-    "fit": "查看全程",
     "play": "播放路线顺序",
     "done": "已完成",
     "step": "第 {current} / {total} 步",

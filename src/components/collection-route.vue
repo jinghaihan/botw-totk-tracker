@@ -121,10 +121,6 @@ function padding() {
     bottom: compact.value ? panel.value?.getBoundingClientRect() : undefined,
   })
 }
-function fit() {
-  if (anchors.value.length)
-    map?.fitBounds(L.latLngBounds(anchors.value.map(worldToMap)), { ...padding(), animate: false })
-}
 function choose(index: number, showDetail = false, recenter = true) {
   inspectedId.value = undefined
   selected.value = index
@@ -492,9 +488,6 @@ onBeforeUnmount(() => {
                 </PopoverContent>
               </PopoverPortal>
             </PopoverRoot>
-            <button class="icon-button" :aria-label="t('route.fit')" :title="t('route.fit')" @click="fit">
-              <span class="i-lucide:scan" aria-hidden="true" />
-            </button>
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
             </button>
