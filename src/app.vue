@@ -11,7 +11,6 @@ import { currentLocale, setLocale, tr as t } from '@/modules/i18n'
 import { downloadBackup } from '@/storage/backup'
 import { listProfiles } from '@/storage/profiles'
 import './assets/app.css'
-import './assets/slate-theme.css'
 import './assets/mobile.css'
 
 const ExplorerPanel = defineAsyncComponent(() => import('@/components/explorer-panel.vue'))
