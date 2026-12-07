@@ -1,4 +1,5 @@
 import type { CatalogPoint } from '@/domain/game'
+import { Dexie } from 'dexie'
 import { afterEach, describe, expect, it } from 'vitest'
 import { resolveRows } from '@/domain/exploration'
 import { createProfile, db, deleteProfile, listAnnotations, listProfiles, putAnnotation, renameProfile, saveProfile, setProfileMode } from '../src/storage/profiles'
@@ -13,6 +14,35 @@ afterEach(async () => {
 })
 
 describe('profile isolation', () => {
+  it('preserves earlier route marks in the shared quest records and keeps newer choices', async () => {
+    await db.delete()
+    const legacy = new Dexie(db.name)
+    legacy.version(6).stores({
+      profiles: '&id, name, game, mode, updatedAt',
+      annotations: '[profileId+pointId], profileId, pointId',
+      imports: '++id, profileId, importedAt',
+      views: '&profileId',
+      pins: '&id, profileId',
+    })
+    try {
+      await legacy.table('profiles').put({ id: 'existing', name: 'Existing', game: 'botw', mode: 'master', updatedAt: '2026-12-07T00:00:00Z' })
+      await legacy.table('annotations').bulkPut([
+        { profileId: 'existing', pointId: 'route:taksaru:2:accept:quest:misko-the-great-bandit', status: 'complete', updatedAt: '2026-12-07T01:00:00Z' },
+        { profileId: 'existing', pointId: 'route:taksaru:3:accept:quest:the-weapon-connoisseur', status: 'complete', updatedAt: '2026-12-07T01:00:00Z' },
+        { profileId: 'existing', pointId: 'quest:the-weapon-connoisseur', status: 'incomplete', updatedAt: '2026-12-07T02:00:00Z' },
+        { profileId: 'existing', pointId: 'korok:P10', status: 'complete', updatedAt: '2026-12-07T00:00:00Z' },
+      ])
+    }
+    finally { legacy.close() }
+    await db.open()
+    expect((await listProfiles()).map(profile => profile.id)).toEqual(['existing'])
+    expect(await listAnnotations('existing')).toEqual(expect.arrayContaining([
+      expect.objectContaining({ pointId: 'quest:misko-the-great-bandit', status: 'complete' }),
+      expect.objectContaining({ pointId: 'quest:the-weapon-connoisseur', status: 'incomplete' }),
+      expect.objectContaining({ pointId: 'korok:P10', status: 'complete' }),
+    ]))
+    expect(await listAnnotations('existing')).toHaveLength(3)
+  })
   it('keeps same-game playthroughs and annotations independent', async () => {
     const normal = await saveProfile(snapshot(), 'normal')
     const master = await saveProfile(snapshot(), 'master', undefined, 'master')

@@ -647,6 +647,7 @@ summary {
 .panel-tabs {
   display: flex;
   flex: none;
+  min-height: 40px;
   align-self: stretch;
   gap: clamp(10px, 1.5vw, 20px);
 }
@@ -2150,16 +2151,12 @@ summary {
   .category-toolbar-actions {
     margin-left: auto;
   }
-  .route-heading-row,
   .route-summary,
   .route-navigation {
     flex-wrap: wrap;
   }
   .route-tools {
     margin-left: auto;
-  }
-  .route-heading h2 {
-    flex-basis: 100%;
   }
   .ordered-point {
     gap: 6px;

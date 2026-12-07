@@ -281,7 +281,6 @@
     "title": "수집 경로",
     "collapse": "경로 패널 접기",
     "expand": "경로 패널 펼치기",
-    "fit": "전체 경로 보기",
     "play": "경로 순서 재생",
     "done": "완료",
     "step": "{current} / {total} 단계",
