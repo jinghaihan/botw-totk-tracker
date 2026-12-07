@@ -480,7 +480,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="collection-route" :class="{ 'route-collapsed': panelCollapsed }" :aria-label="t('route.title')">
+  <section class="collection-route" :class="{ 'route-collapsed': panelCollapsed, 'route-searching': searching }" :aria-label="t('route.title')">
     <div ref="host" class="route-map" />
     <p v-if="loading" class="map-loading" role="status">
       {{ t('common.loading') }}
@@ -966,6 +966,43 @@ onBeforeUnmount(() => {
   color: #d5d4b8;
 }
 @media (max-width: 760px) {
+  .route-searching .route-heading {
+    position: relative;
+  }
+  .route-searching .route-heading-row {
+    min-height: 44px;
+  }
+  .route-searching .route-heading h2 {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .route-searching .route-tools,
+  .route-searching .route-summary,
+  .route-searching .route-progress {
+    display: none;
+  }
+  .route-searching .route-search {
+    margin-top: 8px;
+  }
+  .route-searching .route-search-navigation {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    max-width: calc(100% - 128px);
+    gap: 8px;
+    margin-top: 0;
+  }
+  .route-search-navigation > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .route-search-actions {
+    flex: none;
+  }
   .route-search {
     height: 44px;
   }
