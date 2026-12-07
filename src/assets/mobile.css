@@ -1,7 +1,11 @@
 /* Phone pages use full-width content and a persistent bottom navigation. */
 @media (max-width: 760px) {
   :root {
+    --rail-width: 0px;
     --mobile-nav-height: calc(60px + env(safe-area-inset-bottom));
+  }
+  .atlas-main {
+    inset: 0;
   }
   .atlas-app,
   .app-frame {

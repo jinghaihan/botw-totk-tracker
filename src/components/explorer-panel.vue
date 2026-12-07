@@ -23,7 +23,7 @@ const annotations = shallowRef<PointAnnotation[]>([])
 const loading = ref(true)
 const error = shallowRef<AppError>()
 const page = ref(1)
-const panelOpen = ref(true)
+const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const compact = useMediaQuery('(max-width: 760px)')
 const filtersOpen = ref(false)
 const pointList = ref<HTMLElement>()
@@ -244,12 +244,20 @@ async function toggleChecklistCompletion(row: ProgressRow) {
 <template>
   <div class="explorer" :class="{ 'mobile-list': compact && mobilePage === 'checklist' }">
     <WorldMap ref="worldMap" :game="game" :layer="view.layer" :rows="mapRows" :focus="focus" :focus-from-list="focusFromList" :hero-path="profile?.heroPath" :hero-path-visible="view.heroPathVisible" :active="active && (!compact || mobilePage === 'atlas') && !detailOpen && !filtersOpen" :panel-open="!compact && panelOpen" @select="select" @playback-layer="view.layer = $event" />
-    <CollapsibleRoot v-show="!compact || mobilePage === 'checklist'" v-model:open="listOpen" class="exploration-panel">
-      <header class="exploration-heading">
-        <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ compact ? t('explore.checklist') : t('explore.heading') }}<span v-if="compact" class="mobile-list-count">{{ filtered.length.toLocaleString(currentLocale) }}</span></h1></div><CollapsibleTrigger v-if="!compact" class="icon-button panel-collapse" :aria-label="panelOpen ? t('explore.collapse') : t('explore.expand')">
-          <span :class="panelOpen ? 'i-lucide:panel-left-close' : 'i-lucide:panel-left-open'" aria-hidden="true" />
-        </CollapsibleTrigger>
+    <CollapsibleRoot v-show="compact ? mobilePage === 'checklist' : panelOpen" v-model:open="listOpen" class="exploration-panel">
+      <slot v-if="!compact" name="drawer-top">
+        <header class="exploration-heading">
+          <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ t('explore.heading') }}</h1></div><CollapsibleTrigger class="icon-button panel-collapse" :aria-label="panelOpen ? t('explore.collapse') : t('explore.expand')">
+            <span :class="panelOpen ? 'i-lucide:panel-left-close' : 'i-lucide:panel-left-open'" aria-hidden="true" />
+          </CollapsibleTrigger>
+        </header>
+      </slot>
+      <header v-if="compact" class="exploration-heading">
+        <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ t('explore.checklist') }}<span class="mobile-list-count">{{ filtered.length.toLocaleString(currentLocale) }}</span></h1></div>
       </header>
+      <h1 v-else class="sr-only">
+        {{ t('explore.heading') }}
+      </h1>
       <CollapsibleContent class="exploration-body">
         <div v-if="error" class="error-message" role="alert">
           {{ t(error.key, error.values) }}<button @click="load">
