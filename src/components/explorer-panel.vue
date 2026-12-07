@@ -301,9 +301,9 @@ async function toggleChecklistCompletion(row: ProgressRow) {
               <CategoryPicker v-model="view.categories" :items="categoryItems" />
             </TabsContent>
             <TabsContent value="results" class="checklist-content">
-              <label class="atlas-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="view.search" name="places" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="view.search" class="icon-button" :aria-label="t('explore.clear-search')" @click="view.search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
+              <label class="atlas-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="view.search" name="places" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="view.search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="view.search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
               <section ref="pointList" class="point-list" :aria-label="t('explore.point-list')">
-                <div v-if="profile && !filtered.length" class="empty-results">
+                <div v-if="!filtered.length" class="empty-results">
                   <h3>{{ t('explore.no-results') }}</h3>
                 </div>
                 <div v-for="row in paged" :key="row.point.id" class="point-row" :class="{ selected: row.point.id === selected, complete: row.status === 'complete' }">
@@ -396,6 +396,6 @@ async function toggleChecklistCompletion(row: ProgressRow) {
         </DialogContent>
       </DialogPortal>
     </DialogRoot>
-    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark' && (compact || !detailFromChecklist || !panelOpen)" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" />
+    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" />
   </div>
 </template>

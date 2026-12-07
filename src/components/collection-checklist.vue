@@ -29,7 +29,7 @@ watch(page, () => list.value?.scrollTo({ top: 0 }))
 <template>
   <div class="collection-checklist">
     <div class="collection-list-tools">
-      <label class="atlas-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="search" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"></label>
+      <label class="atlas-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="search" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
       <label class="filter-completed">
         <span>{{ t('explore.show-completed') }}</span>
         <SwitchRoot v-model="showCompleted" class="filter-completed-switch"><SwitchThumb class="filter-completed-thumb" /></SwitchRoot>
