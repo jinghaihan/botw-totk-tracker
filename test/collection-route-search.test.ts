@@ -27,9 +27,10 @@ describe('route search locations', () => {
     expect(searchRoute(index, '9999')).toEqual([])
   })
 
-  it('finds dungeon chests with their parent name while keeping original positions', () => {
-    expect(searchRoute(index, '露塔')).toEqual([2, 3])
-    expect(searchRoute(index, 'VaH RuTa')).toEqual([2, 3])
+  it('matches each point’s own name without inheriting a dungeon name', () => {
+    expect(searchRoute(index, '露塔')).toEqual([3])
+    expect(searchRoute(index, 'VaH RuTa')).toEqual([3])
+    expect(searchRoute(index, '古代弹簧')).toEqual([2])
     expect(searchRoute(index, '')).toEqual([0, 1, 2, 3])
   })
 })
