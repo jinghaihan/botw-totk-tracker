@@ -161,7 +161,7 @@ const number = (n: number) => n.toLocaleString(currentLocale.value)
           <div class="card-heading">
             <button v-if="collectionCategories.has(p.id)" class="progress-category" :aria-label="`${progressName(p.id)} · ${t('explore.checklist')}`" @click="collection = p.id">
               {{ progressName(p.id) }}<span class="i-lucide:chevron-right" aria-hidden="true" />
-            </button><span v-else>{{ progressName(p.id) }}</span><span class="complete-mark">{{ p.done === p.total ? t('status.complete') : t('status.incomplete') }}</span>
+            </button><span v-else>{{ progressName(p.id) }}</span><span class="complete-mark" :data-complete="p.done === p.total">{{ p.done === p.total ? t('status.complete') : t('status.incomplete') }}</span>
           </div><div class="progress-number">
             {{ number(p.done) }}<span>/ {{ number(p.total) }}</span>
           </div><div class="progress-track">

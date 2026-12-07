@@ -152,9 +152,8 @@
   }
   .mobile-list-count {
     color: var(--muted);
-    font:
-      14px Inter,
-      sans-serif;
+    font-size: 14px;
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
   .mobile-list .exploration-body,
