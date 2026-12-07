@@ -109,6 +109,8 @@
     "backup-target-reused": "複数のバックアップを同じプロフィールに復元できません。別の復元先を選択してください。"
   },
   "explore": {
+    "resize-panel": "パネルの幅を調整",
+    "panel-width": "パネルの幅：{width} ピクセル",
     "checklist": "リスト",
     "clear-search": "検索をクリア",
     "collapse": "探索パネルを閉じる",

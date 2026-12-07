@@ -558,7 +558,7 @@ onBeforeUnmount(() => {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 336px;
+  width: var(--panel-width, 336px);
   display: flex;
   flex-direction: column;
   border-right: 1px solid #c0b4832b;
@@ -840,8 +840,8 @@ onBeforeUnmount(() => {
 .collection-route .hero-path-player {
   z-index: 30;
   bottom: 20px;
-  left: calc(50% + 168px);
-  width: min(460px, calc(100% - 396px));
+  left: calc(50% + var(--panel-width, 336px) / 2);
+  width: min(460px, calc(100% - var(--panel-width, 336px) - 60px));
 }
 .collection-route.route-collapsed .hero-path-player {
   left: 50%;

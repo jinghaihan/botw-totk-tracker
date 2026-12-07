@@ -109,6 +109,8 @@
     "backup-target-reused": "Multiple backup profiles cannot replace the same profile. Choose different targets."
   },
   "explore": {
+    "resize-panel": "Resize sidebar",
+    "panel-width": "Sidebar width: {width} pixels",
     "checklist": "Checklist",
     "clear-search": "Clear search",
     "collapse": "Collapse exploration panel",

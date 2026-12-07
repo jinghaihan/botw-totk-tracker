@@ -109,6 +109,8 @@
     "backup-target-reused": "同一個檔案不能接收多份備份記錄，請選擇不同的匯入目標。"
   },
   "explore": {
+    "resize-panel": "調整面板寬度",
+    "panel-width": "面板寬度 {width} 像素",
     "checklist": "清單",
     "clear-search": "清空搜尋",
     "collapse": "收起探索面板",

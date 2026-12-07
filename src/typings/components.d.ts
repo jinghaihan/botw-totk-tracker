@@ -19,6 +19,7 @@ declare module 'vue' {
     HeroPathPlayer: typeof import('./../components/hero-path-player.vue')['default']
     ImportDialog: typeof import('./../components/import-dialog.vue')['default']
     LanguageToggle: typeof import('./../components/language-toggle.vue')['default']
+    PanelResize: typeof import('./../components/panel-resize.vue')['default']
     PointDetail: typeof import('./../components/point-detail.vue')['default']
     ProfileManager: typeof import('./../components/profile-manager.vue')['default']
     SaveContents: typeof import('./../components/save-contents.vue')['default']

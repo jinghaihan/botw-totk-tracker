@@ -109,6 +109,8 @@
     "backup-target-reused": "同一个档案不能接收多份备份记录，请选择不同的导入目标。"
   },
   "explore": {
+    "resize-panel": "调整面板宽度",
+    "panel-width": "面板宽度 {width} 像素",
     "checklist": "清单",
     "clear-search": "清空搜索",
     "collapse": "收起探索面板",

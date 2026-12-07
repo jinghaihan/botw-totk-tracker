@@ -453,7 +453,7 @@ summary {
   left: 0;
   bottom: 0;
   z-index: 25;
-  width: 336px;
+  width: var(--panel-width, 336px);
   max-height: 100%;
   display: flex;
   flex-direction: column;
@@ -1719,10 +1719,6 @@ summary {
   }
 }
 @media (min-width: 1600px) {
-  .exploration-panel,
-  .route-panel {
-    width: 348px;
-  }
   .point-detail {
     right: 24px;
     top: 20px;
@@ -1730,10 +1726,6 @@ summary {
   }
 }
 @media (max-width: 1000px) {
-  .exploration-panel,
-  .route-panel {
-    width: 296px;
-  }
   .point-detail {
     top: 16px;
     right: 16px;
@@ -2131,4 +2123,82 @@ summary {
 .folder-save-group summary {
   cursor: pointer;
   margin-bottom: 10px;
+}
+
+@media (min-width: 761px) {
+  .exploration-panel,
+  .route-panel {
+    container: atlas-panel / inline-size;
+  }
+}
+@container atlas-panel (width < 300px) {
+  .category-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-toolbar,
+  .exploration-tab-bar {
+    flex-wrap: wrap;
+  }
+  .exploration-tab-bar .filter-completed {
+    flex-basis: 100%;
+    justify-content: space-between;
+    padding-bottom: 8px;
+  }
+  .category-toolbar {
+    row-gap: 4px;
+  }
+  .category-toolbar-actions {
+    margin-left: auto;
+  }
+  .route-heading-row,
+  .route-summary,
+  .route-navigation {
+    flex-wrap: wrap;
+  }
+  .route-tools {
+    margin-left: auto;
+  }
+  .route-heading h2 {
+    flex-basis: 100%;
+  }
+  .ordered-point {
+    gap: 6px;
+  }
+  .ordered-point-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .pagination button {
+    min-width: 24px;
+    padding-inline: 3px;
+  }
+}
+@container atlas-panel (width < 240px) {
+  .category-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .category-tiles button {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: 48px;
+    gap: 8px;
+    padding: 8px;
+  }
+  .category-tiles strong {
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .category-symbol {
+    flex: none;
+    margin: 0;
+  }
+  .category-tiles small {
+    flex: none;
+    margin-left: auto;
+  }
+  .route-navigation > .button,
+  .route-step-actions,
+  .route-next {
+    width: 100%;
+  }
 }

@@ -4,6 +4,7 @@ import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, Di
 import AtlasSelect from '@/components/atlas-select.vue'
 import ImportDialog from '@/components/import-dialog.vue'
 import LanguageToggle from '@/components/language-toggle.vue'
+import PanelResize from '@/components/panel-resize.vue'
 import ProfileManager from '@/components/profile-manager.vue'
 import SaveContents from '@/components/save-contents.vue'
 import { AppError } from '@/domain/errors'
@@ -68,6 +69,15 @@ const managerOpen = ref(false)
 const panelOpen = ref(true)
 const urlParams = useUrlSearchParams('history')
 const compact = useMediaQuery('(max-width: 760px)')
+const preferredPanelWidth = useLocalStorage('wilds-atlas:panel-width', 336)
+const panelWidths = [224, 280, 336]
+const panelWidth = computed({
+  get: () => {
+    const preferred = Number.isFinite(preferredPanelWidth.value) ? preferredPanelWidth.value : 336
+    return panelWidths.reduce((nearest, width) => Math.abs(width - preferred) < Math.abs(nearest - preferred) ? width : nearest)
+  },
+  set: (width: number) => { preferredPanelWidth.value = width },
+})
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
 const moreOpen = ref(false)
 const validTabs = ['atlas', 'checklist', 'route', 'progress']
@@ -115,7 +125,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="atlas-app" :class="{ 'is-map': tab !== 'progress' }" :data-game="game">
+  <div class="atlas-app" :class="{ 'is-map': tab !== 'progress' }" :data-game="game" :style="{ '--panel-width': `${panelWidth}px` }">
     <a class="skip-link" href="#atlas-main">{{ t('app.skip-to-content') }}</a>
     <TabsRoot v-model="tab" class="app-frame">
       <aside v-if="!compact" class="atlas-rail" :aria-label="t('profile.contents')">
@@ -183,6 +193,7 @@ onMounted(async () => {
                   <span class="i-lucide:panel-left-close" aria-hidden="true" />
                 </button>
               </div>
+              <PanelResize v-model="panelWidth" :steps="panelWidths" />
             </template>
           </ExplorerPanel>
         </TabsContent>
@@ -195,6 +206,7 @@ onMounted(async () => {
                   <span class="i-lucide:panel-left-close" aria-hidden="true" />
                 </button>
               </div>
+              <PanelResize v-model="panelWidth" :steps="panelWidths" />
             </template>
           </CollectionRoute>
         </TabsContent>
