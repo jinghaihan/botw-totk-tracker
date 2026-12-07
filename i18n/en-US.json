@@ -293,7 +293,8 @@
     "shrine-chest": "Shrine chest",
     "imported": "Save progress",
     "divine-beast-chest": "Divine Beast chest",
-    "final-trial-chest": "Final Trial chest"
+    "final-trial-chest": "Final Trial chest",
+    "return": "Return to route"
   },
   "race": {
     "start": "Start (stump)",

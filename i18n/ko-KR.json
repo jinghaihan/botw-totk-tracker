@@ -293,7 +293,8 @@
     "shrine-chest": "사당 보물 상자",
     "imported": "저장 데이터 진행도",
     "divine-beast-chest": "신수 내부 보물상자",
-    "final-trial-chest": "최후의 시련 내부 보물상자"
+    "final-trial-chest": "최후의 시련 내부 보물상자",
+    "return": "경로로 돌아가기"
   },
   "race": {
     "start": "출발점 (그루터기)",

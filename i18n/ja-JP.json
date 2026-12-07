@@ -293,7 +293,8 @@
     "shrine-chest": "祠の宝箱",
     "imported": "セーブデータの進捗",
     "divine-beast-chest": "神獣内の宝箱",
-    "final-trial-chest": "最終試練内の宝箱"
+    "final-trial-chest": "最終試練内の宝箱",
+    "return": "ルートに戻る"
   },
   "race": {
     "start": "スタート（切り株）",

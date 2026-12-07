@@ -6,7 +6,7 @@ import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
 import { liveQuery } from 'dexie'
 import * as L from 'leaflet'
-import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
+import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
 import PointDetail from '@/components/point-detail.vue'
@@ -467,7 +467,7 @@ onBeforeUnmount(() => {
         <div class="route-heading-row">
           <h2>{{ t('route.title') }}</h2>
           <div class="route-tools">
-            <PopoverRoot v-model:open="landmarkMenuOpen">
+            <PopoverRoot v-if="!compact" v-model:open="landmarkMenuOpen">
               <PopoverTrigger as-child>
                 <button class="icon-button" :class="{ 'route-landmarks-enabled': landmarksEnabled }" :aria-label="t('route.landmarks')" :title="t('route.landmarks')">
                   <span class="i-lucide:layers" aria-hidden="true" />
@@ -486,6 +486,37 @@ onBeforeUnmount(() => {
                 </PopoverContent>
               </PopoverPortal>
             </PopoverRoot>
+            <DialogRoot v-else v-model:open="landmarkMenuOpen">
+              <DialogTrigger as-child>
+                <button class="icon-button" :class="{ 'route-landmarks-enabled': landmarksEnabled }" :aria-label="t('route.landmarks')">
+                  <span class="i-lucide:layers" aria-hidden="true" />
+                </button>
+              </DialogTrigger>
+              <DialogPortal>
+                <DialogOverlay class="dialog-overlay mobile-sheet-overlay" />
+                <DialogContent class="dialog-content mobile-sheet route-landmark-sheet" :aria-describedby="undefined">
+                  <header class="mobile-sheet-heading">
+                    <DialogTitle>{{ t('route.landmarks') }}</DialogTitle>
+                    <DialogClose class="icon-button" :aria-label="t('route.return')">
+                      <span class="i-lucide:x" aria-hidden="true" />
+                    </DialogClose>
+                  </header>
+                  <div class="mobile-sheet-body">
+                    <ToggleGroupRoot v-model="landmarkCategories" type="multiple" class="category-tiles" :aria-label="t('route.landmarks')">
+                      <ToggleGroupItem v-for="category in availableLandmarkCategories" :key="category" :value="category">
+                        <span class="category-symbol" :class="categoryIcon('botw', category)" aria-hidden="true" />
+                        <strong>{{ categoryLabel('botw', category) }}</strong>
+                      </ToggleGroupItem>
+                    </ToggleGroupRoot>
+                  </div>
+                  <footer class="mobile-sheet-footer">
+                    <DialogClose class="button primary">
+                      {{ t('route.return') }}
+                    </DialogClose>
+                  </footer>
+                </DialogContent>
+              </DialogPortal>
+            </DialogRoot>
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
             </button>
