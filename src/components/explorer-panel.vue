@@ -71,6 +71,7 @@ watch(() => props.mobilePage, async (page, previous) => {
 })
 const detailFromChecklist = ref(false)
 const focus = ref<[number, number]>()
+const focusFromList = ref(false)
 const defaultView = (profileId: string): ProfileView => ({ profileId, categories: props.profile ? ['shrine', 'korok', 'chest', 'village'] : ['shrine', 'village'], status: 'incomplete', layer: 'surface', search: '' })
 const view = ref(defaultView(props.profile?.id ?? `browse:${props.game}`))
 async function openPathControls() {
@@ -187,6 +188,7 @@ function select(id: string, fromChecklist = false) {
     if (compact.value)
       emit('navigate', 'atlas')
     view.value.layer = target.layer ?? 'surface'
+    focusFromList.value = fromChecklist
     focus.value = [...target.at]
   }
 }
@@ -241,7 +243,7 @@ async function toggleChecklistCompletion(row: ProgressRow) {
 
 <template>
   <div class="explorer" :class="{ 'mobile-list': compact && mobilePage === 'checklist' }">
-    <WorldMap ref="worldMap" :game="game" :layer="view.layer" :rows="mapRows" :focus="focus" :focus-offset="compact && detailOpen ? 120 : 0" :hero-path="profile?.heroPath" :hero-path-visible="view.heroPathVisible" :active="active && (!compact || mobilePage === 'atlas') && !detailOpen && !filtersOpen" :panel-open="!compact && panelOpen" @select="select" @playback-layer="view.layer = $event" />
+    <WorldMap ref="worldMap" :game="game" :layer="view.layer" :rows="mapRows" :focus="focus" :focus-from-list="focusFromList" :hero-path="profile?.heroPath" :hero-path-visible="view.heroPathVisible" :active="active && (!compact || mobilePage === 'atlas') && !detailOpen && !filtersOpen" :panel-open="!compact && panelOpen" @select="select" @playback-layer="view.layer = $event" />
     <CollapsibleRoot v-show="!compact || mobilePage === 'checklist'" v-model:open="listOpen" class="exploration-panel">
       <header class="exploration-heading">
         <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ compact ? t('explore.checklist') : t('explore.heading') }}<span v-if="compact" class="mobile-list-count">{{ filtered.length.toLocaleString(currentLocale) }}</span></h1></div><CollapsibleTrigger v-if="!compact" class="icon-button panel-collapse" :aria-label="panelOpen ? t('explore.collapse') : t('explore.expand')">

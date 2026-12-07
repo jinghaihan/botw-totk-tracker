@@ -25,6 +25,7 @@ import { routeVideoGuide } from '@/games/collection-route/videos'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
+import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
@@ -111,15 +112,19 @@ const markerCache = new Map<number, { marker: L.Marker, content: string }>()
 const landmarkLayer = L.layerGroup()
 const landmarkCache = new Map<string, { marker: L.Marker, content: string }>()
 function padding() {
-  return window.matchMedia('(max-width: 760px)').matches
-    ? { paddingTopLeft: [24, 24] as L.PointTuple, paddingBottomRight: [24, (panel.value?.clientHeight ?? (host.value?.clientHeight ?? 600) * 0.46) + 24] as L.PointTuple }
-    : { paddingTopLeft: [panelCollapsed.value ? 60 : 380, 100] as L.PointTuple, paddingBottomRight: [detailOpen.value ? 380 : 60, 60] as L.PointTuple }
+  const viewport = host.value!.getBoundingClientRect()
+  return mapFocusPadding(viewport, {
+    left: compact.value || panelCollapsed.value ? undefined : panel.value?.getBoundingClientRect(),
+    right: compact.value ? undefined : document.querySelector('.point-detail:not(.point-detail-embedded)')?.getBoundingClientRect(),
+    top: document.querySelector('.atlas-header')?.getBoundingClientRect(),
+    bottom: compact.value ? panel.value?.getBoundingClientRect() : undefined,
+  })
 }
 function fit() {
   if (anchors.value.length)
     map?.fitBounds(L.latLngBounds(anchors.value.map(worldToMap)), { ...padding(), animate: false })
 }
-function choose(index: number, showDetail = false) {
+function choose(index: number, showDetail = false, recenter = true) {
   inspectedId.value = undefined
   selected.value = index
   if (showDetail)
@@ -128,10 +133,8 @@ function choose(index: number, showDetail = false) {
   drawPoints()
   nextTick(() => {
     const point = points.value[index]
-    if (point?.korokPath)
-      map?.fitBounds(L.latLngBounds(point.korokPath.points.map(worldToMap)), { ...padding(), maxZoom: map.getMaxZoom(), animate: false })
-    else if (point)
-      map?.panInside(worldToMap(position(point)), { ...padding(), animate: false })
+    if (recenter && point && map)
+      centerMapPoint(map, anchors.value[index], padding(), point.korokPath?.points)
     routeList.scrollTo(index)
   })
 }
@@ -141,11 +144,6 @@ function inspectLandmark(id: string) {
   landmarkMenuOpen.value = false
   playback.pause()
   drawLandmarks()
-  nextTick(() => {
-    const at = detailRow.value?.point.at
-    if (at)
-      map?.panInside(worldToMap(at), { ...padding(), animate: false })
-  })
 }
 async function toggle(row: ProgressRow | undefined) {
   const id = profile.value?.id
@@ -194,7 +192,7 @@ function drawMarkers() {
   const bounds = map.getBounds().pad(0.15)
   markerGroups.value.forEach((group, groupId) => {
     const active = group.indices.includes(selected.value)
-    const at = worldToMap(group.at)
+    const at = worldToMap(active ? anchors.value[selected.value] : group.at)
     const cached = markerCache.get(groupId)
     if (!active && (!bounds.contains(at) || landmarkGroups.value.has(groupId))) {
       if (cached && markers.hasLayer(cached.marker))
@@ -213,18 +211,19 @@ function drawMarkers() {
     const title = group.indices.map(index => name(points.value[index])).join(' · ')
     const content = index + className + html + title
     if (cached?.content === content) {
+      cached.marker.setLatLng(at)
       if (!markers.hasLayer(cached.marker))
         cached.marker.addTo(markers)
       return
     }
     const icon = L.divIcon({ className, html, iconSize: [30, 34], iconAnchor: [15, 17] })
     const marker = cached?.marker ?? L.marker(at)
-    marker.setIcon(icon)
+    marker.setLatLng(at).setIcon(icon)
     marker.options.title = title
     const element = marker.getElement()
     if (element)
       element.title = title
-    marker.off('click').on('click', () => choose(index, true))
+    marker.off('click').on('click', () => choose(index, true, false))
     markerCache.set(groupId, { marker, content })
     if (!markers.hasLayer(marker))
       marker.addTo(markers)
@@ -339,7 +338,7 @@ function drawCompletion() {
 function resize() {
   map?.invalidateSize()
   if (!inspectedId.value)
-    choose(selected.value)
+    choose(selected.value, false, false)
 }
 async function playRoute() {
   detailOpen.value = false
@@ -413,7 +412,7 @@ onMounted(async () => {
   korokPathLayer = new KorokPathLayer(map, (id) => {
     const index = points.value.findIndex(point => point.id === id)
     if (index >= 0)
-      choose(index, true)
+      choose(index, true, false)
   })
   L.imageOverlay('https://objmap.zeldamods.org/game_files/maptex/base.png', [[-5000, -6000], [5000, 6000]], { pane: 'route-background', interactive: false }).addTo(map)
   L.tileLayer(tileUrl('botw', 'surface'), { maxZoom: 9, maxNativeZoom: 7, noWrap: true, attribution: 'Map imagery © Nintendo · ZeldaMods' }).addTo(map)
