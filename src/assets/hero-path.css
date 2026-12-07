@@ -21,8 +21,8 @@
   backdrop-filter: blur(16px);
 }
 .path-panel-open .hero-path-player {
-  left: calc(50% + 168px);
-  width: min(460px, calc(100% - 396px));
+  left: calc(50% + var(--panel-width, 336px) / 2);
+  width: min(460px, calc(100% - var(--panel-width, 336px) - 60px));
 }
 .hero-path-timeline {
   display: flex;

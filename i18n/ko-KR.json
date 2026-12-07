@@ -109,6 +109,8 @@
     "backup-target-reused": "여러 백업 프로필을 같은 프로필에 복원할 수 없습니다. 다른 대상을 선택해 주세요."
   },
   "explore": {
+    "resize-panel": "패널 너비 조절",
+    "panel-width": "패널 너비 {width}픽셀",
     "checklist": "목록",
     "clear-search": "검색 지우기",
     "collapse": "탐색 패널 접기",
