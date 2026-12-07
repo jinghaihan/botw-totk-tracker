@@ -566,17 +566,9 @@ onBeforeUnmount(() => {
             <span class="i-lucide:x" aria-hidden="true" />
           </button>
         </label>
-        <div v-if="searching" class="route-search-navigation">
-          <span role="status">{{ searchMatches.length ? `${matchPosition + 1} / ${searchMatches.length}` : t('route.search-no-results') }}</span>
-          <div class="route-search-actions">
-            <button type="button" class="icon-button" :disabled="!searchMatches.length" :aria-label="t('route.search-previous')" :title="t('route.search-previous')" @click="locateMatch(-1)">
-              <span class="i-lucide:chevron-up" aria-hidden="true" />
-            </button>
-            <button type="button" class="icon-button" :disabled="!searchMatches.length" :aria-label="t('route.search-next')" :title="t('route.search-next')" @click="locateMatch(1)">
-              <span class="i-lucide:chevron-down" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        <p v-if="searching && !searchMatches.length" class="route-search-empty" role="status">
+          {{ t('route.search-no-results') }}
+        </p>
       </header>
       <p v-if="error && !panelCollapsed" role="alert" class="error-message">
         {{ t('route.failure') }}
@@ -678,23 +670,10 @@ onBeforeUnmount(() => {
 .route-search {
   margin: 12px 0 0;
 }
-.route-search-navigation {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 30px;
-  margin-top: 4px;
+.route-search-empty {
+  margin: 6px 0 0;
   color: var(--muted);
   font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.route-search-actions {
-  display: flex;
-  gap: 4px;
-}
-.route-search-actions .icon-button {
-  width: 30px;
-  height: 30px;
 }
 .route-tools .icon-button {
   width: 30px;
@@ -966,42 +945,12 @@ onBeforeUnmount(() => {
   color: #d5d4b8;
 }
 @media (max-width: 760px) {
-  .route-searching .route-heading {
-    position: relative;
-  }
-  .route-searching .route-heading-row {
-    min-height: 44px;
-  }
-  .route-searching .route-heading h2 {
-    max-width: 90px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .route-searching .route-tools,
   .route-searching .route-summary,
   .route-searching .route-progress {
     display: none;
   }
   .route-searching .route-search {
     margin-top: 8px;
-  }
-  .route-searching .route-search-navigation {
-    position: absolute;
-    top: 10px;
-    right: 14px;
-    max-width: calc(100% - 128px);
-    gap: 8px;
-    margin-top: 0;
-  }
-  .route-search-navigation > span {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .route-search-actions {
-    flex: none;
   }
   .route-search {
     height: 44px;
@@ -1012,10 +961,6 @@ onBeforeUnmount(() => {
   .route-search .icon-button {
     width: 44px;
     min-width: 44px;
-    height: 44px;
-  }
-  .route-search-actions .icon-button {
-    width: 44px;
     height: 44px;
   }
   .route-landmark-option {

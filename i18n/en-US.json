@@ -297,9 +297,7 @@
     "return": "Return to route",
     "search": "Search route directory",
     "search-placeholder": "Search names or step numbers…",
-    "search-no-results": "No matching steps",
-    "search-previous": "Previous match",
-    "search-next": "Next match"
+    "search-no-results": "No matching steps"
   },
   "race": {
     "start": "Start (stump)",
