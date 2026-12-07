@@ -9,6 +9,7 @@ import { pointCategoryLabel } from '@/games/catalog'
 import { isExChest } from '@/games/chests'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
+import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
@@ -17,7 +18,7 @@ import '@/assets/hero-path.css'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 
-const props = defineProps<{ game: GameId, layer: MapLayer, rows: ProgressRow[], focus?: [number, number], focusOffset?: number, heroPath?: HeroPath, heroPathVisible?: boolean, active: boolean, panelOpen: boolean }>()
+const props = defineProps<{ game: GameId, layer: MapLayer, rows: ProgressRow[], focus?: [number, number], focusFromList?: boolean, heroPath?: HeroPath, heroPathVisible?: boolean, active: boolean, panelOpen: boolean }>()
 const emit = defineEmits<{ select: [id: string], playbackLayer: [layer: MapLayer] }>()
 const host = ref<HTMLElement>()
 const zoomHost = ref<HTMLElement>()
@@ -164,16 +165,21 @@ function updatePanBounds() {
 }
 function locate() {
   focusMarker?.remove()
-  if (!map || !props.focus)
+  if (!map || !props.focus || !host.value)
     return
-  map.panTo(worldToMap(props.focus), { animate: false })
-  if (props.focusOffset)
-    map.panBy([0, props.focusOffset], { animate: false })
-  focusMarker = L.circleMarker(worldToMap(props.focus), { radius: 15, color: '#e2cb8e', fillOpacity: 0, weight: 2, interactive: false }).addTo(map)
-  const selected = props.rows.find(row => row.point.korokPath && row.point.at?.every((value, index) => value === props.focus![index]))
-  if (selected?.point.korokPath) {
-    map.fitBounds(L.latLngBounds(selected.point.korokPath.points.map(worldToMap)), { paddingTopLeft: [compact.value ? 24 : props.panelOpen ? 380 : 24, 85], paddingBottomRight: [60, compact.value ? 200 : 60], maxZoom: map.getMaxZoom(), animate: false })
+  if (props.focusFromList) {
+    const panel = host.value.closest('.map-page')?.querySelector('.exploration-panel')
+    const detail = document.querySelector('.point-detail:not(.point-detail-embedded)')
+    const padding = mapFocusPadding(host.value.getBoundingClientRect(), {
+      left: !compact.value && props.panelOpen ? panel?.getBoundingClientRect() : undefined,
+      right: compact.value ? undefined : detail?.getBoundingClientRect(),
+      top: document.querySelector('.atlas-header')?.getBoundingClientRect(),
+      bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
+    })
+    const selected = props.rows.find(row => row.point.at?.every((value, index) => value === props.focus![index]))
+    centerMapPoint(map, props.focus, padding, selected?.point.korokPath?.points)
   }
+  focusMarker = L.circleMarker(worldToMap(props.focus), { radius: 15, color: '#e2cb8e', fillOpacity: 0, weight: 2, interactive: false }).addTo(map)
   drawKorokPaths()
 }
 watch(() => [props.game, props.layer], base)
@@ -197,7 +203,7 @@ watch(playback.position, (position) => {
     followPath()
 })
 watch(playback.warp, warp => trail?.setWarp(warp))
-watch(() => [props.focus, props.focusOffset], () => nextTick(locate), { flush: 'post' })
+watch(() => props.focus, () => nextTick(locate), { flush: 'post' })
 watch(() => [props.panelOpen, compact.value], () => nextTick(updatePanBounds), { flush: 'post' })
 onMounted(async () => {
   if (!host.value)
