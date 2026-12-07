@@ -72,43 +72,54 @@ describe('taksaru 2.05 collection route', () => {
     expect(taksaru.items.find(item => item.korok === 585)?.pointId).toBe('korok:A52')
   })
 
-  it('links every visit to source evidence and keeps deferred quests separate from completion', () => {
+  it('links every visit to source evidence and includes only one acceptance per quest', () => {
     const evidence = JSON.parse(readFileSync('scripts/botw-taksaru-evidence.json', 'utf8'))
     expect(evidence.items.map((item: { pointId: string }) => item.pointId)).toEqual(objectives.map(({ point }) => point.id))
-    const visits = new Set(taksaru.items.map(item => item.pointId))
-    for (const point of catalog.filter(point => point.category.includes('quest')))
-      expect(visits.has(point.id), point.id).toBe(true)
-    expect(taksaru.items.filter(item => item.pointId === 'quest:the-weapon-connoisseur').every(item => item.phase === 'accept')).toBe(true)
-    const lastPiece = taksaru.items.findIndex(item => item.pointId === 'chest:3010491383')
-    const quest = taksaru.items.findIndex(item => item.pointId === 'quest:ex-treasure-fairy-clothes' && !item.id)
-    expect(quest).toBeGreaterThan(lastPiece)
-    expect(objectives[quest].point.at).toEqual(byId.get('chest:3010491383')!.at)
+    const quests = taksaru.items.filter(item => byId.get(item.pointId)!.category.includes('quest'))
+    expect(quests).toHaveLength(138)
+    expect(new Set(quests.map(item => item.pointId)).size).toBe(quests.length)
+    for (const quest of quests) {
+      expect(quest.phase, quest.pointId).toBe('accept')
+      expect(objectives.some(({ point }) => point.id === quest.pointId), quest.pointId).toBe(true)
+    }
+    expect(taksaru.items.filter(item => item.pointId === 'quest:misko-the-great-bandit').map(item => item.chapter)).toEqual([2])
+    expect(taksaru.items.filter(item => item.pointId === 'quest:the-weapon-connoisseur').map(item => item.chapter)).toEqual([3])
+    // A short quest uses the same acceptance semantics as a long, deferred quest.
+    expect(quests.find(item => item.pointId === 'quest:kokos-kitchen')?.phase).toBe('accept')
+    expect(taksaru.items.some(item => item.pointId === 'quest:ex-treasure-fairy-clothes')).toBe(false)
+    expect(taksaru.items.some(item => item.pointId === 'chest:3010491383')).toBe(true)
+    expect(evidence.omittedQuestAcceptances).toHaveLength(14)
     expect(taksaru.items.find(item => item.reference === 'node:106' && item.chapter === 20 && item.pointId.startsWith('hinox:'))?.pointId).toBe('hinox:3785639248')
   })
 
-  it('records acceptance separately without completing the underlying quest', () => {
+  it('shares the same quest mark between the route and quest category', () => {
     const item = taksaru.items.find(item => item.pointId === 'quest:misko-the-great-bandit')!
-    const annotation: PointAnnotation = { profileId: 'test', pointId: item.id!, status: 'complete', updatedAt: '2026-12-07T00:00:00Z' }
+    const annotation: PointAnnotation = { profileId: 'test', pointId: item.pointId, status: 'complete', updatedAt: '2026-12-07T00:00:00Z' }
     const base = resolveRows(undefined, catalog, [annotation])
-    const rows = taksaruRows(objectives.map(({ point }) => point), base, [annotation])
-    expect(rows.find(row => row.point.id === item.id)?.status).toBe('complete')
-    expect(base.find(row => row.point.id === item.pointId)?.status).toBe('incomplete')
+    const rows = taksaruRows(objectives.map(({ point }) => point), base)
+    expect(rows.find(row => row.point.id === item.pointId)?.status).toBe('complete')
+    expect(base.find(row => row.point.id === item.pointId)?.status).toBe('complete')
+    expect(base.filter(row => row.point.category === 'quest' && row.status === 'complete')).toHaveLength(1)
+    const undone = resolveRows(undefined, catalog, [{ ...annotation, status: 'incomplete' }])
+    expect(taksaruRows(objectives.map(({ point }) => point), undone).find(row => row.point.id === item.pointId)?.status).toBe('incomplete')
+    expect(undone.filter(row => row.point.category === 'quest' && row.status === 'complete')).toHaveLength(0)
     expect(byId.get('quest:GanonQuest')?.at).toEqual([-254, -611.4])
-    expect(rows.find(row => row.point.id === 'route:taksaru:1:accept:quest:GanonQuest')?.point.at).toEqual([-811.8, 1966.7])
-    expect(rows.find(row => row.point.id === 'route:taksaru:1:accept:quest:GanonQuest')?.point.region).toBe('Great Plateau Tower')
-    expect(rows.find(row => row.point.id === 'quest:Find_Impa')?.point.region).toBe('Dueling Peaks Tower')
+    expect(rows.find(row => row.point.id === 'quest:GanonQuest')?.point.at).toEqual([-811.8, 1966.7])
+    expect(rows.find(row => row.point.id === 'quest:GanonQuest')?.point.region).toBe('Great Plateau Tower')
+    expect(rows.find(row => row.point.id === 'quest:Find_Impa')?.point.region).toBe('Great Plateau Tower')
     expect(byId.get('quest:Find_Impa')?.region).toBe('Great Plateau Tower')
   })
 
-  it('shares collection progress and resumes after completed collectibles, not old acceptance steps', () => {
+  it('resumes at the first unchecked objective, including a quest', () => {
     const ids = new Set(taksaru.items.map(item => item.pointId))
     const annotations: PointAnnotation[] = [...ids].map(pointId => ({ profileId: 'test', pointId, status: 'complete', updatedAt: '2026-12-07T00:00:00Z' }))
     const base = resolveRows(undefined, catalog, annotations)
-    const rows = taksaruRows(objectives.map(({ point }) => point), base, annotations)
+    const rows = taksaruRows(objectives.map(({ point }) => point), base)
     expect(rows.every(row => row.status === 'complete')).toBe(true)
-    const acceptance = rows.findIndex(row => row.point.id.startsWith('route:'))
+    const acceptance = rows.findIndex(row => row.point.category.includes('quest'))
     rows[acceptance].status = 'incomplete'
-    expect(routeResumeIndex(rows)).toBe(rows.length - 1)
+    expect(routeResumeIndex(rows)).toBe(acceptance)
+    rows[acceptance].status = 'complete'
     const unfinished = rows.findIndex(row => row.point.id === 'korok:D20')
     rows[unfinished].status = 'incomplete'
     expect(routeResumeIndex(rows)).toBe(unfinished)

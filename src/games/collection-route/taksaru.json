@@ -124,8 +124,7 @@
       "pointId": "quest:FirstTower",
       "chapter": 1,
       "reference": "node:006",
-      "phase": "accept",
-      "id": "route:taksaru:1:accept:quest:FirstTower"
+      "phase": "accept"
     },
     {
       "pointId": "chest:1313140003",
@@ -138,21 +137,10 @@
       "reference": "node:008"
     },
     {
-      "pointId": "quest:FirstTower",
-      "chapter": 1,
-      "reference": "node:008",
-      "phase": "complete",
-      "at": [
-        -560,
-        1694.9
-      ]
-    },
-    {
       "pointId": "quest:FindDungeon",
       "chapter": 1,
       "reference": "node:009",
-      "phase": "accept",
-      "id": "route:taksaru:1:accept:quest:FindDungeon"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon038:3375369818",
@@ -300,16 +288,6 @@
       "reference": "node:031"
     },
     {
-      "pointId": "quest:FindDungeon",
-      "chapter": 1,
-      "reference": "node:031",
-      "phase": "complete",
-      "at": [
-        -811.8,
-        1966.7
-      ]
-    },
-    {
       "pointId": "quest:GanonQuest",
       "chapter": 1,
       "reference": "node:032",
@@ -318,15 +296,13 @@
         -811.8,
         1966.7
       ],
-      "region": "Great Plateau Tower",
-      "id": "route:taksaru:1:accept:quest:GanonQuest"
+      "region": "Great Plateau Tower"
     },
     {
       "pointId": "quest:Find_Impa",
       "chapter": 1,
       "reference": "node:033",
-      "phase": "accept",
-      "id": "route:taksaru:1:accept:quest:Find_Impa"
+      "phase": "accept"
     },
     {
       "pointId": "korok:P11",
@@ -358,17 +334,6 @@
       "pointId": "chest:1305595304",
       "chapter": 2,
       "reference": "node:007"
-    },
-    {
-      "pointId": "quest:ex-treasure-ancient-mask",
-      "chapter": 2,
-      "reference": "node:007",
-      "phase": "complete",
-      "at": [
-        -448.2,
-        1282
-      ],
-      "region": "Central Tower"
     },
     {
       "pointId": "korok:P13",
@@ -582,14 +547,13 @@
       "pointId": "quest:wild-horses",
       "chapter": 2,
       "reference": "node:047",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:misko-the-great-bandit",
       "chapter": 2,
       "reference": "node:049",
-      "phase": "accept",
-      "id": "route:taksaru:2:accept:quest:misko-the-great-bandit"
+      "phase": "accept"
     },
     {
       "pointId": "korok:D17",
@@ -626,20 +590,13 @@
       "pointId": "quest:the-priceless-maracas",
       "chapter": 2,
       "reference": "node:059",
-      "phase": "accept",
-      "id": "route:taksaru:2:accept:quest:the-priceless-maracas"
+      "phase": "accept"
     },
     {
       "pointId": "korok:D21",
       "chapter": 2,
       "reference": "node:061",
       "korok": 44
-    },
-    {
-      "pointId": "quest:the-priceless-maracas",
-      "chapter": 2,
-      "reference": "node:062",
-      "phase": "complete"
     },
     {
       "pointId": "korok:D12",
@@ -690,17 +647,6 @@
       "korok": 52
     },
     {
-      "pointId": "quest:Find_Impa",
-      "chapter": 2,
-      "reference": "node:071",
-      "phase": "complete",
-      "at": [
-        1772.7,
-        984.3
-      ],
-      "region": "Dueling Peaks Tower"
-    },
-    {
       "pointId": "quest:Find_4Relic",
       "chapter": 2,
       "reference": "node:072",
@@ -709,8 +655,7 @@
         1772.7,
         984.3
       ],
-      "region": "Dueling Peaks Tower",
-      "id": "route:taksaru:2:accept:quest:Find_4Relic"
+      "region": "Dueling Peaks Tower"
     },
     {
       "pointId": "quest:Camera",
@@ -721,8 +666,7 @@
         1772.7,
         984.3
       ],
-      "region": "Dueling Peaks Tower",
-      "id": "route:taksaru:2:accept:quest:Camera"
+      "region": "Dueling Peaks Tower"
     },
     {
       "pointId": "korok:D02",
@@ -734,43 +678,43 @@
       "pointId": "quest:arrows-of-burning-heat",
       "chapter": 2,
       "reference": "node:075",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:kokos-kitchen",
       "chapter": 2,
       "reference": "node:077",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:cooking-with-koko",
       "chapter": 2,
       "reference": "node:079",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:koko-cuisine",
       "chapter": 2,
       "reference": "node:081",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:kokos-specialty",
       "chapter": 2,
       "reference": "node:083",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:playtime-with-cottla",
       "chapter": 2,
       "reference": "node:085",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:flown-the-coop",
       "chapter": 2,
       "reference": "node:086",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon099:1648376382",
@@ -818,8 +762,7 @@
       "pointId": "shrine-quest:the-cursed-statue",
       "chapter": 3,
       "reference": "node:004",
-      "phase": "accept",
-      "id": "route:taksaru:3:accept:shrine-quest:the-cursed-statue"
+      "phase": "accept"
     },
     {
       "pointId": "korok:N33",
@@ -855,17 +798,6 @@
       "pointId": "shrine:Dungeon014",
       "chapter": 3,
       "reference": "node:010"
-    },
-    {
-      "pointId": "shrine-quest:the-cursed-statue",
-      "chapter": 3,
-      "reference": "node:010",
-      "phase": "complete",
-      "at": [
-        2501.7,
-        1495.6
-      ],
-      "region": "Hateno Tower"
     },
     {
       "pointId": "korok:N28",
@@ -922,14 +854,13 @@
       "pointId": "quest:the-weapon-connoisseur",
       "chapter": 3,
       "reference": "node:028",
-      "phase": "accept",
-      "id": "route:taksaru:3:accept:quest:the-weapon-connoisseur"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-statues-bargain",
       "chapter": 3,
       "reference": "node:037",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon039:2175434126",
@@ -946,14 +877,13 @@
       "pointId": "quest:hylian-homeowner",
       "chapter": 3,
       "reference": "node:039",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:from-the-ground-up",
       "chapter": 3,
       "reference": "node:043",
-      "phase": "accept",
-      "id": "route:taksaru:3:accept:quest:from-the-ground-up"
+      "phase": "accept"
     },
     {
       "pointId": "korok:N53",
@@ -965,21 +895,19 @@
       "pointId": "shrine-quest:secret-of-the-cedars",
       "chapter": 3,
       "reference": "node:045",
-      "phase": "accept",
-      "id": "route:taksaru:3:accept:shrine-quest:secret-of-the-cedars"
+      "phase": "accept"
     },
     {
       "pointId": "shrine-quest:the-spring-of-wisdom",
       "chapter": 3,
       "reference": "node:046",
-      "phase": "accept",
-      "id": "route:taksaru:3:accept:shrine-quest:the-spring-of-wisdom"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-gift-for-my-beloved",
       "chapter": 3,
       "reference": "node:047",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:N42",
@@ -991,8 +919,7 @@
       "pointId": "quest:the-sheep-rustlers",
       "chapter": 3,
       "reference": "node:051",
-      "phase": "accept",
-      "id": "route:taksaru:3:accept:quest:the-sheep-rustlers"
+      "phase": "accept"
     },
     {
       "pointId": "lab:Location_HatenoLabo",
@@ -1006,30 +933,23 @@
       "korok": 67
     },
     {
-      "pointId": "quest:Camera",
-      "chapter": 3,
-      "reference": "node:056",
-      "phase": "complete",
-      "jumpBefore": true
-    },
-    {
       "pointId": "quest:slated-for-upgrades",
       "chapter": 3,
       "reference": "node:057",
-      "phase": "complete"
+      "phase": "accept",
+      "jumpBefore": true
     },
     {
       "pointId": "quest:sunshroom-sensing",
       "chapter": 3,
       "reference": "node:059",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:robbies-research",
       "chapter": 3,
       "reference": "node:062",
-      "phase": "accept",
-      "id": "route:taksaru:3:accept:quest:robbies-research"
+      "phase": "accept"
     },
     {
       "pointId": "korok:N47",
@@ -1114,7 +1034,7 @@
       "pointId": "quest:the-heros-cache",
       "chapter": 3,
       "reference": "node:081",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "fairy:Npc_DressFairy_00",
@@ -1132,20 +1052,19 @@
       "pointId": "quest:Fairy",
       "chapter": 4,
       "reference": "node:005",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:by-fireflys-light",
       "chapter": 4,
       "reference": "node:006",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:PictureMemory",
       "chapter": 4,
       "reference": "node:009",
-      "phase": "accept",
-      "id": "route:taksaru:4:accept:quest:PictureMemory"
+      "phase": "accept"
     },
     {
       "pointId": "korok:D27",
@@ -1284,22 +1203,10 @@
       "korok": 95
     },
     {
-      "pointId": "quest:misko-the-great-bandit",
-      "chapter": 4,
-      "reference": "node:038",
-      "phase": "complete",
-      "at": [
-        1948.9,
-        2610.4
-      ],
-      "region": "Dueling Peaks Tower"
-    },
-    {
       "pointId": "shrine-quest:the-stolen-heirloom",
       "chapter": 4,
       "reference": "node:042",
       "phase": "accept",
-      "id": "route:taksaru:4:accept:shrine-quest:the-stolen-heirloom",
       "jumpBefore": true,
       "warpFrom": "shrine:Dungeon099"
     },
@@ -1313,17 +1220,6 @@
       "pointId": "shrine:Dungeon112",
       "chapter": 4,
       "reference": "node:043"
-    },
-    {
-      "pointId": "shrine-quest:the-stolen-heirloom",
-      "chapter": 4,
-      "reference": "node:043",
-      "phase": "complete",
-      "at": [
-        2039.6,
-        971.7
-      ],
-      "region": "Dueling Peaks Tower"
     },
     {
       "pointId": "korok:N08",
@@ -1481,8 +1377,7 @@
       "pointId": "shrine-quest:watch-out-for-the-flowers",
       "chapter": 6,
       "reference": "node:007",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:shrine-quest:watch-out-for-the-flowers"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon029:2545300147",
@@ -1500,17 +1395,6 @@
       "pointId": "shrine:Dungeon029",
       "chapter": 6,
       "reference": "node:008"
-    },
-    {
-      "pointId": "shrine-quest:watch-out-for-the-flowers",
-      "chapter": 6,
-      "reference": "node:008",
-      "phase": "complete",
-      "at": [
-        854,
-        838.7
-      ],
-      "region": "Dueling Peaks Tower"
     },
     {
       "pointId": "korok:Z47",
@@ -1610,8 +1494,7 @@
       "pointId": "quest:ZoraDomain",
       "chapter": 6,
       "reference": "node:027",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:quest:ZoraDomain"
+      "phase": "accept"
     },
     {
       "pointId": "location:Location_WhiteZora",
@@ -1630,40 +1513,27 @@
       "reference": "node:029"
     },
     {
-      "pointId": "quest:ZoraDomain",
-      "chapter": 6,
-      "reference": "node:029",
-      "phase": "complete"
-    },
-    {
       "pointId": "quest:Water_Relic",
       "chapter": 6,
       "reference": "node:030",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:quest:Water_Relic"
+      "phase": "accept"
     },
     {
       "pointId": "quest:diving-is-beauty",
       "chapter": 6,
       "reference": "node:031",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:lynel-safari",
       "chapter": 6,
       "reference": "node:032",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "temple:Water_Relic",
       "chapter": 6,
       "reference": "node:034"
-    },
-    {
-      "pointId": "quest:Water_Relic",
-      "chapter": 6,
-      "reference": "node:034",
-      "phase": "complete"
     },
     {
       "pointId": "memory:miphas-touch",
@@ -1686,48 +1556,37 @@
       "pointId": "quest:zora-stone-monuments",
       "chapter": 6,
       "reference": "node:039",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:quest:zora-stone-monuments"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-giant-of-ralis-pond",
       "chapter": 6,
       "reference": "node:040",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:quest:the-giant-of-ralis-pond"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-wife-washed-away",
       "chapter": 6,
       "reference": "node:041",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:quest:a-wife-washed-away"
+      "phase": "accept"
     },
     {
       "pointId": "quest:frog-catching",
       "chapter": 6,
       "reference": "node:042",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:luminous-stone-gathering",
       "chapter": 6,
       "reference": "node:043",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "shrine-quest:the-ceremonial-song",
       "chapter": 6,
       "reference": "node:044",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:shrine-quest:the-ceremonial-song"
-    },
-    {
-      "pointId": "shrine-quest:the-ceremonial-song",
-      "chapter": 6,
-      "reference": "node:050",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:shrine-quest:the-ceremonial-song:2"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon101:849632171",
@@ -1739,17 +1598,6 @@
       "pointId": "shrine:Dungeon101",
       "chapter": 6,
       "reference": "node:052"
-    },
-    {
-      "pointId": "shrine-quest:the-ceremonial-song",
-      "chapter": 6,
-      "reference": "node:052",
-      "phase": "complete",
-      "at": [
-        3148.9,
-        -417.3
-      ],
-      "region": "Lanayru Tower"
     },
     {
       "pointId": "hinox:2083136285",
@@ -1772,8 +1620,7 @@
       "pointId": "quest:special-delivery",
       "chapter": 6,
       "reference": "node:062",
-      "phase": "accept",
-      "id": "route:taksaru:6:accept:quest:special-delivery"
+      "phase": "accept"
     },
     {
       "pointId": "korok:Z23",
@@ -1933,7 +1780,7 @@
       "pointId": "quest:riverbed-reward",
       "chapter": 6,
       "reference": "node:105",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:Z21",
@@ -2015,7 +1862,7 @@
       "pointId": "quest:balloon-flight",
       "chapter": 7,
       "reference": "node:007",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "location:Location_ShinyarkiVillage",
@@ -2050,17 +1897,6 @@
       "reference": "node:015"
     },
     {
-      "pointId": "quest:ex-strange-mask-rumors",
-      "chapter": 7,
-      "reference": "node:015",
-      "phase": "complete",
-      "at": [
-        721.7,
-        -1847.7
-      ],
-      "region": "Woodland Tower"
-    },
-    {
       "pointId": "chest:Dungeon022:944710900",
       "chapter": 7,
       "reference": "node:016",
@@ -2075,40 +1911,37 @@
       "pointId": "quest:Get_MasterSword",
       "chapter": 7,
       "reference": "node:019",
-      "phase": "accept",
-      "id": "route:taksaru:7:accept:quest:Get_MasterSword"
+      "phase": "accept"
     },
     {
       "pointId": "quest:legendary-rabbit-trial",
       "chapter": 7,
       "reference": "node:020",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-freezing-rod",
       "chapter": 7,
       "reference": "node:022",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:riddles-of-hyrule",
       "chapter": 7,
       "reference": "node:024",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-korok-trials",
       "chapter": 7,
       "reference": "node:030",
-      "phase": "accept",
-      "id": "route:taksaru:7:accept:quest:the-korok-trials"
+      "phase": "accept"
     },
     {
       "pointId": "shrine-quest:the-test-of-wood",
       "chapter": 7,
       "reference": "node:031",
-      "phase": "accept",
-      "id": "route:taksaru:7:accept:shrine-quest:the-test-of-wood"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon106:1178382884",
@@ -2122,22 +1955,10 @@
       "reference": "node:032"
     },
     {
-      "pointId": "shrine-quest:the-test-of-wood",
-      "chapter": 7,
-      "reference": "node:032",
-      "phase": "complete",
-      "at": [
-        836.6,
-        -2418.8
-      ],
-      "region": "Woodland Tower"
-    },
-    {
       "pointId": "shrine-quest:the-lost-pilgrimage",
       "chapter": 7,
       "reference": "node:033",
-      "phase": "accept",
-      "id": "route:taksaru:7:accept:shrine-quest:the-lost-pilgrimage"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon098:3264264754",
@@ -2151,22 +1972,10 @@
       "reference": "node:034"
     },
     {
-      "pointId": "shrine-quest:the-lost-pilgrimage",
-      "chapter": 7,
-      "reference": "node:034",
-      "phase": "complete",
-      "at": [
-        -26.1,
-        -2457.7
-      ],
-      "region": "Woodland Tower"
-    },
-    {
       "pointId": "shrine-quest:trial-of-second-sight",
       "chapter": 7,
       "reference": "node:035",
-      "phase": "accept",
-      "id": "route:taksaru:7:accept:shrine-quest:trial-of-second-sight"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon095:1547680732",
@@ -2178,17 +1987,6 @@
       "pointId": "shrine:Dungeon095",
       "chapter": 7,
       "reference": "node:036"
-    },
-    {
-      "pointId": "shrine-quest:trial-of-second-sight",
-      "chapter": 7,
-      "reference": "node:036",
-      "phase": "complete",
-      "at": [
-        18.4,
-        -1943.7
-      ],
-      "region": "Woodland Tower"
     },
     {
       "pointId": "korok:K30",
@@ -2359,8 +2157,7 @@
       "pointId": "quest:leviathan-bones",
       "chapter": 7,
       "reference": "node:068",
-      "phase": "accept",
-      "id": "route:taksaru:7:accept:quest:leviathan-bones"
+      "phase": "accept"
     },
     {
       "pointId": "korok:K17",
@@ -2460,8 +2257,7 @@
       "pointId": "shrine-quest:shrouded-shrine",
       "chapter": 7,
       "reference": "node:090",
-      "phase": "accept",
-      "id": "route:taksaru:7:accept:shrine-quest:shrouded-shrine"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon108:2936889658",
@@ -2473,17 +2269,6 @@
       "pointId": "shrine:Dungeon108",
       "chapter": 7,
       "reference": "node:091"
-    },
-    {
-      "pointId": "shrine-quest:shrouded-shrine",
-      "chapter": 7,
-      "reference": "node:091",
-      "phase": "complete",
-      "at": [
-        284.4,
-        -3119.6
-      ],
-      "region": "Woodland Tower"
     },
     {
       "pointId": "hinox:2530315670",
@@ -2601,8 +2386,7 @@
       "pointId": "quest:the-royal-white-stallion",
       "chapter": 8,
       "reference": "node:022",
-      "phase": "accept",
-      "id": "route:taksaru:8:accept:quest:the-royal-white-stallion"
+      "phase": "accept"
     },
     {
       "pointId": "korok:R79",
@@ -2614,12 +2398,6 @@
       "pointId": "location:Location_SotonkaBridge",
       "chapter": 8,
       "reference": "node:025"
-    },
-    {
-      "pointId": "quest:the-royal-white-stallion",
-      "chapter": 8,
-      "reference": "node:025",
-      "phase": "complete"
     },
     {
       "pointId": "korok:R78",
@@ -2808,8 +2586,7 @@
       "pointId": "shrine-quest:the-two-rings",
       "chapter": 8,
       "reference": "node:060",
-      "phase": "accept",
-      "id": "route:taksaru:8:accept:shrine-quest:the-two-rings"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon020:2966651740",
@@ -2821,17 +2598,6 @@
       "pointId": "shrine:Dungeon020",
       "chapter": 8,
       "reference": "node:061"
-    },
-    {
-      "pointId": "shrine-quest:the-two-rings",
-      "chapter": 8,
-      "reference": "node:061",
-      "phase": "complete",
-      "at": [
-        -1892.4,
-        91
-      ],
-      "region": "Ridgeland Tower"
     },
     {
       "pointId": "korok:R38",
@@ -2890,8 +2656,7 @@
       "pointId": "shrine-quest:trial-of-thunder",
       "chapter": 8,
       "reference": "node:072",
-      "phase": "accept",
-      "id": "route:taksaru:8:accept:shrine-quest:trial-of-thunder"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon021:1608635741",
@@ -2909,17 +2674,6 @@
       "pointId": "shrine:Dungeon021",
       "chapter": 8,
       "reference": "node:073"
-    },
-    {
-      "pointId": "shrine-quest:trial-of-thunder",
-      "chapter": 8,
-      "reference": "node:073",
-      "phase": "complete",
-      "at": [
-        -2269.1,
-        -901.1
-      ],
-      "region": "Ridgeland Tower"
     },
     {
       "pointId": "korok:R15",
@@ -3030,15 +2784,13 @@
       "pointId": "quest:a-gift-for-the-great-fairy",
       "chapter": 8,
       "reference": "node:095",
-      "phase": "accept",
-      "id": "route:taksaru:8:accept:quest:a-gift-for-the-great-fairy"
+      "phase": "accept"
     },
     {
       "pointId": "shrine-quest:cliffside-etchings",
       "chapter": 8,
       "reference": "node:096",
-      "phase": "accept",
-      "id": "route:taksaru:8:accept:shrine-quest:cliffside-etchings"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon037:3612472744",
@@ -3058,21 +2810,9 @@
       "reference": "node:097"
     },
     {
-      "pointId": "quest:Get_MasterSword",
-      "chapter": 8,
-      "reference": "node:098",
-      "jumpBefore": true
-    },
-    {
       "pointId": "memory:the-master-sword",
       "chapter": 8,
-      "reference": "node:098"
-    },
-    {
-      "pointId": "quest:the-korok-trials",
-      "chapter": 8,
       "reference": "node:098",
-      "phase": "complete",
       "jumpBefore": true
     },
     {
@@ -3086,8 +2826,7 @@
       "pointId": "shrine-quest:under-a-red-moon",
       "chapter": 8,
       "reference": "node:102",
-      "phase": "accept",
-      "id": "route:taksaru:8:accept:shrine-quest:under-a-red-moon"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon078:246330360",
@@ -3099,17 +2838,6 @@
       "pointId": "shrine:Dungeon078",
       "chapter": 8,
       "reference": "node:104"
-    },
-    {
-      "pointId": "shrine-quest:under-a-red-moon",
-      "chapter": 8,
-      "reference": "node:104",
-      "phase": "complete",
-      "at": [
-        -2744,
-        225.7
-      ],
-      "region": "Ridgeland Tower"
     },
     {
       "pointId": "korok:R59",
@@ -3343,12 +3071,6 @@
       "reference": "node:018"
     },
     {
-      "pointId": "quest:a-gift-for-the-great-fairy",
-      "chapter": 9,
-      "reference": "node:019",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:T30",
       "chapter": 9,
       "reference": "node:020",
@@ -3391,7 +3113,7 @@
       "pointId": "quest:curry-for-what-ails-you",
       "chapter": 9,
       "reference": "node:028",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:T11",
@@ -3408,8 +3130,7 @@
       "pointId": "shrine-quest:the-bird-in-the-mountains",
       "chapter": 9,
       "reference": "node:031",
-      "phase": "accept",
-      "id": "route:taksaru:9:accept:shrine-quest:the-bird-in-the-mountains"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon035:2699775799",
@@ -3438,20 +3159,19 @@
       "pointId": "quest:the-apple-of-my-eye",
       "chapter": 9,
       "reference": "node:033",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-spark-of-romance",
       "chapter": 9,
       "reference": "node:035",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:Wind_Relic",
       "chapter": 9,
       "reference": "node:037",
-      "phase": "accept",
-      "id": "route:taksaru:9:accept:quest:Wind_Relic"
+      "phase": "accept"
     },
     {
       "pointId": "memory:revalis-flap",
@@ -3493,12 +3213,6 @@
       "reference": "node:043"
     },
     {
-      "pointId": "quest:Wind_Relic",
-      "chapter": 9,
-      "reference": "node:043",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:T14",
       "chapter": 9,
       "reference": "node:045",
@@ -3516,8 +3230,7 @@
       "pointId": "quest:find-kheel",
       "chapter": 9,
       "reference": "node:047",
-      "phase": "accept",
-      "id": "route:taksaru:9:accept:quest:find-kheel"
+      "phase": "accept"
     },
     {
       "pointId": "korok:T10",
@@ -3537,17 +3250,10 @@
       "reference": "node:051"
     },
     {
-      "pointId": "quest:find-kheel",
-      "chapter": 9,
-      "reference": "node:052",
-      "phase": "complete"
-    },
-    {
       "pointId": "shrine-quest:recital-at-warblers-nest",
       "chapter": 9,
       "reference": "node:053",
-      "phase": "accept",
-      "id": "route:taksaru:9:accept:shrine-quest:recital-at-warblers-nest"
+      "phase": "accept"
     },
     {
       "pointId": "korok:T13",
@@ -3572,7 +3278,6 @@
       "chapter": 9,
       "reference": "node:058",
       "phase": "accept",
-      "id": "route:taksaru:9:accept:shrine-quest:the-ancient-rito-song",
       "jumpBefore": true,
       "warpFrom": "shrine:Dungeon035"
     },
@@ -3580,23 +3285,15 @@
       "pointId": "quest:face-the-frost-talus",
       "chapter": 9,
       "reference": "node:069",
-      "phase": "accept",
-      "id": "route:taksaru:9:accept:quest:face-the-frost-talus"
-    },
-    {
-      "pointId": "shrine-quest:recital-at-warblers-nest",
-      "chapter": 9,
-      "reference": "node:071",
-      "phase": "accept",
-      "id": "route:taksaru:9:accept:shrine-quest:recital-at-warblers-nest:2",
-      "jumpBefore": true,
-      "warpFrom": "shrine:Dungeon035"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon012:2260374746",
       "chapter": 9,
       "reference": "node:074",
-      "scope": "shrine"
+      "scope": "shrine",
+      "jumpBefore": true,
+      "warpFrom": "shrine:Dungeon035"
     },
     {
       "pointId": "chest:Dungeon012:2875625519",
@@ -3608,17 +3305,6 @@
       "pointId": "shrine:Dungeon012",
       "chapter": 9,
       "reference": "node:074"
-    },
-    {
-      "pointId": "shrine-quest:recital-at-warblers-nest",
-      "chapter": 9,
-      "reference": "node:074",
-      "phase": "complete",
-      "at": [
-        -4015.4,
-        -1722.5
-      ],
-      "region": "Tabantha Tower"
     },
     {
       "pointId": "korok:T09",
@@ -3652,13 +3338,6 @@
       "warpFrom": "shrine:Dungeon035"
     },
     {
-      "pointId": "shrine-quest:the-ancient-rito-song",
-      "chapter": 9,
-      "reference": "node:082",
-      "phase": "accept",
-      "id": "route:taksaru:9:accept:shrine-quest:the-ancient-rito-song:2"
-    },
-    {
       "pointId": "chest:Dungeon008:159148495",
       "chapter": 9,
       "reference": "node:084",
@@ -3674,17 +3353,6 @@
       "pointId": "shrine:Dungeon008",
       "chapter": 9,
       "reference": "node:084"
-    },
-    {
-      "pointId": "shrine-quest:the-ancient-rito-song",
-      "chapter": 9,
-      "reference": "node:084",
-      "phase": "complete",
-      "at": [
-        -3609,
-        -1516.4
-      ],
-      "region": "Tabantha Tower"
     },
     {
       "pointId": "korok:Z14",
@@ -3744,7 +3412,7 @@
       "pointId": "shrine-quest:a-landscape-of-a-stable",
       "chapter": 10,
       "reference": "node:009",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon031:4073019342",
@@ -3930,7 +3598,7 @@
       "pointId": "quest:fireproof-lizard-roundup",
       "chapter": 10,
       "reference": "node:041",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:E19",
@@ -3953,22 +3621,19 @@
       "pointId": "shrine-quest:a-brothers-roast",
       "chapter": 10,
       "reference": "node:049",
-      "phase": "accept",
-      "id": "route:taksaru:10:accept:shrine-quest:a-brothers-roast"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-road-to-respect",
       "chapter": 10,
       "reference": "node:050",
-      "phase": "accept",
-      "id": "route:taksaru:10:accept:quest:the-road-to-respect"
+      "phase": "accept"
     },
     {
       "pointId": "quest:Fire_Relic",
       "chapter": 10,
       "reference": "node:051",
-      "phase": "accept",
-      "id": "route:taksaru:10:accept:quest:Fire_Relic"
+      "phase": "accept"
     },
     {
       "pointId": "memory:daruks-mettle",
@@ -4003,17 +3668,6 @@
       "pointId": "shrine:Dungeon026",
       "chapter": 10,
       "reference": "node:053"
-    },
-    {
-      "pointId": "shrine-quest:a-brothers-roast",
-      "chapter": 10,
-      "reference": "node:053",
-      "phase": "complete",
-      "at": [
-        1756.6,
-        -2561.7
-      ],
-      "region": "Eldin Tower"
     },
     {
       "pointId": "korok:E15",
@@ -4092,12 +3746,6 @@
       "reference": "node:064"
     },
     {
-      "pointId": "quest:the-road-to-respect",
-      "chapter": 10,
-      "reference": "node:065",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:K03",
       "chapter": 10,
       "reference": "node:066",
@@ -4148,8 +3796,7 @@
       "pointId": "shrine-quest:the-gut-check-challenge",
       "chapter": 10,
       "reference": "node:077",
-      "phase": "accept",
-      "id": "route:taksaru:10:accept:shrine-quest:the-gut-check-challenge"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon091:1597604003",
@@ -4161,17 +3808,6 @@
       "pointId": "shrine:Dungeon091",
       "chapter": 10,
       "reference": "node:078"
-    },
-    {
-      "pointId": "shrine-quest:the-gut-check-challenge",
-      "chapter": 10,
-      "reference": "node:078",
-      "phase": "complete",
-      "at": [
-        2662.7,
-        -3457.2
-      ],
-      "region": "Eldin Tower"
     },
     {
       "pointId": "korok:E06",
@@ -4223,7 +3859,7 @@
       "pointId": "quest:death-mountains-secret",
       "chapter": 10,
       "reference": "node:090",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon064:3884443295",
@@ -4247,16 +3883,10 @@
       "reference": "node:093"
     },
     {
-      "pointId": "quest:Fire_Relic",
-      "chapter": 10,
-      "reference": "node:093",
-      "phase": "complete"
-    },
-    {
       "pointId": "quest:the-jewel-trade",
       "chapter": 10,
       "reference": "node:094",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:C89",
@@ -4356,8 +3986,7 @@
       "pointId": "shrine-quest:test-of-will",
       "chapter": 11,
       "reference": "node:017",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:shrine-quest:test-of-will"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon030:2758576440",
@@ -4375,17 +4004,6 @@
       "pointId": "shrine:Dungeon030",
       "chapter": 11,
       "reference": "node:018"
-    },
-    {
-      "pointId": "shrine-quest:test-of-will",
-      "chapter": 11,
-      "reference": "node:018",
-      "phase": "complete",
-      "at": [
-        -2004,
-        1675.3
-      ],
-      "region": "Gerudo Tower"
     },
     {
       "pointId": "korok:W07",
@@ -4472,14 +4090,13 @@
       "pointId": "quest:rushroom-rush",
       "chapter": 11,
       "reference": "node:035",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:missing-in-action",
       "chapter": 11,
       "reference": "node:037",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:quest:missing-in-action"
+      "phase": "accept"
     },
     {
       "pointId": "korok:W15",
@@ -4529,14 +4146,13 @@
       "pointId": "shrine-quest:the-eye-of-the-sandstorm",
       "chapter": 11,
       "reference": "node:043",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:shrine-quest:the-eye-of-the-sandstorm"
+      "phase": "accept"
     },
     {
       "pointId": "quest:an-ice-guy",
       "chapter": 11,
       "reference": "node:044",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "talus:372172601",
@@ -4581,17 +4197,6 @@
       "reference": "node:051"
     },
     {
-      "pointId": "shrine-quest:the-eye-of-the-sandstorm",
-      "chapter": 11,
-      "reference": "node:051",
-      "phase": "complete",
-      "at": [
-        -3316.8,
-        2162.7
-      ],
-      "region": "Wasteland Tower"
-    },
-    {
       "pointId": "korok:W17",
       "chapter": 11,
       "reference": "node:053",
@@ -4606,8 +4211,7 @@
       "pointId": "shrine-quest:sign-of-the-shadow",
       "chapter": 11,
       "reference": "node:055",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:shrine-quest:sign-of-the-shadow"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon076:1835622564",
@@ -4619,17 +4223,6 @@
       "pointId": "shrine:Dungeon076",
       "chapter": 11,
       "reference": "node:057"
-    },
-    {
-      "pointId": "shrine-quest:sign-of-the-shadow",
-      "chapter": 11,
-      "reference": "node:057",
-      "phase": "complete",
-      "at": [
-        -3560.3,
-        1953.9
-      ],
-      "region": "Gerudo Tower"
     },
     {
       "pointId": "korok:G31",
@@ -4665,47 +4258,37 @@
       "pointId": "quest:GerudoTown",
       "chapter": 11,
       "reference": "node:064",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:quest:GerudoTown"
-    },
-    {
-      "pointId": "quest:GerudoTown",
-      "chapter": 11,
-      "reference": "node:067",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "shrine-quest:the-silent-swordswomen",
       "chapter": 11,
       "reference": "node:070",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:shrine-quest:the-silent-swordswomen"
+      "phase": "accept"
     },
     {
       "pointId": "shrine-quest:the-seven-heroines",
       "chapter": 11,
       "reference": "node:071",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:shrine-quest:the-seven-heroines"
+      "phase": "accept"
     },
     {
       "pointId": "quest:tools-of-the-trade",
       "chapter": 11,
       "reference": "node:072",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-secret-clubs-secret",
       "chapter": 11,
       "reference": "node:075",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-eighth-heroine",
       "chapter": 11,
       "reference": "node:077",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:quest:the-eighth-heroine"
+      "phase": "accept"
     },
     {
       "pointId": "korok:W42",
@@ -4717,8 +4300,7 @@
       "pointId": "quest:Electric_Relic",
       "chapter": 11,
       "reference": "node:079",
-      "phase": "accept",
-      "id": "route:taksaru:11:accept:quest:Electric_Relic"
+      "phase": "accept"
     },
     {
       "pointId": "korok:G33",
@@ -4939,13 +4521,6 @@
       "korok": 391
     },
     {
-      "pointId": "shrine-quest:cliffside-etchings",
-      "chapter": 12,
-      "reference": "node:029",
-      "phase": "accept",
-      "id": "route:taksaru:12:accept:shrine-quest:cliffside-etchings"
-    },
-    {
       "pointId": "chest:Dungeon100:2835421124",
       "chapter": 12,
       "reference": "node:030",
@@ -4955,17 +4530,6 @@
       "pointId": "shrine:Dungeon100",
       "chapter": 12,
       "reference": "node:030"
-    },
-    {
-      "pointId": "shrine-quest:cliffside-etchings",
-      "chapter": 12,
-      "reference": "node:030",
-      "phase": "complete",
-      "at": [
-        -3852.5,
-        716.4
-      ],
-      "region": "Gerudo Tower"
     },
     {
       "pointId": "korok:G05",
@@ -5026,33 +4590,20 @@
       "korok": 398
     },
     {
-      "pointId": "quest:the-eighth-heroine",
-      "chapter": 12,
-      "reference": "node:042",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "shrine:Dungeon060"
-    },
-    {
       "pointId": "quest:the-forgotten-sword",
       "chapter": 12,
       "reference": "node:043",
-      "phase": "complete"
+      "phase": "accept",
+      "jumpBefore": true,
+      "warpFrom": "shrine:Dungeon060"
     },
     {
       "pointId": "quest:medicinal-molduga",
       "chapter": 12,
       "reference": "node:046",
-      "phase": "complete",
+      "phase": "accept",
       "jumpBefore": true,
       "warpFrom": "shrine:Dungeon060"
-    },
-    {
-      "pointId": "quest:Electric_Relic",
-      "chapter": 12,
-      "reference": "node:048",
-      "phase": "accept",
-      "id": "route:taksaru:12:accept:quest:Electric_Relic"
     },
     {
       "pointId": "memory:urbosas-hand",
@@ -5066,26 +4617,9 @@
       "korok": 399
     },
     {
-      "pointId": "quest:Electric_Relic",
-      "chapter": 12,
-      "reference": "node:051",
-      "phase": "complete"
-    },
-    {
       "pointId": "temple:Electric_Relic",
       "chapter": 12,
       "reference": "node:051"
-    },
-    {
-      "pointId": "quest:Find_4Relic",
-      "chapter": 12,
-      "reference": "node:051",
-      "phase": "complete",
-      "at": [
-        -3880,
-        2959
-      ],
-      "region": "Wasteland Tower"
     },
     {
       "pointId": "korok:P09",
@@ -5098,8 +4632,7 @@
       "pointId": "quest:BalladOfHeroes",
       "chapter": 13,
       "reference": "node:005",
-      "phase": "accept",
-      "id": "route:taksaru:13:accept:quest:BalladOfHeroes"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon120:1562844085",
@@ -5182,7 +4715,6 @@
       "chapter": 13,
       "reference": "node:016",
       "phase": "accept",
-      "id": "route:taksaru:13:accept:quest:ex-champion-daruks-song",
       "jumpBefore": true,
       "warpFrom": "shrine:Dungeon026"
     },
@@ -5317,13 +4849,6 @@
       "korok": 411
     },
     {
-      "pointId": "shrine-quest:the-seven-heroines",
-      "chapter": 14,
-      "reference": "node:009",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:shrine-quest:the-seven-heroines"
-    },
-    {
       "pointId": "chest:Dungeon110:1956105793",
       "chapter": 14,
       "reference": "node:010",
@@ -5333,17 +4858,6 @@
       "pointId": "shrine:Dungeon110",
       "chapter": 14,
       "reference": "node:010"
-    },
-    {
-      "pointId": "shrine-quest:the-seven-heroines",
-      "chapter": 14,
-      "reference": "node:010",
-      "phase": "complete",
-      "at": [
-        -2689.3,
-        2811.9
-      ],
-      "region": "Wasteland Tower"
     },
     {
       "pointId": "korok:W40",
@@ -5391,8 +4905,7 @@
       "pointId": "quest:ex-champion-urbosas-song",
       "chapter": 14,
       "reference": "node:027",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:quest:ex-champion-urbosas-song"
+      "phase": "accept"
     },
     {
       "pointId": "korok:W41",
@@ -5410,8 +4923,7 @@
       "pointId": "shrine-quest:secret-of-the-snowy-peaks",
       "chapter": 14,
       "reference": "node:030",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:shrine-quest:secret-of-the-snowy-peaks"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon090:3298610380",
@@ -5423,17 +4935,6 @@
       "pointId": "shrine:Dungeon090",
       "chapter": 14,
       "reference": "node:032"
-    },
-    {
-      "pointId": "shrine-quest:secret-of-the-snowy-peaks",
-      "chapter": 14,
-      "reference": "node:032",
-      "phase": "complete",
-      "at": [
-        -1417.8,
-        3449.2
-      ],
-      "region": "Wasteland Tower"
     },
     {
       "pointId": "korok:W60",
@@ -5463,8 +4964,7 @@
       "pointId": "shrine-quest:the-desert-labyrinth",
       "chapter": 14,
       "reference": "node:037",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:shrine-quest:the-desert-labyrinth"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon103:3735012660",
@@ -5476,17 +4976,6 @@
       "pointId": "shrine:Dungeon103",
       "chapter": 14,
       "reference": "node:038"
-    },
-    {
-      "pointId": "shrine-quest:the-desert-labyrinth",
-      "chapter": 14,
-      "reference": "node:038",
-      "phase": "complete",
-      "at": [
-        -1795,
-        3464.4
-      ],
-      "region": "Wasteland Tower"
     },
     {
       "pointId": "korok:W49",
@@ -5533,8 +5022,7 @@
       "pointId": "shrine-quest:the-perfect-drink",
       "chapter": 14,
       "reference": "node:048",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:shrine-quest:the-perfect-drink"
+      "phase": "accept"
     },
     {
       "pointId": "korok:W62",
@@ -5569,8 +5057,7 @@
       "pointId": "shrine-quest:the-undefeated-champ",
       "chapter": 14,
       "reference": "node:055",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:shrine-quest:the-undefeated-champ"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon093:3003260476",
@@ -5582,17 +5069,6 @@
       "pointId": "shrine:Dungeon093",
       "chapter": 14,
       "reference": "node:056"
-    },
-    {
-      "pointId": "shrine-quest:the-undefeated-champ",
-      "chapter": 14,
-      "reference": "node:056",
-      "phase": "complete",
-      "at": [
-        -3809.6,
-        3126.9
-      ],
-      "region": "Wasteland Tower"
     },
     {
       "pointId": "korok:W47",
@@ -5719,17 +5195,6 @@
       "reference": "node:078"
     },
     {
-      "pointId": "shrine-quest:the-silent-swordswomen",
-      "chapter": 14,
-      "reference": "node:078",
-      "phase": "complete",
-      "at": [
-        -4673.5,
-        1968.8
-      ],
-      "region": "Wasteland Tower"
-    },
-    {
       "pointId": "korok:W18",
       "chapter": 14,
       "reference": "node:080",
@@ -5748,13 +5213,6 @@
       "korok": 445
     },
     {
-      "pointId": "shrine-quest:the-perfect-drink",
-      "chapter": 14,
-      "reference": "node:085",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:shrine-quest:the-perfect-drink:2"
-    },
-    {
       "pointId": "chest:Dungeon107:3717856843",
       "chapter": 14,
       "reference": "node:087",
@@ -5766,34 +5224,22 @@
       "reference": "node:087"
     },
     {
-      "pointId": "shrine-quest:the-perfect-drink",
-      "chapter": 14,
-      "reference": "node:087",
-      "phase": "complete",
-      "at": [
-        -2969.8,
-        3780.6
-      ],
-      "region": "Wasteland Tower"
-    },
-    {
       "pointId": "quest:the-thunder-helm",
       "chapter": 14,
       "reference": "node:088",
-      "phase": "accept",
-      "id": "route:taksaru:14:accept:quest:the-thunder-helm"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-mystery-polluter",
       "chapter": 14,
       "reference": "node:089",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-search-for-barta",
       "chapter": 14,
       "reference": "node:091",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon134:2056438385",
@@ -5809,18 +5255,12 @@
       "reference": "node:094"
     },
     {
-      "pointId": "quest:missing-in-action",
-      "chapter": 14,
-      "reference": "node:097",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "shrine:Dungeon010"
-    },
-    {
       "pointId": "quest:good-sized-horse",
       "chapter": 14,
       "reference": "node:099",
-      "phase": "complete"
+      "phase": "accept",
+      "jumpBefore": true,
+      "warpFrom": "shrine:Dungeon010"
     },
     {
       "pointId": "chest:Dungeon121:1235062787",
@@ -5836,19 +5276,10 @@
       "reference": "node:102"
     },
     {
-      "pointId": "quest:ex-champion-urbosas-song",
-      "chapter": 14,
-      "reference": "node:108",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "temple:Electric_Relic"
-    },
-    {
       "pointId": "quest:ex-champion-revalis-song",
       "chapter": 15,
       "reference": "node:003",
       "phase": "accept",
-      "id": "route:taksaru:15:accept:quest:ex-champion-revalis-song",
       "jumpBefore": true,
       "warpFrom": "shrine:Dungeon008"
     },
@@ -5996,8 +5427,7 @@
       "pointId": "quest:stalhorse-pictured",
       "chapter": 15,
       "reference": "node:029",
-      "phase": "accept",
-      "id": "route:taksaru:15:accept:quest:stalhorse-pictured"
+      "phase": "accept"
     },
     {
       "pointId": "korok:H59",
@@ -6033,8 +5463,7 @@
       "pointId": "shrine-quest:trial-on-the-cliff",
       "chapter": 15,
       "reference": "node:036",
-      "phase": "accept",
-      "id": "route:taksaru:15:accept:shrine-quest:trial-on-the-cliff"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon116:2611637153",
@@ -6046,17 +5475,6 @@
       "pointId": "shrine:Dungeon116",
       "chapter": 15,
       "reference": "node:037"
-    },
-    {
-      "pointId": "shrine-quest:trial-on-the-cliff",
-      "chapter": 15,
-      "reference": "node:037",
-      "phase": "complete",
-      "at": [
-        -821.5,
-        -3535
-      ],
-      "region": "Hebra Tower"
     },
     {
       "pointId": "korok:H06",
@@ -6344,12 +5762,6 @@
       "reference": "node:089"
     },
     {
-      "pointId": "quest:face-the-frost-talus",
-      "chapter": 15,
-      "reference": "node:090",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:H20",
       "chapter": 15,
       "reference": "node:091",
@@ -6396,17 +5808,6 @@
       "pointId": "shrine:Dungeon087",
       "chapter": 15,
       "reference": "node:098"
-    },
-    {
-      "pointId": "shrine-quest:the-bird-in-the-mountains",
-      "chapter": 15,
-      "reference": "node:098",
-      "phase": "complete",
-      "at": [
-        -3626.7,
-        -3038.3
-      ],
-      "region": "Hebra Tower"
     },
     {
       "pointId": "korok:H26",
@@ -6646,7 +6047,6 @@
       "chapter": 15,
       "reference": "node:145",
       "phase": "accept",
-      "id": "route:taksaru:15:accept:quest:ex-champion-miphas-song",
       "jumpBefore": true
     },
     {
@@ -6734,7 +6134,7 @@
       "pointId": "quest:little-sisters-big-request",
       "chapter": 16,
       "reference": "node:016",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:A30",
@@ -6917,21 +6317,10 @@
       "reference": "node:055"
     },
     {
-      "pointId": "quest:robbies-research",
-      "chapter": 16,
-      "reference": "node:055",
-      "phase": "complete",
-      "at": [
-        4515.6,
-        -3164.5
-      ],
-      "region": "Akkala Tower"
-    },
-    {
       "pointId": "shrine-quest:the-skulls-eye",
       "chapter": 16,
       "reference": "node:056",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:A16",
@@ -6955,8 +6344,7 @@
       "pointId": "shrine-quest:trial-of-the-labyrinth",
       "chapter": 16,
       "reference": "node:061",
-      "phase": "accept",
-      "id": "route:taksaru:16:accept:shrine-quest:trial-of-the-labyrinth"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon105:832725204",
@@ -6970,31 +6358,9 @@
       "reference": "node:062"
     },
     {
-      "pointId": "shrine-quest:trial-of-the-labyrinth",
-      "chapter": 16,
-      "reference": "node:062",
-      "phase": "complete",
-      "at": [
-        4655,
-        -3709
-      ],
-      "region": "Akkala Tower"
-    },
-    {
       "pointId": "chest:3048637654",
       "chapter": 16,
       "reference": "node:063"
-    },
-    {
-      "pointId": "quest:ex-teleportation-rumors",
-      "chapter": 16,
-      "reference": "node:063",
-      "phase": "complete",
-      "at": [
-        4655,
-        -3560
-      ],
-      "region": "Akkala Tower"
     },
     {
       "pointId": "chest:306589417",
@@ -7045,13 +6411,13 @@
       "pointId": "shrine-quest:the-spring-of-power",
       "chapter": 16,
       "reference": "node:074",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-shady-customer",
       "chapter": 16,
       "reference": "node:076",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:A28",
@@ -7085,23 +6451,10 @@
       "korok": 565
     },
     {
-      "pointId": "quest:from-the-ground-up",
-      "chapter": 16,
-      "reference": "node:085",
-      "phase": "accept",
-      "at": [
-        3964.9,
-        -1615
-      ],
-      "region": "Akkala Tower",
-      "id": "route:taksaru:16:accept:quest:from-the-ground-up"
-    },
-    {
       "pointId": "quest:hobbies-of-the-rich",
       "chapter": 16,
       "reference": "node:102",
       "phase": "accept",
-      "id": "route:taksaru:16:accept:quest:hobbies-of-the-rich",
       "jumpBefore": true,
       "warpFrom": "location:Location_UMiiVillage"
     },
@@ -7112,36 +6465,19 @@
       "korok": 566
     },
     {
-      "pointId": "quest:hobbies-of-the-rich",
-      "chapter": 16,
-      "reference": "node:108",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "location:Location_UMiiVillage"
-    },
-    {
       "pointId": "quest:a-parents-love",
       "chapter": 16,
       "reference": "node:109",
-      "phase": "complete"
-    },
-    {
-      "pointId": "quest:from-the-ground-up",
-      "chapter": 16,
-      "reference": "node:119",
-      "phase": "complete",
-      "at": [
-        3964.9,
-        -1615
-      ],
-      "region": "Akkala Tower",
+      "phase": "accept",
       "jumpBefore": true,
       "warpFrom": "location:Location_UMiiVillage"
     },
     {
       "pointId": "location:Location_UMiiVillage",
       "chapter": 16,
-      "reference": "node:120"
+      "reference": "node:120",
+      "jumpBefore": true,
+      "warpFrom": "location:Location_UMiiVillage"
     },
     {
       "pointId": "fairy:Npc_DressFairy_01",
@@ -7199,8 +6535,7 @@
       "pointId": "shrine-quest:into-the-vortex",
       "chapter": 16,
       "reference": "node:129",
-      "phase": "accept",
-      "id": "route:taksaru:16:accept:shrine-quest:into-the-vortex"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon109:883436885",
@@ -7212,17 +6547,6 @@
       "pointId": "shrine:Dungeon109",
       "chapter": 16,
       "reference": "node:130"
-    },
-    {
-      "pointId": "shrine-quest:into-the-vortex",
-      "chapter": 16,
-      "reference": "node:130",
-      "phase": "complete",
-      "at": [
-        4525,
-        -2128.4
-      ],
-      "region": "Akkala Tower"
     },
     {
       "pointId": "korok:A33",
@@ -7345,29 +6669,11 @@
       "korok": 585
     },
     {
-      "pointId": "quest:zora-stone-monuments",
-      "chapter": 17,
-      "reference": "node:003",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "shrine:Dungeon005"
-    },
-    {
-      "pointId": "quest:the-giant-of-ralis-pond",
-      "chapter": 17,
-      "reference": "node:004",
-      "phase": "complete"
-    },
-    {
-      "pointId": "quest:special-delivery",
-      "chapter": 17,
-      "reference": "node:005",
-      "phase": "complete"
-    },
-    {
       "pointId": "chest:1369310247",
       "chapter": 17,
-      "reference": "node:006"
+      "reference": "node:006",
+      "jumpBefore": true,
+      "warpFrom": "shrine:Dungeon005"
     },
     {
       "pointId": "korok:Z05",
@@ -7410,22 +6716,6 @@
       "pointId": "dlc-shrine:Dungeon126",
       "chapter": 17,
       "reference": "node:014"
-    },
-    {
-      "pointId": "quest:ex-champion-miphas-song",
-      "chapter": 17,
-      "reference": "node:015",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "temple:Water_Relic"
-    },
-    {
-      "pointId": "quest:BalladOfHeroes",
-      "chapter": 17,
-      "reference": "node:016",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "location:Location_StartPoint"
     },
     {
       "pointId": "korok:Z08",
@@ -7521,8 +6811,7 @@
       "pointId": "shrine-quest:master-of-the-wind",
       "chapter": 17,
       "reference": "node:035",
-      "phase": "accept",
-      "id": "route:taksaru:17:accept:shrine-quest:master-of-the-wind"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon114:2006054206",
@@ -7534,17 +6823,6 @@
       "pointId": "shrine:Dungeon114",
       "chapter": 17,
       "reference": "node:036"
-    },
-    {
-      "pointId": "shrine-quest:master-of-the-wind",
-      "chapter": 17,
-      "reference": "node:036",
-      "phase": "complete",
-      "at": [
-        4245.2,
-        253.9
-      ],
-      "region": "Lanayru Tower"
     },
     {
       "pointId": "korok:Z46",
@@ -7643,8 +6921,7 @@
       "pointId": "shrine-quest:the-crowned-beast",
       "chapter": 17,
       "reference": "node:051",
-      "phase": "accept",
-      "id": "route:taksaru:17:accept:shrine-quest:the-crowned-beast"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon024:114738522",
@@ -7656,17 +6933,6 @@
       "pointId": "shrine:Dungeon024",
       "chapter": 17,
       "reference": "node:052"
-    },
-    {
-      "pointId": "shrine-quest:the-crowned-beast",
-      "chapter": 17,
-      "reference": "node:052",
-      "phase": "complete",
-      "at": [
-        2621.6,
-        379.2
-      ],
-      "region": "Hateno Tower"
     },
     {
       "pointId": "korok:N03",
@@ -7763,17 +7029,6 @@
       "reference": "node:068"
     },
     {
-      "pointId": "shrine-quest:the-spring-of-wisdom",
-      "chapter": 17,
-      "reference": "node:068",
-      "phase": "complete",
-      "at": [
-        3883,
-        1315.4
-      ],
-      "region": "Hateno Tower"
-    },
-    {
       "pointId": "korok:N31",
       "chapter": 17,
       "reference": "node:069",
@@ -7802,17 +7057,6 @@
       "pointId": "shrine:Dungeon119",
       "chapter": 17,
       "reference": "node:076"
-    },
-    {
-      "pointId": "shrine-quest:secret-of-the-cedars",
-      "chapter": 17,
-      "reference": "node:076",
-      "phase": "complete",
-      "at": [
-        4182.8,
-        1686.6
-      ],
-      "region": "Hateno Tower"
     },
     {
       "pointId": "korok:N25",
@@ -7854,8 +7098,7 @@
       "pointId": "shrine-quest:stranded-on-eventide",
       "chapter": 18,
       "reference": "node:005",
-      "phase": "accept",
-      "id": "route:taksaru:18:accept:shrine-quest:stranded-on-eventide"
+      "phase": "accept"
     },
     {
       "pointId": "hinox:1925665429",
@@ -7872,17 +7115,6 @@
       "pointId": "shrine:Dungeon097",
       "chapter": 18,
       "reference": "node:007"
-    },
-    {
-      "pointId": "shrine-quest:stranded-on-eventide",
-      "chapter": 18,
-      "reference": "node:007",
-      "phase": "complete",
-      "at": [
-        4736.6,
-        3771.6
-      ],
-      "region": "Faron Tower"
     },
     {
       "pointId": "korok:D53",
@@ -7959,17 +7191,6 @@
       "reference": "node:015"
     },
     {
-      "pointId": "quest:ex-treasure-garb-of-winds",
-      "chapter": 19,
-      "reference": "node:015",
-      "phase": "complete",
-      "at": [
-        -164.3,
-        3078.9
-      ],
-      "region": "Lake Tower"
-    },
-    {
       "pointId": "korok:L48",
       "chapter": 19,
       "reference": "node:016",
@@ -8002,8 +7223,7 @@
       "pointId": "quest:hunt-for-the-giant-horse",
       "chapter": 19,
       "reference": "node:021",
-      "phase": "accept",
-      "id": "route:taksaru:19:accept:quest:hunt-for-the-giant-horse"
+      "phase": "accept"
     },
     {
       "pointId": "korok:L64",
@@ -8082,17 +7302,6 @@
       "reference": "node:035"
     },
     {
-      "pointId": "quest:xenoblade-chronicles-2",
-      "chapter": 19,
-      "reference": "node:035",
-      "phase": "complete",
-      "at": [
-        126,
-        2710.9
-      ],
-      "region": "Lake Tower"
-    },
-    {
       "pointId": "korok:L39",
       "chapter": 19,
       "reference": "node:036",
@@ -8148,7 +7357,7 @@
       "pointId": "quest:the-horseback-hoodlums",
       "chapter": 19,
       "reference": "node:048",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon054:2042129072",
@@ -8183,17 +7392,6 @@
       "pointId": "chest:849119559",
       "chapter": 19,
       "reference": "node:052"
-    },
-    {
-      "pointId": "quest:ex-ancient-horse-rumors",
-      "chapter": 19,
-      "reference": "node:052",
-      "phase": "complete",
-      "at": [
-        813,
-        3701
-      ],
-      "region": "Lake Tower"
     },
     {
       "pointId": "korok:L77",
@@ -8276,8 +7474,7 @@
       "pointId": "shrine-quest:guardian-slideshow",
       "chapter": 19,
       "reference": "node:067",
-      "phase": "accept",
-      "id": "route:taksaru:19:accept:shrine-quest:guardian-slideshow"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon080:396797432",
@@ -8289,17 +7486,6 @@
       "pointId": "shrine:Dungeon080",
       "chapter": 19,
       "reference": "node:068"
-    },
-    {
-      "pointId": "shrine-quest:guardian-slideshow",
-      "chapter": 19,
-      "reference": "node:068",
-      "phase": "complete",
-      "at": [
-        95,
-        3840.9
-      ],
-      "region": "Lake Tower"
     },
     {
       "pointId": "korok:L86",
@@ -8429,12 +7615,6 @@
       "chapter": 19,
       "reference": "node:090",
       "korok": 692
-    },
-    {
-      "pointId": "quest:hunt-for-the-giant-horse",
-      "chapter": 19,
-      "reference": "node:091",
-      "phase": "complete"
     },
     {
       "pointId": "korok:L44",
@@ -8637,8 +7817,7 @@
       "pointId": "shrine-quest:the-serpents-jaws",
       "chapter": 19,
       "reference": "node:135",
-      "phase": "accept",
-      "id": "route:taksaru:19:accept:shrine-quest:the-serpents-jaws"
+      "phase": "accept"
     },
     {
       "pointId": "korok:L56",
@@ -8681,17 +7860,6 @@
       "reference": "node:145"
     },
     {
-      "pointId": "quest:ex-treasure-merchant-hood",
-      "chapter": 19,
-      "reference": "node:145",
-      "phase": "complete",
-      "at": [
-        830.4,
-        2438.4
-      ],
-      "region": "Lake Tower"
-    },
-    {
       "pointId": "korok:L19",
       "chapter": 19,
       "reference": "node:146",
@@ -8707,17 +7875,6 @@
       "pointId": "shrine:Dungeon113",
       "chapter": 19,
       "reference": "node:147"
-    },
-    {
-      "pointId": "shrine-quest:the-serpents-jaws",
-      "chapter": 19,
-      "reference": "node:147",
-      "phase": "complete",
-      "at": [
-        870.5,
-        2329.5
-      ],
-      "region": "Lake Tower"
     },
     {
       "pointId": "korok:L07",
@@ -8792,17 +7949,6 @@
       "pointId": "chest:449459230",
       "chapter": 20,
       "reference": "node:012"
-    },
-    {
-      "pointId": "quest:ex-treasure-usurper-king",
-      "chapter": 20,
-      "reference": "node:012",
-      "phase": "complete",
-      "at": [
-        1288.1,
-        2451.2
-      ],
-      "region": "Faron Tower"
     },
     {
       "pointId": "korok:F03",
@@ -8888,7 +8034,7 @@
       "pointId": "quest:thunder-magnet",
       "chapter": 20,
       "reference": "node:029",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon050:3173256521",
@@ -8972,17 +8118,6 @@
       "reference": "node:044"
     },
     {
-      "pointId": "quest:ex-treasure-dark-armor",
-      "chapter": 20,
-      "reference": "node:044",
-      "phase": "complete",
-      "at": [
-        1832.9,
-        3355.5
-      ],
-      "region": "Faron Tower"
-    },
-    {
       "pointId": "korok:F35",
       "chapter": 20,
       "reference": "node:045",
@@ -8992,8 +8127,7 @@
       "pointId": "shrine-quest:a-song-of-storms",
       "chapter": 20,
       "reference": "node:046",
-      "phase": "accept",
-      "id": "route:taksaru:20:accept:shrine-quest:a-song-of-storms"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon096:731998508",
@@ -9005,17 +8139,6 @@
       "pointId": "shrine:Dungeon096",
       "chapter": 20,
       "reference": "node:047"
-    },
-    {
-      "pointId": "shrine-quest:a-song-of-storms",
-      "chapter": 20,
-      "reference": "node:047",
-      "phase": "complete",
-      "at": [
-        2007.9,
-        3284.6
-      ],
-      "region": "Faron Tower"
     },
     {
       "pointId": "korok:F29",
@@ -9079,7 +8202,7 @@
       "pointId": "quest:a-gift-of-nightshade",
       "chapter": 20,
       "reference": "node:060",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:F31",
@@ -9113,13 +8236,13 @@
       "pointId": "quest:take-back-the-sea",
       "chapter": 20,
       "reference": "node:065",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:whats-for-dinner",
       "chapter": 20,
       "reference": "node:067",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:F44",
@@ -9131,21 +8254,13 @@
       "pointId": "quest:sunken-treasure",
       "chapter": 20,
       "reference": "node:071",
-      "phase": "accept",
-      "id": "route:taksaru:20:accept:quest:sunken-treasure"
+      "phase": "accept"
     },
     {
       "pointId": "korok:F49",
       "chapter": 20,
       "reference": "node:072",
       "korok": 766
-    },
-    {
-      "pointId": "quest:sunken-treasure",
-      "chapter": 20,
-      "reference": "node:073",
-      "phase": "accept",
-      "id": "route:taksaru:20:accept:quest:sunken-treasure:2"
     },
     {
       "pointId": "korok:F36",
@@ -9160,12 +8275,6 @@
       "chapter": 20,
       "reference": "node:077",
       "korok": 768
-    },
-    {
-      "pointId": "quest:sunken-treasure",
-      "chapter": 20,
-      "reference": "node:078",
-      "phase": "complete"
     },
     {
       "pointId": "korok:F50",
@@ -9195,8 +8304,7 @@
       "pointId": "shrine-quest:a-fragmented-monument",
       "chapter": 20,
       "reference": "node:087",
-      "phase": "accept",
-      "id": "route:taksaru:20:accept:shrine-quest:a-fragmented-monument"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon034:1223731997",
@@ -9214,17 +8322,6 @@
       "pointId": "shrine:Dungeon034",
       "chapter": 20,
       "reference": "node:088"
-    },
-    {
-      "pointId": "shrine-quest:a-fragmented-monument",
-      "chapter": 20,
-      "reference": "node:088",
-      "phase": "complete",
-      "at": [
-        3437.3,
-        3317.2
-      ],
-      "region": "Faron Tower"
     },
     {
       "pointId": "talus:3707687090",
@@ -9298,8 +8395,7 @@
       "pointId": "shrine-quest:the-three-giant-brothers",
       "chapter": 20,
       "reference": "node:102",
-      "phase": "accept",
-      "id": "route:taksaru:20:accept:shrine-quest:the-three-giant-brothers"
+      "phase": "accept"
     },
     {
       "pointId": "hinox:3337886442",
@@ -9327,17 +8423,6 @@
       "pointId": "shrine:Dungeon111",
       "chapter": 20,
       "reference": "node:108"
-    },
-    {
-      "pointId": "shrine-quest:the-three-giant-brothers",
-      "chapter": 20,
-      "reference": "node:108",
-      "phase": "complete",
-      "at": [
-        2636.7,
-        2833.9
-      ],
-      "region": "Faron Tower"
     },
     {
       "pointId": "korok:F21",
@@ -9386,14 +8471,6 @@
       "chapter": 20,
       "reference": "node:116",
       "korok": 788
-    },
-    {
-      "pointId": "quest:TrialSword",
-      "chapter": 20,
-      "reference": "node:118",
-      "phase": "complete",
-      "jumpBefore": true,
-      "warpFrom": "shrine:Dungeon022"
     },
     {
       "pointId": "korok:C75",
@@ -9527,17 +8604,6 @@
       "reference": "node:022"
     },
     {
-      "pointId": "quest:ex-treasure-twilight-relic",
-      "chapter": 21,
-      "reference": "node:022",
-      "phase": "complete",
-      "at": [
-        -1402.3,
-        219.4
-      ],
-      "region": "Central Tower"
-    },
-    {
       "pointId": "korok:C36",
       "chapter": 21,
       "reference": "node:023",
@@ -9600,13 +8666,13 @@
       "pointId": "quest:my-hero",
       "chapter": 21,
       "reference": "node:034",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-rare-find",
       "chapter": 21,
       "reference": "node:036",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon027:2001786182",
@@ -9747,14 +8813,13 @@
       "pointId": "quest:a-royal-recipe",
       "chapter": 21,
       "reference": "node:063",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-royal-guards-gear",
       "chapter": 21,
       "reference": "node:068",
-      "phase": "accept",
-      "id": "route:taksaru:21:accept:quest:the-royal-guards-gear"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon057:322360761",
@@ -9969,17 +9034,6 @@
       "reference": "node:108"
     },
     {
-      "pointId": "quest:ex-treasure-phantasma",
-      "chapter": 21,
-      "reference": "node:108",
-      "phase": "complete",
-      "at": [
-        -245.8,
-        -86.6
-      ],
-      "region": "Central Tower"
-    },
-    {
       "pointId": "korok:C44",
       "chapter": 21,
       "reference": "node:109",
@@ -10070,17 +9124,6 @@
       "pointId": "chest:3010491383",
       "chapter": 21,
       "reference": "node:126"
-    },
-    {
-      "pointId": "quest:ex-treasure-fairy-clothes",
-      "chapter": 21,
-      "reference": "node:126",
-      "phase": "complete",
-      "at": [
-        -681.1,
-        -813.1
-      ],
-      "region": "Central Tower"
     },
     {
       "pointId": "korok:C08",
@@ -10259,8 +9302,7 @@
       "pointId": "quest:a-gift-from-the-monks",
       "chapter": 22,
       "reference": "node:022",
-      "phase": "accept",
-      "id": "route:taksaru:22:accept:quest:a-gift-from-the-monks"
+      "phase": "accept"
     },
     {
       "pointId": "chest:993561984",
@@ -10278,17 +9320,6 @@
       "pointId": "chest:1761649191",
       "chapter": 22,
       "reference": "node:026"
-    },
-    {
-      "pointId": "quest:a-gift-from-the-monks",
-      "chapter": 22,
-      "reference": "node:026",
-      "phase": "complete",
-      "at": [
-        -1066.4,
-        -2682.8
-      ],
-      "region": "Woodland Tower"
     },
     {
       "pointId": "location:Location_HyruleCastle_Room_3",
@@ -10398,12 +9429,6 @@
       "reference": "node:069"
     },
     {
-      "pointId": "quest:PictureMemory",
-      "chapter": 22,
-      "reference": "node:069",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:X07",
       "chapter": 22,
       "reference": "node:072",
@@ -10498,17 +9523,6 @@
       "reference": "node:098"
     },
     {
-      "pointId": "quest:ex-royal-guard-rumors",
-      "chapter": 22,
-      "reference": "node:098",
-      "phase": "complete",
-      "at": [
-        -254,
-        -1080.5
-      ],
-      "region": "Central Tower"
-    },
-    {
       "pointId": "korok:X05",
       "chapter": 22,
       "reference": "node:099",
@@ -10525,12 +9539,6 @@
       "chapter": 22,
       "reference": "node:101",
       "korok": 900
-    },
-    {
-      "pointId": "quest:GanonQuest",
-      "chapter": 22,
-      "reference": "node:102",
-      "phase": "complete"
     }
   ]
 }

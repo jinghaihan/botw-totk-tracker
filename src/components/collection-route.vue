@@ -58,7 +58,7 @@ const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCa
 const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
 const routeList = useRouteList(stops, () => points.value, () => compact.value)
 const catalogRows = computed(() => resolveRows(profile.value?.snapshot, catalog.value.map(gameLabels.localize), annotations.value))
-const rows = computed(() => taksaruRows(points.value, catalogRows.value, annotations.value))
+const rows = computed(() => taksaruRows(points.value, catalogRows.value))
 const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
 const current = computed(() => rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)

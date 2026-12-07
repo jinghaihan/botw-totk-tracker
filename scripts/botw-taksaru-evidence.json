@@ -2870,7 +2870,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:1:accept:quest:FirstTower",
+      "pointId": "quest:FirstTower",
       "catalogId": "quest:FirstTower",
       "chapter": 1,
       "node": 6,
@@ -2908,21 +2908,7 @@
       ]
     },
     {
-      "pointId": "quest:FirstTower",
-      "catalogId": "quest:FirstTower",
-      "chapter": 1,
-      "node": 8,
-      "basis": "article-quest",
-      "map": "76921-33..pn",
-      "pixel": [
-        484.06,
-        192.48
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Follow_the_Sheikah_Slate#Walkthrough",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:1:accept:quest:FindDungeon",
+      "pointId": "quest:FindDungeon",
       "catalogId": "quest:FindDungeon",
       "chapter": 1,
       "node": 9,
@@ -3221,21 +3207,7 @@
       ]
     },
     {
-      "pointId": "quest:FindDungeon",
-      "catalogId": "quest:FindDungeon",
-      "chapter": 1,
-      "node": 31,
-      "basis": "article-quest",
-      "map": "76921-33..pn",
-      "pixel": [
-        643.81,
-        127.44
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Isolated_Plateau#Walkthrough",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:1:accept:quest:GanonQuest",
+      "pointId": "quest:GanonQuest",
       "catalogId": "quest:GanonQuest",
       "chapter": 1,
       "node": 32,
@@ -3249,7 +3221,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:1:accept:quest:Find_Impa",
+      "pointId": "quest:Find_Impa",
       "catalogId": "quest:Find_Impa",
       "chapter": 1,
       "node": 33,
@@ -3321,20 +3293,6 @@
         338.06,
         41.21
       ]
-    },
-    {
-      "pointId": "quest:ex-treasure-ancient-mask",
-      "catalogId": "quest:ex-treasure-ancient-mask",
-      "chapter": 2,
-      "node": 7,
-      "basis": "article-quest",
-      "map": "76921-34..pn",
-      "pixel": [
-        539.72,
-        434.54
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Ancient_Mask",
-      "phase": "complete"
     },
     {
       "pointId": "korok:P13",
@@ -3765,10 +3723,10 @@
         642.96
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Wild_Horses",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:2:accept:quest:misko-the-great-bandit",
+      "pointId": "quest:misko-the-great-bandit",
       "catalogId": "quest:misko-the-great-bandit",
       "chapter": 2,
       "node": 49,
@@ -3842,7 +3800,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:2:accept:quest:the-priceless-maracas",
+      "pointId": "quest:the-priceless-maracas",
       "catalogId": "quest:the-priceless-maracas",
       "chapter": 2,
       "node": 59,
@@ -3866,20 +3824,6 @@
         551.48,
         507.75
       ]
-    },
-    {
-      "pointId": "quest:the-priceless-maracas",
-      "catalogId": "quest:the-priceless-maracas",
-      "chapter": 2,
-      "node": 62,
-      "basis": "article-quest",
-      "map": "76921-38..pn",
-      "pixel": [
-        413.7,
-        556.55
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Priceless_Maracas",
-      "phase": "complete"
     },
     {
       "pointId": "korok:D12",
@@ -3978,21 +3922,7 @@
       ]
     },
     {
-      "pointId": "quest:Find_Impa",
-      "catalogId": "quest:Find_Impa",
-      "chapter": 2,
-      "node": 71,
-      "basis": "article-quest",
-      "map": "76921-38..pn",
-      "pixel": [
-        -2467.21,
-        1100.92
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Seek_Out_Impa#Walkthrough",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:2:accept:quest:Find_4Relic",
+      "pointId": "quest:Find_4Relic",
       "catalogId": "quest:Find_4Relic",
       "chapter": 2,
       "node": 72,
@@ -4006,7 +3936,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:2:accept:quest:Camera",
+      "pointId": "quest:Camera",
       "catalogId": "quest:Camera",
       "chapter": 2,
       "node": 73,
@@ -4043,7 +3973,7 @@
         179.2
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Arrows_of_Burning_Heat",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:kokos-kitchen",
@@ -4057,7 +3987,7 @@
         151.01
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Koko's_Kitchen",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:cooking-with-koko",
@@ -4071,7 +4001,7 @@
         151.01
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Cooking_with_Koko",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:koko-cuisine",
@@ -4085,7 +4015,7 @@
         151.01
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Koko_Cuisine",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:kokos-specialty",
@@ -4099,7 +4029,7 @@
         151.01
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Koko's_Specialty",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:playtime-with-cottla",
@@ -4113,7 +4043,7 @@
         99.21
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Playtime_with_Cottla",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:flown-the-coop",
@@ -4127,7 +4057,7 @@
         96.41
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Flown_the_Coop",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon099:1648376382",
@@ -4205,7 +4135,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:3:accept:shrine-quest:the-cursed-statue",
+      "pointId": "shrine-quest:the-cursed-statue",
       "catalogId": "shrine-quest:the-cursed-statue",
       "chapter": 3,
       "node": 4,
@@ -4283,20 +4213,6 @@
         268.94,
         24.88
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-cursed-statue",
-      "catalogId": "shrine-quest:the-cursed-statue",
-      "chapter": 3,
-      "node": 10,
-      "basis": "article-quest",
-      "map": "76921-39..pn",
-      "pixel": [
-        295.54,
-        71.97
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Cursed_Statue",
-      "phase": "complete"
     },
     {
       "pointId": "korok:N28",
@@ -4407,7 +4323,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:3:accept:quest:the-weapon-connoisseur",
+      "pointId": "quest:the-weapon-connoisseur",
       "catalogId": "quest:the-weapon-connoisseur",
       "chapter": 3,
       "node": 28,
@@ -4432,7 +4348,7 @@
         234.17
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Statue's_Bargain",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon039:2175434126",
@@ -4467,10 +4383,10 @@
         313.81
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Hylian_Homeowner",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:3:accept:quest:from-the-ground-up",
+      "pointId": "quest:from-the-ground-up",
       "catalogId": "quest:from-the-ground-up",
       "chapter": 3,
       "node": 43,
@@ -4496,7 +4412,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:3:accept:shrine-quest:secret-of-the-cedars",
+      "pointId": "shrine-quest:secret-of-the-cedars",
       "catalogId": "shrine-quest:secret-of-the-cedars",
       "chapter": 3,
       "node": 45,
@@ -4510,7 +4426,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:3:accept:shrine-quest:the-spring-of-wisdom",
+      "pointId": "shrine-quest:the-spring-of-wisdom",
       "catalogId": "shrine-quest:the-spring-of-wisdom",
       "chapter": 3,
       "node": 46,
@@ -4535,7 +4451,7 @@
         176.45
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Gift_for_My_Beloved",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:N42",
@@ -4550,7 +4466,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:3:accept:quest:the-sheep-rustlers",
+      "pointId": "quest:the-sheep-rustlers",
       "catalogId": "quest:the-sheep-rustlers",
       "chapter": 3,
       "node": 51,
@@ -4588,20 +4504,6 @@
       ]
     },
     {
-      "pointId": "quest:Camera",
-      "catalogId": "quest:Camera",
-      "chapter": 3,
-      "node": 56,
-      "basis": "article-quest",
-      "map": "76921-41..pn",
-      "pixel": [
-        -1113.9,
-        -682.61
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Locked_Mementos#Walkthrough",
-      "phase": "complete"
-    },
-    {
       "pointId": "quest:slated-for-upgrades",
       "catalogId": "quest:slated-for-upgrades",
       "chapter": 3,
@@ -4613,7 +4515,7 @@
         180.09
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Slated_for_Upgrades",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:sunshroom-sensing",
@@ -4627,10 +4529,10 @@
         185.0
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Sunshroom_Sensing",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:3:accept:quest:robbies-research",
+      "pointId": "quest:robbies-research",
       "catalogId": "quest:robbies-research",
       "chapter": 3,
       "node": 62,
@@ -4811,7 +4713,7 @@
         443.63
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Hero's_Cache",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "fairy:Npc_DressFairy_00",
@@ -4849,7 +4751,7 @@
         165.35
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Find_the_Fairy_Fountain#Walkthrough",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:by-fireflys-light",
@@ -4863,10 +4765,10 @@
         208.78
       ],
       "guide": "https://www.zeldadungeon.net/wiki/By_Firefly's_Light",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:4:accept:quest:PictureMemory",
+      "pointId": "quest:PictureMemory",
       "catalogId": "quest:PictureMemory",
       "chapter": 4,
       "node": 9,
@@ -5147,23 +5049,7 @@
       ]
     },
     {
-      "pointId": "quest:misko-the-great-bandit",
-      "catalogId": "quest:misko-the-great-bandit",
-      "chapter": 4,
-      "node": 38,
-      "basis": "quest-context",
-      "map": "76921-47..pn",
-      "pixel": [
-        131.81,
-        -209.8
-      ],
-      "guide": "https://zeldawiki.wiki/wiki/Misko,_the_Great_Bandit",
-      "phase": "complete",
-      "anchor": "chest:3451030460",
-      "identity": "The authored cave at the Squabble River source contains the catalog cluster with Opal, Amber, two Sapphires, Luminous Stone and Flameblade. Opening a treasure chest completes this quest; no return to its stable giver is inserted."
-    },
-    {
-      "pointId": "route:taksaru:4:accept:shrine-quest:the-stolen-heirloom",
+      "pointId": "shrine-quest:the-stolen-heirloom",
       "catalogId": "shrine-quest:the-stolen-heirloom",
       "chapter": 4,
       "node": 42,
@@ -5196,20 +5082,6 @@
         404.03,
         -1163.37
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-stolen-heirloom",
-      "catalogId": "shrine-quest:the-stolen-heirloom",
-      "chapter": 4,
-      "node": 43,
-      "basis": "article-quest",
-      "map": "76921-47..pn",
-      "pixel": [
-        148.87,
-        -1148.59
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Stolen_Heirloom",
-      "phase": "complete"
     },
     {
       "pointId": "korok:N08",
@@ -5515,7 +5387,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:6:accept:shrine-quest:watch-out-for-the-flowers",
+      "pointId": "shrine-quest:watch-out-for-the-flowers",
       "catalogId": "shrine-quest:watch-out-for-the-flowers",
       "chapter": 6,
       "node": 7,
@@ -5557,20 +5429,6 @@
         64.25,
         380.61
       ]
-    },
-    {
-      "pointId": "shrine-quest:watch-out-for-the-flowers",
-      "catalogId": "shrine-quest:watch-out-for-the-flowers",
-      "chapter": 6,
-      "node": 8,
-      "basis": "article-quest",
-      "map": "76921-52..pn",
-      "pixel": [
-        32.86,
-        379.01
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Watch_Out_for_the_Flowers",
-      "phase": "complete"
     },
     {
       "pointId": "korok:Z47",
@@ -5759,7 +5617,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:6:accept:quest:ZoraDomain",
+      "pointId": "quest:ZoraDomain",
       "catalogId": "quest:ZoraDomain",
       "chapter": 6,
       "node": 27,
@@ -5806,21 +5664,7 @@
       ]
     },
     {
-      "pointId": "quest:ZoraDomain",
-      "catalogId": "quest:ZoraDomain",
-      "chapter": 6,
-      "node": 29,
-      "basis": "article-quest",
-      "map": "76921-54..pn",
-      "pixel": [
-        276.23,
-        43.37
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Reach_Zora's_Domain#Walkthrough",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:6:accept:quest:Water_Relic",
+      "pointId": "quest:Water_Relic",
       "catalogId": "quest:Water_Relic",
       "chapter": 6,
       "node": 30,
@@ -5845,7 +5689,7 @@
         -208.79
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Diving_is_Beauty!",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:lynel-safari",
@@ -5859,7 +5703,7 @@
         -202.67
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Lynel_Safari",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "temple:Water_Relic",
@@ -5872,20 +5716,6 @@
         917.34,
         546.99
       ]
-    },
-    {
-      "pointId": "quest:Water_Relic",
-      "catalogId": "quest:Water_Relic",
-      "chapter": 6,
-      "node": 34,
-      "basis": "article-quest",
-      "map": "76921-54..pn",
-      "pixel": [
-        1280.01,
-        -227.58
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Ruta_(Main_Quest)#Walkthrough",
-      "phase": "complete"
     },
     {
       "pointId": "memory:miphas-touch",
@@ -5928,7 +5758,7 @@
       "guide": "https://www.zeldadungeon.net/wiki/Zora's_Domain_(Breath_of_the_Wild)#Seed044"
     },
     {
-      "pointId": "route:taksaru:6:accept:quest:zora-stone-monuments",
+      "pointId": "quest:zora-stone-monuments",
       "catalogId": "quest:zora-stone-monuments",
       "chapter": 6,
       "node": 39,
@@ -5942,7 +5772,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:6:accept:quest:the-giant-of-ralis-pond",
+      "pointId": "quest:the-giant-of-ralis-pond",
       "catalogId": "quest:the-giant-of-ralis-pond",
       "chapter": 6,
       "node": 40,
@@ -5956,7 +5786,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:6:accept:quest:a-wife-washed-away",
+      "pointId": "quest:a-wife-washed-away",
       "catalogId": "quest:a-wife-washed-away",
       "chapter": 6,
       "node": 41,
@@ -5981,7 +5811,7 @@
         283.28
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Frog_Catching",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:luminous-stone-gathering",
@@ -5995,27 +5825,13 @@
         300.98
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Luminous_Stone_Gathering",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:6:accept:shrine-quest:the-ceremonial-song",
-      "catalogId": "shrine-quest:the-ceremonial-song",
-      "chapter": 6,
-      "node": 44,
-      "basis": "article-quest",
-      "map": "76921-55..pn",
-      "pixel": [
-        577.46,
-        278.28
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Ceremonial_Song",
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:6:accept:shrine-quest:the-ceremonial-song:2",
+      "pointId": "shrine-quest:the-ceremonial-song",
       "catalogId": "shrine-quest:the-ceremonial-song",
       "chapter": 6,
-      "node": 50,
+      "node": 44,
       "basis": "article-quest",
       "map": "76921-55..pn",
       "pixel": [
@@ -6045,20 +5861,6 @@
         422.16,
         334.97
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-ceremonial-song",
-      "catalogId": "shrine-quest:the-ceremonial-song",
-      "chapter": 6,
-      "node": 52,
-      "basis": "article-quest",
-      "map": "76921-55..pn",
-      "pixel": [
-        577.46,
-        278.28
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Ceremonial_Song",
-      "phase": "complete"
     },
     {
       "pointId": "hinox:2083136285",
@@ -6097,7 +5899,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:6:accept:quest:special-delivery",
+      "pointId": "quest:special-delivery",
       "catalogId": "quest:special-delivery",
       "chapter": 6,
       "node": 62,
@@ -6422,7 +6224,7 @@
         596.83
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Riverbed_Reward",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:Z21",
@@ -6583,7 +6385,7 @@
         443.19
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Balloon_Flight",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "location:Location_ShinyarkiVillage",
@@ -6658,20 +6460,6 @@
       ]
     },
     {
-      "pointId": "quest:ex-strange-mask-rumors",
-      "catalogId": "quest:ex-strange-mask-rumors",
-      "chapter": 7,
-      "node": 15,
-      "basis": "article-quest",
-      "map": "76921-62..pn",
-      "pixel": [
-        776.34,
-        876.75
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Strange_Mask_Rumors",
-      "phase": "complete"
-    },
-    {
       "pointId": "chest:Dungeon022:944710900",
       "catalogId": "chest:Dungeon022:944710900",
       "chapter": 7,
@@ -6693,7 +6481,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:7:accept:quest:Get_MasterSword",
+      "pointId": "quest:Get_MasterSword",
       "catalogId": "quest:Get_MasterSword",
       "chapter": 7,
       "node": 19,
@@ -6718,7 +6506,7 @@
         224.13
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Legendary_Rabbit_Trial",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-freezing-rod",
@@ -6732,7 +6520,7 @@
         251.33
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Freezing_Rod",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:riddles-of-hyrule",
@@ -6746,10 +6534,10 @@
         222.74
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Riddles_of_Hyrule",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:7:accept:quest:the-korok-trials",
+      "pointId": "quest:the-korok-trials",
       "catalogId": "quest:the-korok-trials",
       "chapter": 7,
       "node": 30,
@@ -6763,7 +6551,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:7:accept:shrine-quest:the-test-of-wood",
+      "pointId": "shrine-quest:the-test-of-wood",
       "catalogId": "shrine-quest:the-test-of-wood",
       "chapter": 7,
       "node": 31,
@@ -6798,21 +6586,7 @@
       ]
     },
     {
-      "pointId": "shrine-quest:the-test-of-wood",
-      "catalogId": "shrine-quest:the-test-of-wood",
-      "chapter": 7,
-      "node": 32,
-      "basis": "article-quest",
-      "map": "76921-62..pn",
-      "pixel": [
-        461.03,
-        235.08
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Test_of_Wood",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:7:accept:shrine-quest:the-lost-pilgrimage",
+      "pointId": "shrine-quest:the-lost-pilgrimage",
       "catalogId": "shrine-quest:the-lost-pilgrimage",
       "chapter": 7,
       "node": 33,
@@ -6847,21 +6621,7 @@
       ]
     },
     {
-      "pointId": "shrine-quest:the-lost-pilgrimage",
-      "catalogId": "shrine-quest:the-lost-pilgrimage",
-      "chapter": 7,
-      "node": 34,
-      "basis": "article-quest",
-      "map": "76921-62..pn",
-      "pixel": [
-        266.59,
-        191.71
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Lost_Pilgrimage",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:7:accept:shrine-quest:trial-of-second-sight",
+      "pointId": "shrine-quest:trial-of-second-sight",
       "catalogId": "shrine-quest:trial-of-second-sight",
       "chapter": 7,
       "node": 35,
@@ -6894,20 +6654,6 @@
         116.87,
         371.74
       ]
-    },
-    {
-      "pointId": "shrine-quest:trial-of-second-sight",
-      "catalogId": "shrine-quest:trial-of-second-sight",
-      "chapter": 7,
-      "node": 36,
-      "basis": "article-quest",
-      "map": "76921-62..pn",
-      "pixel": [
-        263.32,
-        348.93
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Trial_of_Second_Sight",
-      "phase": "complete"
     },
     {
       "pointId": "korok:K30",
@@ -7237,7 +6983,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:7:accept:quest:leviathan-bones",
+      "pointId": "quest:leviathan-bones",
       "catalogId": "quest:leviathan-bones",
       "chapter": 7,
       "node": 68,
@@ -7443,7 +7189,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:7:accept:shrine-quest:shrouded-shrine",
+      "pointId": "shrine-quest:shrouded-shrine",
       "catalogId": "shrine-quest:shrouded-shrine",
       "chapter": 7,
       "node": 90,
@@ -7476,20 +7222,6 @@
         426.8,
         311.58
       ]
-    },
-    {
-      "pointId": "shrine-quest:shrouded-shrine",
-      "catalogId": "shrine-quest:shrouded-shrine",
-      "chapter": 7,
-      "node": 91,
-      "basis": "article-quest",
-      "map": "76921-70..pn",
-      "pixel": [
-        337.13,
-        308.54
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Shrouded_Shrine",
-      "phase": "complete"
     },
     {
       "pointId": "hinox:2530315670",
@@ -7717,7 +7449,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:8:accept:quest:the-royal-white-stallion",
+      "pointId": "quest:the-royal-white-stallion",
       "catalogId": "quest:the-royal-white-stallion",
       "chapter": 8,
       "node": 22,
@@ -7753,20 +7485,6 @@
         246.12,
         998.34
       ]
-    },
-    {
-      "pointId": "quest:the-royal-white-stallion",
-      "catalogId": "quest:the-royal-white-stallion",
-      "chapter": 8,
-      "node": 25,
-      "basis": "article-quest",
-      "map": "76921-73..pn",
-      "pixel": [
-        411.92,
-        1236.88
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Royal_White_Stallion",
-      "phase": "complete"
     },
     {
       "pointId": "korok:R78",
@@ -8132,7 +7850,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:8:accept:shrine-quest:the-two-rings",
+      "pointId": "shrine-quest:the-two-rings",
       "catalogId": "shrine-quest:the-two-rings",
       "chapter": 8,
       "node": 60,
@@ -8165,20 +7883,6 @@
         163.81,
         344.22
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-two-rings",
-      "catalogId": "shrine-quest:the-two-rings",
-      "chapter": 8,
-      "node": 61,
-      "basis": "article-quest",
-      "map": "76921-75..pn",
-      "pixel": [
-        374.45,
-        304.62
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Two_Rings",
-      "phase": "complete"
     },
     {
       "pointId": "korok:R38",
@@ -8289,7 +7993,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:8:accept:shrine-quest:trial-of-thunder",
+      "pointId": "shrine-quest:trial-of-thunder",
       "catalogId": "shrine-quest:trial-of-thunder",
       "chapter": 8,
       "node": 72,
@@ -8331,20 +8035,6 @@
         63.12,
         80.09
       ]
-    },
-    {
-      "pointId": "shrine-quest:trial-of-thunder",
-      "catalogId": "shrine-quest:trial-of-thunder",
-      "chapter": 8,
-      "node": 73,
-      "basis": "article-quest",
-      "map": "76921-76..pn",
-      "pixel": [
-        64.42,
-        76.89
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Trial_of_Thunder",
-      "phase": "complete"
     },
     {
       "pointId": "korok:R15",
@@ -8563,7 +8253,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:8:accept:quest:a-gift-for-the-great-fairy",
+      "pointId": "quest:a-gift-for-the-great-fairy",
       "catalogId": "quest:a-gift-for-the-great-fairy",
       "chapter": 8,
       "node": 95,
@@ -8577,7 +8267,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:8:accept:shrine-quest:cliffside-etchings",
+      "pointId": "shrine-quest:cliffside-etchings",
       "catalogId": "shrine-quest:cliffside-etchings",
       "chapter": 8,
       "node": 96,
@@ -8621,19 +8311,6 @@
       ]
     },
     {
-      "pointId": "quest:Get_MasterSword",
-      "catalogId": "quest:Get_MasterSword",
-      "chapter": 8,
-      "node": 98,
-      "basis": "article-quest",
-      "map": "76921-78..pn",
-      "pixel": [
-        3355.52,
-        -1286.85
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Hero's_Sword#Walkthrough"
-    },
-    {
       "pointId": "memory:the-master-sword",
       "catalogId": "memory:the-master-sword",
       "chapter": 8,
@@ -8644,20 +8321,6 @@
         3351.9,
         -1312.83
       ]
-    },
-    {
-      "pointId": "quest:the-korok-trials",
-      "catalogId": "quest:the-korok-trials",
-      "chapter": 8,
-      "node": 98,
-      "basis": "article-quest",
-      "map": "76921-78..pn",
-      "pixel": [
-        3355.52,
-        -1314.79
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Korok_Trials",
-      "phase": "complete"
     },
     {
       "pointId": "korok:R37",
@@ -8672,7 +8335,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:8:accept:shrine-quest:under-a-red-moon",
+      "pointId": "shrine-quest:under-a-red-moon",
       "catalogId": "shrine-quest:under-a-red-moon",
       "chapter": 8,
       "node": 102,
@@ -8705,20 +8368,6 @@
         398.02,
         338.83
       ]
-    },
-    {
-      "pointId": "shrine-quest:under-a-red-moon",
-      "catalogId": "shrine-quest:under-a-red-moon",
-      "chapter": 8,
-      "node": 104,
-      "basis": "article-quest",
-      "map": "76921-79..pn",
-      "pixel": [
-        380.62,
-        329.13
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Under_a_Red_Moon",
-      "phase": "complete"
     },
     {
       "pointId": "korok:R59",
@@ -9168,20 +8817,6 @@
       ]
     },
     {
-      "pointId": "quest:a-gift-for-the-great-fairy",
-      "catalogId": "quest:a-gift-for-the-great-fairy",
-      "chapter": 9,
-      "node": 19,
-      "basis": "article-quest",
-      "map": "76921-82..pn",
-      "pixel": [
-        947.6,
-        482.4
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/A_Gift_for_the_Great_Fairy",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:T30",
       "catalogId": "korok:T30",
       "chapter": 9,
@@ -9277,7 +8912,7 @@
         191.47
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Curry_for_What_Ails_You",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:T11",
@@ -9304,7 +8939,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:9:accept:shrine-quest:the-bird-in-the-mountains",
+      "pointId": "shrine-quest:the-bird-in-the-mountains",
       "catalogId": "shrine-quest:the-bird-in-the-mountains",
       "chapter": 9,
       "node": 31,
@@ -9368,7 +9003,7 @@
         137.95
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Apple_of_My_Eye",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-spark-of-romance",
@@ -9382,10 +9017,10 @@
         112.85
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Spark_of_Romance",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:9:accept:quest:Wind_Relic",
+      "pointId": "quest:Wind_Relic",
       "catalogId": "quest:Wind_Relic",
       "chapter": 9,
       "node": 37,
@@ -9477,20 +9112,6 @@
       ]
     },
     {
-      "pointId": "quest:Wind_Relic",
-      "catalogId": "quest:Wind_Relic",
-      "chapter": 9,
-      "node": 43,
-      "basis": "article-quest",
-      "map": "76921-84..pn",
-      "pixel": [
-        256.04,
-        515.51
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Medoh_(Main_Quest)#Walkthrough",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:T14",
       "catalogId": "korok:T14",
       "chapter": 9,
@@ -9515,7 +9136,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:9:accept:quest:find-kheel",
+      "pointId": "quest:find-kheel",
       "catalogId": "quest:find-kheel",
       "chapter": 9,
       "node": 47,
@@ -9565,21 +9186,7 @@
       ]
     },
     {
-      "pointId": "quest:find-kheel",
-      "catalogId": "quest:find-kheel",
-      "chapter": 9,
-      "node": 52,
-      "basis": "article-quest",
-      "map": "76921-85..pn",
-      "pixel": [
-        514.77,
-        381.49
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Find_Kheel",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:9:accept:shrine-quest:recital-at-warblers-nest",
+      "pointId": "shrine-quest:recital-at-warblers-nest",
       "catalogId": "shrine-quest:recital-at-warblers-nest",
       "chapter": 9,
       "node": 53,
@@ -9629,7 +9236,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:9:accept:shrine-quest:the-ancient-rito-song",
+      "pointId": "shrine-quest:the-ancient-rito-song",
       "catalogId": "shrine-quest:the-ancient-rito-song",
       "chapter": 9,
       "node": 58,
@@ -9643,7 +9250,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:9:accept:quest:face-the-frost-talus",
+      "pointId": "quest:face-the-frost-talus",
       "catalogId": "quest:face-the-frost-talus",
       "chapter": 9,
       "node": 69,
@@ -9654,20 +9261,6 @@
         360.91
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Face_the_Frost_Talus",
-      "phase": "accept"
-    },
-    {
-      "pointId": "route:taksaru:9:accept:shrine-quest:recital-at-warblers-nest:2",
-      "catalogId": "shrine-quest:recital-at-warblers-nest",
-      "chapter": 9,
-      "node": 71,
-      "basis": "article-quest",
-      "map": "76921-85..pn",
-      "pixel": [
-        322.61,
-        393.1
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Recital_at_Warbler's_Nest",
       "phase": "accept"
     },
     {
@@ -9699,20 +9292,6 @@
         300.28,
         410.84
       ]
-    },
-    {
-      "pointId": "shrine-quest:recital-at-warblers-nest",
-      "catalogId": "shrine-quest:recital-at-warblers-nest",
-      "chapter": 9,
-      "node": 74,
-      "basis": "article-quest",
-      "map": "76921-85..pn",
-      "pixel": [
-        322.61,
-        393.1
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Recital_at_Warbler's_Nest",
-      "phase": "complete"
     },
     {
       "pointId": "korok:T09",
@@ -9775,20 +9354,6 @@
       ]
     },
     {
-      "pointId": "route:taksaru:9:accept:shrine-quest:the-ancient-rito-song:2",
-      "catalogId": "shrine-quest:the-ancient-rito-song",
-      "chapter": 9,
-      "node": 82,
-      "basis": "article-quest",
-      "map": "76921-86..pn",
-      "pixel": [
-        241.82,
-        -18.28
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Ancient_Rito_Song",
-      "phase": "accept"
-    },
-    {
       "pointId": "chest:Dungeon008:159148495",
       "catalogId": "chest:Dungeon008:159148495",
       "chapter": 9,
@@ -9817,20 +9382,6 @@
         222.3,
         265.84
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-ancient-rito-song",
-      "catalogId": "shrine-quest:the-ancient-rito-song",
-      "chapter": 9,
-      "node": 84,
-      "basis": "article-quest",
-      "map": "76921-86..pn",
-      "pixel": [
-        241.82,
-        -18.28
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Ancient_Rito_Song",
-      "phase": "complete"
     },
     {
       "pointId": "korok:Z14",
@@ -9940,7 +9491,7 @@
         33.28
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Landscape_of_a_Stable",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon031:4073019342",
@@ -10311,7 +9862,7 @@
         145.67
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Fireproof_Lizard_Roundup",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:E19",
@@ -10350,7 +9901,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:10:accept:shrine-quest:a-brothers-roast",
+      "pointId": "shrine-quest:a-brothers-roast",
       "catalogId": "shrine-quest:a-brothers-roast",
       "chapter": 10,
       "node": 49,
@@ -10364,7 +9915,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:10:accept:quest:the-road-to-respect",
+      "pointId": "quest:the-road-to-respect",
       "catalogId": "quest:the-road-to-respect",
       "chapter": 10,
       "node": 50,
@@ -10378,7 +9929,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:10:accept:quest:Fire_Relic",
+      "pointId": "quest:Fire_Relic",
       "catalogId": "quest:Fire_Relic",
       "chapter": 10,
       "node": 51,
@@ -10450,20 +10001,6 @@
         245.9,
         403.57
       ]
-    },
-    {
-      "pointId": "shrine-quest:a-brothers-roast",
-      "catalogId": "shrine-quest:a-brothers-roast",
-      "chapter": 10,
-      "node": 53,
-      "basis": "article-quest",
-      "map": "76921-90..pn",
-      "pixel": [
-        137.79,
-        492.76
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/A_Brother's_Roast",
-      "phase": "complete"
     },
     {
       "pointId": "korok:E15",
@@ -10604,20 +10141,6 @@
       ]
     },
     {
-      "pointId": "quest:the-road-to-respect",
-      "catalogId": "quest:the-road-to-respect",
-      "chapter": 10,
-      "node": 65,
-      "basis": "article-quest",
-      "map": "76921-91..pn",
-      "pixel": [
-        434.72,
-        953.25
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Road_to_Respect",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:K03",
       "catalogId": "korok:K03",
       "chapter": 10,
@@ -10714,7 +10237,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:10:accept:shrine-quest:the-gut-check-challenge",
+      "pointId": "shrine-quest:the-gut-check-challenge",
       "catalogId": "shrine-quest:the-gut-check-challenge",
       "chapter": 10,
       "node": 77,
@@ -10747,20 +10270,6 @@
         432.25,
         178.39
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-gut-check-challenge",
-      "catalogId": "shrine-quest:the-gut-check-challenge",
-      "chapter": 10,
-      "node": 78,
-      "basis": "article-quest",
-      "map": "76921-92..pn",
-      "pixel": [
-        439.4,
-        170.86
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Gut_Check_Challenge",
-      "phase": "complete"
     },
     {
       "pointId": "korok:E06",
@@ -10870,7 +10379,7 @@
         788.82
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Death_Mountain's_Secret",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon064:3884443295",
@@ -10918,20 +10427,6 @@
       ]
     },
     {
-      "pointId": "quest:Fire_Relic",
-      "catalogId": "quest:Fire_Relic",
-      "chapter": 10,
-      "node": 93,
-      "basis": "article-quest",
-      "map": "76921-93..pn",
-      "pixel": [
-        148.28,
-        586.34
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Rudania_(Main_Quest)#Walkthrough",
-      "phase": "complete"
-    },
-    {
       "pointId": "quest:the-jewel-trade",
       "catalogId": "quest:the-jewel-trade",
       "chapter": 10,
@@ -10943,7 +10438,7 @@
         602.84
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Jewel_Trade",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:C89",
@@ -11132,7 +10627,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:11:accept:shrine-quest:test-of-will",
+      "pointId": "shrine-quest:test-of-will",
       "catalogId": "shrine-quest:test-of-will",
       "chapter": 11,
       "node": 17,
@@ -11174,20 +10669,6 @@
         366.97,
         16.48
       ]
-    },
-    {
-      "pointId": "shrine-quest:test-of-will",
-      "catalogId": "shrine-quest:test-of-will",
-      "chapter": 11,
-      "node": 18,
-      "basis": "article-quest",
-      "map": "76921-94..pn",
-      "pixel": [
-        366.07,
-        58.81
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Test_of_Will",
-      "phase": "complete"
     },
     {
       "pointId": "korok:W07",
@@ -11369,10 +10850,10 @@
         281.04
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Rushroom_Rush!",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:11:accept:quest:missing-in-action",
+      "pointId": "quest:missing-in-action",
       "catalogId": "quest:missing-in-action",
       "chapter": 11,
       "node": 37,
@@ -11476,7 +10957,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:11:accept:shrine-quest:the-eye-of-the-sandstorm",
+      "pointId": "shrine-quest:the-eye-of-the-sandstorm",
       "catalogId": "shrine-quest:the-eye-of-the-sandstorm",
       "chapter": 11,
       "node": 43,
@@ -11501,7 +10982,7 @@
         497.48
       ],
       "guide": "https://www.zeldadungeon.net/wiki/An_Ice_Guy",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "talus:372172601",
@@ -11576,20 +11057,6 @@
       ]
     },
     {
-      "pointId": "shrine-quest:the-eye-of-the-sandstorm",
-      "catalogId": "shrine-quest:the-eye-of-the-sandstorm",
-      "chapter": 11,
-      "node": 51,
-      "basis": "article-quest",
-      "map": "76921-95..pn",
-      "pixel": [
-        258.95,
-        475.67
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Eye_of_the_Sandstorm",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:W17",
       "catalogId": "korok:W17",
       "chapter": 11,
@@ -11614,7 +11081,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:11:accept:shrine-quest:sign-of-the-shadow",
+      "pointId": "shrine-quest:sign-of-the-shadow",
       "catalogId": "shrine-quest:sign-of-the-shadow",
       "chapter": 11,
       "node": 55,
@@ -11647,20 +11114,6 @@
         79.47,
         95.76
       ]
-    },
-    {
-      "pointId": "shrine-quest:sign-of-the-shadow",
-      "catalogId": "shrine-quest:sign-of-the-shadow",
-      "chapter": 11,
-      "node": 57,
-      "basis": "article-quest",
-      "map": "76921-95..pn",
-      "pixel": [
-        17.67,
-        20.23
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Sign_of_the_Shadow",
-      "phase": "complete"
     },
     {
       "pointId": "korok:G31",
@@ -11720,7 +11173,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:11:accept:quest:GerudoTown",
+      "pointId": "quest:GerudoTown",
       "catalogId": "quest:GerudoTown",
       "chapter": 11,
       "node": 64,
@@ -11734,21 +11187,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "quest:GerudoTown",
-      "catalogId": "quest:GerudoTown",
-      "chapter": 11,
-      "node": 67,
-      "basis": "article-quest",
-      "map": "76921-97..pn",
-      "pixel": [
-        52.7,
-        549.11
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Forbidden_City_Entry#Walkthrough",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:11:accept:shrine-quest:the-silent-swordswomen",
+      "pointId": "shrine-quest:the-silent-swordswomen",
       "catalogId": "shrine-quest:the-silent-swordswomen",
       "chapter": 11,
       "node": 70,
@@ -11762,7 +11201,7 @@
       "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:11:accept:shrine-quest:the-seven-heroines",
+      "pointId": "shrine-quest:the-seven-heroines",
       "catalogId": "shrine-quest:the-seven-heroines",
       "chapter": 11,
       "node": 71,
@@ -11787,7 +11226,7 @@
         721.58
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Tools_of_the_Trade",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-secret-clubs-secret",
@@ -11801,10 +11240,10 @@
         754.43
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Secret_Club's_Secret",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:11:accept:quest:the-eighth-heroine",
+      "pointId": "quest:the-eighth-heroine",
       "catalogId": "quest:the-eighth-heroine",
       "chapter": 11,
       "node": 77,
@@ -11830,7 +11269,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:11:accept:quest:Electric_Relic",
+      "pointId": "quest:Electric_Relic",
       "catalogId": "quest:Electric_Relic",
       "chapter": 11,
       "node": 79,
@@ -12282,20 +11721,6 @@
       ]
     },
     {
-      "pointId": "route:taksaru:12:accept:shrine-quest:cliffside-etchings",
-      "catalogId": "shrine-quest:cliffside-etchings",
-      "chapter": 12,
-      "node": 29,
-      "basis": "article-quest",
-      "map": "76921-99..pn",
-      "pixel": [
-        492.55,
-        -207.09
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Cliffside_Etchings",
-      "phase": "accept"
-    },
-    {
       "pointId": "chest:Dungeon100:2835421124",
       "catalogId": "chest:Dungeon100:2835421124",
       "chapter": 12,
@@ -12315,20 +11740,6 @@
         241.32,
         126.99
       ]
-    },
-    {
-      "pointId": "shrine-quest:cliffside-etchings",
-      "catalogId": "shrine-quest:cliffside-etchings",
-      "chapter": 12,
-      "node": 30,
-      "basis": "article-quest",
-      "map": "76921-99..pn",
-      "pixel": [
-        492.55,
-        -207.09
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Cliffside_Etchings",
-      "phase": "complete"
     },
     {
       "pointId": "korok:G05",
@@ -12448,20 +11859,6 @@
       ]
     },
     {
-      "pointId": "quest:the-eighth-heroine",
-      "catalogId": "quest:the-eighth-heroine",
-      "chapter": 12,
-      "node": 42,
-      "basis": "article-quest",
-      "map": "76921-99..pn",
-      "pixel": [
-        255.71,
-        712.52
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Eighth_Heroine",
-      "phase": "complete"
-    },
-    {
       "pointId": "quest:the-forgotten-sword",
       "catalogId": "quest:the-forgotten-sword",
       "chapter": 12,
@@ -12473,7 +11870,7 @@
         723.41
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Forgotten_Sword",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:medicinal-molduga",
@@ -12487,20 +11884,6 @@
         169.08
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Medicinal_Molduga",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:12:accept:quest:Electric_Relic",
-      "catalogId": "quest:Electric_Relic",
-      "chapter": 12,
-      "node": 48,
-      "basis": "article-quest",
-      "map": "76921-100..pn",
-      "pixel": [
-        109.01,
-        233.23
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Naboris_(Main_Quest)#Walkthrough",
       "phase": "accept"
     },
     {
@@ -12528,20 +11911,6 @@
       ]
     },
     {
-      "pointId": "quest:Electric_Relic",
-      "catalogId": "quest:Electric_Relic",
-      "chapter": 12,
-      "node": 51,
-      "basis": "article-quest",
-      "map": "76921-100..pn",
-      "pixel": [
-        109.01,
-        233.23
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Divine_Beast_Vah_Naboris_(Main_Quest)#Walkthrough",
-      "phase": "complete"
-    },
-    {
       "pointId": "temple:Electric_Relic",
       "catalogId": "temple:Electric_Relic",
       "chapter": 12,
@@ -12552,20 +11921,6 @@
         2535.57,
         -236.89
       ]
-    },
-    {
-      "pointId": "quest:Find_4Relic",
-      "catalogId": "quest:Find_4Relic",
-      "chapter": 12,
-      "node": 51,
-      "basis": "article-quest",
-      "map": "76921-100..pn",
-      "pixel": [
-        7858.8,
-        -2478.22
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Free_the_Divine_Beasts#Walkthrough",
-      "phase": "complete"
     },
     {
       "pointId": "korok:P09",
@@ -12580,7 +11935,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:13:accept:quest:BalladOfHeroes",
+      "pointId": "quest:BalladOfHeroes",
       "catalogId": "quest:BalladOfHeroes",
       "chapter": 13,
       "node": 5,
@@ -12729,7 +12084,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:13:accept:quest:ex-champion-daruks-song",
+      "pointId": "quest:ex-champion-daruks-song",
       "catalogId": "quest:ex-champion-daruks-song",
       "chapter": 13,
       "node": 16,
@@ -12992,20 +12347,6 @@
       ]
     },
     {
-      "pointId": "route:taksaru:14:accept:shrine-quest:the-seven-heroines",
-      "catalogId": "shrine-quest:the-seven-heroines",
-      "chapter": 14,
-      "node": 9,
-      "basis": "article-quest",
-      "map": "76921-103..pn",
-      "pixel": [
-        -388.42,
-        207.78
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Seven_Heroines",
-      "phase": "accept"
-    },
-    {
       "pointId": "chest:Dungeon110:1956105793",
       "catalogId": "chest:Dungeon110:1956105793",
       "chapter": 14,
@@ -13025,20 +12366,6 @@
         299.87,
         167.37
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-seven-heroines",
-      "catalogId": "shrine-quest:the-seven-heroines",
-      "chapter": 14,
-      "node": 10,
-      "basis": "article-quest",
-      "map": "76921-103..pn",
-      "pixel": [
-        -388.42,
-        207.78
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Seven_Heroines",
-      "phase": "complete"
     },
     {
       "pointId": "korok:W40",
@@ -13125,7 +12452,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:14:accept:quest:ex-champion-urbosas-song",
+      "pointId": "quest:ex-champion-urbosas-song",
       "catalogId": "quest:ex-champion-urbosas-song",
       "chapter": 14,
       "node": 27,
@@ -13163,7 +12490,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:14:accept:shrine-quest:secret-of-the-snowy-peaks",
+      "pointId": "shrine-quest:secret-of-the-snowy-peaks",
       "catalogId": "shrine-quest:secret-of-the-snowy-peaks",
       "chapter": 14,
       "node": 30,
@@ -13196,20 +12523,6 @@
         676.84,
         305.14
       ]
-    },
-    {
-      "pointId": "shrine-quest:secret-of-the-snowy-peaks",
-      "catalogId": "shrine-quest:secret-of-the-snowy-peaks",
-      "chapter": 14,
-      "node": 32,
-      "basis": "article-quest",
-      "map": "76921-104..pn",
-      "pixel": [
-        693.9,
-        330.67
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Secret_of_the_Snowy_Peaks",
-      "phase": "complete"
     },
     {
       "pointId": "korok:W60",
@@ -13260,7 +12573,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:14:accept:shrine-quest:the-desert-labyrinth",
+      "pointId": "shrine-quest:the-desert-labyrinth",
       "catalogId": "shrine-quest:the-desert-labyrinth",
       "chapter": 14,
       "node": 37,
@@ -13293,20 +12606,6 @@
         462.31,
         313.76
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-desert-labyrinth",
-      "catalogId": "shrine-quest:the-desert-labyrinth",
-      "chapter": 14,
-      "node": 38,
-      "basis": "article-quest",
-      "map": "76921-104..pn",
-      "pixel": [
-        461.75,
-        246.53
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Desert_Labyrinth",
-      "phase": "complete"
     },
     {
       "pointId": "korok:W49",
@@ -13390,7 +12689,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:14:accept:shrine-quest:the-perfect-drink",
+      "pointId": "shrine-quest:the-perfect-drink",
       "catalogId": "shrine-quest:the-perfect-drink",
       "chapter": 14,
       "node": 48,
@@ -13464,7 +12763,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:14:accept:shrine-quest:the-undefeated-champ",
+      "pointId": "shrine-quest:the-undefeated-champ",
       "catalogId": "shrine-quest:the-undefeated-champ",
       "chapter": 14,
       "node": 55,
@@ -13497,20 +12796,6 @@
         379.91,
         53.32
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-undefeated-champ",
-      "catalogId": "shrine-quest:the-undefeated-champ",
-      "chapter": 14,
-      "node": 56,
-      "basis": "article-quest",
-      "map": "76921-106..pn",
-      "pixel": [
-        413.19,
-        45.18
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Undefeated_Champ",
-      "phase": "complete"
     },
     {
       "pointId": "korok:W47",
@@ -13762,20 +13047,6 @@
       ]
     },
     {
-      "pointId": "shrine-quest:the-silent-swordswomen",
-      "catalogId": "shrine-quest:the-silent-swordswomen",
-      "chapter": 14,
-      "node": 78,
-      "basis": "article-quest",
-      "map": "76921-109..pn",
-      "pixel": [
-        985.25,
-        923.86
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Silent_Swordswomen",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:W18",
       "catalogId": "korok:W18",
       "chapter": 14,
@@ -13812,20 +13083,6 @@
       ]
     },
     {
-      "pointId": "route:taksaru:14:accept:shrine-quest:the-perfect-drink:2",
-      "catalogId": "shrine-quest:the-perfect-drink",
-      "chapter": 14,
-      "node": 85,
-      "basis": "article-quest",
-      "map": "76921-110..pn",
-      "pixel": [
-        1854.94,
-        1530.66
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Perfect_Drink",
-      "phase": "accept"
-    },
-    {
       "pointId": "chest:Dungeon107:3717856843",
       "catalogId": "chest:Dungeon107:3717856843",
       "chapter": 14,
@@ -13847,21 +13104,7 @@
       ]
     },
     {
-      "pointId": "shrine-quest:the-perfect-drink",
-      "catalogId": "shrine-quest:the-perfect-drink",
-      "chapter": 14,
-      "node": 87,
-      "basis": "article-quest",
-      "map": "76921-110..pn",
-      "pixel": [
-        1854.94,
-        1530.66
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Perfect_Drink",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:14:accept:quest:the-thunder-helm",
+      "pointId": "quest:the-thunder-helm",
       "catalogId": "quest:the-thunder-helm",
       "chapter": 14,
       "node": 88,
@@ -13886,7 +13129,7 @@
         179.15
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Mystery_Polluter",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:the-search-for-barta",
@@ -13900,7 +13143,7 @@
         291.61
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Search_for_Barta",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon134:2056438385",
@@ -13924,20 +13167,6 @@
       ]
     },
     {
-      "pointId": "quest:missing-in-action",
-      "catalogId": "quest:missing-in-action",
-      "chapter": 14,
-      "node": 97,
-      "basis": "article-quest",
-      "map": "76921-111..pn",
-      "pixel": [
-        49.16,
-        479.09
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Missing_in_Action",
-      "phase": "complete"
-    },
-    {
       "pointId": "quest:good-sized-horse",
       "catalogId": "quest:good-sized-horse",
       "chapter": 14,
@@ -13949,7 +13178,7 @@
         154.19
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Good-Sized_Horse",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon121:1235062787",
@@ -13973,21 +13202,7 @@
       ]
     },
     {
-      "pointId": "quest:ex-champion-urbosas-song",
-      "catalogId": "quest:ex-champion-urbosas-song",
-      "chapter": 14,
-      "node": 108,
-      "basis": "article-quest",
-      "map": "76921-111..pn",
-      "pixel": [
-        1127.52,
-        1138.81
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Champion_Urbosa's_Song",
-      "phase": "complete"
-    },
-    {
-      "pointId": "route:taksaru:15:accept:quest:ex-champion-revalis-song",
+      "pointId": "quest:ex-champion-revalis-song",
       "catalogId": "quest:ex-champion-revalis-song",
       "chapter": 15,
       "node": 3,
@@ -14277,7 +13492,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:15:accept:quest:stalhorse-pictured",
+      "pointId": "quest:stalhorse-pictured",
       "catalogId": "quest:stalhorse-pictured",
       "chapter": 15,
       "node": 29,
@@ -14351,7 +13566,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:15:accept:shrine-quest:trial-on-the-cliff",
+      "pointId": "shrine-quest:trial-on-the-cliff",
       "catalogId": "shrine-quest:trial-on-the-cliff",
       "chapter": 15,
       "node": 36,
@@ -14384,20 +13599,6 @@
         618.89,
         107.28
       ]
-    },
-    {
-      "pointId": "shrine-quest:trial-on-the-cliff",
-      "catalogId": "shrine-quest:trial-on-the-cliff",
-      "chapter": 15,
-      "node": 37,
-      "basis": "article-quest",
-      "map": "76921-115..pn",
-      "pixel": [
-        503.75,
-        107.21
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Trial_on_the_Cliff",
-      "phase": "complete"
     },
     {
       "pointId": "korok:H06",
@@ -14964,20 +14165,6 @@
       ]
     },
     {
-      "pointId": "quest:face-the-frost-talus",
-      "catalogId": "quest:face-the-frost-talus",
-      "chapter": 15,
-      "node": 90,
-      "basis": "article-quest",
-      "map": "76921-120..pn",
-      "pixel": [
-        391.71,
-        1324.99
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Face_the_Frost_Talus",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:H20",
       "catalogId": "korok:H20",
       "chapter": 15,
@@ -15066,20 +14253,6 @@
         140.7,
         474.08
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-bird-in-the-mountains",
-      "catalogId": "shrine-quest:the-bird-in-the-mountains",
-      "chapter": 15,
-      "node": 98,
-      "basis": "article-quest",
-      "map": "76921-121..pn",
-      "pixel": [
-        136.28,
-        1161.49
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Bird_in_the_Mountains",
-      "phase": "complete"
     },
     {
       "pointId": "korok:H26",
@@ -15544,7 +14717,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:15:accept:quest:ex-champion-miphas-song",
+      "pointId": "quest:ex-champion-miphas-song",
       "catalogId": "quest:ex-champion-miphas-song",
       "chapter": 15,
       "node": 145,
@@ -15734,7 +14907,7 @@
         411.14
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Little_Sister's_Big_Request",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:A30",
@@ -16103,20 +15276,6 @@
       ]
     },
     {
-      "pointId": "quest:robbies-research",
-      "catalogId": "quest:robbies-research",
-      "chapter": 16,
-      "node": 55,
-      "basis": "article-quest",
-      "map": "76921-129..pn",
-      "pixel": [
-        -166.72,
-        5082.79
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Robbie's_Research",
-      "phase": "complete"
-    },
-    {
       "pointId": "shrine-quest:the-skulls-eye",
       "catalogId": "shrine-quest:the-skulls-eye",
       "chapter": 16,
@@ -16128,7 +15287,7 @@
         525.95
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Skull's_Eye",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:A16",
@@ -16167,7 +15326,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:16:accept:shrine-quest:trial-of-the-labyrinth",
+      "pointId": "shrine-quest:trial-of-the-labyrinth",
       "catalogId": "shrine-quest:trial-of-the-labyrinth",
       "chapter": 16,
       "node": 61,
@@ -16202,20 +15361,6 @@
       ]
     },
     {
-      "pointId": "shrine-quest:trial-of-the-labyrinth",
-      "catalogId": "shrine-quest:trial-of-the-labyrinth",
-      "chapter": 16,
-      "node": 62,
-      "basis": "article-quest",
-      "map": "76921-129..pn",
-      "pixel": [
-        589.58,
-        193.24
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Trial_of_the_Labyrinth",
-      "phase": "complete"
-    },
-    {
       "pointId": "chest:3048637654",
       "catalogId": "chest:3048637654",
       "chapter": 16,
@@ -16226,20 +15371,6 @@
         590.09,
         184.62
       ]
-    },
-    {
-      "pointId": "quest:ex-teleportation-rumors",
-      "catalogId": "quest:ex-teleportation-rumors",
-      "chapter": 16,
-      "node": 63,
-      "basis": "article-quest",
-      "map": "76921-129..pn",
-      "pixel": [
-        -706.07,
-        1793.56
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Teleportation_Rumors!",
-      "phase": "complete"
     },
     {
       "pointId": "chest:306589417",
@@ -16346,7 +15477,7 @@
         351.1
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Spring_of_Power",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-shady-customer",
@@ -16360,7 +15491,7 @@
         352.15
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Shady_Customer",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:A28",
@@ -16423,21 +15554,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:16:accept:quest:from-the-ground-up",
-      "catalogId": "quest:from-the-ground-up",
-      "chapter": 16,
-      "node": 85,
-      "basis": "article-quest",
-      "map": "76921-135..pn",
-      "pixel": [
-        -192.97,
-        4527.11
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/From_the_Ground_Up",
-      "phase": "accept"
-    },
-    {
-      "pointId": "route:taksaru:16:accept:quest:hobbies-of-the-rich",
+      "pointId": "quest:hobbies-of-the-rich",
       "catalogId": "quest:hobbies-of-the-rich",
       "chapter": 16,
       "node": 102,
@@ -16463,20 +15580,6 @@
       ]
     },
     {
-      "pointId": "quest:hobbies-of-the-rich",
-      "catalogId": "quest:hobbies-of-the-rich",
-      "chapter": 16,
-      "node": 108,
-      "basis": "article-quest",
-      "map": "76921-135..pn",
-      "pixel": [
-        395.15,
-        636.94
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Hobbies_of_the_Rich",
-      "phase": "complete"
-    },
-    {
       "pointId": "quest:a-parents-love",
       "catalogId": "quest:a-parents-love",
       "chapter": 16,
@@ -16488,21 +15591,7 @@
         677.35
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Parent's_Love",
-      "phase": "complete"
-    },
-    {
-      "pointId": "quest:from-the-ground-up",
-      "catalogId": "quest:from-the-ground-up",
-      "chapter": 16,
-      "node": 119,
-      "basis": "article-quest",
-      "map": "76921-135..pn",
-      "pixel": [
-        -192.97,
-        4527.11
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/From_the_Ground_Up",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "location:Location_UMiiVillage",
@@ -16622,7 +15711,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:16:accept:shrine-quest:into-the-vortex",
+      "pointId": "shrine-quest:into-the-vortex",
       "catalogId": "shrine-quest:into-the-vortex",
       "chapter": 16,
       "node": 129,
@@ -16655,20 +15744,6 @@
         575.01,
         21.36
       ]
-    },
-    {
-      "pointId": "shrine-quest:into-the-vortex",
-      "catalogId": "shrine-quest:into-the-vortex",
-      "chapter": 16,
-      "node": 130,
-      "basis": "article-quest",
-      "map": "76921-132..pn",
-      "pixel": [
-        664.56,
-        285.34
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Into_the_Vortex",
-      "phase": "complete"
     },
     {
       "pointId": "korok:A33",
@@ -16902,48 +15977,6 @@
       ]
     },
     {
-      "pointId": "quest:zora-stone-monuments",
-      "catalogId": "quest:zora-stone-monuments",
-      "chapter": 17,
-      "node": 3,
-      "basis": "article-quest",
-      "map": "76921-136..pn",
-      "pixel": [
-        420.92,
-        349.43
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Zora_Stone_Monuments",
-      "phase": "complete"
-    },
-    {
-      "pointId": "quest:the-giant-of-ralis-pond",
-      "catalogId": "quest:the-giant-of-ralis-pond",
-      "chapter": 17,
-      "node": 4,
-      "basis": "article-quest",
-      "map": "76921-136..pn",
-      "pixel": [
-        403.81,
-        360.03
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Giant_of_Ralis_Pond",
-      "phase": "complete"
-    },
-    {
-      "pointId": "quest:special-delivery",
-      "catalogId": "quest:special-delivery",
-      "chapter": 17,
-      "node": 5,
-      "basis": "article-quest",
-      "map": "76921-136..pn",
-      "pixel": [
-        -17.04,
-        708.56
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Special_Delivery",
-      "phase": "complete"
-    },
-    {
       "pointId": "chest:1369310247",
       "catalogId": "chest:1369310247",
       "chapter": 17,
@@ -17032,34 +16065,6 @@
         735.84,
         288.78
       ]
-    },
-    {
-      "pointId": "quest:ex-champion-miphas-song",
-      "catalogId": "quest:ex-champion-miphas-song",
-      "chapter": 17,
-      "node": 15,
-      "basis": "article-quest",
-      "map": "76921-136..pn",
-      "pixel": [
-        846.68,
-        814.28
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Champion_Mipha's_Song",
-      "phase": "complete"
-    },
-    {
-      "pointId": "quest:BalladOfHeroes",
-      "catalogId": "quest:BalladOfHeroes",
-      "chapter": 17,
-      "node": 16,
-      "basis": "article-quest",
-      "map": "76921-136..pn",
-      "pixel": [
-        -2895.22,
-        2172.41
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_The_Champions'_Ballad",
-      "phase": "complete"
     },
     {
       "pointId": "korok:Z08",
@@ -17242,7 +16247,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:17:accept:shrine-quest:master-of-the-wind",
+      "pointId": "shrine-quest:master-of-the-wind",
       "catalogId": "shrine-quest:master-of-the-wind",
       "chapter": 17,
       "node": 35,
@@ -17275,20 +16280,6 @@
         641.3,
         64.09
       ]
-    },
-    {
-      "pointId": "shrine-quest:master-of-the-wind",
-      "catalogId": "shrine-quest:master-of-the-wind",
-      "chapter": 17,
-      "node": 36,
-      "basis": "article-quest",
-      "map": "76921-138..pn",
-      "pixel": [
-        613.39,
-        91.5
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Master_of_the_Wind",
-      "phase": "complete"
     },
     {
       "pointId": "korok:Z46",
@@ -17477,7 +16468,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:17:accept:shrine-quest:the-crowned-beast",
+      "pointId": "shrine-quest:the-crowned-beast",
       "catalogId": "shrine-quest:the-crowned-beast",
       "chapter": 17,
       "node": 51,
@@ -17510,20 +16501,6 @@
         158.13,
         101.41
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-crowned-beast",
-      "catalogId": "shrine-quest:the-crowned-beast",
-      "chapter": 17,
-      "node": 52,
-      "basis": "article-quest",
-      "map": "76921-138..pn",
-      "pixel": [
-        148.64,
-        120.79
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Crowned_Beast",
-      "phase": "complete"
     },
     {
       "pointId": "korok:N03",
@@ -17715,20 +16692,6 @@
       ]
     },
     {
-      "pointId": "shrine-quest:the-spring-of-wisdom",
-      "catalogId": "shrine-quest:the-spring-of-wisdom",
-      "chapter": 17,
-      "node": 68,
-      "basis": "article-quest",
-      "map": "76921-139..pn",
-      "pixel": [
-        361.31,
-        643.53
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Spring_of_Wisdom",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:N31",
       "catalogId": "korok:N31",
       "chapter": 17,
@@ -17784,20 +16747,6 @@
         282.11,
         242.08
       ]
-    },
-    {
-      "pointId": "shrine-quest:secret-of-the-cedars",
-      "catalogId": "shrine-quest:secret-of-the-cedars",
-      "chapter": 17,
-      "node": 76,
-      "basis": "article-quest",
-      "map": "76921-140..pn",
-      "pixel": [
-        -391.57,
-        659.09
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Secret_of_the_Cedars",
-      "phase": "complete"
     },
     {
       "pointId": "korok:N25",
@@ -17869,7 +16818,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:18:accept:shrine-quest:stranded-on-eventide",
+      "pointId": "shrine-quest:stranded-on-eventide",
       "catalogId": "shrine-quest:stranded-on-eventide",
       "chapter": 18,
       "node": 5,
@@ -17914,20 +16863,6 @@
         385.26,
         907.67
       ]
-    },
-    {
-      "pointId": "shrine-quest:stranded-on-eventide",
-      "catalogId": "shrine-quest:stranded-on-eventide",
-      "chapter": 18,
-      "node": 7,
-      "basis": "article-quest",
-      "map": "76921-141..pn",
-      "pixel": [
-        263.67,
-        736.89
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Stranded_on_Eventide",
-      "phase": "complete"
     },
     {
       "pointId": "korok:D53",
@@ -18074,20 +17009,6 @@
       ]
     },
     {
-      "pointId": "quest:ex-treasure-garb-of-winds",
-      "catalogId": "quest:ex-treasure-garb-of-winds",
-      "chapter": 19,
-      "node": 15,
-      "basis": "article-quest",
-      "map": "76921-144..pn",
-      "pixel": [
-        975.56,
-        -642.57
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Garb_of_Winds",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:L48",
       "catalogId": "korok:L48",
       "chapter": 19,
@@ -18148,7 +17069,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:19:accept:quest:hunt-for-the-giant-horse",
+      "pointId": "quest:hunt-for-the-giant-horse",
       "catalogId": "quest:hunt-for-the-giant-horse",
       "chapter": 19,
       "node": 21,
@@ -18315,20 +17236,6 @@
       ]
     },
     {
-      "pointId": "quest:xenoblade-chronicles-2",
-      "catalogId": "quest:xenoblade-chronicles-2",
-      "chapter": 19,
-      "node": 35,
-      "basis": "article-quest",
-      "map": "76921-145..pn",
-      "pixel": [
-        375.1,
-        85.65
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Xenoblade_Chronicles_2",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:L39",
       "catalogId": "korok:L39",
       "chapter": 19,
@@ -18445,7 +17352,7 @@
         290.08
       ],
       "guide": "https://www.zeldadungeon.net/wiki/The_Horseback_Hoodlums",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon054:2042129072",
@@ -18509,20 +17416,6 @@
         726.16,
         441.2
       ]
-    },
-    {
-      "pointId": "quest:ex-ancient-horse-rumors",
-      "catalogId": "quest:ex-ancient-horse-rumors",
-      "chapter": 19,
-      "node": 52,
-      "basis": "article-quest",
-      "map": "76921-146..pn",
-      "pixel": [
-        552.98,
-        288.37
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Ancient_Horse_Rumors",
-      "phase": "complete"
     },
     {
       "pointId": "korok:L77",
@@ -18681,7 +17574,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:19:accept:shrine-quest:guardian-slideshow",
+      "pointId": "shrine-quest:guardian-slideshow",
       "catalogId": "shrine-quest:guardian-slideshow",
       "chapter": 19,
       "node": 67,
@@ -18714,20 +17607,6 @@
         287.41,
         526.69
       ]
-    },
-    {
-      "pointId": "shrine-quest:guardian-slideshow",
-      "catalogId": "shrine-quest:guardian-slideshow",
-      "chapter": 19,
-      "node": 68,
-      "basis": "article-quest",
-      "map": "76921-146..pn",
-      "pixel": [
-        293.21,
-        517.28
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Guardian_Slideshow",
-      "phase": "complete"
     },
     {
       "pointId": "korok:L86",
@@ -18986,20 +17865,6 @@
         27.67,
         151.04
       ]
-    },
-    {
-      "pointId": "quest:hunt-for-the-giant-horse",
-      "catalogId": "quest:hunt-for-the-giant-horse",
-      "chapter": 19,
-      "node": 91,
-      "basis": "article-quest",
-      "map": "76921-148..pn",
-      "pixel": [
-        1194.78,
-        895.41
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Hunt_for_the_Giant_Horse",
-      "phase": "complete"
     },
     {
       "pointId": "korok:L44",
@@ -19400,7 +18265,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:19:accept:shrine-quest:the-serpents-jaws",
+      "pointId": "shrine-quest:the-serpents-jaws",
       "catalogId": "shrine-quest:the-serpents-jaws",
       "chapter": 19,
       "node": 135,
@@ -19498,20 +18363,6 @@
       ]
     },
     {
-      "pointId": "quest:ex-treasure-merchant-hood",
-      "catalogId": "quest:ex-treasure-merchant-hood",
-      "chapter": 19,
-      "node": 145,
-      "basis": "article-quest",
-      "map": "76921-153..pn",
-      "pixel": [
-        -304.55,
-        -207.43
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Merchant_Hood",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:L19",
       "catalogId": "korok:L19",
       "chapter": 19,
@@ -19543,20 +18394,6 @@
         212.86,
         168.8
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-serpents-jaws",
-      "catalogId": "shrine-quest:the-serpents-jaws",
-      "chapter": 19,
-      "node": 147,
-      "basis": "article-quest",
-      "map": "76921-153..pn",
-      "pixel": [
-        157.57,
-        902.73
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Serpent's_Jaws",
-      "phase": "complete"
     },
     {
       "pointId": "korok:L07",
@@ -19713,20 +18550,6 @@
         115.4,
         35.39
       ]
-    },
-    {
-      "pointId": "quest:ex-treasure-usurper-king",
-      "catalogId": "quest:ex-treasure-usurper-king",
-      "chapter": 20,
-      "node": 12,
-      "basis": "article-quest",
-      "map": "76921-154..pn",
-      "pixel": [
-        -819.67,
-        -462.65
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Usurper_King",
-      "phase": "complete"
     },
     {
       "pointId": "korok:F03",
@@ -19902,7 +18725,7 @@
         492.9
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Thunder_Magnet",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon050:3173256521",
@@ -20067,20 +18890,6 @@
       ]
     },
     {
-      "pointId": "quest:ex-treasure-dark-armor",
-      "catalogId": "quest:ex-treasure-dark-armor",
-      "chapter": 20,
-      "node": 44,
-      "basis": "article-quest",
-      "map": "76921-156..pn",
-      "pixel": [
-        -885.81,
-        -911.35
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Dark_Armor",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:F35",
       "catalogId": "korok:F35",
       "chapter": 20,
@@ -20093,7 +18902,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:20:accept:shrine-quest:a-song-of-storms",
+      "pointId": "shrine-quest:a-song-of-storms",
       "catalogId": "shrine-quest:a-song-of-storms",
       "chapter": 20,
       "node": 46,
@@ -20126,20 +18935,6 @@
         586.38,
         272.89
       ]
-    },
-    {
-      "pointId": "shrine-quest:a-song-of-storms",
-      "catalogId": "shrine-quest:a-song-of-storms",
-      "chapter": 20,
-      "node": 47,
-      "basis": "article-quest",
-      "map": "76921-156..pn",
-      "pixel": [
-        652.21,
-        221.03
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/A_Song_of_Storms",
-      "phase": "complete"
     },
     {
       "pointId": "korok:F29",
@@ -20273,7 +19068,7 @@
         248.23
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Gift_of_Nightshade",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:F31",
@@ -20341,7 +19136,7 @@
         171.27
       ],
       "guide": "https://www.zeldadungeon.net/wiki/Take_Back_the_Sea",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:whats-for-dinner",
@@ -20355,7 +19150,7 @@
         158.41
       ],
       "guide": "https://www.zeldadungeon.net/wiki/What's_for_Dinner%3F",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "korok:F44",
@@ -20370,7 +19165,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:20:accept:quest:sunken-treasure",
+      "pointId": "quest:sunken-treasure",
       "catalogId": "quest:sunken-treasure",
       "chapter": 20,
       "node": 71,
@@ -20396,20 +19191,6 @@
       ]
     },
     {
-      "pointId": "route:taksaru:20:accept:quest:sunken-treasure:2",
-      "catalogId": "quest:sunken-treasure",
-      "chapter": 20,
-      "node": 73,
-      "basis": "article-quest",
-      "map": "76921-157..pn",
-      "pixel": [
-        511.74,
-        212.45
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Sunken_Treasure",
-      "phase": "accept"
-    },
-    {
       "pointId": "korok:F36",
       "catalogId": "korok:F36",
       "chapter": 20,
@@ -20432,20 +19213,6 @@
         548.1,
         167.52
       ]
-    },
-    {
-      "pointId": "quest:sunken-treasure",
-      "catalogId": "quest:sunken-treasure",
-      "chapter": 20,
-      "node": 78,
-      "basis": "article-quest",
-      "map": "76921-157..pn",
-      "pixel": [
-        511.74,
-        212.45
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Sunken_Treasure",
-      "phase": "complete"
     },
     {
       "pointId": "korok:F50",
@@ -20496,7 +19263,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:20:accept:shrine-quest:a-fragmented-monument",
+      "pointId": "shrine-quest:a-fragmented-monument",
       "catalogId": "shrine-quest:a-fragmented-monument",
       "chapter": 20,
       "node": 87,
@@ -20538,20 +19305,6 @@
         334.24,
         330.25
       ]
-    },
-    {
-      "pointId": "shrine-quest:a-fragmented-monument",
-      "catalogId": "shrine-quest:a-fragmented-monument",
-      "chapter": 20,
-      "node": 88,
-      "basis": "article-quest",
-      "map": "76921-158..pn",
-      "pixel": [
-        336.79,
-        356.76
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/A_Fragmented_Monument",
-      "phase": "complete"
     },
     {
       "pointId": "talus:3707687090",
@@ -20695,7 +19448,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:20:accept:shrine-quest:the-three-giant-brothers",
+      "pointId": "shrine-quest:the-three-giant-brothers",
       "catalogId": "shrine-quest:the-three-giant-brothers",
       "chapter": 20,
       "node": 102,
@@ -20764,20 +19517,6 @@
         407.21,
         205.8
       ]
-    },
-    {
-      "pointId": "shrine-quest:the-three-giant-brothers",
-      "catalogId": "shrine-quest:the-three-giant-brothers",
-      "chapter": 20,
-      "node": 108,
-      "basis": "article-quest",
-      "map": "76921-159..pn",
-      "pixel": [
-        415.78,
-        210.61
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/The_Three_Giant_Brothers",
-      "phase": "complete"
     },
     {
       "pointId": "korok:F21",
@@ -20874,20 +19613,6 @@
         20.13,
         175.18
       ]
-    },
-    {
-      "pointId": "quest:TrialSword",
-      "catalogId": "quest:TrialSword",
-      "chapter": 20,
-      "node": 118,
-      "basis": "article-quest",
-      "map": "76921-159..pn",
-      "pixel": [
-        -813.86,
-        -2542.42
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Trial_of_the_Sword",
-      "phase": "complete"
     },
     {
       "pointId": "korok:C75",
@@ -21151,20 +19876,6 @@
       ]
     },
     {
-      "pointId": "quest:ex-treasure-twilight-relic",
-      "catalogId": "quest:ex-treasure-twilight-relic",
-      "chapter": 21,
-      "node": 22,
-      "basis": "article-quest",
-      "map": "76921-161..pn",
-      "pixel": [
-        896.35,
-        1096.55
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Twilight_Relic",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:C36",
       "catalogId": "korok:C36",
       "chapter": 21,
@@ -21296,7 +20007,7 @@
         396.27
       ],
       "guide": "https://www.zeldadungeon.net/wiki/My_Hero",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "quest:a-rare-find",
@@ -21310,7 +20021,7 @@
         380.77
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Rare_Find",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
       "pointId": "chest:Dungeon027:2001786182",
@@ -21594,10 +20305,10 @@
         833.74
       ],
       "guide": "https://www.zeldadungeon.net/wiki/A_Royal_Recipe",
-      "phase": "complete"
+      "phase": "accept"
     },
     {
-      "pointId": "route:taksaru:21:accept:quest:the-royal-guards-gear",
+      "pointId": "quest:the-royal-guards-gear",
       "catalogId": "quest:the-royal-guards-gear",
       "chapter": 21,
       "node": 68,
@@ -22049,20 +20760,6 @@
       ]
     },
     {
-      "pointId": "quest:ex-treasure-phantasma",
-      "catalogId": "quest:ex-treasure-phantasma",
-      "chapter": 21,
-      "node": 108,
-      "basis": "article-quest",
-      "map": "76921-168..pn",
-      "pixel": [
-        435.97,
-        1438.09
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Phantasma",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:C44",
       "catalogId": "korok:C44",
       "chapter": 21,
@@ -22250,20 +20947,6 @@
         483.18,
         293.17
       ]
-    },
-    {
-      "pointId": "quest:ex-treasure-fairy-clothes",
-      "catalogId": "quest:ex-treasure-fairy-clothes",
-      "chapter": 21,
-      "node": 126,
-      "basis": "article-quest",
-      "map": "76921-169..pn",
-      "pixel": [
-        917.48,
-        2782.18
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Treasure%3A_Fairy_Clothes",
-      "phase": "complete"
     },
     {
       "pointId": "korok:C08",
@@ -22620,7 +21303,7 @@
       ]
     },
     {
-      "pointId": "route:taksaru:22:accept:quest:a-gift-from-the-monks",
+      "pointId": "quest:a-gift-from-the-monks",
       "catalogId": "quest:a-gift-from-the-monks",
       "chapter": 22,
       "node": 22,
@@ -22668,20 +21351,6 @@
         -1113.62,
         -2974.13
       ]
-    },
-    {
-      "pointId": "quest:a-gift-from-the-monks",
-      "catalogId": "quest:a-gift-from-the-monks",
-      "chapter": 22,
-      "node": 26,
-      "basis": "article-quest",
-      "map": "76921-172..pn",
-      "pixel": [
-        -1757.72,
-        -2224.74
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/A_Gift_from_the_Monks",
-      "phase": "complete"
     },
     {
       "pointId": "location:Location_HyruleCastle_Room_3",
@@ -22912,20 +21581,6 @@
       ]
     },
     {
-      "pointId": "quest:PictureMemory",
-      "catalogId": "quest:PictureMemory",
-      "chapter": 22,
-      "node": 69,
-      "basis": "article-quest",
-      "map": "76921-175..pn",
-      "pixel": [
-        157.89,
-        -835.53
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Captured_Memories#Walkthrough",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:X07",
       "catalogId": "korok:X07",
       "chapter": 22,
@@ -23130,20 +21785,6 @@
       ]
     },
     {
-      "pointId": "quest:ex-royal-guard-rumors",
-      "catalogId": "quest:ex-royal-guard-rumors",
-      "chapter": 22,
-      "node": 98,
-      "basis": "article-quest",
-      "map": "76921-174..pn",
-      "pixel": [
-        1491.08,
-        4627.55
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/EX_Royal_Guard_Rumors",
-      "phase": "complete"
-    },
-    {
       "pointId": "korok:X05",
       "catalogId": "korok:X05",
       "chapter": 22,
@@ -23178,20 +21819,6 @@
         303.74,
         448.6
       ]
-    },
-    {
-      "pointId": "quest:GanonQuest",
-      "catalogId": "quest:GanonQuest",
-      "chapter": 22,
-      "node": 102,
-      "basis": "article-quest",
-      "map": "76921-174..pn",
-      "pixel": [
-        303.94,
-        1214.9
-      ],
-      "guide": "https://www.zeldadungeon.net/wiki/Destroy_Ganon#Walkthrough",
-      "phase": "complete"
     }
   ],
   "coverage": {
@@ -23203,52 +21830,14 @@
     "talus": 40,
     "molduga": 4,
     "temple": 4,
-    "quest": 70,
+    "quest": 76,
     "main-quest": 15,
     "shrine-quest": 42,
-    "dlc-quest": 16,
+    "dlc-quest": 5,
     "shrineChests": 205,
     "overworldChests": 38,
-    "representedQuests": 152
+    "questAcceptances": 138
   },
-  "unresolved": [
-    {
-      "pointId": "quest:the-thunder-helm",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:the-sheep-rustlers",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:the-weapon-connoisseur",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:leviathan-bones",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:the-royal-guards-gear",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:stalhorse-pictured",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:a-wife-washed-away",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:ex-champion-revalis-song",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    },
-    {
-      "pointId": "quest:ex-champion-daruks-song",
-      "reason": "The source represents this quest, but does not establish an unambiguous, located completion visit. Acceptance remains separate; no completion stop or return trip is invented."
-    }
-  ],
   "sourceNotes": [
     {
       "chapter": 13,
@@ -23308,5 +21897,64 @@
       "name": "Molduking"
     }
   ],
-  "mapDiscoveryCoverage": "Only explicit authored place visits and reminders become location rows. The full catalog discovery audit is independent; this route is not a verified 100% map-discovery route."
+  "mapDiscoveryCoverage": "Only explicit authored place visits and reminders become location rows. The full catalog discovery audit is independent; this route is not a verified 100% map-discovery route.",
+  "questPolicy": "Every routed quest has one acceptance visit. Its checkbox uses the canonical quest record shared with the map and quest category. There is no separate acceptance state. Later turn-ins and completion rows are excluded.",
+  "omittedQuestAcceptances": [
+    {
+      "pointId": "quest:TrialSword",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-strange-mask-rumors",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-teleportation-rumors",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-ancient-mask",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-fairy-clothes",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-twilight-relic",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-phantasma",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-ancient-horse-rumors",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-royal-guard-rumors",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-merchant-hood",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-garb-of-winds",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-usurper-king",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:ex-treasure-dark-armor",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    },
+    {
+      "pointId": "quest:xenoblade-chronicles-2",
+      "reason": "The route source only supplies pickup/trial completion context for this quest; no separate acceptance visit is established."
+    }
+  ]
 }
