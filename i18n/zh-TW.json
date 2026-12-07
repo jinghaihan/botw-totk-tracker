@@ -297,9 +297,7 @@
     "return": "返回路線",
     "search": "搜尋路線目錄",
     "search-placeholder": "搜尋名稱或步驟編號…",
-    "search-no-results": "找不到相符步驟",
-    "search-previous": "上一個相符項目",
-    "search-next": "下一個相符項目"
+    "search-no-results": "找不到相符步驟"
   },
   "race": {
     "start": "起點（樹樁）",

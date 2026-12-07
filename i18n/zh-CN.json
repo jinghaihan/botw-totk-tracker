@@ -297,9 +297,7 @@
     "return": "返回路线",
     "search": "搜索路线目录",
     "search-placeholder": "搜索名称或步骤编号…",
-    "search-no-results": "未找到匹配步骤",
-    "search-previous": "上一个匹配",
-    "search-next": "下一个匹配"
+    "search-no-results": "未找到匹配步骤"
   },
   "race": {
     "start": "起点（树桩）",
