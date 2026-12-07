@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
-import type { CatalogPoint, PointAnnotation } from '@/domain/game'
+import type { CatalogPoint, GameMode, PointAnnotation } from '@/domain/game'
 import type { RouteBounds } from '@/games/collection-route/viewport'
 import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
@@ -20,8 +20,7 @@ import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
-import route from '@/games/collection-route/ordered.json'
-import { routeVideoGuide } from '@/games/collection-route/videos'
+import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
@@ -29,10 +28,11 @@ import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
-import { listAnnotations, putAnnotation } from '@/storage/profiles'
+import { createProfile, db, listAnnotations, putAnnotation } from '@/storage/profiles'
 import 'leaflet/dist/leaflet.css'
 
-const props = defineProps<{ profile: SaveProfile }>()
+const props = defineProps<{ profile?: SaveProfile, mode?: GameMode }>()
+const emit = defineEmits<{ profileCreated: [profile: SaveProfile] }>()
 const profile = computed(() => props.profile)
 const gameLabels = useGameLabels('botw')
 const host = ref<HTMLElement>()
@@ -54,18 +54,15 @@ const busy = ref(false)
 const loading = ref(true)
 const error = ref(false)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
-const objectives = computed(() => routeObjectives(route.items, catalog.value, profile.value?.mode))
+const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(catalog.value.map(gameLabels.localize)), profile.value?.mode ?? props.mode))
 const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
 const routeList = useRouteList(stops, () => points.value, () => compact.value)
 const catalogRows = computed(() => resolveRows(profile.value?.snapshot, catalog.value.map(gameLabels.localize), annotations.value))
-const rows = computed(() => {
-  const byId = new Map(catalogRows.value.map(row => [row.point.id, row]))
-  return objectives.value.map(({ point }, index) => ({ ...byId.get(point.id)!, point: points.value[index] }))
-})
+const rows = computed(() => taksaruRows(points.value, catalogRows.value))
 const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
 const current = computed(() => rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
-const videoGuide = computed(() => routeVideoGuide(detailRow.value?.point.id))
+const videoGuide = computed(() => undefined)
 const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value))
 const lastStep = computed(() => selected.value >= rows.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
@@ -74,7 +71,11 @@ const done = computed(() => rows.value.filter(row => row.status === 'complete').
 const name = (point: CatalogPoint) => point.name
 const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
 const anchors = computed(() => objectives.value.map(({ point }) => point.korokPath?.points.at(-1) ?? position(point)))
-const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => point.korokPath ? [[index, point.korokPath.points.slice(0, -1)] as const] : [])))
+const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => {
+  const via = taksaruApproach(point.id, byId.value)
+  const path = [...via, ...point.korokPath?.points.slice(0, -1) ?? []]
+  return path.length ? [[index, path] as const] : []
+})))
 const markerGroups = computed(() => {
   const groups: { at: [number, number], indices: number[] }[] = []
   anchors.value.forEach((at, index) => {
@@ -120,10 +121,6 @@ function padding() {
     bottom: compact.value ? panel.value?.getBoundingClientRect() : undefined,
   })
 }
-function fit() {
-  if (anchors.value.length)
-    map?.fitBounds(L.latLngBounds(anchors.value.map(worldToMap)), { ...padding(), animate: false })
-}
 function choose(index: number, showDetail = false, recenter = true) {
   inspectedId.value = undefined
   selected.value = index
@@ -147,32 +144,46 @@ function inspectLandmark(id: string) {
 }
 async function toggle(row: ProgressRow | undefined) {
   const id = profile.value?.id
-  if (!row || !id || busy.value)
-    return false
+  if (!row || busy.value)
+    return
   busy.value = true
   error.value = false
   try {
+    if (!id) {
+      const created = await db.transaction('rw', [db.profiles, db.annotations], async () => {
+        const created = await createProfile('botw', t('game.botw'), props.mode)
+        await putAnnotation({ profileId: created.id, pointId: row.point.id, status: 'complete', updatedAt: new Date().toISOString() })
+        return created
+      })
+      emit('profileCreated', created)
+      await nextTick()
+      if (profile.value?.id === created.id) {
+        annotations.value = await listAnnotations(created.id)
+        return created.id
+      }
+      return
+    }
     const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
     await putAnnotation({ profileId: id, pointId: row.point.id, status, updatedAt: new Date().toISOString() })
-    if (profile.value?.id === id)
+    if (profile.value?.id === id) {
       annotations.value = await listAnnotations(id)
-    return true
+      return id
+    }
   }
   catch {
     error.value = true
-    return false
   }
   finally { busy.value = false }
 }
 async function completeAndNext() {
   const index = selected.value
   const row = current.value
-  const profileId = profile.value.id
   if (!row || busy.value)
     return
-  if (row.status !== 'complete' && !await toggle(row))
+  const profileId = row.status !== 'complete' ? await toggle(row) : profile.value?.id
+  if (!profileId)
     return
-  if (selected.value === index && profile.value.id === profileId && !lastStep.value)
+  if (selected.value === index && profile.value?.id === profileId && !lastStep.value)
     choose(index + 1)
 }
 watch(() => profile.value?.id, (id) => {
@@ -386,7 +397,7 @@ watch(lineVisible, (value) => {
 })
 onMounted(async () => {
   try {
-    const [data, records] = await Promise.all([fetch('/catalogs/botw.json').then(response => response.json()), listAnnotations(props.profile.id)])
+    const [data, records] = await Promise.all([fetch('/catalogs/botw.json').then(response => response.json()), props.profile ? listAnnotations(props.profile.id) : Promise.resolve([])])
     catalog.value = data
     annotations.value = records
   }
@@ -477,9 +488,6 @@ onBeforeUnmount(() => {
                 </PopoverContent>
               </PopoverPortal>
             </PopoverRoot>
-            <button class="icon-button" :aria-label="t('route.fit')" :title="t('route.fit')" @click="fit">
-              <span class="i-lucide:scan" aria-hidden="true" />
-            </button>
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
             </button>
@@ -496,7 +504,7 @@ onBeforeUnmount(() => {
       <p v-if="error && !panelCollapsed" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
-      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" />
+      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" />
       <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops" @scroll="routeList.onScroll">
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
         <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
@@ -533,7 +541,7 @@ onBeforeUnmount(() => {
         </template>
       </footer>
     </aside>
-    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" />
+    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" />
     <HeroPathPlayer v-if="showControls" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="showControls = false" />
   </section>
 </template>
@@ -587,6 +595,7 @@ onBeforeUnmount(() => {
   line-height: 1.4;
 }
 .route-tools {
+  flex: none;
   gap: 4px;
 }
 .route-tools .icon-button {

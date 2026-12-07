@@ -62,6 +62,32 @@ db.version(6).stores({}).upgrade(async (transaction) => {
   })
 })
 
+db.version(7).stores({}).upgrade(async (transaction) => {
+  const table = transaction.table('annotations')
+  const records: PointAnnotation[] = await table.toArray()
+  const key = (record: PointAnnotation) => `${record.profileId}\0${record.pointId}`
+  const shared = new Map(records.map(record => [key(record), record]))
+  const legacy: [string, string][] = []
+  const migrated = new Map<string, PointAnnotation>()
+  // Preserve marks from the earlier route preview in the shared quest records.
+  for (const record of records) {
+    const match = /^route:taksaru:\d+:accept:((?:quest|shrine-quest):[^:]+)(?::\d+)?$/.exec(record.pointId)
+    if (!match)
+      continue
+    const target = { ...record, pointId: match[1] }
+    const existing = shared.get(key(target))
+    if (!existing || target.updatedAt > existing.updatedAt) {
+      shared.set(key(target), target)
+      migrated.set(key(target), target)
+    }
+    legacy.push([record.profileId, record.pointId])
+  }
+  if (migrated.size)
+    await table.bulkPut([...migrated.values()])
+  if (legacy.length)
+    await table.bulkDelete(legacy)
+})
+
 export async function listProfiles() {
   const profiles = await db.profiles.orderBy('updatedAt').reverse().toArray()
   return profiles.map(profile => profile.snapshot ? { ...profile, snapshot: collectionSnapshot(profile.snapshot) } : profile)

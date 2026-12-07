@@ -81,7 +81,7 @@ const panelWidth = computed({
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
 const moreOpen = ref(false)
 const validTabs = ['atlas', 'checklist', 'route', 'progress']
-const hasRoute = computed(() => current.value?.game === 'botw')
+const hasRoute = computed(() => game.value === 'botw')
 const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'atlas')
 watch([busy, hasRoute], ([loading, available]) => {
   if (!loading && !available && tab.value === 'route')
@@ -197,8 +197,8 @@ onMounted(async () => {
             </template>
           </ExplorerPanel>
         </TabsContent>
-        <TabsContent v-if="tab === 'route' && current && hasRoute && !busy" value="route" class="map-page route-page">
-          <CollectionRoute :key="current.id" v-model:panel-open="panelOpen" :profile="current">
+        <TabsContent v-if="tab === 'route' && hasRoute && !busy" value="route" class="map-page route-page">
+          <CollectionRoute :key="explorerKey" v-model:panel-open="panelOpen" :profile="current" :mode="mode" @profile-created="acceptManualProfile">
             <template v-if="!compact" #drawer-top>
               <div class="drawer-top">
                 <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
