@@ -111,6 +111,7 @@ const categoryItems = computed(() => categories.value.map((id) => {
     label: categoryName(id),
     icon: categoryIcon(props.game, id),
     progress: count ? `${count.done.toLocaleString(currentLocale.value)} / ${count.total.toLocaleString(currentLocale.value)}` : '',
+    complete: Boolean(count && count.total > 0 && count.done === count.total),
   }
 }))
 function categoryName(category: string) {

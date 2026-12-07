@@ -324,6 +324,17 @@
     overscroll-behavior: contain;
     padding: 4px 16px 16px;
   }
+  .mobile-sheet .category-toolbar {
+    padding: 0 2px 10px;
+  }
+  .mobile-sheet .category-selected-count {
+    font-size: 12px;
+  }
+  .mobile-sheet .category-toolbar-action {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
   .mobile-sheet .category-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
