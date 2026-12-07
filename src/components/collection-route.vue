@@ -45,6 +45,8 @@ const inspectedId = ref<string>()
 const landmarkMenuOpen = ref(false)
 const landmarkCategories = useLocalStorage<string[]>('wilds-atlas:route-landmarks', [...routeLandmarkCategories])
 const compact = useMediaQuery('(max-width: 760px)')
+const panelOpen = ref(true)
+const panelCollapsed = computed(() => !compact.value && !panelOpen.value)
 const showControls = ref(false)
 const lineVisible = ref(true)
 const busy = ref(false)
@@ -111,7 +113,7 @@ const landmarkCache = new Map<string, { marker: L.Marker, content: string }>()
 function padding() {
   return window.matchMedia('(max-width: 760px)').matches
     ? { paddingTopLeft: [24, 24] as L.PointTuple, paddingBottomRight: [24, (panel.value?.clientHeight ?? (host.value?.clientHeight ?? 600) * 0.46) + 24] as L.PointTuple }
-    : { paddingTopLeft: [380, 100] as L.PointTuple, paddingBottomRight: [detailOpen.value ? 380 : 60, 60] as L.PointTuple }
+    : { paddingTopLeft: [panelCollapsed.value ? 60 : 380, 100] as L.PointTuple, paddingBottomRight: [detailOpen.value ? 380 : 60, 60] as L.PointTuple }
 }
 function fit() {
   if (anchors.value.length)
@@ -277,6 +279,10 @@ function drawPoints() {
   korokPathLayer?.draw(rows.value, inspectedId.value ? undefined : current.value?.point.id)
 }
 watch(landmarkCategories, drawPoints, { deep: true })
+watch(panelOpen, (open) => {
+  if (open && !compact.value)
+    nextTick(() => routeList.scrollTo(selected.value))
+})
 watch(detailOpen, (open) => {
   if (!open)
     inspectedId.value = undefined
@@ -436,12 +442,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="collection-route" :aria-label="t('route.title')">
+  <section class="collection-route" :class="{ 'route-collapsed': panelCollapsed }" :aria-label="t('route.title')">
     <div ref="host" class="route-map" />
     <p v-if="loading" class="map-loading" role="status">
       {{ t('common.loading') }}
     </p>
-    <aside v-else ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen }">
+    <aside v-else ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen, 'route-panel-collapsed': panelCollapsed }">
       <header v-if="compact && detailOpen" class="route-detail-heading">
         <button class="route-detail-back" :aria-label="t('mobile.back-to-list')" @click="detailOpen = false">
           <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.title') }}
@@ -477,6 +483,9 @@ onBeforeUnmount(() => {
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
             </button>
+            <button v-if="!compact" type="button" class="icon-button panel-collapse" :aria-expanded="panelOpen" :aria-label="panelOpen ? t('route.collapse') : t('route.expand')" :title="panelOpen ? t('route.collapse') : t('route.expand')" @click="panelOpen = !panelOpen">
+              <span :class="panelOpen ? 'i-lucide:panel-left-close' : 'i-lucide:panel-left-open'" aria-hidden="true" />
+            </button>
           </div>
         </div>
         <div class="route-summary" role="status">
@@ -487,11 +496,11 @@ onBeforeUnmount(() => {
           <i :style="{ width: `${done / Math.max(1, rows.length) * 100}%` }" />
         </div>
       </header>
-      <p v-if="error" role="alert" class="error-message">
+      <p v-if="error && !panelCollapsed" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
       <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" />
-      <ol v-show="!compact || !detailOpen" ref="stops" class="ordered-stops" @scroll="routeList.onScroll">
+      <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops" @scroll="routeList.onScroll">
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
         <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, true)">
@@ -505,7 +514,7 @@ onBeforeUnmount(() => {
         </li>
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.bottom}px` }" />
       </ol>
-      <footer class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
+      <footer v-if="!panelCollapsed" class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
         <template v-if="compact && detailOpen && inspectedId">
           <button class="button primary" :disabled="busy" @click="toggle(detailRow)">
             <span :class="detailRow?.status === 'complete' ? 'i-lucide:rotate-ccw' : 'i-lucide:check'" aria-hidden="true" />
@@ -561,9 +570,15 @@ onBeforeUnmount(() => {
   box-shadow: 0 4px 20px #0003;
   overflow: hidden;
 }
+.route-panel-collapsed {
+  bottom: auto;
+}
 .route-heading {
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--line);
+}
+.route-panel-collapsed .route-heading {
+  border-bottom: 0;
 }
 .route-heading-row,
 .route-summary,
@@ -812,7 +827,11 @@ onBeforeUnmount(() => {
   background: #24282b;
   color: #eee3c4;
   white-space: nowrap;
-  font: 600 10px/16px sans-serif;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
 }
 .ordered-marker.complete {
   opacity: 0.5;
@@ -832,6 +851,10 @@ onBeforeUnmount(() => {
   bottom: 20px;
   left: calc(50% + 170px);
   width: min(460px, calc(100% - 420px));
+}
+.collection-route.route-collapsed .hero-path-player {
+  left: 50%;
+  width: min(460px, calc(100% - 120px));
 }
 .collection-route .leaflet-control-attribution {
   font-size: 10px;
