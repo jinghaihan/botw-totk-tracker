@@ -18,7 +18,7 @@ import { resolveRows } from '@/domain/exploration'
 import { categoryLabel } from '@/games/catalog'
 import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
-import { routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
+import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
@@ -44,7 +44,7 @@ const selected = ref(0)
 const detailOpen = ref(false)
 const inspectedId = ref<string>()
 const landmarkMenuOpen = ref(false)
-const landmarkCategories = useLocalStorage<string[]>('wilds-atlas:route-landmarks', [...routeLandmarkCategories])
+const landmarkCategories = useLocalStorage<string[]>('wilds-atlas:route-landmarks', [...defaultRouteLandmarkCategories])
 const compact = useMediaQuery('(max-width: 760px)')
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const panelCollapsed = computed(() => !compact.value && !panelOpen.value)
@@ -54,16 +54,20 @@ const busy = ref(false)
 const loading = ref(true)
 const error = ref(false)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
-const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(catalog.value.map(gameLabels.localize)), profile.value?.mode ?? props.mode))
+const activeCatalog = computed(() => catalog.value.filter(point => !point.mode || point.mode === (profile.value?.mode ?? props.mode)))
+const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(activeCatalog.value.map(gameLabels.localize)), profile.value?.mode ?? props.mode))
 const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
+const routePointIds = computed(() => new Set(points.value.map(point => point.id)))
 const routeList = useRouteList(stops, () => points.value, () => compact.value)
-const catalogRows = computed(() => resolveRows(profile.value?.snapshot, catalog.value.map(gameLabels.localize), annotations.value))
+const catalogRows = computed(() => resolveRows(profile.value?.snapshot, activeCatalog.value.map(gameLabels.localize), annotations.value))
 const rows = computed(() => taksaruRows(points.value, catalogRows.value))
 const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
 const current = computed(() => rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
 const videoGuide = computed(() => undefined)
-const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value))
+const availableLandmarkCategories = computed(() => routeLandmarkCategories(catalogRows.value, routePointIds.value))
+const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value, routePointIds.value))
+const landmarksEnabled = computed(() => availableLandmarkCategories.value.some(category => landmarkCategories.value.includes(category)))
 const lastStep = computed(() => selected.value >= rows.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
 const children = computed(() => catalogRows.value.filter(row => row.point.parentId === detailRow.value?.point.id))
@@ -85,10 +89,6 @@ const markerGroups = computed(() => {
     else groups.push({ at, indices: [index] })
   })
   return groups
-})
-const landmarkGroups = computed(() => {
-  const ids = new Set(landmarks.value.map(row => row.point.id))
-  return new Set(markerGroups.value.flatMap((group, index) => group.indices.some(i => ids.has(points.value[i].id)) ? [index] : []))
 })
 const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
 const geometryData = computed(() => routeApproachGeometry(anchors.value, jumps.value, approaches.value))
@@ -205,7 +205,7 @@ function drawMarkers() {
     const active = group.indices.includes(selected.value)
     const at = worldToMap(active ? anchors.value[selected.value] : group.at)
     const cached = markerCache.get(groupId)
-    if (!active && (!bounds.contains(at) || landmarkGroups.value.has(groupId))) {
+    if (!active && !bounds.contains(at)) {
       if (cached && markers.hasLayer(cached.marker))
         markers.removeLayer(cached.marker)
       return
@@ -244,9 +244,7 @@ function drawLandmarks() {
   if (!map)
     return
   const bounds = map.getBounds().pad(0.15)
-  const activeGroup = markerGroups.value.find(group => group.indices.includes(selected.value))
-  const activeIds = new Set(activeGroup?.indices.map(index => points.value[index].id))
-  const visible = landmarks.value.filter(row => !activeIds.has(row.point.id) && bounds.contains(worldToMap(row.point.at!)))
+  const visible = landmarks.value.filter(row => bounds.contains(worldToMap(row.point.at!)))
   const visibleIds = new Set(visible.map(row => row.point.id))
   for (const [id, { marker }] of landmarkCache) {
     if (!visibleIds.has(id))
@@ -471,7 +469,7 @@ onBeforeUnmount(() => {
           <div class="route-tools">
             <PopoverRoot v-model:open="landmarkMenuOpen">
               <PopoverTrigger as-child>
-                <button class="icon-button" :class="{ 'route-landmarks-enabled': landmarkCategories.length }" :aria-label="t('route.landmarks')" :title="t('route.landmarks')">
+                <button class="icon-button" :class="{ 'route-landmarks-enabled': landmarksEnabled }" :aria-label="t('route.landmarks')" :title="t('route.landmarks')">
                   <span class="i-lucide:layers" aria-hidden="true" />
                 </button>
               </PopoverTrigger>
@@ -479,7 +477,7 @@ onBeforeUnmount(() => {
                 <PopoverContent class="route-landmark-menu" side="bottom" align="end" :side-offset="8" :collision-padding="12" :aria-label="t('route.landmarks')">
                   <h3>{{ t('route.landmarks') }}</h3>
                   <ToggleGroupRoot v-model="landmarkCategories" type="multiple" class="route-landmark-options" :aria-label="t('route.landmarks')">
-                    <ToggleGroupItem v-for="category in routeLandmarkCategories" :key="category" :value="category" class="route-landmark-option">
+                    <ToggleGroupItem v-for="category in availableLandmarkCategories" :key="category" :value="category" class="route-landmark-option">
                       <span :class="categoryIcon('botw', category)" aria-hidden="true" />
                       <span>{{ categoryLabel('botw', category) }}</span>
                       <span class="route-landmark-check i-lucide:check" aria-hidden="true" />
@@ -611,6 +609,9 @@ onBeforeUnmount(() => {
   z-index: 70;
   width: 208px;
   max-width: calc(100vw - 24px);
+  max-height: min(480px, var(--reka-popover-content-available-height, calc(100dvh - 24px)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 8px;
