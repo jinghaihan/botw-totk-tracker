@@ -294,7 +294,12 @@
     "imported": "저장 데이터 진행도",
     "divine-beast-chest": "신수 내부 보물상자",
     "final-trial-chest": "최후의 시련 내부 보물상자",
-    "return": "경로로 돌아가기"
+    "return": "경로로 돌아가기",
+    "search": "경로 목록 검색",
+    "search-placeholder": "이름 또는 단계 번호 검색…",
+    "search-no-results": "일치하는 단계 없음",
+    "search-previous": "이전 일치 항목",
+    "search-next": "다음 일치 항목"
   },
   "race": {
     "start": "출발점 (그루터기)",

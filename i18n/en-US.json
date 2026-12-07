@@ -294,7 +294,12 @@
     "imported": "Save progress",
     "divine-beast-chest": "Divine Beast chest",
     "final-trial-chest": "Final Trial chest",
-    "return": "Return to route"
+    "return": "Return to route",
+    "search": "Search route directory",
+    "search-placeholder": "Search names or step numbers…",
+    "search-no-results": "No matching steps",
+    "search-previous": "Previous match",
+    "search-next": "Next match"
   },
   "race": {
     "start": "Start (stump)",
