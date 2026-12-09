@@ -165,6 +165,9 @@ onMounted(async () => {
           </button>
           <span class="rail-divider" aria-hidden="true" />
           <LanguageToggle class="rail-tool" side="right" />
+          <a class="rail-tool" href="https://github.com/jinghaihan/botw-totk-tracker" target="_blank" rel="noopener noreferrer" :aria-label="t('app.github')" :title="t('app.github')">
+            <span class="i-lucide:github" aria-hidden="true" />
+          </a>
         </div>
       </aside>
       <header v-if="compact" class="atlas-header">
