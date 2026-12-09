@@ -582,7 +582,7 @@ onBeforeUnmount(() => {
             <svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
             <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>
           </button>
-          <button class="icon-button ordered-toggle" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(row)">
+          <button class="icon-button ordered-toggle completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(row)">
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
           </button>
         </li>
@@ -590,8 +590,8 @@ onBeforeUnmount(() => {
       </ol>
       <footer v-if="!panelCollapsed" class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
         <template v-if="compact && detailOpen && inspectedId">
-          <button class="button primary" :disabled="busy" @click="toggle(detailRow)">
-            <span :class="detailRow?.status === 'complete' ? 'i-lucide:rotate-ccw' : 'i-lucide:check'" aria-hidden="true" />
+          <button class="button completion-toggle" :class="detailRow?.status === 'complete' ? 'secondary' : 'primary'" :data-complete="detailRow?.status === 'complete'" :disabled="busy" @click="toggle(detailRow)">
+            <span :class="detailRow?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             {{ t(detailRow?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete') }}
           </button>
         </template>
@@ -600,7 +600,7 @@ onBeforeUnmount(() => {
             <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.previous') }}
           </button>
           <div class="route-step-actions">
-            <button v-if="compact && detailOpen" class="icon-button ordered-toggle" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
+            <button v-if="compact && detailOpen" class="icon-button ordered-toggle completion-toggle" :data-complete="current?.status === 'complete'" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
               <span :class="current?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             </button>
             <button class="button primary route-next" :disabled="busy || !current || (lastStep && current.status === 'complete')" @click="completeAndNext">
@@ -866,9 +866,6 @@ onBeforeUnmount(() => {
 }
 .ordered-row.completed .ordered-point {
   opacity: 0.5;
-}
-.ordered-row.completed .ordered-toggle {
-  color: var(--gold);
 }
 .route-navigation {
   padding: 10px 12px;

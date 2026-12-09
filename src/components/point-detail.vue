@@ -63,7 +63,7 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
           <div v-for="child in children" :key="child.point.id" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
             <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
             <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
-            <button type="button" class="icon-button" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
+            <button type="button" class="icon-button completion-toggle" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
               <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             </button>
           </div>
@@ -86,8 +86,8 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
           <a v-if="guideUrl" :href="guideUrl" target="_blank" rel="noopener noreferrer" class="detail-guide">
             {{ t('point.guide') }}<span class="i-lucide:external-link" aria-hidden="true" />
           </a>
-          <button v-if="showCompletion" class="button primary" :disabled="busy" @click="emit('toggleComplete', row)">
-            <span class="detail-action-icon" :class="row.status === 'complete' ? 'i-lucide:rotate-ccw' : 'i-lucide:check'" aria-hidden="true" />
+          <button v-if="showCompletion" class="button completion-toggle" :class="row.status === 'complete' ? 'secondary' : 'primary'" :data-complete="row.status === 'complete'" :disabled="busy" @click="emit('toggleComplete', row)">
+            <span class="detail-action-icon" :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             <span class="detail-action-label">{{ row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete') }}</span>
           </button>
         </div>

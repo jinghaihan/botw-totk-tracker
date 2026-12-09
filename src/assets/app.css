@@ -422,6 +422,25 @@ summary {
   color: #e2e5d4;
   background: #afb5be12;
 }
+.icon-button.completion-toggle {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #a3aab4;
+}
+.icon-button.completion-toggle:hover:not(:disabled) {
+  border-color: #8f97a34a;
+  background: #afb5be12;
+  color: var(--ink);
+}
+.completion-toggle[data-complete='true'] {
+  border-color: var(--line);
+  color: var(--muted);
+}
+.completion-toggle[data-complete='true']:hover:not(:disabled) {
+  border-color: #8f97a34a;
+  background: #afb5be12;
+  color: var(--ink);
+}
 .eyebrow {
   display: block;
   margin: 0 0 7px;
@@ -810,19 +829,6 @@ summary {
   height: 32px;
   min-width: 32px;
   padding: 0;
-  background: #181a1e;
-  border: 1px solid #8f98a64d;
-  color: #c7bfb0;
-}
-.icon-button.point-complete:hover:not(:disabled) {
-  background: #d1bb8618;
-  border-color: #d1bb8680;
-  color: #ead7a4;
-}
-.point-row.complete .icon-button.point-complete {
-  background: #9db47e18;
-  border-color: #a9bd8b52;
-  color: var(--complete);
 }
 .point-symbol {
   font-size: 19px;
@@ -1164,9 +1170,6 @@ summary {
   flex: none;
   width: 32px;
   height: 32px;
-  color: var(--gold);
-  border: 1px solid var(--line);
-  background: transparent;
 }
 .import-preview {
   display: flex;
