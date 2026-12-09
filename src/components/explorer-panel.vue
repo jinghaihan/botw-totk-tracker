@@ -327,7 +327,7 @@ async function toggleChecklistCompletion(row: ProgressRow) {
                   </button>
                   <button
                     v-if="row.point.category !== 'landmark'"
-                    type="button" class="icon-button point-complete"
+                    type="button" class="icon-button point-complete completion-toggle" :data-complete="row.status === 'complete'"
                     :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`"
                     :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')"
                     :disabled="creatingProfile || saving.has(row.point.id)"
