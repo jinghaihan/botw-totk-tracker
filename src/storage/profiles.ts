@@ -200,7 +200,7 @@ export function putAnnotation(annotation: PointAnnotation) {
   return db.transaction('rw', db.profiles, db.annotations, async () => {
     if (!await db.profiles.get(annotation.profileId))
       throw new AppError('error.profile-missing')
-    if (!annotation.status) {
+    if (!annotation.status && annotation.discovered === undefined) {
       await db.annotations.delete([annotation.profileId, annotation.pointId])
       return
     }

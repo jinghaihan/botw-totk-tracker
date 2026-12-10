@@ -2232,3 +2232,85 @@ summary {
     width: 100%;
   }
 }
+
+/* Shrine discovery and completion follow the in-game amber / blue palette. */
+:is(.point-symbol, .ordered-point-icon, .ordered-marker-icon)[data-shrine-state='discovered'] {
+  color: #e4af56;
+}
+:is(.point-symbol, .ordered-point-icon, .ordered-marker-icon)[data-shrine-state='complete'] {
+  color: #68b9ee;
+}
+.point-copy .shrine-state[data-shrine-state='discovered'] {
+  color: #e4af56;
+}
+.point-copy .shrine-state[data-shrine-state='complete'] {
+  color: #68b9ee;
+}
+.detail-status[data-shrine-state='discovered'] {
+  background: #e4af5618;
+  color: #e4af56;
+}
+.detail-status[data-shrine-state='complete'] {
+  background: #68b9ee18;
+  color: #68b9ee;
+}
+.atlas-marker.complete svg[data-shrine-state='complete'] .atlas-marker-body {
+  opacity: 1;
+}
+
+.shrine-state-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.shrine-state-trigger:hover,
+.shrine-state-trigger[data-state='open'] {
+  border-color: currentColor;
+}
+.shrine-state-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.shrine-state-menu {
+  z-index: 100;
+  min-width: 152px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #25292c;
+  box-shadow: 0 8px 24px #0006;
+}
+.shrine-state-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+.shrine-state-option[data-shrine-state='discovered'] {
+  color: #e4af56;
+}
+.shrine-state-option[data-shrine-state='complete'] {
+  color: #68b9ee;
+}
+.shrine-state-option[data-highlighted] {
+  background: #ffffff0a;
+}
+.shrine-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.shrine-state-check {
+  display: flex;
+  margin-left: auto;
+}

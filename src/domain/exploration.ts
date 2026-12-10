@@ -10,6 +10,14 @@ export interface ProgressRow {
   chests?: { total: number | null, opened: number | null, complete: boolean | undefined }
 }
 
+export type ShrineState = 'undiscovered' | 'discovered' | 'complete'
+
+export function shrineState(row: Pick<ProgressRow, 'point' | 'status' | 'annotation'>): ShrineState | undefined {
+  if (row.point.category !== 'shrine')
+    return undefined
+  return row.status === 'complete' ? 'complete' : row.annotation?.discovered ? 'discovered' : 'undiscovered'
+}
+
 export function trackableRows(rows: ProgressRow[]) {
   // Plain map labels have no discovery event; do not count them as unexplored.
   return rows.filter(row => row.point.category !== 'landmark' && row.point.category !== 'material' && isExplorationRow(row))

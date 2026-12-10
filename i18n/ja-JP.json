@@ -256,7 +256,8 @@
     "video-guide": "動画を見る",
     "video-shrine-guide": "祠の攻略動画",
     "divine-beast-chests": "神獣の宝箱",
-    "final-trial-chests": "最終試練の宝箱"
+    "final-trial-chests": "最終試練の宝箱",
+    "change-shrine-state": "祠の状態を変更"
   },
   "profile": {
     "backup": "バックアップ",
@@ -305,7 +306,9 @@
     "manual": "手動",
     "no-save": "セーブ未読込",
     "not-yet-complete": "未クリア",
-    "unlocked": "解放済み"
+    "unlocked": "解放済み",
+    "discovered": "発見済み",
+    "undiscovered": "未発見"
   },
   "mobile": {
     "filters": "絞り込み",

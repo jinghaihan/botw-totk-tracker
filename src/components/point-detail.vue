@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { ProgressRow } from '@/domain/exploration'
+import type { ProgressRow, ShrineState } from '@/domain/exploration'
 import type { GameId } from '@/domain/game'
 import type { RouteVideoGuide } from '@/games/collection-route/videos'
-import { DialogClose, DialogContent, DialogDescription, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
+import { DialogClose, DialogContent, DialogDescription, DialogPortal, DialogRoot, DialogTitle, DropdownMenuContent, DropdownMenuItemIndicator, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 import { coordinateLabel } from '@/domain/coordinates'
+import { shrineState } from '@/domain/exploration'
 import { categoryLabel, pointCategoryLabel, statusLabels } from '@/games/catalog'
 import { categoryIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
@@ -12,20 +13,33 @@ import { tr as t } from '@/modules/i18n'
 import MaterialDetails from './material-details.vue'
 
 const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean, videoGuide?: RouteVideoGuide }>()
-const emit = defineEmits<{ toggleComplete: [row: ProgressRow], back: [] }>()
+const emit = defineEmits<{ toggleComplete: [row: ProgressRow], setShrineState: [row: ProgressRow, state: ShrineState], back: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 const content = ref<InstanceType<typeof DialogContent>>()
 const scrolled = ref(false)
+const stateMenuOpen = ref(false)
+const shrineStates: ShrineState[] = ['undiscovered', 'discovered', 'complete']
+const shrine = computed(() => props.row && shrineState(props.row))
+function selectShrineState(value: unknown) {
+  if (!props.row || typeof value !== 'string' || !shrineStates.includes(value as ShrineState))
+    return
+  stateMenuOpen.value = false
+  if (value === shrine.value)
+    return
+  emit('setShrineState', props.row, value as ShrineState)
+}
 function onScroll(event: Event) {
   const target = event.target
   scrolled.value = target instanceof HTMLElement && target.scrollTop > 2
 }
 watch([() => props.row?.point.id, open], () => {
   scrolled.value = false
+  stateMenuOpen.value = false
   const element = content.value?.$el
   if (element instanceof HTMLElement)
     element.scrollTop = 0
 }, { flush: 'post' })
+const stateLabel = computed(() => shrine.value && shrine.value !== 'complete' ? `status.${shrine.value}` as const : statusLabels[props.row?.status ?? 'incomplete'])
 const category = computed(() => props.row?.point.material ? t('material.tab') : props.row ? pointCategoryLabel(props.game, props.row.point) : '')
 const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.region ?? t('game.hyrule'))
 const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
@@ -62,7 +76,26 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
           <template v-else>
             <div class="detail-header">
               <DialogTitle>{{ row.point.name }}</DialogTitle>
-              <span v-if="profileId && row.point.category !== 'landmark'" class="detail-status" :data-status="row.status">{{ t(statusLabels[row.status]) }}</span>
+              <DropdownMenuRoot v-if="profileId && shrine" v-model:open="stateMenuOpen" :modal="false">
+                <DropdownMenuTrigger :disabled="busy" as-child>
+                  <button type="button" class="detail-status shrine-state-trigger" :data-status="row.status" :data-shrine-state="shrine" :aria-label="t('point.change-shrine-state')">
+                    {{ t(stateLabel) }}<span class="i-lucide:chevron-down" aria-hidden="true" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuPortal>
+                  <DropdownMenuContent class="shrine-state-menu" align="end" :side-offset="6" :collision-padding="12">
+                    <DropdownMenuRadioGroup :model-value="shrine" @update:model-value="selectShrineState">
+                      <DropdownMenuRadioItem v-for="state in shrineStates" :key="state" :value="state" class="shrine-state-option" :data-shrine-state="state">
+                        <span class="shrine-state-dot" aria-hidden="true" />{{ t(`status.${state}`) }}
+                        <DropdownMenuItemIndicator class="shrine-state-check">
+                          <span class="i-lucide:check" aria-hidden="true" />
+                        </DropdownMenuItemIndicator>
+                      </DropdownMenuRadioItem>
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuContent>
+                </DropdownMenuPortal>
+              </DropdownMenuRoot>
+              <span v-else-if="profileId && row.point.category !== 'landmark'" class="detail-status" :data-status="row.status">{{ t(stateLabel) }}</span>
               <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
                 <span class="i-lucide:x" aria-hidden="true" />
               </DialogClose>

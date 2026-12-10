@@ -256,7 +256,8 @@
     "video-guide": "Watch video",
     "video-shrine-guide": "Watch shrine walkthrough",
     "divine-beast-chests": "Divine Beast chests",
-    "final-trial-chests": "Final Trial chests"
+    "final-trial-chests": "Final Trial chests",
+    "change-shrine-state": "Change shrine status"
   },
   "profile": {
     "backup": "Back up",
@@ -305,7 +306,9 @@
     "manual": "Manual",
     "no-save": "No save imported",
     "not-yet-complete": "Not complete",
-    "unlocked": "Unlocked"
+    "unlocked": "Unlocked",
+    "discovered": "Discovered",
+    "undiscovered": "Undiscovered"
   },
   "mobile": {
     "filters": "Filters",

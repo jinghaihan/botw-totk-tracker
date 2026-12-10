@@ -40,7 +40,7 @@ export class LandmarkLayer {
     for (const row of visible) {
       const { point, status } = row
       const selected = selectedId === point.id
-      const html = mapMarkerSvg(this.game, point, status)
+      const html = mapMarkerSvg(this.game, point, status, row.annotation?.discovered)
       const className = `atlas-marker map-landmark-marker ${status}${selected ? ' selected' : ''}`
       const content = className + html + point.name
       const cached = this.cache.get(point.id)

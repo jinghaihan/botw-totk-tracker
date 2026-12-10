@@ -183,7 +183,7 @@ describe('portable backups', () => {
   it('rejects invalid references before changing the database', async () => {
     await saveProfile(snapshot(), '保留这个')
     const backup = await exportBackup()
-    backup.annotations.push({ profileId: 'missing', pointId: 'p', status: 'complete', updatedAt: new Date().toISOString(), completedAt: undefined })
+    backup.annotations.push({ profileId: 'missing', pointId: 'p', status: 'complete', discovered: undefined, updatedAt: new Date().toISOString(), completedAt: undefined })
     await expect(restoreBackup(backup)).rejects.toThrow()
     expect(await db.profiles.count()).toBe(1)
   })
@@ -214,4 +214,16 @@ it('drops obsolete inventory and horse payloads when exporting older profiles', 
   const backup = await exportBackup(profile.id)
   expect(backup.profiles[0]?.snapshot).not.toHaveProperty('items')
   expect(backup.profiles[0]?.snapshot).not.toHaveProperty('horses')
+})
+
+it('preserves discovery-only shrine records through toggling completion and portable backups', async () => {
+  const profile = await createProfile('botw', 'Discovery')
+  const record = { profileId: profile.id, pointId: 'shrine:Dungeon118', discovered: true, updatedAt: profile.updatedAt }
+  await putAnnotation({ ...record, status: 'complete' })
+  await putAnnotation({ ...record, status: undefined })
+  expect(await db.annotations.get([profile.id, record.pointId])).toMatchObject({ discovered: true, status: undefined })
+  const backup = await exportBackup(profile.id)
+  const [restored] = await restoreBackup(JSON.parse(JSON.stringify(backup)))
+  expect(await db.annotations.get([restored!, record.pointId])).toMatchObject({ discovered: true })
+  expect((await db.annotations.get([restored!, record.pointId]))?.status).toBeUndefined()
 })

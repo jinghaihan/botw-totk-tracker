@@ -256,7 +256,8 @@
     "video-guide": "查看视频",
     "video-shrine-guide": "查看神庙视频",
     "divine-beast-chests": "神兽宝箱",
-    "final-trial-chests": "最终试练宝箱"
+    "final-trial-chests": "最终试练宝箱",
+    "change-shrine-state": "调整神庙状态"
   },
   "profile": {
     "backup": "备份",
@@ -305,7 +306,9 @@
     "manual": "手动",
     "no-save": "未导入存档",
     "not-yet-complete": "尚未完成",
-    "unlocked": "已解锁"
+    "unlocked": "已解锁",
+    "discovered": "已发现",
+    "undiscovered": "未发现"
   },
   "mobile": {
     "filters": "筛选",

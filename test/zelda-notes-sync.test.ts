@@ -76,8 +76,13 @@ describe('official progress merge', () => {
     const syncedAt = await applyZeldaNotesProgress({ profileId: profile.id, accountId: 'account-a', mode: profile.mode, snapshot: input, mapping, catalog })
     const saved = (await db.profiles.get(profile.id))!
     expect(saved).toMatchObject({ name: profile.name, mode: 'master', snapshot: localSave, heroPath: { segments: [] }, zeldaNotesAccountId: 'account-a', zeldaNotesSyncedAt: syncedAt })
-    for (const record of annotations)
-      expect(await db.annotations.get([profile.id, record.pointId])).toEqual(record)
+    for (const record of annotations) {
+      const actual = await db.annotations.get([profile.id, record.pointId])
+      if (record.pointId.startsWith('shrine:'))
+        expect(actual).toMatchObject({ profileId: record.profileId, pointId: record.pointId, status: record.status, discovered: false })
+      else
+        expect(actual).toEqual(record)
+    }
     expect(await db.annotations.get([profile.id, quest.pointIds![0]])).toMatchObject({ status: 'complete' })
     expect(await db.annotations.get(['other', 'korok:H01'])).toMatchObject({ status: 'incomplete' })
     expect(await db.annotations.get([profile.id, 'korok:H01'])).toMatchObject({ status: 'complete' })
@@ -87,7 +92,23 @@ describe('official progress merge', () => {
     for (const target of targets)
       expect(await db.annotations.get([profile.id, target.pointIds![0]])).toHaveProperty('status')
     // The official location bit cannot clear a manually checked shrine.
-    expect((await listAnnotations(profile.id)).filter(record => record.pointId.startsWith('shrine:'))).toHaveLength(1)
+    expect((await listAnnotations(profile.id)).filter(record => record.pointId.startsWith('shrine:') && record.status === 'complete')).toHaveLength(1)
+  })
+
+  it('syncs shrine discovery independently while preserving manual completion and chest marks', async () => {
+    const profile = await linkedProfile()
+    const discovered = mapping.rows.find(row => row.pointIds?.[0] === 'shrine:Dungeon088')!
+    const complete = { profileId: profile.id, pointId: 'shrine:Dungeon118', status: 'complete' as const, completedAt: profile.updatedAt, updatedAt: profile.updatedAt }
+    const chest = { profileId: profile.id, pointId: 'chest:manual-shrine', status: 'complete' as const, updatedAt: profile.updatedAt }
+    await db.annotations.bulkPut([complete, chest])
+    await applyZeldaNotesProgress({ profileId: profile.id, accountId: 'account-a', mode: profile.mode, snapshot: progress({ location: [discovered.bit] }), mapping, catalog })
+    expect(await db.annotations.get([profile.id, discovered.pointIds![0]])).toMatchObject({ discovered: true })
+    expect((await db.annotations.get([profile.id, discovered.pointIds![0]]))?.status).toBeUndefined()
+    expect(await db.annotations.get([profile.id, complete.pointId])).toMatchObject({ status: 'complete', discovered: false, completedAt: complete.completedAt })
+    expect(await db.annotations.get([profile.id, chest.pointId])).toEqual(chest)
+    // A partial snapshot without location flags must not erase discovery.
+    await applyZeldaNotesProgress({ profileId: profile.id, accountId: 'account-a', mode: profile.mode, snapshot: progress({ hiddenKorok: [] }), mapping, catalog })
+    expect(await db.annotations.get([profile.id, discovered.pointIds![0]])).toMatchObject({ discovered: true })
   })
 
   it('rejects wrong bindings, modes, deleted profiles and malformed data without writing anything', async () => {

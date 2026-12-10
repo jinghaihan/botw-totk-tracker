@@ -21,7 +21,7 @@ export function applyZeldaNotesProgress(input: ZeldaNotesSyncInput) {
     if (!profile || profile.game !== 'botw' || profile.mode !== input.mode || profile.zeldaNotesAccountId !== input.accountId || (input.snapshot.mode !== 'unknown' && input.snapshot.mode !== profile.mode))
       throw new NotesConnectionError('invalid-progress')
     const mapped = mapZeldaNotesProgress(input.snapshot, input.mapping, input.catalog)
-    if (mapped.issues.some(issue => issue.reason === 'unexpected-flag-length') || !Object.keys(mapped.completion).length)
+    if (mapped.issues.some(issue => issue.reason === 'unexpected-flag-length'))
       throw new NotesConnectionError('invalid-progress')
     const syncedAt = new Date().toISOString()
     const annotations = await db.annotations.where('profileId').equals(profile.id).toArray()

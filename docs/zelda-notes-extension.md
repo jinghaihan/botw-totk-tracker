@@ -84,8 +84,9 @@ mode `unknown`. The transport never writes local progress. Explicit website sync
 updates only comparable mapped points in the selected, linked BOTW profile,
 preserving its local save, hero path and unrelated manual marks. Completed quests
 can check their shared task records; incomplete quests never clear manual checks.
-Shrine completion and discovery are left untouched. Syncing updates the profile's
-sync timestamp and refreshes the app only after the database transaction commits.
+Shrine visits update a separate discovery field without changing completion or
+chest marks. Discovered shrines use amber icons; completed shrines use blue.
+Syncing updates the profile's sync timestamp and refreshes the app only after the database transaction commits.
 
 ## Credential and transport boundaries
 

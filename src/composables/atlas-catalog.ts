@@ -1,5 +1,5 @@
 import type { ComputedRef, InjectionKey, Ref, ShallowRef } from 'vue'
-import type { ProgressRow } from '@/domain/exploration'
+import type { ProgressRow, ShrineState } from '@/domain/exploration'
 import type { CatalogPoint, GameId, GameMode, PointAnnotation } from '@/domain/game'
 import type { ProfileView, SaveProfile } from '@/storage/profiles'
 import { liveQuery } from 'dexie'
@@ -22,6 +22,7 @@ export interface AtlasCatalogContext {
   saving: Set<string>
   creatingProfile: Ref<boolean>
   reload: () => Promise<void>
+  setShrineState: (row: ProgressRow, state: ShrineState) => Promise<string | undefined>
   toggleCompletion: (row: ProgressRow, savedView?: ProfileView) => Promise<string | undefined>
 }
 
@@ -131,7 +132,7 @@ export function provideAtlasCatalog(
     error.value = undefined
     try {
       const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
-      const record = await putAnnotation({ profileId, pointId, status, updatedAt: new Date().toISOString() })
+      const record = await putAnnotation({ ...row.annotation, profileId, pointId, status, updatedAt: new Date().toISOString() })
       if (source().profile?.id !== profileId)
         return undefined
       const others = annotations.value.filter(item => item.pointId !== pointId)
@@ -147,11 +148,41 @@ export function provideAtlasCatalog(
     }
   }
 
+  async function setShrineState(row: ProgressRow, state: ShrineState) {
+    const profileId = source().profile?.id
+    const pointId = row.point.id
+    if (!profileId || row.point.category !== 'shrine' || creatingProfile.value || saving.has(pointId))
+      return
+    saving.add(pointId)
+    error.value = undefined
+    try {
+      const record = await putAnnotation({
+        ...row.annotation,
+        profileId,
+        pointId,
+        status: state === 'complete' ? 'complete' : 'incomplete',
+        discovered: state !== 'undiscovered',
+        updatedAt: new Date().toISOString(),
+      })
+      if (source().profile?.id !== profileId || !record)
+        return
+      annotations.value = [...annotations.value.filter(item => item.pointId !== pointId), record]
+      return profileId
+    }
+    catch (e) {
+      error.value = AppError.from(e, 'error.annotation-save')
+      return undefined
+    }
+    finally {
+      saving.delete(pointId)
+    }
+  }
+
   onBeforeUnmount(() => {
     unsubscribe?.()
   })
 
-  return { catalog, annotations, points, rows, localize: gameLabels.localize, loading, error, saving, creatingProfile, reload, toggleCompletion }
+  return { catalog, annotations, points, rows, localize: gameLabels.localize, loading, error, saving, creatingProfile, reload, toggleCompletion, setShrineState }
 }
 
 export function useAtlasCatalog() {

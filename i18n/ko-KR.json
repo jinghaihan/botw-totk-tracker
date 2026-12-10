@@ -256,7 +256,8 @@
     "video-guide": "영상 보기",
     "video-shrine-guide": "사당 공략 영상",
     "divine-beast-chests": "신수 보물상자",
-    "final-trial-chests": "최후의 시련 보물상자"
+    "final-trial-chests": "최후의 시련 보물상자",
+    "change-shrine-state": "사당 상태 변경"
   },
   "profile": {
     "backup": "백업",
@@ -305,7 +306,9 @@
     "manual": "수동",
     "no-save": "저장 데이터 없음",
     "not-yet-complete": "아직 미완료",
-    "unlocked": "해금됨"
+    "unlocked": "해금됨",
+    "discovered": "발견함",
+    "undiscovered": "미발견"
   },
   "mobile": {
     "filters": "필터",
