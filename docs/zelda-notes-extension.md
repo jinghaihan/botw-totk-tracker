@@ -1,9 +1,9 @@
 # Zelda Notes browser transport
 
-This development extension connects the website to the signed-in user's BOTW
-Zelda Notes data. This increment stops at receiving a validated snapshot in the
-website. It has no popup, settings screen, results display, mapping invocation,
-profile mutation, checkbox updates, or shrine-discovery state.
+This development extension connects the website to each signed-in user's BOTW
+Zelda Notes data. Credentials stay in the extension. The website binds a local
+profile to an account and explicitly maps and merges its official progress.
+The extension has no popup or settings screen of its own.
 
 ## Build and load
 
@@ -13,25 +13,27 @@ is also written to `.local/zelda-notes-extension.zip`. Keep the extracted folder
 in place. Rebuild and reload the extension after changing it, then refresh the
 website so its content script is re-injected.
 
-The website's import dialog offers this ZIP with a short purpose and installation
-description. Both `pnpm dev` and `pnpm build` generate the archive in
-`public/downloads/zelda-notes-extension.zip`; the generated file is gitignored and
-is included in the static website build. Downloading it does not sign in or
+The website's settings page offers this ZIP with a short purpose and installation
+description. Netlify and CI run `pnpm extension:build` before the website build,
+which copies `public/downloads/zelda-notes-extension.zip` into
+`dist/downloads/zelda-notes-extension.zip`. The archive is gitignored; ordinary
+`pnpm dev` and `pnpm build` do not generate it. Downloading it does not sign in or
 change progress.
 
 The website origins are restricted to
-`https://botw-totk-tracker.netlify.app` and the local development server on port
-5180 (`pnpm dev --host 127.0.0.1 --port 5180 --strictPort`). An unrelated site,
-subdomain, iframe, or different localhost port cannot use the bridge.
+`https://botw-totk-tracker.netlify.app` and HTTP development servers on `localhost`
+or `127.0.0.1` (including Vite's default and fallback ports). An unrelated site,
+subdomain or iframe cannot use the bridge.
 
 ## One-time project authentication configuration
 
 The Nintendo Switch app authentication flow uses the public nxapi authentication
-helper. Register this project's own **public** client at
-<https://nxapi-auth.fancy.org.uk/oauth/clients>, configure its project information,
-and enable scopes `ca:gf ca:er ca:dr`. No client secret is embedded or requested.
+helper. Builds use this project's registered public client ID with scopes
+`ca:gf ca:er ca:dr`. No client secret is embedded or requested. Forks can register
+their own public client at <https://nxapi-auth.fancy.org.uk/oauth/clients>.
 
-Set `NXAPI_AUTH_CLIENT_ID` when building, or put this in the ignored file
+To override the public project ID, set `NXAPI_AUTH_CLIENT_ID` when building
+or put this in the ignored local file
 `.local/zelda-notes-extension.config.json`:
 
 ```json
@@ -53,13 +55,17 @@ await window.zeldaNotes.status()
 await window.zeldaNotes.login({ allowAuthenticationHelper: true })
 // Login opens Nintendo's official page. Check status after authorization.
 await window.zeldaNotes.status()
-const snapshot = await window.zeldaNotes.readProgress()
-await window.zeldaNotes.logout()
+const { accounts } = await window.zeldaNotes.status()
+const snapshot = await window.zeldaNotes.readProgress({ accountId: accounts[0].id })
+await window.zeldaNotes.logout({ accountId: accounts[0].id })
 ```
 
 `login` starts the interactive flow; it does not wait for the user to finish.
-Status reports `configured`, `authenticated`, `authenticating`, and an optional
-sanitized error code. Authorization attempts expire after ten minutes and are
+Status reports `configured`, `authenticated`, `authenticating`, an `accounts`
+list containing only stable Nintendo account IDs and nicknames, and an optional
+sanitized error code. Signing in upserts that account without removing the others;
+logout removes only the selected account and clears the shared Notes cookie.
+Authorization attempts expire after ten minutes and are
 bound to their tab, random state, and PKCE verifier. Closing the tab cancels the
 attempt. Navigation events may be delivered more than once; a callback is
 consumed only once. If an account authorization expires, log in again.
@@ -74,8 +80,12 @@ or this project.
 
 `readProgress` obtains the last server-synchronized snapshot; this is not a live
 console/SSE connection. It returns the existing `ZeldaNotesSnapshot` shape with
-mode `unknown`. No UI or progress writes are triggered. The website can call
-the existing mapping utilities later, but the transport does not do so.
+mode `unknown`. The transport never writes local progress. Explicit website sync
+updates only comparable mapped points in the selected, linked BOTW profile,
+preserving its local save, hero path and unrelated manual marks. Completed quests
+can check their shared task records; incomplete quests never clear manual checks.
+Shrine completion and discovery are left untouched. Syncing updates the profile's
+sync timestamp and refreshes the app only after the database transaction commits.
 
 ## Credential and transport boundaries
 
@@ -84,9 +94,11 @@ restricted to trusted extension contexts. The browser's cookie jar owns the
 Notes cookie. The content script and website receive only validated progress or
 status/error responses. Requests cannot provide arbitrary URLs or credentials.
 Cookie/HTML/token contents are never logged or included in error messages.
-The cookie fingerprint is bound to the extension's account session. A cookie
-left by a different account triggers fresh service authorization rather than
-returning that account's data. Signing in again clears the previous Notes cookie.
+Each cookie fingerprint is bound to its account session. A cookie left by a
+different account triggers service authorization using the selected account's
+session token. A cookie changed during the read invalidates its result. Signing
+in again clears the previous Notes cookie. Reload older development builds and
+sign in again to populate the new account-specific credential records.
 
 The decoder reads JSON and length-prefixed byte rows from the authenticated
 page's React Flight payload, without executing downloaded scripts. Missing,

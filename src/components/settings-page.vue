@@ -417,6 +417,7 @@ onMounted(() => {
 
             <p class="settings-footnote">
               {{ t('notes.helper-note') }}
+              <a href="https://github.com/samuelthomas2774/nxapi-znca-api" target="_blank" rel="noopener noreferrer">nxapi-znca-api</a>
             </p>
           </template>
         </div>
@@ -869,6 +870,19 @@ onMounted(() => {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.6;
+}
+.settings-footnote a {
+  color: #c7cfd9;
+  text-decoration: underline;
+  text-decoration-color: #8f97a366;
+  text-underline-offset: 3px;
+  transition:
+    color 120ms ease,
+    text-decoration-color 120ms ease;
+}
+.settings-footnote a:hover {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
 }
 .settings-row-card {
   display: flex;

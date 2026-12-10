@@ -1,3 +1,4 @@
+import type { AccountSession } from '../extensions/zelda-notes/auth'
 import type { NotesRequest } from '@/domain/zelda-notes-protocol'
 import { describe, expect, it } from 'vitest'
 import { readZeldaNotesPage } from '@/domain/zelda-notes-page'
@@ -37,18 +38,21 @@ describe('zelda Notes read-only transport', () => {
     expect(() => readZeldaNotesPage('x'.repeat(8 * 1024 * 1024 + 1))).toThrow('invalid-progress')
   })
 
-  it('only accepts the production origin and the explicit local development port', () => {
+  it('only accepts the production origin and local development ports', () => {
     expect(allowedWebsite('https://botw-totk-tracker.netlify.app/?view=route')).toBe(true)
     expect(allowedWebsite('http://127.0.0.1:5180')).toBe(true)
     expect(allowedWebsite('http://localhost:5180')).toBe(true)
-    for (const url of ['https://botw-totk-tracker.netlify.app.attacker.test', 'http://botw-totk-tracker.netlify.app', 'http://localhost:1234', 'https://unrelated.netlify.app', 'file:///index.html'])
+    expect(allowedWebsite('http://localhost:5173')).toBe(true)
+    expect(allowedWebsite('http://127.0.0.1:4173')).toBe(true)
+    expect(allowedWebsite('http://localhost:1234')).toBe(true)
+    for (const url of ['https://botw-totk-tracker.netlify.app.attacker.test', 'http://botw-totk-tracker.netlify.app', 'http://localhost.attacker.test:5173', 'https://unrelated.netlify.app', 'file:///index.html'])
       expect(allowedWebsite(url)).toBe(false)
   })
 
   it('does not provide an arbitrary fetch command or accept a supplied token/URL', () => {
-    const request: NotesRequest = { channel: notesChannel, direction: 'request', id: crypto.randomUUID(), command: 'read-progress' }
+    const request: NotesRequest = { channel: notesChannel, direction: 'request', id: crypto.randomUUID(), command: 'read-progress', accountId: 'account-a' }
     expect(notesRequestSchema.safeParse(request).success).toBe(true)
-    for (const extra of [{ url: 'https://example.com' }, { token: 'secret' }, { command: 'fetch' }])
+    for (const extra of [{ url: 'https://example.com' }, { id: 'u', nickname: 'Link', token: 'secret' }, { command: 'fetch' }])
       expect(notesRequestSchema.safeParse({ ...request, ...extra }).success).toBe(false)
     expect(() => parseNotesResult('read-progress', { ...readZeldaNotesPage(page()), cookie: 'secret' })).toThrow()
   })
@@ -67,11 +71,104 @@ describe('zelda Notes read-only transport', () => {
       expect(() => readLoginCallback(value, tab, pending, now)).toThrow()
   })
 
+  it('resolves the stable account ID and nickname from Nintendo after exchanging a login code', async () => {
+    const replies = [
+      { session_token: 'session-secret' },
+      { access_token: 'short-lived-token', id_token: 'short-lived-id-token' },
+      { id: 'stable-account-id', nickname: 'Link', country: 'JP', language: 'en-US' },
+    ]
+    const urls: string[] = []
+    const client = createNintendoClient('registered-project-client', undefined, (async (url) => {
+      urls.push(String(url))
+      return new Response(JSON.stringify(replies.shift()))
+    }) as typeof fetch)
+    await expect(client.exchangeCode('login-code', 'verifier')).resolves.toMatchObject({ id: 'stable-account-id', nickname: 'Link', token: 'session-secret', helperConsent: true })
+    expect(urls.at(-1)).toBe('https://api.accounts.nintendo.com/2.0.0/users/me')
+    expect(urls.some(url => url.includes('fancy.org.uk'))).toBe(false)
+  })
+
+  it('refuses to refresh Notes for a different account identity', async () => {
+    const replies = [{ access_token: 'a', id_token: 'i' }, { id: 'other-account', nickname: 'Zelda', country: 'JP', language: 'en-US' }]
+    const client = createNintendoClient('registered-project-client', undefined, (async () => new Response(JSON.stringify(replies.shift()))) as typeof fetch)
+    await expect(client.openNotes({ id: 'expected-account', nickname: 'Link', token: 'secret', helperConsent: true })).rejects.toThrow('auth-error')
+  })
+
+  it('reuses a valid account-specific Notes token without repeating helper authorization', async () => {
+    const session: AccountSession = {
+      id: 'account-a',
+      nickname: 'Link',
+      token: 'session-secret',
+      helperConsent: true,
+      notes: { value: 'cached-web-token', accountId: 'account-a', expiresAt: Date.now() + 60_000, country: 'JP', language: 'en-US' },
+    }
+    const calls: { url: string, init?: RequestInit }[] = []
+    const client = createNintendoClient('registered-project-client', undefined, (async (url, init) => {
+      calls.push({ url: String(url), init })
+      return new Response('<html>Notes</html>')
+    }) as typeof fetch)
+    await client.openNotes(session)
+    await client.openNotes(session)
+    expect(calls).toHaveLength(2)
+    expect(calls.every(call => new URL(call.url).origin === 'https://api.lp1.87abc152.srv.nintendo.net')).toBe(true)
+    expect(calls[0].init).toMatchObject({ headers: { 'x-gamewebtoken': 'cached-web-token' } })
+  })
+
+  it('allows the Notes bootstrap redirect without following it to another destination', async () => {
+    const session: AccountSession = {
+      id: 'account-a',
+      nickname: 'Link',
+      token: 'secret',
+      helperConsent: true,
+      notes: { value: 'web-token', accountId: 'account-a', expiresAt: Date.now() + 60_000, country: 'JP', language: 'en-US' },
+    }
+    const calls: RequestInit[] = []
+    const client = createNintendoClient('registered-project-client', undefined, (async (_, init) => {
+      calls.push(init!)
+      return { ok: false, type: 'opaqueredirect' } as Response
+    }) as typeof fetch)
+    await expect(client.openNotes(session)).resolves.toBeUndefined()
+    expect(calls).toMatchObject([{ credentials: 'include', redirect: 'manual' }])
+  })
+
+  it('reuses valid Nintendo and Coral credentials when only the Notes service token has expired', async () => {
+    const expiresAt = Date.now() + 60_000
+    const session: AccountSession = {
+      id: 'account-a',
+      nickname: 'Link',
+      token: 'session-secret',
+      helperConsent: true,
+      account: { accessToken: 'na-access', idToken: 'na-id', expiresAt, user: { id: 'account-a', nickname: 'Link', country: 'JP', language: 'en-US' } },
+      coral: { value: 'coral-access', userId: '42', expiresAt },
+      notes: { value: 'expired-web-token', accountId: 'account-a', expiresAt: 0, country: 'JP', language: 'en-US' },
+    }
+    const replies = [
+      { token_endpoint: 'https://nxapi-auth.fancy.org.uk/token' },
+      { access_token: 'helper-token' },
+      { encrypted_token_request: btoa('encrypted-game-request') },
+      'encrypted-response',
+      { status: 0, result: { accessToken: 'new-web-token', expiresIn: 600 } },
+      '<html>Notes</html>',
+    ]
+    const calls: { url: string, init?: RequestInit }[] = []
+    const client = createNintendoClient('registered-project-client', undefined, (async (url, init) => {
+      calls.push({ url: String(url), init })
+      const body = replies.shift()
+      return new Response(typeof body === 'string' ? body : JSON.stringify(body))
+    }) as typeof fetch)
+    await client.openNotes(session)
+    expect(replies).toHaveLength(0)
+    expect(calls.some(call => call.url.includes('accounts.nintendo.com') || call.url.endsWith('/Account/Login'))).toBe(false)
+    expect(session.notes).toMatchObject({ value: 'new-web-token', accountId: 'account-a' })
+    expect(session.notes!.expiresAt).toBeGreaterThan(Date.now())
+    for (const call of calls.filter(call => call.url.includes('fancy.org.uk')))
+      expect(call.init?.headers).toHaveProperty('User-Agent', expect.stringContaining('botw-totk-tracker/'))
+  })
+
   it('keeps the long-lived session token away from the authentication helper', async () => {
     const calls: { url: string, init?: RequestInit }[] = []
     const responses = [
       { access_token: 'short-lived-na-token', id_token: 'short-lived-id-token' },
-      { id: 'owned-user', country: 'JP', language: 'en-US' },
+      { id: 'owned-user', nickname: 'Link', country: 'JP', language: 'en-US' },
       { token_endpoint: 'https://nxapi-auth.fancy.org.uk/token' },
       { access_token: 'helper-token' },
       { encrypted_token_request: btoa('encrypted-login') },
@@ -87,7 +184,7 @@ describe('zelda Notes read-only transport', () => {
       const body = responses.shift()
       return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: 200 })
     }) as typeof fetch)
-    await client.openNotes({ token: 'long-lived-session-secret', helperConsent: true })
+    await client.openNotes({ id: 'owned-user', nickname: 'Link', token: 'long-lived-session-secret', helperConsent: true })
     expect(responses).toHaveLength(0)
     for (const call of calls.filter(call => call.url.includes('fancy.org.uk')))
       expect(String(call.init?.body)).not.toContain('long-lived-session-secret')
@@ -95,13 +192,13 @@ describe('zelda Notes read-only transport', () => {
   })
 
   it('rejects helper metadata redirecting credential exchange to another origin', async () => {
-    const replies = [{ access_token: 'a', id_token: 'i' }, { id: 'u', country: 'JP', language: 'en-US' }, { token_endpoint: 'https://attacker.test/token' }]
+    const replies = [{ access_token: 'a', id_token: 'i' }, { id: 'u', nickname: 'Link', country: 'JP', language: 'en-US' }, { token_endpoint: 'https://attacker.test/token' }]
     const urls: string[] = []
     const client = createNintendoClient('registered-client', undefined, (async (url) => {
       urls.push(String(url))
       return new Response(JSON.stringify(replies.shift()))
     }) as typeof fetch)
-    await expect(client.openNotes({ token: 'secret', helperConsent: true })).rejects.toThrow('helper-unavailable')
+    await expect(client.openNotes({ id: 'u', nickname: 'Link', token: 'secret', helperConsent: true })).rejects.toThrow('helper-unavailable')
     expect(urls.some(url => url.includes('attacker.test'))).toBe(false)
   })
 })

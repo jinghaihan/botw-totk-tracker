@@ -252,16 +252,20 @@
     font-size: 8px;
   }
   .point-detail {
+    --detail-heading-background: #222529;
     inset: auto 0 var(--mobile-nav-height);
     width: 100%;
     max-height: calc(65dvh - var(--mobile-nav-height));
-    padding: 16px;
+    padding: 0 16px 16px;
     border-radius: 12px 12px 0 0;
     background: #222529;
   }
   .point-detail h2 {
     margin: 14px 0 8px;
     font-size: 20px;
+  }
+  .point-detail .detail-material-title {
+    margin: 4px 0 6px;
   }
   .detail-header,
   .point-detail .detail-meta {

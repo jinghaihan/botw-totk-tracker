@@ -135,7 +135,10 @@ export function mapZeldaNotesProgress(input: unknown, mapping: ZeldaNotesMapping
         continue
       }
       // Visibility only selects a marker variant; it never changes collection status.
-      if (!row.completionCompatible || row.flag === 'Challenge' || row.flag === 'EnemyDefeatedStrong' || (row.flag === 'Location' && row.kind === 'dungeon'))
+      // A completed quest proves acceptance; an incomplete quest says nothing
+      // about acceptance and must not clear the user's shared task checkbox.
+      const acceptedQuest = row.flag === 'Challenge' && row.meaning === 'quest-completed' && value
+      if ((!row.completionCompatible && !acceptedQuest) || (row.flag === 'Challenge' && !acceptedQuest) || row.flag === 'EnemyDefeatedStrong' || (row.flag === 'Location' && row.kind === 'dungeon'))
         continue
       const status = value ? 'complete' : 'incomplete'
       if (completion[id] !== undefined && completion[id] !== status) {

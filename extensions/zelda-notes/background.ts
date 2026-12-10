@@ -1,3 +1,4 @@
+/// <reference types="chrome" />
 import type { NotesErrorCode, NotesReply, NotesRequest, NotesStatus } from '../../src/domain/zelda-notes-protocol'
 import type { AccountSession, PendingLogin } from './auth'
 import { readZeldaNotesPage } from '../../src/domain/zelda-notes-page'
@@ -7,13 +8,21 @@ import { allowedWebsite } from './origins'
 
 declare const __NXAPI_CLIENT_ID__: string
 const clientId = __NXAPI_CLIENT_ID__
-const sessionKey = 'zelda-notes:account-session'
+const sessionPrefix = 'zelda-notes:account-session:'
+const sessionKey = (id: string) => `${sessionPrefix}${id}`
 const pendingKey = 'zelda-notes:pending-login'
 const errorKey = 'zelda-notes:auth-error'
 let active: AbortController | undefined
 let revision = 0
 let acceptingCallback = false
 let handlingRequest = false
+let accountWrites = Promise.resolve()
+
+function updateAccounts(work: () => Promise<void>) {
+  const result = accountWrites.then(work)
+  accountWrites = result.catch(() => {})
+  return result
+}
 
 // Content scripts can communicate, but cannot read the credential store.
 const ready = Promise.all([
@@ -34,22 +43,30 @@ async function clearNotesCookie() {
     await chrome.cookies.remove({ url: notesOrigin + cookie.path, name: cookie.name, storeId: cookie.storeId })
 }
 async function status(): Promise<NotesStatus> {
-  const local = await chrome.storage.local.get(sessionKey)
+  await accountWrites
+  const local = await chrome.storage.local.get(null)
+  const accounts = Object.entries(local).flatMap(([key, value]) => {
+    const session = value as Partial<AccountSession> | null
+    if (!key.startsWith(sessionPrefix) || !session || typeof session.id !== 'string' || key !== sessionKey(session.id) || typeof session.nickname !== 'string' || typeof session.token !== 'string' || session.helperConsent !== true)
+      return []
+    return [{ id: session.id, nickname: session.nickname }]
+  })
   const transient = await chrome.storage.session.get([pendingKey, errorKey])
   const pending = transient[pendingKey] as PendingLogin | undefined
   const authenticating = !!pending && pending.expires > Date.now()
   const error = transient[errorKey] as NotesErrorCode | undefined
-  return { configured: !!clientId, authenticated: !!local[sessionKey], authenticating, ...(error && notesErrors.includes(error) ? { error } : {}) }
+  return { configured: !!clientId, authenticated: accounts.length > 0, accounts, authenticating, ...(error && notesErrors.includes(error) ? { error } : {}) }
 }
 
 async function handle(request: NotesRequest) {
+  const current = revision
   await ready
   if (request.command === 'status')
     return status()
   if (request.command === 'logout') {
     revision++
     active?.abort()
-    await chrome.storage.local.remove(sessionKey)
+    await updateAccounts(() => chrome.storage.local.remove(sessionKey(request.accountId)))
     await chrome.storage.session.remove([pendingKey, errorKey])
     await clearNotesCookie()
     return status()
@@ -61,7 +78,6 @@ async function handle(request: NotesRequest) {
       throw new NotesConnectionError('client-not-configured')
     if (request.allowAuthenticationHelper !== true)
       throw new NotesConnectionError('consent-required')
-    const current = revision
     const login = await createLogin()
     if (current !== revision)
       throw new NotesConnectionError('login-cancelled')
@@ -83,16 +99,32 @@ async function handle(request: NotesRequest) {
     await chrome.tabs.update(tab.id, { url: login.url })
     return status()
   }
-  const saved = await chrome.storage.local.get(sessionKey)
-  const session = saved[sessionKey] as AccountSession | undefined
-  if (!session)
+  const key = sessionKey(request.accountId)
+  const saved = await chrome.storage.local.get(key)
+  const session = saved[key] as AccountSession | undefined
+  if (!session || session.id !== request.accountId)
     throw new NotesConnectionError('login-required')
-  const current = revision
+  if (current !== revision)
+    throw new NotesConnectionError('login-cancelled')
   const controller = new AbortController()
   active = controller
   const client = createNintendoClient(clientId, controller.signal)
+  async function saveSession() {
+    await updateAccounts(async () => {
+      if (revision !== current)
+        throw new NotesConnectionError('login-cancelled')
+      await chrome.storage.local.set({ [key]: session })
+    })
+  }
   async function renew() {
-    await client.openNotes(session!)
+    try {
+      await client.openNotes(session!)
+    }
+    finally {
+      // Keep valid tokens even when the Notes bootstrap fails, so a later
+      // explicit sync does not repeat Nintendo and helper authorization.
+      await saveSession()
+    }
     const cookie = await chrome.cookies.get({ url: notesOrigin, name: 'a5_token' })
     if (!cookie)
       throw new NotesConnectionError('notes-unavailable')
@@ -100,9 +132,8 @@ async function handle(request: NotesRequest) {
     if (revision !== current)
       throw new NotesConnectionError('login-cancelled')
     session!.notesCookieHash = hash
-    await chrome.storage.local.set({ [sessionKey]: session })
+    await saveSession()
     if (revision !== current) {
-      await chrome.storage.local.remove(sessionKey)
       throw new NotesConnectionError('login-cancelled')
     }
   }
@@ -123,6 +154,9 @@ async function handle(request: NotesRequest) {
     }
     if (revision !== current)
       throw new NotesConnectionError('login-cancelled')
+    const latestCookie = await chrome.cookies.get({ url: notesOrigin, name: 'a5_token' })
+    if (!latestCookie || await cookieHash(latestCookie.value) !== session.notesCookieHash)
+      throw new NotesConnectionError('notes-unavailable')
     return snapshot
   }
   finally {
@@ -153,11 +187,13 @@ async function callback(details: { url: string, tabId: number, frameId: number }
     await clearNotesCookie()
     if (current !== revision)
       return
-    await chrome.storage.local.set({ [sessionKey]: session })
-    if (current !== revision) {
-      await chrome.storage.local.remove(sessionKey)
+    const key = sessionKey(session.id)
+    await updateAccounts(async () => {
+      if (current === revision)
+        await chrome.storage.local.set({ [key]: session })
+    })
+    if (current !== revision)
       return
-    }
     await chrome.storage.session.remove(errorKey)
     await chrome.tabs.remove(pending.tabId).catch(() => {})
   }

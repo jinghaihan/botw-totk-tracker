@@ -1,20 +1,13 @@
 import type { InjectionKey } from 'vue'
-import type { NotesErrorCode, NotesStatus } from '@/domain/zelda-notes-protocol'
+import type { NotesAccount, NotesErrorCode, NotesStatus } from '@/domain/zelda-notes-protocol'
 import { computed, inject, ref, shallowRef } from 'vue'
 import { NotesConnectionError } from '@/domain/zelda-notes-protocol'
+import { loadCatalog } from '@/games/catalog'
+import { loadZeldaNotesMapping } from '@/games/zelda-notes'
+import { db } from '@/storage/profiles'
+import { applyZeldaNotesProgress } from '@/storage/zelda-notes'
 
-export interface ZeldaNotesAccount {
-  id: string
-  nickname: string
-}
-
-/**
- * Future multi-account extension status shape.
- * Compatible with the current single-session `NotesStatus` response.
- */
-type MultiAccountNotesStatus = NotesStatus & {
-  accounts?: ZeldaNotesAccount[]
-}
+export type ZeldaNotesAccount = NotesAccount
 
 export type ZeldaNotesConnectionPhase = 'checking' | 'missing' | 'unconfigured' | 'connected'
 
@@ -22,21 +15,8 @@ function resolveErrorCode(error: unknown): NotesErrorCode {
   return error instanceof NotesConnectionError ? error.code : 'invalid-response'
 }
 
-function normalizeAccounts(status: MultiAccountNotesStatus): ZeldaNotesAccount[] {
-  if (Array.isArray(status.accounts))
-    return status.accounts
-  if (status.authenticated)
-    return [{ id: 'default', nickname: 'Nintendo' }]
-  return []
-}
-
-/**
- * Shared UI state & transport boundary for Zelda Notes accounts and sync.
- * Transport status/login/logout delegate to `window.zeldaNotes`.
- * Multi-account session storage and progress mapping/writes are left as clean
- * integration points for the sync implementation step.
- */
-export function createZeldaNotesSync() {
+/** Shared account state and explicit, profile-scoped progress synchronization. */
+export function createZeldaNotesSync(options: { onSynced?: (profileId: string) => void | Promise<void> } = {}) {
   const checking = ref(false)
   const busy = ref(false)
   const initialized = ref(false)
@@ -45,7 +25,7 @@ export function createZeldaNotesSync() {
   const authenticating = ref(false)
   const accounts = shallowRef<ZeldaNotesAccount[]>([])
   const errorCode = shallowRef<NotesErrorCode>()
-  const syncPendingProfileId = ref<string>()
+  const syncedProfileId = ref<string>()
 
   const phase = computed<ZeldaNotesConnectionPhase>(() => {
     if (checking.value && !initialized.value)
@@ -57,12 +37,12 @@ export function createZeldaNotesSync() {
     return 'connected'
   })
 
-  function applyStatus(next: MultiAccountNotesStatus) {
+  function applyStatus(next: NotesStatus) {
     initialized.value = true
     available.value = true
     configured.value = next.configured
     authenticating.value = next.authenticating
-    accounts.value = normalizeAccounts(next)
+    accounts.value = next.accounts
     errorCode.value = next.error
   }
 
@@ -83,7 +63,7 @@ export function createZeldaNotesSync() {
         accounts.value = []
         return
       }
-      const next = await bridge.status() as MultiAccountNotesStatus
+      const next = await bridge.status()
       applyStatus(next)
     }
     catch (error) {
@@ -110,9 +90,9 @@ export function createZeldaNotesSync() {
       return
     busy.value = true
     errorCode.value = undefined
-    syncPendingProfileId.value = undefined
+    syncedProfileId.value = undefined
     try {
-      const next = await window.zeldaNotes.login({ allowAuthenticationHelper: true }) as MultiAccountNotesStatus
+      const next = await window.zeldaNotes.login({ allowAuthenticationHelper: true })
       applyStatus(next)
     }
     catch (error) {
@@ -133,11 +113,9 @@ export function createZeldaNotesSync() {
       return
     busy.value = true
     errorCode.value = undefined
-    syncPendingProfileId.value = undefined
+    syncedProfileId.value = undefined
     try {
-      // TODO(zelda-notes-multi-account): pass `{ accountId }` once extension logout accepts accountId.
-      const logout = window.zeldaNotes.logout as (options?: { accountId?: string }) => Promise<MultiAccountNotesStatus>
-      const next = await logout({ accountId })
+      const next = await window.zeldaNotes.logout({ accountId })
       applyStatus(next)
     }
     catch (error) {
@@ -148,18 +126,37 @@ export function createZeldaNotesSync() {
     }
   }
 
-  async function syncProfile(profileId: string, _accountId: string): Promise<boolean> {
+  async function syncProfile(profileId: string, accountId: string): Promise<boolean> {
     if (busy.value)
       return false
+    busy.value = true
     errorCode.value = undefined
-    // TODO(zelda-notes-sync): call `window.zeldaNotes.readProgress({ accountId })`,
-    // map via `mapZeldaNotesProgress()`, merge into `profileId`, and update `zeldaNotesSyncedAt`.
-    syncPendingProfileId.value = profileId
-    return false
+    syncedProfileId.value = undefined
+    try {
+      const profile = await db.profiles.get(profileId)
+      if (!profile || profile.game !== 'botw' || profile.zeldaNotesAccountId !== accountId)
+        throw new NotesConnectionError('invalid-progress')
+      const [snapshot, mapping, catalog] = await Promise.all([
+        window.zeldaNotes.readProgress({ accountId }),
+        loadZeldaNotesMapping(),
+        loadCatalog('botw', profile.mode),
+      ])
+      await applyZeldaNotesProgress({ profileId, accountId, mode: profile.mode, snapshot, mapping, catalog })
+      await options.onSynced?.(profileId)
+      syncedProfileId.value = profileId
+      return true
+    }
+    catch (error) {
+      errorCode.value = resolveErrorCode(error)
+      return false
+    }
+    finally {
+      busy.value = false
+    }
   }
 
   function clearNotice() {
-    syncPendingProfileId.value = undefined
+    syncedProfileId.value = undefined
     errorCode.value = undefined
   }
 
@@ -179,7 +176,7 @@ export function createZeldaNotesSync() {
     authenticating,
     accounts,
     errorCode,
-    syncPendingProfileId,
+    syncedProfileId,
     refreshStatus,
     addAccount,
     removeAccount,

@@ -14,6 +14,18 @@ import MaterialDetails from './material-details.vue'
 const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean, videoGuide?: RouteVideoGuide }>()
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow], back: [] }>()
 const open = defineModel<boolean>('open', { required: true })
+const content = ref<InstanceType<typeof DialogContent>>()
+const scrolled = ref(false)
+function onScroll(event: Event) {
+  const target = event.target
+  scrolled.value = target instanceof HTMLElement && target.scrollTop > 2
+}
+watch([() => props.row?.point.id, open], () => {
+  scrolled.value = false
+  const element = content.value?.$el
+  if (element instanceof HTMLElement)
+    element.scrollTop = 0
+}, { flush: 'post' })
 const category = computed(() => props.row?.point.material ? t('material.tab') : props.row ? pointCategoryLabel(props.game, props.row.point) : '')
 const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.region ?? t('game.hyrule'))
 const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
@@ -24,43 +36,45 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
 <template>
   <DialogRoot v-model:open="open" :modal="false">
     <DialogPortal :disabled="embedded">
-      <DialogContent v-if="row" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @interact-outside="$event.preventDefault()">
-        <template v-if="row.point.material">
-          <div class="detail-header detail-material-header">
-            <span class="detail-material-context">
-              <span class="material-icon" :style="materialIconStyle(row.point.material.icon, 18)" aria-hidden="true" />
-              <span>{{ row.point.name }}</span>
-              <span aria-hidden="true">·</span>
-              <span>{{ t(`material.${row.point.material.location.kind}`) }}</span>
-            </span>
-            <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
-              <span class="i-lucide:x" aria-hidden="true" />
-            </DialogClose>
-          </div>
-          <DialogTitle class="detail-material-title">
-            {{ t('material.nearby', { name: region }) }}
-          </DialogTitle>
-          <DialogDescription class="detail-meta">
-            <span v-if="row.point.at" class="detail-coordinates" translate="no">
-              <span class="i-lucide:crosshair" aria-hidden="true" />{{ coordinateLabel(row.point.at) }}
-            </span>
-          </DialogDescription>
-        </template>
-        <template v-else>
-          <div class="detail-header">
-            <DialogTitle>{{ row.point.name }}</DialogTitle>
-            <span v-if="profileId && row.point.category !== 'landmark'" class="detail-status" :data-status="row.status">{{ t(statusLabels[row.status]) }}</span>
-            <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
-              <span class="i-lucide:x" aria-hidden="true" />
-            </DialogClose>
-          </div>
-          <DialogDescription class="detail-meta">
-            <span><template v-if="row.point.name !== category">{{ category }} · </template>{{ region }}</span>
-            <span v-if="row.point.at && !row.point.korokPath" class="detail-coordinates" translate="no">
-              <span class="i-lucide:crosshair" aria-hidden="true" />{{ coordinateLabel(row.point.at) }}
-            </span>
-          </DialogDescription>
-        </template>
+      <DialogContent v-if="row" ref="content" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @interact-outside="$event.preventDefault()" @scroll="onScroll">
+        <header class="detail-heading" :class="{ 'is-scrolled': scrolled }">
+          <template v-if="row.point.material">
+            <div class="detail-header detail-material-header">
+              <span class="detail-material-context">
+                <span class="material-icon" :style="materialIconStyle(row.point.material.icon, 18)" aria-hidden="true" />
+                <span>{{ row.point.name }}</span>
+                <span aria-hidden="true">·</span>
+                <span>{{ t(`material.${row.point.material.location.kind}`) }}</span>
+              </span>
+              <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
+                <span class="i-lucide:x" aria-hidden="true" />
+              </DialogClose>
+            </div>
+            <DialogTitle class="detail-material-title">
+              {{ t('material.nearby', { name: region }) }}
+            </DialogTitle>
+            <DialogDescription class="detail-meta">
+              <span v-if="row.point.at" class="detail-coordinates" translate="no">
+                <span class="i-lucide:crosshair" aria-hidden="true" />{{ coordinateLabel(row.point.at) }}
+              </span>
+            </DialogDescription>
+          </template>
+          <template v-else>
+            <div class="detail-header">
+              <DialogTitle>{{ row.point.name }}</DialogTitle>
+              <span v-if="profileId && row.point.category !== 'landmark'" class="detail-status" :data-status="row.status">{{ t(statusLabels[row.status]) }}</span>
+              <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
+                <span class="i-lucide:x" aria-hidden="true" />
+              </DialogClose>
+            </div>
+            <DialogDescription class="detail-meta">
+              <span><template v-if="row.point.name !== category">{{ category }} · </template>{{ region }}</span>
+              <span v-if="row.point.at && !row.point.korokPath" class="detail-coordinates" translate="no">
+                <span class="i-lucide:crosshair" aria-hidden="true" />{{ coordinateLabel(row.point.at) }}
+              </span>
+            </DialogDescription>
+          </template>
+        </header>
         <MaterialDetails v-if="row.point.material" :material="row.point.material" />
         <p v-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
           {{ row.point.detail }}

@@ -29,7 +29,7 @@ describe('website extension connection', () => {
   it('accepts progress only from the matching same-window, same-origin reply', async () => {
     const page = website()
     const connection = createZeldaNotesConnection(page.target)
-    const reading = connection.readProgress()
+    const reading = connection.readProgress({ accountId: 'account-a' })
     const data = { schemaVersion: 1, game: 'botw', flags: { hiddenKorok: [1] } }
     page.reply(data, { source: {} })
     page.reply(data, { origin: 'https://unrelated.test' })
@@ -37,7 +37,7 @@ describe('website extension connection', () => {
     page.reply(data)
     await expect(reading).resolves.toEqual({ ...data, mode: 'unknown' })
     expect(page.listeners.size).toBe(0)
-    expect(page.requests).toMatchObject([{ command: 'read-progress' }])
+    expect(page.requests).toMatchObject([{ command: 'read-progress', accountId: 'account-a' }])
   })
 
   it('reports a missing extension and removes its listener', async () => {
@@ -52,7 +52,7 @@ describe('website extension connection', () => {
 
   it('rejects credential-bearing replies without exposing a raw validation error', async () => {
     const page = website()
-    const reading = createZeldaNotesConnection(page.target).readProgress()
+    const reading = createZeldaNotesConnection(page.target).readProgress({ accountId: 'account-a' })
     page.reply({ schemaVersion: 1, game: 'botw', flags: {}, token: 'secret' })
     await expect(reading).rejects.toMatchObject({ code: 'invalid-response', message: 'invalid-response' })
     expect(page.listeners.size).toBe(0)
@@ -64,12 +64,25 @@ describe('website extension connection', () => {
     const first = connection.status()
     const firstId = page.requests[0].id
     const second = connection.status()
-    const data = { configured: true, authenticated: false, authenticating: true }
+    const data = { configured: true, authenticated: false, authenticating: true, accounts: [] }
     page.reply(data)
     await expect(second).resolves.toEqual(data)
     expect(page.listeners.size).toBe(1)
     page.reply(undefined, { data: { channel: notesChannel, direction: 'response', id: firstId, ok: false, error: 'busy' } })
     await expect(first).rejects.toMatchObject({ code: 'busy' })
     expect(page.listeners.size).toBe(0)
+  })
+
+  it('passes the selected account through logout and validates account lists without credentials', async () => {
+    const page = website()
+    const connection = createZeldaNotesConnection(page.target)
+    const removing = connection.logout({ accountId: 'account-a' })
+    const status = { configured: true, authenticated: true, authenticating: false, accounts: [{ id: 'account-b', nickname: 'Zelda' }] }
+    page.reply(status)
+    await expect(removing).resolves.toEqual(status)
+    expect(page.requests[0]).toMatchObject({ command: 'logout', accountId: 'account-a' })
+    const checking = connection.status()
+    page.reply({ ...status, accounts: [{ id: 'account-b', nickname: 'Zelda', token: 'secret' }] })
+    await expect(checking).rejects.toMatchObject({ code: 'invalid-response' })
   })
 })

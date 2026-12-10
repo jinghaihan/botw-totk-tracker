@@ -78,8 +78,8 @@ function openSettings() {
           </button>
         </div>
 
-        <p v-if="notes.syncPendingProfileId.value === profile.id" role="status" class="notes-popover-notice">
-          {{ t('notes.sync-pending') }}
+        <p v-if="notes.syncedProfileId.value === profile.id" role="status" class="notes-popover-notice">
+          {{ t('notes.sync-success') }}
         </p>
         <p v-if="notes.errorCode.value" role="alert" class="notes-popover-error">
           {{ t(`notes.error-${notes.errorCode.value}`) }}
@@ -223,9 +223,9 @@ function openSettings() {
   line-height: 1.5;
 }
 .notes-popover-notice {
-  border: 1px solid #d1bb8630;
-  background: #d1bb860e;
-  color: #d8cfa8;
+  border: 1px solid #7ec29338;
+  background: #7ec29314;
+  color: #a7d9b6;
 }
 .notes-popover-error {
   border: 1px solid #bc8e6940;

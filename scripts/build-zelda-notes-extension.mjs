@@ -8,6 +8,7 @@ import { build } from 'esbuild'
 
 const root = resolve(import.meta.dirname, '..')
 const directory = resolve(root, '.local/zelda-notes-extension')
+const project = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'))
 let config = {}
 try {
   config = JSON.parse(await readFile(resolve(root, '.local/zelda-notes-extension.config.json'), 'utf8'))
@@ -16,7 +17,8 @@ catch (error) {
   if (error.code !== 'ENOENT')
     throw error
 }
-const clientId = process.env.NXAPI_AUTH_CLIENT_ID ?? config.nxapiClientId ?? ''
+// This project's registered public ID is not a client secret.
+const clientId = process.env.NXAPI_AUTH_CLIENT_ID ?? config.nxapiClientId ?? 'o3YQiUELsBj4-GkPLJPU5g'
 if (typeof clientId !== 'string' || (clientId && !/^[\w-]{8,100}$/.test(clientId)))
   throw new Error('Expected a registered public nxapi-auth client ID.')
 
@@ -31,7 +33,7 @@ await build({
   platform: 'browser',
   target: 'chrome120',
   minify: true,
-  define: { __NXAPI_CLIENT_ID__: JSON.stringify(clientId) },
+  define: { __NXAPI_CLIENT_ID__: JSON.stringify(clientId), __PROJECT_VERSION__: JSON.stringify(project.version) },
 })
 await writeFile(resolve(directory, 'manifest.json'), await readFile(resolve(root, 'extensions/zelda-notes/manifest.json')))
 

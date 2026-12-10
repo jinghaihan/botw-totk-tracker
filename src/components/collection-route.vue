@@ -931,12 +931,13 @@ onBeforeUnmount(() => {
     background: transparent;
   }
   .route-panel .point-detail-embedded {
+    --detail-heading-background: #202327;
     position: static;
     flex: 1;
     min-height: 0;
     width: 100%;
     max-height: none;
-    padding: 16px;
+    padding: 0 16px 16px;
     border: 0;
     border-radius: 0;
     box-shadow: none;

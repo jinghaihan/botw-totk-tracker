@@ -6,10 +6,24 @@ export const notesOrigin = 'https://api.lp1.87abc152.srv.nintendo.net'
 const helperOrigin = 'https://nxapi-znca-api.fancy.org.uk'
 const helperAuthOrigin = 'https://nxapi-auth.fancy.org.uk'
 const coralOrigin = 'https://api-lp1.znc.srv.nintendo.net'
-const applicationVersion = '3.5.0'
+const applicationVersion = '3.6.0'
 const compatibility = 'd8fAZDPzwimzQ7c6'
+declare const __PROJECT_VERSION__: string
+const projectAgent = `botw-totk-tracker/${typeof __PROJECT_VERSION__ === 'string' ? __PROJECT_VERSION__ : 'development'} (+https://github.com/jinghaihan/botw-totk-tracker/issues)`
 
-export interface AccountSession { token: string, helperConsent: true, notesCookieHash?: string }
+interface NintendoUser { id: string, nickname: string, country: string, language: string }
+interface SessionCredentials {
+  token: string
+  helperConsent: true
+  account?: { accessToken: string, idToken: string, expiresAt: number, user: NintendoUser }
+}
+export interface AccountSession extends SessionCredentials {
+  id: string
+  nickname: string
+  notesCookieHash?: string
+  coral?: { value: string, userId: string, expiresAt: number }
+  notes?: { value: string, accountId: string, expiresAt: number, country: string, language: string }
+}
 export interface PendingLogin { state: string, verifier: string, tabId: number, expires: number }
 const base64 = (data: Uint8Array) => btoa(Array.from(data, byte => String.fromCharCode(byte)).join(''))
 const unbase64 = (value: string) => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
@@ -58,8 +72,11 @@ export function createNintendoClient(clientId: string, signal?: AbortSignal, fet
     if (![notesOrigin, helperOrigin, helperAuthOrigin, coralOrigin, 'https://accounts.nintendo.com', 'https://api.accounts.nintendo.com'].includes(origin))
       throw new NotesConnectionError('auth-error')
     try {
-      const response = await fetcher(url, { ...init, cache: 'no-store', redirect: 'error', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(25_000)]) : AbortSignal.timeout(25_000) })
-      if (!response.ok)
+      if (origin === helperOrigin || origin === helperAuthOrigin)
+        init = { ...init, headers: { ...init.headers, 'User-Agent': projectAgent } }
+      const response = await fetcher(url, { ...init, cache: 'no-store', redirect: init.redirect ?? 'error', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(25_000)]) : AbortSignal.timeout(25_000) })
+      const notesRedirect = origin === notesOrigin && init.redirect === 'manual' && response.type === 'opaqueredirect'
+      if (!response.ok && !notesRedirect)
         throw new NotesConnectionError(origin === helperOrigin || origin === helperAuthOrigin ? 'helper-unavailable' : origin === notesOrigin ? 'notes-unavailable' : 'auth-error')
       return response
     }
@@ -89,14 +106,19 @@ export function createNintendoClient(clientId: string, signal?: AbortSignal, fet
     })
     if (typeof result.session_token !== 'string' || !result.session_token)
       throw new NotesConnectionError('auth-error')
-    return { token: result.session_token, helperConsent: true }
+    const session: SessionCredentials = { token: result.session_token, helperConsent: true }
+    const { user } = await accountDetails(session)
+    return { ...session, id: user.id, nickname: user.nickname }
   }
 
-  async function openNotes(session: AccountSession) {
-    if (!clientId)
-      throw new NotesConnectionError('client-not-configured')
-    if (!session.helperConsent)
-      throw new NotesConnectionError('consent-required')
+  function expiresAt(seconds: unknown) {
+    return typeof seconds === 'number' && Number.isFinite(seconds) && seconds > 0 ? Date.now() + seconds * 1000 : 0
+  }
+
+  async function accountDetails(session: SessionCredentials) {
+    const cached = session.account
+    if (cached && cached.expiresAt > Date.now())
+      return { tokens: { access_token: cached.accessToken, id_token: cached.idToken }, user: cached.user }
     const tokens = await post('https://accounts.nintendo.com/connect/1.0.0/api/token', {
       client_id: accountClient,
       session_token: session.token,
@@ -105,7 +127,37 @@ export function createNintendoClient(clientId: string, signal?: AbortSignal, fet
     if (typeof tokens.access_token !== 'string' || typeof tokens.id_token !== 'string')
       throw new NotesConnectionError('auth-error')
     const user = await json('https://api.accounts.nintendo.com/2.0.0/users/me', { headers: { Authorization: `Bearer ${tokens.access_token}`, Accept: 'application/json' } })
-    if (typeof user.id !== 'string' || typeof user.country !== 'string' || typeof user.language !== 'string')
+    if (typeof user.id !== 'string' || !user.id || user.id.length > 256 || typeof user.nickname !== 'string' || !user.nickname.trim() || user.nickname.length > 256 || typeof user.country !== 'string' || typeof user.language !== 'string')
+      throw new NotesConnectionError('auth-error')
+    session.account = { accessToken: tokens.access_token, idToken: tokens.id_token, expiresAt: expiresAt(tokens.expires_in), user: { id: user.id, nickname: user.nickname, country: user.country, language: user.language } }
+    return { tokens, user: session.account.user }
+  }
+
+  async function openNotes(session: AccountSession) {
+    if (!clientId)
+      throw new NotesConnectionError('client-not-configured')
+    if (!session.helperConsent)
+      throw new NotesConnectionError('consent-required')
+    const grant = session.notes?.accountId === session.id && session.notes.expiresAt > Date.now() ? session.notes : await issueNotesToken(session)
+    const query = new URLSearchParams({ lang: grant.language, na_country: grant.country, na_lang: grant.language })
+    // Let Chrome's cookie jar receive Set-Cookie; never send it to the website.
+    await send(`${notesOrigin}/?${query}`, {
+      credentials: 'include',
+      redirect: 'manual',
+      headers: {
+        'x-gamewebtoken': grant.value,
+        'x-appplatform': 'android',
+        'x-appcolorscheme': 'DARK',
+        'x-nso-internal-manual-redirect': '1',
+        'X-NACountry': grant.country,
+        'Accept-Language': grant.language,
+      },
+    })
+  }
+
+  async function issueNotesToken(session: AccountSession) {
+    const { tokens, user } = await accountDetails(session)
+    if (user.id !== session.id)
       throw new NotesConnectionError('auth-error')
 
     // Use the helper's documented public-client authentication. No client secret
@@ -164,37 +216,31 @@ export function createNintendoClient(clientId: string, signal?: AbortSignal, fet
         throw new NotesConnectionError('auth-error')
       return result.result
     }
-    const account = await serviceToken('/v4/Account/Login', tokens.id_token, '1', {
-      naIdToken: tokens.id_token,
-      language: user.language,
-      timestamp: 0,
-      requestId: '',
-      f: '',
-    }, { na_id: user.id })
-    if (typeof account.webApiServerCredential?.accessToken !== 'string' || account.user?.id === undefined)
-      throw new NotesConnectionError('auth-error')
-    const game = await serviceToken('/v4/Game/GetWebServiceToken', account.webApiServerCredential.accessToken, '2', {
+    let coral = session.coral
+    if (!coral || coral.expiresAt <= Date.now()) {
+      const account = await serviceToken('/v4/Account/Login', tokens.id_token, '1', {
+        naIdToken: tokens.id_token,
+        language: user.language,
+        timestamp: 0,
+        requestId: '',
+        f: '',
+      }, { na_id: user.id })
+      if (typeof account.webApiServerCredential?.accessToken !== 'string' || account.user?.id === undefined)
+        throw new NotesConnectionError('auth-error')
+      coral = { value: account.webApiServerCredential.accessToken, userId: String(account.user.id), expiresAt: expiresAt(account.webApiServerCredential.expiresIn) }
+      session.coral = coral
+    }
+    const game = await serviceToken('/v4/Game/GetWebServiceToken', coral.value, '2', {
       id: 5935781783175168,
       registrationToken: '',
       f: '',
       requestId: '',
       timestamp: 0,
-    }, { na_id: user.id, coral_user_id: String(account.user.id) })
+    }, { na_id: user.id, coral_user_id: coral.userId })
     if (typeof game.accessToken !== 'string')
       throw new NotesConnectionError('auth-error')
-    // Let Chrome's cookie jar receive Set-Cookie; never send it to the website.
-    const query = new URLSearchParams({ lang: user.language, na_country: user.country, na_lang: user.language })
-    await send(`${notesOrigin}/?${query}`, {
-      credentials: 'include',
-      headers: {
-        'x-gamewebtoken': game.accessToken,
-        'x-appplatform': 'android',
-        'x-appcolorscheme': 'DARK',
-        'x-nso-internal-manual-redirect': '1',
-        'X-NACountry': user.country,
-        'Accept-Language': user.language,
-      },
-    })
+    session.notes = { value: game.accessToken, accountId: session.id, expiresAt: expiresAt(game.expiresIn), country: user.country, language: user.language }
+    return session.notes
   }
 
   async function readPage() {

@@ -82,7 +82,7 @@ function acceptManualProfile(profile: SaveProfile) {
 }
 provide(ATLAS_CATALOG_KEY, provideAtlasCatalog(() => ({ game: game.value, mode: mode.value, profile: current.value }), acceptManualProfile))
 
-const notesSync = createZeldaNotesSync()
+const notesSync = createZeldaNotesSync({ onSynced: reload })
 provide(ZELDA_NOTES_SYNC_KEY, notesSync)
 
 useHead(() => ({ title: t('app.title'), htmlAttrs: { 'data-game': game.value } }))

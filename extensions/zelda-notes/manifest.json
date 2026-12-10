@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Wilds Atlas · Zelda Notes Bridge",
+  "name": "botw-totk-tracker · Zelda Notes Bridge",
   "version": "0.1.0",
-  "description": "Connect Zelda Notes to Wilds Atlas. Authentication stays in the extension; progress is read only.",
+  "description": "Sync official Zelda Notes progress with botw-totk-tracker. Authentication stays in the extension.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "webNavigation", "cookies"],
   "host_permissions": [
