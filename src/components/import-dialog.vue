@@ -7,6 +7,7 @@ import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
 import { readBotwHeroPath, readTotkHeroPath } from '@/games/hero-path'
+import { readDroppedFiles } from '@/games/import-drop'
 import { inspectSaveFolder } from '@/games/import-folder'
 import { readSave } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
@@ -21,7 +22,6 @@ const open = defineModel<boolean>('open', { required: true })
 const fileInput = ref<HTMLInputElement>()
 const folderInput = ref<HTMLInputElement>()
 const source = ref<ImportSource>('file')
-const filename = ref('')
 const backup = shallowRef<ReturnType<typeof backupSchema.parse>>()
 const backupTargets = ref<Record<string, string>>({})
 const backupReplacements = ref<Record<string, string>>({})
@@ -36,10 +36,12 @@ let parsedFiles = new WeakMap<File, Promise<GameSnapshot>>()
 const enabled = ref<Record<string, boolean>>({})
 const error = shallowRef<AppError>()
 const busy = ref(false)
+const dragDepth = ref(0)
+const compact = useMediaQuery('(max-width: 760px)')
 const count = computed(() => groups.value.filter(group => enabled.value[group.id]).length)
 const gameLabel = (group: FolderSaveGroup) => group.game === 'botw' ? t('game.botw') : t('game.totk')
 const modeLabel = (group: FolderSaveGroup) => group.mode === 'master' ? t('game.master-mode') : t('game.normal-mode')
-const title = computed(() => backup.value ? t('import.backup-import') : source.value === 'folder' ? t('import.folder') : t('import.save'))
+const title = computed(() => backup.value ? t('import.backup-import') : groups.value.length ? t(source.value === 'folder' ? 'import.folder' : 'import.save') : t('import.open-picker'))
 const backupAction = computed(() => {
   const targets = backup.value?.profiles.map(profile => backupTargets.value[profile.id]) ?? []
   return targets.every(target => target === 'new') ? t('import.backup-copy-action') : targets.every(target => target !== 'new') ? t('import.backup-replace-action') : t('import.backup-import')
@@ -66,7 +68,58 @@ function chooseFile(from: ImportSource = 'file') {
   input.value = ''
   input.click()
 }
-defineExpose({ chooseFile })
+function openPicker() {
+  if (busy.value)
+    return
+  error.value = undefined
+  backup.value = undefined
+  groups.value = []
+  dragDepth.value = 0
+  emit('selected')
+  open.value = true
+}
+defineExpose({ openPicker })
+
+function dragEnter(event: DragEvent) {
+  if (event.dataTransfer?.types.includes('Files'))
+    dragDepth.value++
+}
+
+function dragLeave(event: DragEvent) {
+  if (event.dataTransfer?.types.includes('Files'))
+    dragDepth.value = Math.max(0, dragDepth.value - 1)
+}
+
+function dragOver(event: DragEvent) {
+  if (event.dataTransfer)
+    event.dataTransfer.dropEffect = busy.value ? 'none' : 'copy'
+}
+
+watch(open, (isOpen) => {
+  if (!isOpen)
+    dragDepth.value = 0
+})
+
+async function drop(event: DragEvent) {
+  dragDepth.value = 0
+  if (busy.value || !event.dataTransfer?.types.includes('Files'))
+    return
+  busy.value = true
+  error.value = undefined
+  try {
+    const { files, source } = await readDroppedFiles(event.dataTransfer)
+    busy.value = false
+    if (!files.length)
+      throw new AppError(source === 'folder' ? 'error.folder-no-save' : 'error.save-unrecognized')
+    await readFiles(files, source)
+  }
+  catch (e) {
+    error.value = AppError.from(e, 'error.save-read')
+  }
+  finally {
+    busy.value = false
+  }
+}
 
 async function parseSave(file: File, path: string) {
   if (file.size > 8_000_000)
@@ -117,14 +170,17 @@ async function previewBackup(file: File) {
 async function choose(event: Event) {
   const input = event.target as HTMLInputElement
   const files = Array.from(input.files ?? [])
+  await readFiles(files, input === folderInput.value ? 'folder' : 'file')
+}
+async function readFiles(files: File[], from: ImportSource) {
   const file = files[0]
   if (!file || busy.value)
     return
-  const fromFolder = input === folderInput.value
+  const fromFolder = from === 'folder'
+  source.value = from
   busy.value = true
   emit('selected')
   error.value = undefined
-  filename.value = fromFolder ? '' : file.name
   groups.value = []
   backup.value = undefined
   backupTargets.value = {}
@@ -224,13 +280,13 @@ async function save() {
 </script>
 
 <template>
-  <input ref="fileInput" type="file" accept=".sav,.json,application/json" hidden tabindex="-1" aria-hidden="true" @change="choose">
-  <input ref="folderInput" type="file" webkitdirectory multiple hidden tabindex="-1" aria-hidden="true" @change="choose">
+  <input ref="fileInput" type="file" accept=".sav,.json,application/json" :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
+  <input ref="folderInput" type="file" webkitdirectory multiple :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
   <span v-if="busy && !open" class="import-reading" role="status">{{ t('common.loading') }}</span>
   <DialogRoot v-model:open="open">
     <DialogPortal>
       <DialogOverlay class="dialog-overlay" />
-      <DialogContent class="dialog-content folder-import" :aria-describedby="undefined" @interact-outside="busy && $event.preventDefault()" @escape-key-down="busy && $event.preventDefault()">
+      <DialogContent class="dialog-content folder-import" :class="{ 'import-picker': !backup && !groups.length, 'is-dragging': dragDepth > 0 }" :aria-describedby="undefined" @interact-outside="busy && $event.preventDefault()" @escape-key-down="busy && $event.preventDefault()" @dragenter.prevent="dragEnter" @dragover.prevent="dragOver" @dragleave.prevent="dragLeave" @drop.prevent.stop="drop">
         <DialogTitle>{{ title }}</DialogTitle>
         <form v-if="backup || groups.length" @submit.prevent="save">
           <div v-if="backup" class="backup-profiles">
@@ -293,17 +349,49 @@ async function save() {
             </button>
           </div>
         </form>
-        <template v-else>
-          <p v-if="filename">
-            {{ filename }}
-          </p>
+        <div v-else class="import-picker-body" :aria-busy="busy">
+          <template v-if="compact">
+            <p class="import-mobile-hint">
+              {{ t(busy ? 'common.loading' : 'import.supported-files') }}
+            </p>
+            <div class="import-mobile-choices">
+              <button type="button" class="import-mobile-choice" :disabled="busy" @click="chooseFile()">
+                <span class="import-choice-icon" aria-hidden="true">
+                  <span class="i-lucide:file-up" />
+                </span>
+                <strong>{{ t('import.choose-file') }}</strong>
+                <span class="i-lucide:chevron-right import-choice-arrow" aria-hidden="true" />
+              </button>
+              <button type="button" class="import-mobile-choice" :disabled="busy" @click="chooseFile('folder')">
+                <span class="import-choice-icon" aria-hidden="true">
+                  <span class="i-lucide:folder-open" />
+                </span>
+                <strong>{{ t('import.choose-folder') }}</strong>
+                <span class="i-lucide:chevron-right import-choice-arrow" aria-hidden="true" />
+              </button>
+            </div>
+          </template>
+          <div v-else class="import-drop-zone" :class="{ 'is-dragging': dragDepth > 0 }">
+            <span class="import-drop-icon" aria-hidden="true">
+              <span :class="busy ? 'i-lucide:loader-circle import-spin' : 'i-lucide:upload'" />
+            </span>
+            <strong>{{ t(busy ? 'common.loading' : dragDepth > 0 ? 'import.drop-release' : 'import.drop-files') }}</strong>
+            <span class="import-file-types">{{ t('import.supported-files') }}</span>
+            <div class="import-picker-actions">
+              <button type="button" class="import-action" :disabled="busy" @click="chooseFile()">
+                <span class="i-lucide:file-up" aria-hidden="true" />
+                <span>{{ t('import.choose-file') }}</span>
+              </button>
+              <button type="button" class="import-action" :disabled="busy" @click="chooseFile('folder')">
+                <span class="i-lucide:folder-open" aria-hidden="true" />
+                <span>{{ t('import.choose-folder') }}</span>
+              </button>
+            </div>
+          </div>
           <p v-if="error" role="alert" class="error-message">
             {{ t(error.key, error.values) }}
           </p>
-          <button class="button primary" :disabled="busy" @click="chooseFile(source)">
-            {{ t(source === 'folder' ? 'import.reselect-folder' : 'import.reselect-file') }}
-          </button>
-        </template>
+        </div>
         <DialogClose class="dialog-close icon-button" :disabled="busy" :aria-label="t('import.close')">
           <span class="i-lucide:x" aria-hidden="true" />
         </DialogClose>
@@ -313,6 +401,199 @@ async function save() {
 </template>
 
 <style scoped>
+.folder-import.is-dragging:not(.import-picker) {
+  border-color: var(--gold);
+}
+.import-picker {
+  width: min(440px, calc(100vw - 32px));
+}
+.import-picker h2 {
+  margin-bottom: 0;
+}
+.import-picker-body {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.import-picker-body .error-message {
+  margin: 0;
+}
+.import-drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 20px 20px;
+  border: 1px dashed #8f97a34d;
+  border-radius: 8px;
+  background: #171a1d78;
+  text-align: center;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+.import-drop-zone.is-dragging {
+  border-color: var(--gold);
+  background: #d1bb8612;
+}
+.import-drop-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  border: 1px solid #8f97a32b;
+  border-radius: 10px;
+  background: #abb1ba10;
+  color: var(--muted);
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.import-drop-icon > span {
+  width: 20px;
+  height: 20px;
+}
+.import-drop-zone.is-dragging .import-drop-icon {
+  border-color: #d1bb8666;
+  background: #d1bb8618;
+  color: var(--gold);
+}
+.import-spin {
+  animation: import-spin 1s linear infinite;
+}
+@keyframes import-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.import-drop-zone strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.import-file-types {
+  color: var(--muted);
+  font-size: 12px;
+}
+.import-picker-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  transition: opacity 140ms ease;
+}
+.import-drop-zone.is-dragging .import-picker-actions {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.import-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #8f97a340;
+  border-radius: var(--radius-control);
+  background: #292d33;
+  color: #dfe3e8;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.import-action > [class*='i-'] {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: #9da4ae;
+  transition: color 140ms ease;
+}
+.import-action:hover:not(:disabled) {
+  border-color: #d1bb8678;
+  background: #31363d;
+  color: #efe8cf;
+}
+.import-action:hover:not(:disabled) > [class*='i-'] {
+  color: var(--gold);
+}
+.import-action:focus-visible,
+.import-mobile-choice:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.import-action:disabled,
+.import-mobile-choice:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.import-mobile-hint {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.import-mobile-choices {
+  display: grid;
+  gap: 10px;
+}
+.import-mobile-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 11px 14px;
+  border: 1px solid #8f97a33d;
+  border-radius: 8px;
+  background: #1b1e23;
+  color: var(--ink);
+  text-align: left;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+.import-mobile-choice:active:not(:disabled),
+.import-mobile-choice:hover:not(:disabled) {
+  border-color: #d1bb8678;
+  background: #282c32;
+}
+.import-choice-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #8f97a32b;
+  border-radius: 7px;
+  background: #abb1ba10;
+  color: #d5c18f;
+}
+.import-choice-icon > span {
+  width: 16px;
+  height: 16px;
+}
+.import-mobile-choice strong {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+.import-choice-arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
 .backup-import-profile + .backup-import-profile {
   margin-top: 24px;
 }

@@ -170,7 +170,12 @@
     "backup-copy-description": "既存の記録を残し、バックアップの元の名前を使用します。",
     "backup-other-target": "別のプロフィールを選択",
     "backup-replace-action": "上書きしてインポート",
-    "backup-copy-action": "新規作成してインポート"
+    "backup-copy-action": "新規作成してインポート",
+    "choose-file": "ファイルを選択",
+    "choose-folder": "フォルダーを選択",
+    "drop-files": "ファイルやフォルダーをドロップ",
+    "drop-release": "ドロップして読み込む",
+    "supported-files": "セーブデータ・バックアップ"
   },
   "map": {
     "accessible-name": "ハイラルの地図。隣のリストからも場所を選べます",
