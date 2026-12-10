@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Wilds Atlas · Zelda Notes Bridge",
+  "version": "0.1.0",
+  "description": "Connect Zelda Notes to Wilds Atlas. Authentication stays in the extension; progress is read only.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "webNavigation", "cookies"],
+  "host_permissions": [
+    "https://accounts.nintendo.com/*",
+    "https://api.accounts.nintendo.com/*",
+    "https://api-lp1.znc.srv.nintendo.net/*",
+    "https://api.lp1.87abc152.srv.nintendo.net/*",
+    "https://nxapi-auth.fancy.org.uk/*",
+    "https://nxapi-znca-api.fancy.org.uk/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [{
+    "matches": ["https://botw-totk-tracker.netlify.app/*", "http://localhost/*", "http://127.0.0.1/*"],
+    "js": ["content.js"],
+    "run_at": "document_start",
+    "all_frames": false
+  }]
+}

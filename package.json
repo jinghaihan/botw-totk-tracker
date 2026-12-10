@@ -28,12 +28,13 @@
     "deps": "taze major -I",
     "lint": "eslint",
     "knip": "knip",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "vue-tsc --noEmit && tsc --noEmit -p extensions/zelda-notes/tsconfig.json",
     "test": "vitest",
     "release": "bumpp",
     "bootstrap": "pnpm install",
     "prepare": "simple-git-hooks",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "pnpm build",
+    "extension:build": "node scripts/build-zelda-notes-extension.mjs"
   },
   "dependencies": {
     "@unhead/vue": "catalog:frontend",
@@ -51,6 +52,7 @@
   },
   "devDependencies": {
     "@octohash/vite-config": "catalog:build",
+    "esbuild": "catalog:build",
     "vite": "catalog:build",
     "bumpp": "catalog:dev",
     "knip": "catalog:dev",
@@ -69,6 +71,7 @@
     "vue-tsc": "catalog:lint",
     "fake-indexeddb": "catalog:test",
     "vitest": "catalog:test",
+    "@types/chrome": "catalog:types",
     "@types/leaflet": "catalog:types",
     "@types/leaflet.markercluster": "catalog:types",
     "@types/murmurhash3js": "catalog:types",

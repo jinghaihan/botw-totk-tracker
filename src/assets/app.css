@@ -192,6 +192,11 @@ summary {
   background: #ffffff0e;
   color: #ece6d3;
 }
+.rail-tool.is-active {
+  background: #d1bb861a;
+  border: 1px solid #d1bb8638;
+  color: #efe3bc;
+}
 .rail-tool > [class*='i-lucide:'] {
   width: 17px;
   height: 17px;
