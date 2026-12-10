@@ -1,3 +1,5 @@
+import type { MaterialPointDetails } from './material'
+
 export type GameId = 'botw' | 'totk'
 export type GameMode = 'normal' | 'master' | 'unknown'
 export type PointStatus = 'complete' | 'incomplete'
@@ -34,6 +36,7 @@ export interface CatalogPoint {
   regionLabel?: string
   equipment?: { weaponType: 'sword-shield' | 'two-handed' | 'spear', arrow: string }
   equipmentLabel?: { weapon: string, arrow: string }
+  material?: MaterialPointDetails
   interior?: boolean
   parentId?: string
   rule?: 'positive' | 'boolean' | 'guid' | 'enum' | 'manual'

@@ -12,7 +12,7 @@ export interface ProgressRow {
 
 export function trackableRows(rows: ProgressRow[]) {
   // Plain map labels have no discovery event; do not count them as unexplored.
-  return rows.filter(row => row.point.category !== 'landmark' && isExplorationRow(row))
+  return rows.filter(row => row.point.category !== 'landmark' && row.point.category !== 'material' && isExplorationRow(row))
 }
 
 export function isExplorationRow({ point }: ProgressRow) {

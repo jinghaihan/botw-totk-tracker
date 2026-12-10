@@ -5,20 +5,23 @@ import type { HeroPath } from '@/games/hero-path'
 import * as L from 'leaflet'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { coordinateLabel, mapToWorld, tileUrl, worldToMap } from '@/domain/coordinates'
+import { materialTimeRanges } from '@/domain/material'
 import { pointCategoryLabel } from '@/games/catalog'
 import { isExChest } from '@/games/chests'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
+import { LandmarkLayer } from '@/games/landmark-layer'
 import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
+import { materialMarkerSpec } from '@/games/material-marker'
 import { tr as t } from '@/modules/i18n'
 import HeroPathPlayer from './hero-path-player.vue'
 import '@/assets/hero-path.css'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 
-const props = defineProps<{ game: GameId, layer: MapLayer, rows: ProgressRow[], focus?: [number, number], focusFromList?: boolean, heroPath?: HeroPath, heroPathVisible?: boolean, active: boolean, panelOpen: boolean }>()
+const props = defineProps<{ game: GameId, layer: MapLayer, rows: ProgressRow[], landmarks?: ProgressRow[], selectedId?: string, focus?: [number, number], focusFromList?: boolean, heroPath?: HeroPath, heroPathVisible?: boolean, active: boolean, panelOpen: boolean }>()
 const emit = defineEmits<{ select: [id: string], playbackLayer: [layer: MapLayer] }>()
 const host = ref<HTMLElement>()
 const zoomHost = ref<HTMLElement>()
@@ -29,6 +32,7 @@ let tiles: L.TileLayer | undefined
 let backdrop: L.ImageOverlay | undefined
 let marks: L.MarkerClusterGroup | undefined
 const villageMarkers = L.layerGroup()
+let landmarkLayer: LandmarkLayer | undefined
 let observer: ResizeObserver | undefined
 let alive = true
 let focusMarker: L.CircleMarker | undefined
@@ -99,6 +103,26 @@ function base() {
     attribution: 'Map imagery © Nintendo · <a href="https://objmap.zeldamods.org/" target="_blank" rel="noopener">ZeldaMods</a>',
   }).on('tileerror', () => { tileError.value = true }).addTo(map)
 }
+function materialTooltip(row: ProgressRow) {
+  const details = row.point.material!
+  const place = row.point.regionLabel ? t('material.nearby', { name: row.point.regionLabel }) : row.point.name
+  const parts = [place, t(`material.${details.location.kind}`)]
+  const stock = details.location.stock?.[details.materialId]?.stock ?? 0
+  if (stock > 0)
+    parts.push(`${t('material.stock')} ${stock}`)
+  else if (details.conditions?.invalidTimes.length)
+    parts.push(materialTimeRanges(details.conditions.invalidTimes))
+  return parts.join(' · ')
+}
+function drawLandmarks() {
+  if (!landmarkLayer)
+    return
+  if (props.heroPathVisible && !pointsVisible.value) {
+    landmarkLayer.clear()
+    return
+  }
+  landmarkLayer.draw(props.landmarks ?? [], props.selectedId)
+}
 function markers() {
   if (!map || !marks)
     return
@@ -108,30 +132,50 @@ function markers() {
   for (const row of props.rows) {
     if (!row.point.at)
       continue
-    const title = isExChest(props.game, row.point) ? `${row.point.name} · ${pointCategoryLabel(props.game, row.point)}` : row.point.name
+    const material = row.point.material
+    const title = material
+      ? materialTooltip(row)
+      : isExChest(props.game, row.point)
+        ? `${row.point.name} · ${pointCategoryLabel(props.game, row.point)}`
+        : row.point.name
     const village = row.point.category === 'village'
     const icon = document.createElement('span')
-    icon.innerHTML = mapMarkerSvg(props.game, row.point, row.status)
+    const spec = material ? materialMarkerSpec(material.location.kind) : undefined
+    if (spec)
+      icon.innerHTML = spec.html
+    else
+      icon.innerHTML = mapMarkerSvg(props.game, row.point, row.status)
     const label = document.createElement('span')
     label.textContent = title
     if (village) {
       label.className = 'village-name'
       icon.append(label)
     }
-    const marker = L.marker(worldToMap(row.point.at), { title, icon: L.divIcon({ className: `atlas-marker ${row.status}`, html: icon, iconSize: [24, 28], iconAnchor: [12, 14], tooltipAnchor: [0, -15] }) })
+    const selectedMaterial = Boolean(material && (props.selectedId ? props.selectedId === row.point.id : props.focus?.every((value, index) => value === row.point.at![index])))
+    const marker = L.marker(worldToMap(row.point.at), {
+      title,
+      icon: L.divIcon({
+        className: material ? `atlas-marker material-map-marker material-kind-${material.location.kind}${selectedMaterial ? ' selected' : ''}` : `atlas-marker ${row.status}`,
+        html: icon,
+        iconSize: spec ? spec.size : [24, 28],
+        iconAnchor: spec ? spec.anchor : [12, 14],
+        tooltipAnchor: [0, spec ? spec.tooltipOffset : -18],
+      }),
+    })
     if (!village)
       marker.bindTooltip(label, { direction: 'top' })
     marker.on('click', (event) => {
       L.DomEvent.stopPropagation(event)
       emit('select', row.point.id)
     })
-    if (village)
+    if (village || selectedMaterial)
       marker.setZIndexOffset(10000).addTo(villageMarkers)
     else
       markers.push(marker)
   }
   marks.addLayers(markers)
   updatePointVisibility()
+  drawLandmarks()
 }
 function updatePointVisibility() {
   if (!map || !marks)
@@ -176,15 +220,29 @@ function locate() {
       top: document.querySelector('.atlas-header')?.getBoundingClientRect(),
       bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
     })
-    const selected = props.rows.find(row => row.point.at?.every((value, index) => value === props.focus![index]))
+    const selected = props.rows.find(row => props.selectedId ? row.point.id === props.selectedId : row.point.at?.every((value, index) => value === props.focus![index]))
+    if (selected?.point.material && map.getZoom() < 7)
+      map.setZoom(7, { animate: false })
     centerMapPoint(map, props.focus, padding, selected?.point.korokPath?.points)
   }
-  focusMarker = L.circleMarker(worldToMap(props.focus), { radius: 15, color: '#e2cb8e', fillOpacity: 0, weight: 2, interactive: false }).addTo(map)
+  const selectedRow = props.rows.find(row => props.selectedId ? row.point.id === props.selectedId : row.point.at?.every((value, index) => value === props.focus![index]))
+  const isLandmark = Boolean(props.selectedId && props.landmarks?.some(row => row.point.id === props.selectedId))
+  if (!isLandmark) {
+    const radius = selectedRow?.point.material?.location.kind === 'area' ? 21 : selectedRow?.point.material ? 14 : 15
+    focusMarker = L.circleMarker(worldToMap(props.focus), { radius, color: '#e2cb8e', fillOpacity: 0, weight: 2, interactive: false }).addTo(map)
+  }
   drawKorokPaths()
+  drawLandmarks()
 }
 watch(() => [props.game, props.layer], base)
 watch(() => props.rows, markers)
 watch(() => props.rows, drawKorokPaths)
+watch(() => [props.landmarks, props.selectedId], () => {
+  if (props.rows.some(row => row.point.material))
+    markers()
+  else
+    drawLandmarks()
+})
 watch(() => [props.heroPath, props.heroPathVisible], () => {
   if (!props.heroPathVisible)
     controlsOpen.value = false
@@ -203,7 +261,11 @@ watch(playback.position, (position) => {
     followPath()
 })
 watch(playback.warp, warp => trail?.setWarp(warp))
-watch(() => props.focus, () => nextTick(locate), { flush: 'post' })
+watch(() => props.focus, () => nextTick(() => {
+  if (props.rows.some(row => row.point.material))
+    markers()
+  locate()
+}), { flush: 'post' })
 watch(() => [props.panelOpen, compact.value], () => nextTick(updatePanBounds), { flush: 'post' })
 onMounted(async () => {
   if (!host.value)
@@ -220,6 +282,8 @@ onMounted(async () => {
   updatePanBounds()
   map.on('zoomend', updatePanBounds)
   map.on('moveend zoomend', drawKorokPaths)
+  map.on('moveend zoomend', drawLandmarks)
+  landmarkLayer = new LandmarkLayer(map, { game: props.game, pane: 'map-landmarks', zIndex: 480, onSelect: id => emit('select', id) })
   korokPathLayer = new KorokPathLayer(map, id => emit('select', id))
   detachWheelZoom = attachMapWheelZoom(map)
   map.createPane('atlas-background').style.zIndex = '150'
@@ -256,6 +320,7 @@ onBeforeUnmount(() => {
   alive = false
   observer?.disconnect()
   detachWheelZoom?.()
+  landmarkLayer?.destroy()
   map?.remove()
 })
 </script>

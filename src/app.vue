@@ -15,6 +15,7 @@ import './assets/app.css'
 import './assets/mobile.css'
 
 const ExplorerPanel = defineAsyncComponent(() => import('@/components/explorer-panel.vue'))
+const MaterialAtlas = defineAsyncComponent(() => import('@/components/material-atlas.vue'))
 const CollectionRoute = defineAsyncComponent(() => import('@/components/collection-route.vue'))
 const profiles = shallowRef<SaveProfile[]>([])
 const activeId = useLocalStorage('wilds-atlas:active-profile', '')
@@ -80,11 +81,11 @@ const panelWidth = computed({
 })
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
 const moreOpen = ref(false)
-const validTabs = ['atlas', 'checklist', 'route', 'progress']
+const validTabs = ['atlas', 'checklist', 'materials', 'route', 'progress']
 const hasRoute = computed(() => game.value === 'botw')
 const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'atlas')
 watch([busy, hasRoute], ([loading, available]) => {
-  if (!loading && !available && tab.value === 'route')
+  if (!loading && !available && (tab.value === 'route' || tab.value === 'materials'))
     tab.value = 'atlas'
 })
 watch(compact, (mobile) => {
@@ -99,7 +100,7 @@ watch(tab, (value) => {
 })
 watch(() => urlParams.view, (value) => {
   const next = validTabs.includes(String(value)) ? String(value) : 'atlas'
-  tab.value = next === 'route' && !busy.value && !hasRoute.value ? 'atlas' : next
+  tab.value = (next === 'route' || next === 'materials') && !busy.value && !hasRoute.value ? 'atlas' : next
 })
 async function reload() {
   profiles.value = await listProfiles()
@@ -133,6 +134,9 @@ onMounted(async () => {
           <TabsTrigger value="atlas" :aria-label="t('map.title')" @click="tab === 'atlas' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
           </TabsTrigger>
+          <TabsTrigger v-if="hasRoute" value="materials" :aria-label="t('material.tab')" @click="tab === 'materials' && !panelOpen && (panelOpen = true)">
+            <span class="i-lucide:sprout" aria-hidden="true" /><span>{{ t('material.tab') }}</span>
+          </TabsTrigger>
           <TabsTrigger v-if="hasRoute" value="route" :aria-label="t('route.tab')" @click="tab === 'route' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:route" aria-hidden="true" /><span>{{ t('route.tab') }}</span>
           </TabsTrigger>
@@ -141,11 +145,11 @@ onMounted(async () => {
           </TabsTrigger>
         </TabsList>
         <button
-          v-if="(tab === 'atlas' || tab === 'route') && !panelOpen"
+          v-if="(tab === 'atlas' || tab === 'materials' || tab === 'route') && !panelOpen"
           type="button"
           class="rail-tool rail-expand"
-          :aria-label="tab === 'route' ? t('route.expand') : t('explore.expand')"
-          :title="tab === 'route' ? t('route.expand') : t('explore.expand')"
+          :aria-label="tab === 'route' ? t('route.expand') : tab === 'materials' ? t('material.expand') : t('explore.expand')"
+          :title="tab === 'route' ? t('route.expand') : tab === 'materials' ? t('material.expand') : t('explore.expand')"
           @click="panelOpen = true"
         >
           <span class="i-lucide:panel-left-open" aria-hidden="true" />
@@ -200,6 +204,19 @@ onMounted(async () => {
             </template>
           </ExplorerPanel>
         </TabsContent>
+        <TabsContent v-if="tab === 'materials' && hasRoute && !busy" value="materials" class="map-page material-page">
+          <MaterialAtlas :key="explorerKey" v-model:panel-open="panelOpen" :active="tab === 'materials' && !managerOpen && !importOpen && !moreOpen" :profile="current" :mode="mode" @profile-created="acceptManualProfile">
+            <template v-if="!compact" #drawer-top>
+              <div class="drawer-top">
+                <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                <button type="button" class="icon-button panel-collapse" :aria-label="t('material.collapse')" :title="t('material.collapse')" @click="panelOpen = false">
+                  <span class="i-lucide:panel-left-close" aria-hidden="true" />
+                </button>
+              </div>
+              <PanelResize v-model="panelWidth" :steps="panelWidths" />
+            </template>
+          </MaterialAtlas>
+        </TabsContent>
         <TabsContent v-if="tab === 'route' && hasRoute && !busy" value="route" class="map-page route-page">
           <CollectionRoute :key="explorerKey" v-model:panel-open="panelOpen" :profile="current" :mode="mode" @profile-created="acceptManualProfile">
             <template v-if="!compact" #drawer-top>
@@ -249,6 +266,9 @@ onMounted(async () => {
         </button>
         <button :aria-current="tab === 'checklist' ? 'page' : undefined" @click="tab = 'checklist'">
           <span class="i-lucide:list-checks" aria-hidden="true" />{{ t('explore.checklist') }}
+        </button>
+        <button v-if="hasRoute" :aria-current="tab === 'materials' ? 'page' : undefined" @click="tab = 'materials'">
+          <span class="i-lucide:sprout" aria-hidden="true" />{{ t('material.tab') }}
         </button>
         <button v-if="hasRoute" :aria-current="tab === 'route' ? 'page' : undefined" @click="tab = 'route'">
           <span class="i-lucide:route" aria-hidden="true" />{{ t('route.tab') }}

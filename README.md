@@ -20,6 +20,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Follow taksaru's BOTW collection route from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation. The existing guide link opens the relevant walkthrough chapter.
 - Open objective wiki guides directly from point details, including individual Korok sections and shop inventory tables.
 - Check Lynel weapon types and arrows in point details, or search for them in the checklist.
+- Browse and search BOTW gathering materials in Simplified/Traditional Chinese, Japanese, Korean, or English with original transparent inventory sprites, inspect their locations on the map alongside customizable reference landmarks (Shrines and Sheikah Towers by default), and check verified time, weather, shop stock, and respawn conditions. Dynamic spawn areas are identified separately from fixed placements; gathering never changes collection progress.
 - Find overworld Guardian Stalkers, Skywatchers, Turrets, and Decayed Guardians in BOTW, with separate filters and manual completion marks.
 - Export and restore individual profiles or all profiles as JSON.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interfaces, with official localized game names where available.
@@ -42,6 +43,8 @@ Race Koroks show a white line from the starting stump to the finish, with both c
 
 - [taksaru's BOTW spoiler-free walkthrough](https://gamefaqs.gamespot.com/switch/189707-the-legend-of-zelda-breath-of-the-wild/faqs/76921/introduction) — current collection-route order, version 2.05, updated March 26, 2024. Walkthrough text and maps remain on GameFAQs; the tracker stores catalog references and source evidence.
 - [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) and [LucieTheFool/boomerang-tracker](https://github.com/LucieTheFool/boomerang-tracker) contributors — community map metadata, adapted under the MIT license.
+- [leoetlino/botw](https://github.com/leoetlino/botw) and [ZeldaMods radar](https://github.com/zeldamods/radar) — original material placements, appearance conditions, shop relationships, and five-language material and nearby-location names. The two Stealthfin Trout lake areas are documented by [Zelda Dungeon](https://www.zeldadungeon.net/wiki/Stealthfin_Trout).
+- [The Spriters Resource](https://www.spriters-resource.com/wii_u/thelegendofzeldabreathofthewild/), Random Talking Bush, SciresM, and [marcrobledo/savegame-editors](https://github.com/marcrobledo/savegame-editors/tree/master/zelda-botw/assets) — original inventory sprite sheets. Game artwork remains Nintendo’s property.
 - [ZeldaMods BOTW Object Map](https://objmap.zeldamods.org/) and [TOTK Object Map](https://objmap-totk.zeldamods.org/) — map imagery and game-data research.
 - [Zelda Dungeon maps](https://github.com/zeldadungeon/maps) and [botw-unexplored](https://github.com/lud99/botw-unexplored) — Korok marker IDs and wiki destination references; walkthrough text and images remain on the external site.
 - [Zelda Xtreme](https://www.zeldaxtreme.com/tears-of-the-kingdom/map/) — reference artwork for the game-asset exploration SVGs.
@@ -50,7 +53,7 @@ Race Koroks show a white line from the starting stump to the finish, with both c
 - [sh0wer1ee/BotwText](https://github.com/sh0wer1ee/BotwText) and [sh0wer1ee/TotkText](https://github.com/sh0wer1ee/TotkText) — localized game-name indexes.
 - Favicon vector from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Triforce.svg).
 
-Game imagery and text belong to Nintendo. Third-party notices are preserved in [NOTICE](public/catalogs/NOTICE.txt); source manifests are included with the [catalogs](public/catalogs/sources.json) and [localized names](public/labels/sources.json).
+Game imagery and text belong to Nintendo. Third-party notices are preserved in [NOTICE](public/catalogs/NOTICE.txt); material provenance and input-map hashes are recorded in [material sources](public/materials/sources.json); source manifests are included with the [catalogs](public/catalogs/sources.json) and [localized names](public/labels/sources.json).
 
 ## License
 

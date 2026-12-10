@@ -6,17 +6,16 @@ import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
 import { liveQuery } from 'dexie'
 import * as L from 'leaflet'
-import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
+import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
 import PointDetail from '@/components/point-detail.vue'
 import { useGameLabels } from '@/composables/game-labels'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useRouteList } from '@/composables/route-list'
 import { tileUrl, worldToMap } from '@/domain/coordinates'
 import { resolveRows } from '@/domain/exploration'
-import { categoryLabel } from '@/games/catalog'
-import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
+import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
@@ -25,8 +24,8 @@ import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from 
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
+import { LandmarkLayer } from '@/games/landmark-layer'
 import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
-import { mapMarkerSvg } from '@/games/map-marker'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
 import { createProfile, db, listAnnotations, putAnnotation } from '@/storage/profiles'
@@ -73,7 +72,6 @@ const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row 
 const videoGuide = computed(() => undefined)
 const availableLandmarkCategories = computed(() => routeLandmarkCategories(catalogRows.value, routePointIds.value))
 const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value, routePointIds.value))
-const landmarksEnabled = computed(() => availableLandmarkCategories.value.some(category => landmarkCategories.value.includes(category)))
 const lastStep = computed(() => selected.value >= rows.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
 const children = computed(() => catalogRows.value.filter(row => row.point.parentId === detailRow.value?.point.id))
@@ -116,8 +114,7 @@ let detach: (() => void) | undefined
 let unsubscribe: (() => void) | undefined
 const markers = L.layerGroup()
 const markerCache = new Map<number, { marker: L.Marker, content: string }>()
-const landmarkLayer = L.layerGroup()
-const landmarkCache = new Map<string, { marker: L.Marker, content: string }>()
+let landmarkLayer: LandmarkLayer | undefined
 function padding() {
   const viewport = host.value!.getBoundingClientRect()
   return mapFocusPadding(viewport, {
@@ -271,45 +268,7 @@ function drawMarkers() {
   })
 }
 function drawLandmarks() {
-  if (!map)
-    return
-  const bounds = map.getBounds().pad(0.15)
-  const visible = landmarks.value.filter(row => bounds.contains(worldToMap(row.point.at!)))
-  const visibleIds = new Set(visible.map(row => row.point.id))
-  for (const [id, { marker }] of landmarkCache) {
-    if (!visibleIds.has(id))
-      landmarkLayer.removeLayer(marker)
-  }
-  for (const row of visible) {
-    const { point, status } = row
-    const selected = inspectedId.value === point.id && detailOpen.value
-    const html = mapMarkerSvg('botw', point, status)
-    const className = `atlas-marker route-landmark-marker ${status}${selected ? ' selected' : ''}`
-    const content = className + html + point.name
-    const cached = landmarkCache.get(point.id)
-    if (cached?.content === content) {
-      if (!landmarkLayer.hasLayer(cached.marker))
-        cached.marker.addTo(landmarkLayer)
-      const element = cached.marker.getElement()
-      if (element)
-        element.dataset.pointId = point.id
-      continue
-    }
-    const marker = cached?.marker ?? L.marker(worldToMap(point.at!), { pane: 'route-landmarks' })
-    marker.setIcon(L.divIcon({ className, html, iconSize: [24, 28], iconAnchor: [12, 14] }))
-    marker.options.title = point.name
-    const label = document.createElement('span')
-    label.textContent = point.name
-    marker.unbindTooltip().bindTooltip(label, { permanent: point.category === 'village', direction: point.category === 'village' ? 'right' : 'top', className: 'route-landmark-label' })
-    marker.off('click').on('click', () => inspectLandmark(point.id))
-    marker.addTo(landmarkLayer)
-    const element = marker.getElement()
-    if (element) {
-      element.title = point.name
-      element.dataset.pointId = point.id
-    }
-    landmarkCache.set(point.id, { marker, content })
-  }
+  landmarkLayer?.draw(landmarks.value, detailOpen.value ? inspectedId.value : undefined)
 }
 function drawPoints() {
   drawMarkers()
@@ -446,8 +405,7 @@ onMounted(async () => {
   map.createPane('hero-path').style.zIndex = '450'
   map.createPane('route-lines').style.zIndex = '400'
   routeRenderer = L.svg({ pane: 'route-lines', padding: 0.3 }).addTo(map)
-  map.createPane('route-landmarks').style.zIndex = '500'
-  landmarkLayer.addTo(map)
+  landmarkLayer = new LandmarkLayer(map, { game: 'botw', pane: 'route-landmarks', zIndex: 500, onSelect: inspectLandmark })
   korokPathLayer = new KorokPathLayer(map, (id) => {
     const index = points.value.findIndex(point => point.id === id)
     if (index >= 0)
@@ -474,6 +432,7 @@ onBeforeUnmount(() => {
   disposed = true
   unsubscribe?.()
   detach?.()
+  landmarkLayer?.destroy()
   map?.remove()
   window.removeEventListener('resize', resize)
 })
@@ -497,56 +456,7 @@ onBeforeUnmount(() => {
         <div class="route-heading-row">
           <h2>{{ t('route.title') }}</h2>
           <div class="route-tools">
-            <PopoverRoot v-if="!compact" v-model:open="landmarkMenuOpen">
-              <PopoverTrigger as-child>
-                <button class="icon-button" :class="{ 'route-landmarks-enabled': landmarksEnabled }" :aria-label="t('route.landmarks')" :title="t('route.landmarks')">
-                  <span class="i-lucide:layers" aria-hidden="true" />
-                </button>
-              </PopoverTrigger>
-              <PopoverPortal>
-                <PopoverContent class="route-landmark-menu" side="bottom" align="end" :side-offset="8" :collision-padding="12" :aria-label="t('route.landmarks')">
-                  <h3>{{ t('route.landmarks') }}</h3>
-                  <ToggleGroupRoot v-model="landmarkCategories" type="multiple" class="route-landmark-options" :aria-label="t('route.landmarks')">
-                    <ToggleGroupItem v-for="category in availableLandmarkCategories" :key="category" :value="category" class="route-landmark-option">
-                      <span :class="categoryIcon('botw', category)" aria-hidden="true" />
-                      <span>{{ categoryLabel('botw', category) }}</span>
-                      <span class="route-landmark-check i-lucide:check" aria-hidden="true" />
-                    </ToggleGroupItem>
-                  </ToggleGroupRoot>
-                </PopoverContent>
-              </PopoverPortal>
-            </PopoverRoot>
-            <DialogRoot v-else v-model:open="landmarkMenuOpen">
-              <DialogTrigger as-child>
-                <button class="icon-button" :class="{ 'route-landmarks-enabled': landmarksEnabled }" :aria-label="t('route.landmarks')">
-                  <span class="i-lucide:layers" aria-hidden="true" />
-                </button>
-              </DialogTrigger>
-              <DialogPortal>
-                <DialogOverlay class="dialog-overlay mobile-sheet-overlay" />
-                <DialogContent class="dialog-content mobile-sheet route-landmark-sheet" :aria-describedby="undefined">
-                  <header class="mobile-sheet-heading">
-                    <DialogTitle>{{ t('route.landmarks') }}</DialogTitle>
-                    <DialogClose class="icon-button" :aria-label="t('route.return')">
-                      <span class="i-lucide:x" aria-hidden="true" />
-                    </DialogClose>
-                  </header>
-                  <div class="mobile-sheet-body">
-                    <ToggleGroupRoot v-model="landmarkCategories" type="multiple" class="category-tiles" :aria-label="t('route.landmarks')">
-                      <ToggleGroupItem v-for="category in availableLandmarkCategories" :key="category" :value="category">
-                        <span class="category-symbol" :class="categoryIcon('botw', category)" aria-hidden="true" />
-                        <strong>{{ categoryLabel('botw', category) }}</strong>
-                      </ToggleGroupItem>
-                    </ToggleGroupRoot>
-                  </div>
-                  <footer class="mobile-sheet-footer">
-                    <DialogClose class="button primary">
-                      {{ t('route.return') }}
-                    </DialogClose>
-                  </footer>
-                </DialogContent>
-              </DialogPortal>
-            </DialogRoot>
+            <MapLandmarkMenu v-model="landmarkCategories" v-model:open="landmarkMenuOpen" game="botw" :categories="availableLandmarkCategories" :compact="compact" :close-label="t('route.return')" />
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
             </button>
@@ -679,81 +589,6 @@ onBeforeUnmount(() => {
   width: 30px;
   height: 30px;
   min-width: 30px;
-}
-.route-tools .route-landmarks-enabled {
-  color: var(--accent-strong);
-  background: color-mix(in srgb, var(--accent-strong) 10%, transparent);
-}
-.route-landmark-menu {
-  z-index: 70;
-  width: 208px;
-  max-width: calc(100vw - 24px);
-  max-height: min(480px, var(--reka-popover-content-available-height, calc(100dvh - 24px)));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #24282bf7;
-  color: var(--ink);
-  box-shadow: 0 8px 28px #0005;
-}
-.route-landmark-menu h3 {
-  margin: 0;
-  padding: 8px 10px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-.route-landmark-options {
-  display: grid;
-  gap: 2px;
-}
-.route-landmark-option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 36px;
-  padding: 8px 10px;
-  border-radius: 5px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: left;
-}
-.route-landmark-option > span:first-child {
-  flex: none;
-  font-size: 18px;
-}
-.route-landmark-option .route-landmark-check {
-  margin-left: auto;
-  opacity: 0;
-}
-.route-landmark-option[data-state='on'] {
-  color: var(--ink);
-}
-.route-landmark-option[data-state='on'] > span:first-child {
-  color: var(--accent-strong);
-}
-.route-landmark-option[data-state='on'] .route-landmark-check {
-  color: var(--accent-strong);
-  opacity: 1;
-}
-.route-landmark-option:hover,
-.route-landmark-option:focus-visible {
-  background: #ffffff08;
-}
-.route-landmark-marker {
-  opacity: 0.85;
-}
-.route-landmark-marker.selected {
-  opacity: 1;
-  outline: 2px solid var(--accent-strong);
-  outline-offset: 4px;
-  border-radius: 50%;
-}
-.route-landmark-label {
-  font-size: 11px;
 }
 .route-summary {
   margin-top: 8px;
@@ -959,10 +794,6 @@ onBeforeUnmount(() => {
     width: 44px;
     min-width: 44px;
     height: 44px;
-  }
-  .route-landmark-option {
-    min-height: 44px;
-    font-size: 14px;
   }
   .route-panel {
     inset: auto 0 0;
