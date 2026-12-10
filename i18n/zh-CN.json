@@ -170,7 +170,12 @@
     "backup-copy-description": "保留现有记录，名称沿用备份原名。",
     "backup-other-target": "选择其他档案",
     "backup-replace-action": "覆盖并导入",
-    "backup-copy-action": "新建并导入"
+    "backup-copy-action": "新建并导入",
+    "choose-file": "选择文件",
+    "choose-folder": "选择文件夹",
+    "drop-files": "拖入文件或文件夹",
+    "drop-release": "松开即可导入",
+    "supported-files": "游戏存档 · 进度备份"
   },
   "map": {
     "accessible-name": "海拉鲁交互地图；也可在旁边的列表选择点位",

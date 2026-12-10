@@ -170,7 +170,12 @@
     "backup-copy-description": "Keep existing records and use the original backup name.",
     "backup-other-target": "Choose another profile",
     "backup-replace-action": "Replace and import",
-    "backup-copy-action": "Create and import"
+    "backup-copy-action": "Create and import",
+    "choose-file": "Choose file",
+    "choose-folder": "Choose folder",
+    "drop-files": "Drop a file or folder here",
+    "drop-release": "Release to import",
+    "supported-files": "Game saves · Progress backups"
   },
   "map": {
     "accessible-name": "Interactive Hyrule map; points can also be selected in the adjacent list",

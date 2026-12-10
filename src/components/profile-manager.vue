@@ -9,7 +9,7 @@ import { createProfile, deleteProfile, renameProfile, setProfileMode } from '@/s
 import AtlasSelect from './atlas-select.vue'
 
 const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId, mode: GameMode }>()
-const emit = defineEmits<{ changed: [], created: [profileId: string], import: [source?: 'folder'], select: [profileId: string] }>()
+const emit = defineEmits<{ changed: [], created: [profileId: string], import: [], select: [profileId: string] }>()
 const open = defineModel<boolean>('open', { required: true })
 const error = shallowRef<AppError>()
 const busy = ref(false)
@@ -113,11 +113,8 @@ function changeMode(profile: SaveProfile, mode: string) {
             <button v-if="!creating && profiles.length" class="toolbar-control" :aria-label="t('profile.backup')" :title="t('profile.backup')" :disabled="busy" @click="backup()">
               <span class="i-lucide:save" aria-hidden="true" />
             </button>
-            <button v-if="!creating" class="toolbar-control" :aria-label="t('import.single-file')" :title="t('import.single-file')" :disabled="busy" @click="emit('import')">
+            <button v-if="!creating" class="toolbar-control" :aria-label="t('import.open-picker')" :title="t('import.open-picker')" :disabled="busy" @click="emit('import')">
               <span class="i-lucide:upload" aria-hidden="true" />
-            </button>
-            <button v-if="!creating && profiles.length" class="toolbar-control" :aria-label="t('import.folder')" :title="t('import.folder')" :disabled="busy" @click="emit('import', 'folder')">
-              <span class="i-lucide:folder-open" aria-hidden="true" />
             </button>
             <DialogClose class="toolbar-control" :aria-label="t('profile.close-manager')" :title="t('profile.close-manager')" :disabled="busy">
               <span class="i-lucide:x" aria-hidden="true" />
@@ -183,7 +180,7 @@ function changeMode(profile: SaveProfile, mode: string) {
             <button type="button" class="button secondary" @click="startCreate">
               {{ t('profile.create') }}
             </button>
-            <button type="button" class="button primary" @click="emit('import', 'folder')">
+            <button type="button" class="button primary" @click="emit('import')">
               {{ t('import.save') }}
             </button>
           </div>

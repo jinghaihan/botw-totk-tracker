@@ -170,7 +170,12 @@
     "backup-copy-description": "기존 기록을 유지하고 백업의 원래 이름을 사용합니다.",
     "backup-other-target": "다른 프로필 선택",
     "backup-replace-action": "덮어쓰고 가져오기",
-    "backup-copy-action": "새로 만들고 가져오기"
+    "backup-copy-action": "새로 만들고 가져오기",
+    "choose-file": "파일 선택",
+    "choose-folder": "폴더 선택",
+    "drop-files": "파일 또는 폴더를 끌어다 놓으세요",
+    "drop-release": "놓아서 가져오기",
+    "supported-files": "게임 저장 파일 · 백업"
   },
   "map": {
     "accessible-name": "하이랄 지도. 옆 목록에서도 장소를 선택할 수 있습니다",

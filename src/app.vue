@@ -169,11 +169,8 @@ onMounted(async () => {
           <span class="i-lucide:panel-left-open" aria-hidden="true" />
         </button>
         <div class="rail-tools">
-          <button type="button" class="rail-tool" :aria-label="t('import.open-picker')" :title="t('import.open-picker')" @click="importer?.chooseFile()">
+          <button type="button" class="rail-tool" :aria-label="t('import.open-picker')" :title="t('import.open-picker')" @click="importer?.openPicker()">
             <span class="i-lucide:upload" aria-hidden="true" />
-          </button>
-          <button type="button" class="rail-tool" :aria-label="t('import.folder')" :title="t('import.folder')" @click="importer?.chooseFile('folder')">
-            <span class="i-lucide:folder-open" aria-hidden="true" />
           </button>
           <button type="button" class="rail-tool" :aria-label="t('profile.export')" :title="t('profile.export')" :disabled="exporting || !profiles.length" @click="download">
             <span class="i-lucide:save" aria-hidden="true" />
@@ -290,7 +287,7 @@ onMounted(async () => {
             <h2>{{ t('profile.empty') }}</h2>
             <p>{{ t('progress.empty-description') }}</p>
             <div class="journal-empty-actions">
-              <button type="button" class="button primary" @click="importer?.chooseFile()">
+              <button type="button" class="button primary" @click="importer?.openPicker()">
                 <span class="i-lucide:upload" aria-hidden="true" />{{ t('import.save') }}
               </button>
               <button type="button" class="button secondary" @click="managerOpen = true">
@@ -338,11 +335,8 @@ onMounted(async () => {
             <button :disabled="exporting || !profiles.length" @click="moreOpen = false; download()">
               <span class="i-lucide:save" aria-hidden="true" />{{ t('profile.export') }}
             </button>
-            <button @click="moreOpen = false; importer?.chooseFile()">
+            <button @click="moreOpen = false; importer?.openPicker()">
               <span class="i-lucide:upload" aria-hidden="true" />{{ t('import.open-picker') }}
-            </button>
-            <button @click="moreOpen = false; importer?.chooseFile('folder')">
-              <span class="i-lucide:folder-open" aria-hidden="true" />{{ t('import.folder') }}
             </button>
           </div>
           <label class="mobile-language">
@@ -361,7 +355,7 @@ onMounted(async () => {
       :mode="mode"
       @changed="reload"
       @created="openProfile"
-      @import="importer?.chooseFile($event)"
+      @import="importer?.openPicker()"
       @select="activeId = $event"
     />
   </div>
