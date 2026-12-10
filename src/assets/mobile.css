@@ -98,7 +98,11 @@
     backdrop-filter: blur(16px);
   }
   .mobile-navigation.has-route {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-inline: 6px;
+  }
+  .mobile-navigation.has-route button {
+    font-size: 11px;
   }
   .mobile-navigation button {
     display: flex;
@@ -123,9 +127,14 @@
     top: calc(56px + env(safe-area-inset-top));
     bottom: var(--mobile-nav-height);
   }
-  .mobile-list .map-shell {
+  .mobile-map-hidden .world-map,
+  .mobile-map-hidden .map-controls,
+  .mobile-map-hidden .map-banner {
     visibility: hidden;
     pointer-events: none;
+  }
+  .mobile-bottom-drawer .map-controls {
+    bottom: calc(46% + 14px);
   }
   .mobile-list .exploration-panel {
     inset: 0;
