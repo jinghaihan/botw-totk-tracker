@@ -1,0 +1,592 @@
+[
+  {
+    "uid": 870,
+    "pointId": "korok:T36",
+    "nodes": [
+      {
+        "hash": 2107632482,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          -4041.839111328125,
+          239.23092651367188,
+          -344.2525939941406
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-4/A-4_Static.json",
+        "sha256": "6b02d3156e659b2329873680a35d30ecf4b174f7eeba880236dcdd064a5546ea"
+      },
+      {
+        "hash": 15527226,
+        "actor": "LinkTagOr",
+        "at": [
+          -4043.677001953125,
+          239.510009765625,
+          -344.9901123046875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-4/A-4_Static.json",
+        "sha256": "6b02d3156e659b2329873680a35d30ecf4b174f7eeba880236dcdd064a5546ea"
+      },
+      {
+        "hash": 837445013,
+        "actor": "LinkTagAnd",
+        "at": [
+          -4039.89306640625,
+          241.80084228515625,
+          -349.8070373535156
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-4/A-4_Static.json",
+        "sha256": "6b02d3156e659b2329873680a35d30ecf4b174f7eeba880236dcdd064a5546ea"
+      },
+      {
+        "hash": 1370935518,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          -4039.640869140625,
+          239.30084228515625,
+          -350.23876953125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-4/A-4_Static.json",
+        "sha256": "6b02d3156e659b2329873680a35d30ecf4b174f7eeba880236dcdd064a5546ea"
+      }
+    ],
+    "links": [
+      {
+        "from": 15527226,
+        "to": 2107632482,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 837445013,
+        "to": 15527226,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 837445013,
+        "to": 1370935518,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  },
+  {
+    "uid": 1036,
+    "pointId": "korok:R65",
+    "nodes": [
+      {
+        "hash": 3824540733,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          -2471.449462890625,
+          307.83697509765625,
+          541.7733154296875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-5/C-5_Static.json",
+        "sha256": "ff7ba82a6ba44e33eaa0eef47b8989a759f683657180d85055f534aea1b4234b"
+      },
+      {
+        "hash": 2659637861,
+        "actor": "LinkTagOr",
+        "at": [
+          -2469.449462890625,
+          307.83697509765625,
+          541.7733154296875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-5/C-5_Static.json",
+        "sha256": "ff7ba82a6ba44e33eaa0eef47b8989a759f683657180d85055f534aea1b4234b"
+      },
+      {
+        "hash": 2944422602,
+        "actor": "LinkTagAnd",
+        "at": [
+          -2476.400390625,
+          309.73577880859375,
+          547.2173461914062
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-5/C-5_Static.json",
+        "sha256": "ff7ba82a6ba44e33eaa0eef47b8989a759f683657180d85055f534aea1b4234b"
+      },
+      {
+        "hash": 3487360897,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          -2476.617431640625,
+          307.23577880859375,
+          547.6678466796875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-5/C-5_Static.json",
+        "sha256": "ff7ba82a6ba44e33eaa0eef47b8989a759f683657180d85055f534aea1b4234b"
+      }
+    ],
+    "links": [
+      {
+        "from": 2659637861,
+        "to": 3824540733,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 2944422602,
+        "to": 2659637861,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 2944422602,
+        "to": 3487360897,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  },
+  {
+    "uid": 1125,
+    "pointId": "korok:R41",
+    "nodes": [
+      {
+        "hash": 2206107743,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          -1660.04248046875,
+          223.95462036132812,
+          -43.68756103515625
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
+        "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe"
+      },
+      {
+        "hash": 4262301191,
+        "actor": "LinkTagOr",
+        "at": [
+          -1658.2330322265625,
+          223.95462036132812,
+          -44.5394287109375
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
+        "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe"
+      },
+      {
+        "hash": 3473606312,
+        "actor": "LinkTagAnd",
+        "at": [
+          -1650.6678466796875,
+          227.31219482421875,
+          -38.978302001953125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
+        "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe"
+      },
+      {
+        "hash": 2941760483,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          -1651.15966796875,
+          224.81219482421875,
+          -39.068389892578125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-4/D-4_Static.json",
+        "sha256": "000ee013a1f42d4867eb493c365ccb1c3809677d9e72117903f25cb49bbb3bfe"
+      }
+    ],
+    "links": [
+      {
+        "from": 4262301191,
+        "to": 2206107743,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 3473606312,
+        "to": 4262301191,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 3473606312,
+        "to": 2941760483,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  },
+  {
+    "uid": 1221,
+    "pointId": "korok:X05",
+    "nodes": [
+      {
+        "hash": 612095039,
+        "actor": "Npc_HiddenKorokFly",
+        "at": [
+          -250.14144897460938,
+          432.88458251953125,
+          -1061.67333984375
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Static.json",
+        "sha256": "5c1bd661348396cfa3bb2a7abd9d8644b9f499cab93dceaec93792e157ae6db5"
+      }
+    ],
+    "links": []
+  },
+  {
+    "uid": 1279,
+    "pointId": "korok:D43",
+    "nodes": [
+      {
+        "hash": 367305308,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          -199.53213500976562,
+          122.81082153320312,
+          1847.9302978515625
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-6/E-6_Static.json",
+        "sha256": "58ed1326f662a36cfb06813ae30ce03c80351f7eca641becff8ed7ff93000f06"
+      },
+      {
+        "hash": 1881737372,
+        "actor": "LinkTagOr",
+        "at": [
+          -198.25784301757812,
+          122.81082153320312,
+          1846.3887939453125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-6/E-6_Static.json",
+        "sha256": "58ed1326f662a36cfb06813ae30ce03c80351f7eca641becff8ed7ff93000f06"
+      },
+      {
+        "hash": 913420397,
+        "actor": "LinkTagAnd",
+        "at": [
+          -191.4500732421875,
+          124.18447875976562,
+          1831.539794921875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-6/E-6_Static.json",
+        "sha256": "58ed1326f662a36cfb06813ae30ce03c80351f7eca641becff8ed7ff93000f06"
+      },
+      {
+        "hash": 3609162944,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          -190.9500732421875,
+          121.68447875976562,
+          1831.53955078125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-6/E-6_Static.json",
+        "sha256": "58ed1326f662a36cfb06813ae30ce03c80351f7eca641becff8ed7ff93000f06"
+      }
+    ],
+    "links": [
+      {
+        "from": 1881737372,
+        "to": 367305308,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 913420397,
+        "to": 1881737372,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 913420397,
+        "to": 3609162944,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  },
+  {
+    "uid": 1370,
+    "pointId": "korok:L17",
+    "nodes": [
+      {
+        "hash": 916331450,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          604.9340209960938,
+          177.158203125,
+          2408.78125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+        "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673"
+      }
+    ],
+    "links": []
+  },
+  {
+    "uid": 1372,
+    "pointId": "korok:L18",
+    "nodes": [
+      {
+        "hash": 1100557100,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          609.2872314453125,
+          177.2308807373047,
+          2409.829345703125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+        "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673"
+      }
+    ],
+    "links": []
+  },
+  {
+    "uid": 1377,
+    "pointId": "korok:L28",
+    "nodes": [
+      {
+        "hash": 1914028131,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          521.6083374023438,
+          211.69728088378906,
+          2487.43017578125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+        "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673"
+      },
+      {
+        "hash": 258393659,
+        "actor": "LinkTagOr",
+        "at": [
+          523.6083374023438,
+          211.69728088378906,
+          2487.43017578125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+        "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673"
+      },
+      {
+        "hash": 1046498964,
+        "actor": "LinkTagAnd",
+        "at": [
+          518.0202026367188,
+          214.04824829101562,
+          2492.28857421875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+        "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673"
+      },
+      {
+        "hash": 1581054943,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          518.3895874023438,
+          211.54824829101562,
+          2492.62548828125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Static.json",
+        "sha256": "6a0e14350e04bdfef2ecd6209c821f93157a6b163b2dd4bae5165ec60f21b673"
+      }
+    ],
+    "links": [
+      {
+        "from": 258393659,
+        "to": 1914028131,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 1046498964,
+        "to": 258393659,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 1046498964,
+        "to": 1581054943,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  },
+  {
+    "uid": 1609,
+    "pointId": "korok:A04",
+    "nodes": [
+      {
+        "hash": 3561578220,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          3804.212890625,
+          256.72930908203125,
+          -3422.3369140625
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
+        "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455"
+      },
+      {
+        "hash": 2698098531,
+        "actor": "LinkTagOr",
+        "at": [
+          3806.0048828125,
+          256.72930908203125,
+          -3421.448974609375
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
+        "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455"
+      },
+      {
+        "hash": 3369596877,
+        "actor": "LinkTagAnd",
+        "at": [
+          3813.8505859375,
+          258.49810791015625,
+          -3419.528076171875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
+        "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455"
+      },
+      {
+        "hash": 619473234,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          3813.456787109375,
+          255.99810791015625,
+          -3419.22021484375
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/I-1/I-1_Static.json",
+        "sha256": "546938c207b9e7d791511e01a73a30afae15b1660e42fcffd0eb25599b1e7455"
+      }
+    ],
+    "links": [
+      {
+        "from": 2698098531,
+        "to": 3561578220,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 3369596877,
+        "to": 2698098531,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 3369596877,
+        "to": 619473234,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  },
+  {
+    "uid": 1702,
+    "pointId": "korok:A17",
+    "nodes": [
+      {
+        "hash": 1583887909,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          4733.05517578125,
+          111.14441680908203,
+          -3122.006591796875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
+        "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d"
+      },
+      {
+        "hash": 720428970,
+        "actor": "LinkTagOr",
+        "at": [
+          4734.9658203125,
+          111.73545837402344,
+          -3122.006591796875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
+        "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d"
+      },
+      {
+        "hash": 1123458820,
+        "actor": "LinkTagAnd",
+        "at": [
+          4817.54150390625,
+          108.64082336425781,
+          -3094.3828125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
+        "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d"
+      },
+      {
+        "hash": 2932670875,
+        "actor": "Npc_HiddenKorokGround",
+        "at": [
+          4817.19775390625,
+          106.12001037597656,
+          -3094.217529296875
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-1/J-1_Static.json",
+        "sha256": "03f75e1c7edd767fafe570b0798a8fe44f5703569b8d0c4f1b7bfd769702704d"
+      }
+    ],
+    "links": [
+      {
+        "from": 720428970,
+        "to": 1583887909,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 1123458820,
+        "to": 720428970,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 1123458820,
+        "to": 2932670875,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  },
+  {
+    "uid": 1717,
+    "pointId": "korok:A48",
+    "nodes": [
+      {
+        "hash": 100864462,
+        "actor": "Obj_Plant_KorokColor_A_01",
+        "at": [
+          4094.112060546875,
+          275.83074951171875,
+          -1339.985595703125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
+        "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68"
+      },
+      {
+        "hash": 1922824257,
+        "actor": "LinkTagOr",
+        "at": [
+          4092.239990234375,
+          276.1278991699219,
+          -1339.347900390625
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
+        "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68"
+      },
+      {
+        "hash": 446544111,
+        "actor": "LinkTagAnd",
+        "at": [
+          4104.0576171875,
+          284.5802001953125,
+          -1350.6650390625
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
+        "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68"
+      },
+      {
+        "hash": 4138083952,
+        "actor": "Npc_HiddenKorokFly",
+        "at": [
+          4104.5576171875,
+          282.0802001953125,
+          -1350.665283203125
+        ],
+        "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-3/J-3_Static.json",
+        "sha256": "7574d3103349acfcafe7187829b79aa1a399c81bd65b08c83d131ace46625e68"
+      }
+    ],
+    "links": [
+      {
+        "from": 1922824257,
+        "to": 100864462,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 446544111,
+        "to": 1922824257,
+        "relation": "BasicSig"
+      },
+      {
+        "from": 446544111,
+        "to": 4138083952,
+        "relation": "CopyWaitRevival"
+      }
+    ]
+  }
+]

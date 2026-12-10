@@ -39,6 +39,8 @@ Completed adjacent objectives have solid connecting legs; pending legs remain da
 
 Race Koroks show a white line from the starting stump to the finish, with both coordinates in the details. The route visits the stump before the finish while keeping one collection objective and its existing completion record. All 46 starting positions are matched through the game's goal-to-stump actor references.
 
+The [Zelda Notes adapter](docs/zelda-notes.md) maps decoded BOTW progress to existing catalog IDs independently of the login or synchronization method. It retains state differences, including shrine visits versus clears and quest completion versus the route's acceptance checkbox. This is a data adapter with an explicit unresolved-point report; there is no account connection or synchronization interface yet.
+
 ## Credits
 
 - [taksaru's BOTW spoiler-free walkthrough](https://gamefaqs.gamespot.com/switch/189707-the-legend-of-zelda-breath-of-the-wild/faqs/76921/introduction) — current collection-route order, version 2.05, updated March 26, 2024. Walkthrough text and maps remain on GameFAQs; the tracker stores catalog references and source evidence.
