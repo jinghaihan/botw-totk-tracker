@@ -1,0 +1,106 @@
+{
+  "pictureMemory": {
+    "records": 13,
+    "mapped": 13,
+    "unresolved": []
+  },
+  "village": {
+    "records": 9,
+    "mapped": 9,
+    "unresolved": []
+  },
+  "hatago": {
+    "records": 15,
+    "mapped": 15,
+    "unresolved": []
+  },
+  "dungeon": {
+    "records": 121,
+    "mapped": 121,
+    "unresolved": []
+  },
+  "tower": {
+    "records": 15,
+    "mapped": 15,
+    "unresolved": []
+  },
+  "structure": {
+    "records": 10,
+    "mapped": 10,
+    "unresolved": []
+  },
+  "shop": {
+    "records": 37,
+    "mapped": 25,
+    "unresolved": [
+      182,
+      185,
+      186,
+      190,
+      191,
+      194,
+      196,
+      207,
+      210,
+      211,
+      215,
+      216
+    ]
+  },
+  "other": {
+    "records": 134,
+    "mapped": 131,
+    "unresolved": [
+      232,
+      238,
+      354
+    ]
+  },
+  "hiddenKorok": {
+    "records": 901,
+    "mapped": 901,
+    "unresolved": []
+  },
+  "molduga": {
+    "records": 4,
+    "mapped": 4,
+    "unresolved": []
+  },
+  "hinox": {
+    "records": 40,
+    "mapped": 40,
+    "unresolved": []
+  },
+  "stoneTalus": {
+    "records": 40,
+    "mapped": 40,
+    "unresolved": []
+  },
+  "lynel": {
+    "records": 118,
+    "mapped": 117,
+    "unresolved": [
+      1934
+    ]
+  },
+  "mainChallenge": {
+    "records": 15,
+    "mapped": 15,
+    "unresolved": []
+  },
+  "shrineChallenge": {
+    "records": 44,
+    "mapped": 44,
+    "unresolved": []
+  },
+  "miniChallenge": {
+    "records": 84,
+    "mapped": 84,
+    "unresolved": []
+  },
+  "voiceBotwZelda": {
+    "records": 125,
+    "mapped": 125,
+    "unresolved": []
+  }
+}

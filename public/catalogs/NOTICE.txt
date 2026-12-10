@@ -57,3 +57,10 @@ https://www.zeldaxtreme.com/tears-of-the-kingdom/map/
 Reference image URLs and SHA-256 digests are in src/assets/icons/sources.json.
 Nintendo retains rights in the underlying Zelda character artwork,
 independently of this repository's MIT code license.
+
+Zelda Notes mapping metadata is derived from Nintendo's BOTW web-service map
+catalog. Original game data remains copyright Nintendo, independently of this
+repository's MIT code. Only static marker metadata and catalog correspondences
+are bundled; no account identifiers, personal progress or authentication data
+are included. Deployment URLs, input hashes and game actor evidence are recorded
+in scripts/zelda-notes. Puzzle actor evidence references ZeldaMods radar.
