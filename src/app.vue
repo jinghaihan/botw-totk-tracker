@@ -2,6 +2,7 @@
 import type { MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { h } from 'vue'
 import AtlasSelect from '@/components/atlas-select.vue'
 import ImportDialog from '@/components/import-dialog.vue'
 import LanguageToggle from '@/components/language-toggle.vue'
@@ -11,15 +12,45 @@ import ProfileManager from '@/components/profile-manager.vue'
 import SaveContents from '@/components/save-contents.vue'
 import { ATLAS_CATALOG_KEY, provideAtlasCatalog } from '@/composables/atlas-catalog'
 import { AppError } from '@/domain/errors'
+import { loadMaterials } from '@/games/materials'
 import { currentLocale, setLocale, tr as t } from '@/modules/i18n'
 import { downloadBackup } from '@/storage/backup'
 import { listProfiles } from '@/storage/profiles'
 import './assets/app.css'
 import './assets/mobile.css'
 
+const PanelLoading = defineComponent({
+  setup() {
+    return () => h('div', { class: 'explorer' }, [
+      h('aside', { class: 'exploration-panel' }, [
+        h('p', { class: 'panel-loading', role: 'status' }, t('common.loading')),
+      ]),
+    ])
+  },
+})
+
+const loadMaterialAtlas = () => import('@/components/material-atlas.vue')
+const loadCollectionRoute = () => import('@/components/collection-route.vue')
 const ExplorerPanel = defineAsyncComponent(() => import('@/components/explorer-panel.vue'))
-const MaterialAtlas = defineAsyncComponent(() => import('@/components/material-atlas.vue'))
-const CollectionRoute = defineAsyncComponent(() => import('@/components/collection-route.vue'))
+const MaterialAtlas = defineAsyncComponent({ loader: loadMaterialAtlas, loadingComponent: PanelLoading, delay: 80 })
+const CollectionRoute = defineAsyncComponent({ loader: loadCollectionRoute, loadingComponent: PanelLoading, delay: 80 })
+
+let materialsWarmed = false
+let routeWarmed = false
+function warmMaterials(includeData = false) {
+  if (!materialsWarmed) {
+    materialsWarmed = true
+    void loadMaterialAtlas()
+  }
+  if (includeData)
+    void loadMaterials()
+}
+function warmRoute() {
+  if (!routeWarmed) {
+    routeWarmed = true
+    void loadCollectionRoute()
+  }
+}
 const profiles = shallowRef<SaveProfile[]>([])
 const activeId = useLocalStorage('wilds-atlas:active-profile', '')
 const current = computed(() => profiles.value.find(p => p.id === activeId.value))
@@ -135,6 +166,13 @@ onMounted(async () => {
   }
   finally {
     busy.value = false
+    if (hasRoute.value && !compact.value) {
+      const schedule = globalThis.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200))
+      schedule(() => {
+        warmMaterials()
+        warmRoute()
+      })
+    }
   }
 })
 </script>
@@ -148,10 +186,10 @@ onMounted(async () => {
           <TabsTrigger value="atlas" :aria-label="t('map.title')" @click="tab === 'atlas' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
           </TabsTrigger>
-          <TabsTrigger v-if="hasRoute" value="materials" :aria-label="t('material.tab')" @click="tab === 'materials' && !panelOpen && (panelOpen = true)">
+          <TabsTrigger v-if="hasRoute" value="materials" :aria-label="t('material.tab')" @pointerenter="warmMaterials(true)" @focus="warmMaterials(true)" @click="tab === 'materials' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:sprout" aria-hidden="true" /><span>{{ t('material.tab') }}</span>
           </TabsTrigger>
-          <TabsTrigger v-if="hasRoute" value="route" :aria-label="t('route.tab')" @click="tab === 'route' && !panelOpen && (panelOpen = true)">
+          <TabsTrigger v-if="hasRoute" value="route" :aria-label="t('route.tab')" @pointerenter="warmRoute()" @focus="warmRoute()" @click="tab === 'route' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:route" aria-hidden="true" /><span>{{ t('route.tab') }}</span>
           </TabsTrigger>
           <TabsTrigger value="progress" :aria-label="t('progress.tab')">

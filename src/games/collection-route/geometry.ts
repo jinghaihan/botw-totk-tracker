@@ -54,21 +54,41 @@ export function routeLegs(anchors: At[], jumps = new Set<number>()) {
     if (jumps.has(index))
       continue
     const length = distance(a, b)
-    const control = (at: At, direction: At, adjacent: number, sign: number): At => {
-      const handle = Math.min(length, adjacent) * 0.28
-      const margin = Math.min(20, length * 0.12)
-      return [0, 1].map(axis => Math.max(Math.min(a[axis], b[axis]) - margin, Math.min(Math.max(a[axis], b[axis]) + margin, at[axis] + direction[axis] * handle * sign))) as At
-    }
-    const c1 = control(a, tangents[index - 1].direction, tangents[index - 1].length, 1)
-    const c2 = control(b, tangents[index].direction, tangents[index].length, -1)
+    const minX = Math.min(a[0], b[0])
+    const maxX = Math.max(a[0], b[0])
+    const minY = Math.min(a[1], b[1])
+    const maxY = Math.max(a[1], b[1])
+    const margin = Math.min(20, length * 0.12)
+    const clamp = (value: number, min: number, max: number) => Math.max(min - margin, Math.min(max + margin, value))
+    const h1 = Math.min(length, tangents[index - 1].length) * 0.28
+    const d1 = tangents[index - 1].direction
+    const c1x = clamp(a[0] + d1[0] * h1, minX, maxX)
+    const c1y = clamp(a[1] + d1[1] * h1, minY, maxY)
+    const h2 = Math.min(length, tangents[index].length) * 0.28
+    const d2 = tangents[index].direction
+    const c2x = clamp(b[0] - d2[0] * h2, minX, maxX)
+    const c2y = clamp(b[1] - d2[1] * h2, minY, maxY)
     const points: At[] = [a]
     const count = Math.max(2, Math.ceil(length / 4))
-    for (let step = 1; step <= count; step++) {
+    const ax = a[0]
+    const ay = a[1]
+    const bx = b[0]
+    const by = b[1]
+    for (let step = 1; step < count; step++) {
       const t = step / count
       const u = 1 - t
-      const at = (step === count ? b : [0, 1].map(axis => u ** 3 * a[axis] + 3 * u ** 2 * t * c1[axis] + 3 * u * t ** 2 * c2[axis] + t ** 3 * b[axis])) as At
-      points.push(at)
+      const u2 = u * u
+      const u3 = u2 * u
+      const t2 = t * t
+      const t3 = t2 * t
+      const b1 = 3 * u2 * t
+      const b2 = 3 * u * t2
+      points.push([
+        u3 * ax + b1 * c1x + b2 * c2x + t3 * bx,
+        u3 * ay + b1 * c1y + b2 * c2y + t3 * by,
+      ])
     }
+    points.push(b)
     legs.push({ from: index - 1, to: index, points })
   }
   return legs

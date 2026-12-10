@@ -28,10 +28,11 @@ export interface RouteArticleGuide {
 
 export const taksaru = { ...data, items: data.items as TaksaruItem[] }
 const byId = new Map(taksaru.items.map(item => [item.pointId, item]))
+const chaptersById = new Map(taksaru.chapters.map(chapter => [chapter.id, chapter]))
 
 export function taksaruArticleGuide(id?: string): RouteArticleGuide | undefined {
   const item = id ? byId.get(id) : undefined
-  const chapter = taksaru.chapters.find(chapter => chapter.id === item?.chapter)
+  const chapter = item ? chaptersById.get(item.chapter) : undefined
   if (!item || !chapter)
     return undefined
   return { ...item, url: item.guide ?? `${taksaru.source}/${chapter.slug}` }

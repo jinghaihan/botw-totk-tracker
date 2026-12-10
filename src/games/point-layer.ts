@@ -58,6 +58,11 @@ export class PointLayer {
   private rows: ProgressRow[] = []
   private game: GameId = 'botw'
   private selectedId?: string
+  private renderedRows?: ProgressRow[]
+  private renderedGame?: GameId
+  private renderedSelectedId?: string
+  private hasMaterialRows = false
+  private dirty = false
   private focus?: [number, number]
 
   constructor(map: L.Map, options: PointLayerOptions) {
@@ -77,7 +82,8 @@ export class PointLayer {
         spiderfyOnMaxZoom: true,
         iconCreateFunction: cluster => L.divIcon({ className: 'atlas-cluster', html: `<span>${cluster.getChildCount()}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
       })
-      this.renderMarkers()
+      if (this.attached && this.dirty)
+        this.renderMarkers()
       this.syncVisibility()
     })
   }
@@ -86,6 +92,8 @@ export class PointLayer {
     if (this.attached || this.disposed)
       return
     this.attached = true
+    if (this.dirty && this.cluster)
+      this.renderMarkers()
     if (this.korokPathLayer)
       this.map.on('moveend zoomend', this.onViewportChange)
     this.syncVisibility()
@@ -111,10 +119,18 @@ export class PointLayer {
   }
 
   setData(rows: ProgressRow[], game: GameId, selectedId?: string) {
+    const rowsChanged = rows !== this.renderedRows || game !== this.renderedGame
+    if (rowsChanged)
+      this.hasMaterialRows = rows.some(row => Boolean(row.point.material))
+    const selectionAffectsMarkers = this.hasMaterialRows && selectedId !== this.renderedSelectedId
     this.rows = rows
     this.game = game
     this.selectedId = selectedId
-    this.renderMarkers()
+    if (rowsChanged || selectionAffectsMarkers) {
+      this.dirty = true
+      if (this.attached && this.cluster)
+        this.renderMarkers()
+    }
     this.drawKorokPaths()
   }
 
@@ -152,6 +168,10 @@ export class PointLayer {
   private renderMarkers() {
     if (!this.cluster || this.disposed)
       return
+    this.dirty = false
+    this.renderedRows = this.rows
+    this.renderedGame = this.game
+    this.renderedSelectedId = this.selectedId
     this.cluster.clearLayers()
     this.pinned.clearLayers()
     const markers: L.Marker[] = []
@@ -230,6 +250,10 @@ export class PointLayer {
 
   destroy() {
     this.disposed = true
+    this.dirty = false
+    this.renderedRows = undefined
+    this.renderedGame = undefined
+    this.renderedSelectedId = undefined
     this.detach()
     this.cluster?.clearLayers()
     this.pinned.clearLayers()
