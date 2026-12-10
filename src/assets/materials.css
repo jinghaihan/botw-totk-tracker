@@ -194,7 +194,4 @@
     min-width: 36px;
     height: 36px;
   }
-  .material-atlas .map-controls {
-    bottom: calc(46% + 14px);
-  }
 }

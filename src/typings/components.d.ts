@@ -19,6 +19,7 @@ declare module 'vue' {
     HeroPathPlayer: typeof import('./../components/hero-path-player.vue')['default']
     ImportDialog: typeof import('./../components/import-dialog.vue')['default']
     LanguageToggle: typeof import('./../components/language-toggle.vue')['default']
+    MapCanvas: typeof import('./../components/map-canvas.vue')['default']
     MapLandmarkMenu: typeof import('./../components/map-landmark-menu.vue')['default']
     MaterialAtlas: typeof import('./../components/material-atlas.vue')['default']
     MaterialBrowser: typeof import('./../components/material-browser.vue')['default']
@@ -27,6 +28,5 @@ declare module 'vue' {
     PointDetail: typeof import('./../components/point-detail.vue')['default']
     ProfileManager: typeof import('./../components/profile-manager.vue')['default']
     SaveContents: typeof import('./../components/save-contents.vue')['default']
-    WorldMap: typeof import('./../components/world-map.vue')['default']
   }
 }

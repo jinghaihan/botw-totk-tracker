@@ -127,9 +127,14 @@
     top: calc(56px + env(safe-area-inset-top));
     bottom: var(--mobile-nav-height);
   }
-  .mobile-list .map-shell {
+  .mobile-map-hidden .world-map,
+  .mobile-map-hidden .map-controls,
+  .mobile-map-hidden .map-banner {
     visibility: hidden;
     pointer-events: none;
+  }
+  .mobile-bottom-drawer .map-controls {
+    bottom: calc(46% + 14px);
   }
   .mobile-list .exploration-panel {
     inset: 0;

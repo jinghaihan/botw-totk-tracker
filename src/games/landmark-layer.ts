@@ -76,6 +76,15 @@ export class LandmarkLayer {
     }
   }
 
+  attach() {
+    if (!this.map.hasLayer(this.group))
+      this.group.addTo(this.map)
+  }
+
+  detach() {
+    this.group.remove()
+  }
+
   clear() {
     this.group.clearLayers()
   }

@@ -1,27 +1,32 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
-import type { CatalogPoint, GameId, GameMode, PointAnnotation } from '@/domain/game'
+import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { ProfileView, SaveProfile } from '@/storage/profiles'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, PaginationEllipsis, PaginationList, PaginationListItem, PaginationNext, PaginationPrev, PaginationRoot, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
-import { useGameLabels } from '@/composables/game-labels'
+import { useAtlasCatalog } from '@/composables/atlas-catalog'
+import { useHeroPathPlayback } from '@/composables/hero-path-playback'
+import { useMapCanvas } from '@/composables/map-canvas'
+import { worldToMap } from '@/domain/coordinates'
 import { AppError } from '@/domain/errors'
-import { categoryProgress as countProgress, filterRows, isExplorationRow, resolveRows } from '@/domain/exploration'
-import { categoryDisplayOrder, categoryLabel, loadCatalog } from '@/games/catalog'
+import { categoryProgress as countProgress, filterRows, isExplorationRow } from '@/domain/exploration'
+import { categoryDisplayOrder, categoryLabel } from '@/games/catalog'
 import { categoryIcon, pointIcon } from '@/games/category-icons'
 import { isExChest } from '@/games/chests'
+import { HeroPathLayer } from '@/games/hero-path-layer'
+import { mapFocusPadding } from '@/games/map-focus'
+import { PointLayer } from '@/games/point-layer'
 import { currentLocale, tr as t } from '@/modules/i18n'
-import { createProfile, db, listAnnotations, putAnnotation } from '@/storage/profiles'
+import { db } from '@/storage/profiles'
 import CategoryPicker from './category-picker.vue'
+import HeroPathPlayer from './hero-path-player.vue'
 import PointDetail from './point-detail.vue'
-import WorldMap from './world-map.vue'
 
 const props = defineProps<{ profile?: SaveProfile, game: GameId, mode: GameMode, mobilePage: string, active: boolean }>()
-const emit = defineEmits<{ navigate: [page: 'atlas' | 'checklist'], profileCreated: [profile: SaveProfile] }>()
-const gameLabels = useGameLabels(() => props.game)
-const catalog = shallowRef<CatalogPoint[]>([])
-const annotations = shallowRef<PointAnnotation[]>([])
-const loading = ref(true)
-const error = shallowRef<AppError>()
+const emit = defineEmits<{ navigate: [page: 'atlas' | 'checklist'], layer: [layer: MapLayer] }>()
+const mapCanvas = useMapCanvas()
+const { catalog, points, rows, loading, error: catalogError, saving, creatingProfile, reload, toggleCompletion } = useAtlasCatalog()
+const viewError = shallowRef<AppError>()
+const error = computed(() => viewError.value ?? catalogError.value)
 const page = ref(1)
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const compact = useMediaQuery('(max-width: 760px)')
@@ -36,55 +41,44 @@ const listOpen = computed({
   get: () => compact.value || panelOpen.value,
   set: (value) => { panelOpen.value = value },
 })
-const saving = reactive(new Set<string>())
-const creatingProfile = ref(false)
 const pageSize = 40
 const selected = ref('')
 const detailOpen = ref(false)
-const worldMap = ref<InstanceType<typeof WorldMap>>()
+const detailFromChecklist = ref(false)
+const focus = ref<[number, number]>()
+const focusFromList = ref(false)
+const pointsVisible = ref(true)
+const controlsOpen = ref(false)
+let pointLayer: PointLayer | undefined
+let trail: HeroPathLayer | undefined
+let viewGeneration = 0
+
+function defaultView(profileId: string): ProfileView {
+  return {
+    profileId,
+    categories: props.profile ? ['shrine', 'korok', 'chest', 'village'] : ['shrine', 'village'],
+    status: 'incomplete',
+    layer: 'surface',
+    search: '',
+  }
+}
+const view = ref(defaultView(props.profile?.id ?? `browse:${props.game}`))
+
+const playbackActive = computed(() => props.active && (!compact.value || props.mobilePage === 'atlas') && !detailOpen.value && !filtersOpen.value && Boolean(view.value.heroPathVisible))
+const playback = useHeroPathPlayback(() => props.profile?.heroPath, () => playbackActive.value)
+const { progress, playing, direction, speed } = playback
+
 defineExpose({
   openFilters() {
     detailOpen.value = false
     filtersOpen.value = true
   },
 })
-watch(() => props.active, (active) => {
-  if (!active) {
-    detailOpen.value = false
-    filtersOpen.value = false
-  }
-})
-watch(() => props.mobilePage, async (page, previous) => {
-  if (page !== 'atlas')
-    detailOpen.value = false
-  const profileId = props.profile?.id
-  if ((previous !== 'progress' && previous !== 'route') || !profileId)
-    return
-  try {
-    const records = await listAnnotations(profileId)
-    if (props.profile?.id === profileId)
-      annotations.value = records
-  }
-  catch (e) {
-    error.value = AppError.from(e, 'error.exploration-load')
-  }
-})
-const detailFromChecklist = ref(false)
-const focus = ref<[number, number]>()
-const focusFromList = ref(false)
-const defaultView = (profileId: string): ProfileView => ({ profileId, categories: props.profile ? ['shrine', 'korok', 'chest', 'village'] : ['shrine', 'village'], status: 'incomplete', layer: 'surface', search: '' })
-const view = ref(defaultView(props.profile?.id ?? `browse:${props.game}`))
-async function openPathControls() {
-  filtersOpen.value = false
-  detailOpen.value = false
-  view.value.heroPathVisible = true
-  if (compact.value)
-    emit('navigate', 'atlas')
-  await nextTick()
-  worldMap.value?.openControls()
+
+function categoryName(category: string) {
+  return categoryLabel(props.game, category)
 }
-const points = computed(() => catalog.value.map(gameLabels.localize))
-const rows = computed(() => resolveRows(props.profile?.snapshot, points.value, annotations.value))
+
 const explorationRows = computed(() => rows.value.filter(row => row.point.at && isExplorationRow(row)))
 const categories = computed(() => {
   const available = new Set(explorationRows.value.map(row => row.point.category))
@@ -115,50 +109,47 @@ const categoryItems = computed(() => categories.value.map((id) => {
     complete: Boolean(count && count.total > 0 && count.done === count.total),
   }
 }))
-function categoryName(category: string) {
-  return categoryLabel(props.game, category)
-}
 
-let generation = 0
-async function load() {
-  const revision = ++generation
+async function loadSavedView() {
+  const revision = ++viewGeneration
   const profileId = props.profile?.id
-  loading.value = true
   if (!creatingProfile.value) {
     selected.value = ''
     detailOpen.value = false
+    focus.value = undefined
   }
-  error.value = undefined
+  viewError.value = undefined
   try {
-    const [data, records, savedView] = await Promise.all([loadCatalog(props.game, props.mode), profileId ? listAnnotations(profileId) : [], profileId ? db.views.get(profileId) : undefined])
-    if (revision !== generation)
+    const savedView = profileId ? await db.views.get(profileId) : undefined
+    if (revision !== viewGeneration)
       return
-    catalog.value = data
-    annotations.value = records
     if (savedView) {
       const { profileId, categories, layer, search, status, heroPathVisible } = savedView
       view.value = { profileId, categories, layer, search, heroPathVisible, status: status === 'all' ? 'all' : 'incomplete' }
     }
     else {
-      view.value = defaultView(profileId ?? (`browse:${props.game}`))
-    }
-    if (view.value.categories?.length) {
-      const available = new Set(categories.value)
-      const selectedCategories = view.value.categories.filter(category => available.has(category))
-      view.value.categories = selectedCategories.length ? selectedCategories : defaultView(view.value.profileId).categories
+      view.value = defaultView(profileId ?? `browse:${props.game}`)
     }
     page.value = 1
   }
   catch (e) {
-    if (revision === generation)
-      error.value = AppError.from(e, 'error.exploration-load')
-  }
-  finally {
-    if (revision === generation)
-      loading.value = false
+    if (revision === viewGeneration)
+      viewError.value = AppError.from(e, 'error.exploration-load')
   }
 }
-watch(() => [props.profile?.id, props.profile?.updatedAt, props.game, props.mode], load, { immediate: true })
+
+watch(() => [props.profile?.id, props.game, props.mode], loadSavedView, { immediate: true })
+watch(categories, (availableList) => {
+  if (!availableList.length || !view.value.categories?.length)
+    return
+  const available = new Set(availableList)
+  const selectedCategories = view.value.categories.filter(category => available.has(category))
+  if (!selectedCategories.length)
+    view.value.categories = defaultView(view.value.profileId).categories
+  else if (selectedCategories.length !== view.value.categories.length)
+    view.value.categories = selectedCategories
+})
+watch(() => view.value.layer, layer => emit('layer', layer), { immediate: true })
 watch(() => [view.value.search, view.value.categories?.join(), view.value.layer, view.value.status], () => {
   page.value = 1
 })
@@ -174,9 +165,75 @@ watchDebounced(view, async (value) => {
     await db.views.put(toRaw(value))
   }
   catch {
-    error.value = new AppError('error.filters-save')
+    viewError.value = new AppError('error.filters-save')
   }
 }, { deep: true, debounce: 250 })
+
+function focusPadding() {
+  const host = mapCanvas.host.value
+  if (!host)
+    return undefined
+  const panel = host.closest('.map-shell')?.querySelector('.explorer-drawer')
+  const detail = document.querySelector('.point-detail:not(.point-detail-embedded)')
+  return mapFocusPadding(host.getBoundingClientRect(), {
+    left: !compact.value && panelOpen.value ? panel?.getBoundingClientRect() : undefined,
+    right: compact.value ? undefined : detail?.getBoundingClientRect(),
+    top: document.querySelector('.atlas-header')?.getBoundingClientRect(),
+    bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
+  })
+}
+
+function drawHeroPath() {
+  trail?.remove()
+  const map = mapCanvas.map.value
+  if (!map || !props.active || !view.value.heroPathVisible || !props.profile?.heroPath)
+    return
+  trail = new HeroPathLayer(playback.index.value).addTo(map)
+  trail.setLayer(view.value.layer)
+  trail.setPosition(playback.position.value)
+}
+
+function followPath(force = false) {
+  const map = mapCanvas.map.value
+  const frame = playback.frame.value
+  if (!map || !frame)
+    return
+  if (frame.layer !== view.value.layer)
+    view.value.layer = frame.layer
+  const at = map.latLngToContainerPoint(worldToMap(frame.at))
+  const size = map.getSize()
+  const left = compact.value || !panelOpen.value ? 24 : 365
+  const right = size.x - 70
+  const top = compact.value ? 85 : 90
+  const bottom = size.y - (controlsOpen.value ? 100 : 50)
+  if (force || at.x < left || at.x > right || at.y < top || at.y > bottom)
+    map.panBy([at.x - (left + right) / 2, at.y - (top + bottom) / 2], { animate: false })
+}
+
+function play(direction: 1 | -1) {
+  playback.play(direction)
+  followPath(true)
+}
+
+function seek(percent: number) {
+  playback.seek(percent)
+  followPath(true)
+}
+
+function togglePathPoints() {
+  pointsVisible.value = !pointsVisible.value
+}
+
+async function openPathControls() {
+  filtersOpen.value = false
+  detailOpen.value = false
+  view.value.heroPathVisible = true
+  if (compact.value)
+    emit('navigate', 'atlas')
+  await nextTick()
+  controlsOpen.value = true
+}
+
 function select(id: string, fromChecklist = false) {
   selected.value = id
   detailFromChecklist.value = fromChecklist
@@ -192,59 +249,93 @@ function select(id: string, fromChecklist = false) {
     focus.value = [...target.at]
   }
 }
-async function toggleChecklistCompletion(row: ProgressRow) {
-  const profileId = props.profile?.id
-  const pointId = row.point.id
-  if (creatingProfile.value || saving.has(pointId))
-    return
-  if (!profileId) {
-    creatingProfile.value = true
-    error.value = undefined
-    const revision = generation
-    const game = props.game
-    const savedView = structuredClone(toRaw(view.value))
-    try {
-      const profile = await db.transaction('rw', [db.profiles, db.annotations, db.views], async () => {
-        const profile = await createProfile(game, t(game === 'botw' ? 'game.botw' : 'game.totk'), props.mode)
-        await putAnnotation({ profileId: profile.id, pointId, status: 'complete', updatedAt: new Date().toISOString() })
-        await db.views.put({ ...savedView, profileId: profile.id })
-        return profile
-      })
-      if (revision === generation)
-        emit('profileCreated', profile)
-      await nextTick()
-    }
-    catch (e) {
-      error.value = AppError.from(e, 'error.annotation-save')
-    }
-    finally {
-      creatingProfile.value = false
-    }
-    return
-  }
-  saving.add(pointId)
-  error.value = undefined
-  try {
-    const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
-    const record = await putAnnotation({ profileId, pointId, status, updatedAt: new Date().toISOString() })
-    if (props.profile?.id !== profileId)
-      return
-    const others = annotations.value.filter(record => record.pointId !== pointId)
-    annotations.value = record ? [...others, record] : others
-  }
-  catch (e) {
-    error.value = AppError.from(e, 'error.annotation-save')
-  }
-  finally {
-    saving.delete(pointId)
-  }
+
+function syncFocus() {
+  pointLayer?.setFocus(props.active && detailOpen.value ? focus.value : undefined, {
+    fromList: focusFromList.value,
+    padding: focusPadding(),
+  })
 }
+
+function syncLayer() {
+  if (!pointLayer)
+    return
+  if (props.active) {
+    pointLayer.attach()
+    pointLayer.setVisible(!view.value.heroPathVisible || pointsVisible.value)
+    pointLayer.setData(mapRows.value, props.game, detailOpen.value ? selected.value : undefined)
+    syncFocus()
+    drawHeroPath()
+  }
+  else {
+    pointLayer.detach()
+    trail?.remove()
+  }
+  mapCanvas.setHasPathControls(props.active && controlsOpen.value && Boolean(view.value.heroPathVisible))
+}
+
+watch(mapCanvas.map, (map) => {
+  pointLayer?.destroy()
+  pointLayer = undefined
+  if (!map)
+    return
+  pointLayer = new PointLayer(map, { onSelect: id => select(id), korokPaths: true })
+  syncLayer()
+}, { immediate: true })
+
+watch(() => props.active, (active) => {
+  if (!active) {
+    detailOpen.value = false
+    filtersOpen.value = false
+    playback.pause()
+  }
+  syncLayer()
+})
+
+watch(() => props.mobilePage, (page) => {
+  if (page !== 'atlas')
+    detailOpen.value = false
+})
+
+watch([mapRows, () => props.game, detailOpen, selected], () => {
+  pointLayer?.setData(mapRows.value, props.game, detailOpen.value ? selected.value : undefined)
+  if (!detailOpen.value)
+    pointLayer?.setFocus(undefined)
+})
+
+watch(focus, () => nextTick(syncFocus), { flush: 'post' })
+
+watch(() => [props.profile?.heroPath, view.value.heroPathVisible, controlsOpen.value], () => {
+  if (!view.value.heroPathVisible)
+    controlsOpen.value = false
+  drawHeroPath()
+  pointLayer?.setVisible(!view.value.heroPathVisible || pointsVisible.value)
+  mapCanvas.setHasPathControls(props.active && controlsOpen.value && Boolean(view.value.heroPathVisible))
+})
+
+watch(() => view.value.layer, layer => trail?.setLayer(layer))
+watch(pointsVisible, () => pointLayer?.setVisible(!view.value.heroPathVisible || pointsVisible.value))
+watch(playback.position, (position) => {
+  trail?.setPosition(position)
+  if (playbackActive.value)
+    followPath()
+})
+watch(playback.warp, warp => trail?.setWarp(warp))
+
+async function toggleChecklistCompletion(row: ProgressRow) {
+  await toggleCompletion(row, structuredClone(toRaw(view.value)))
+}
+
+onBeforeUnmount(() => {
+  trail?.remove()
+  pointLayer?.destroy()
+  mapCanvas.setHasPathControls(false)
+})
 </script>
 
 <template>
-  <div class="explorer" :class="{ 'mobile-list': compact && mobilePage === 'checklist' }">
-    <WorldMap ref="worldMap" :game="game" :layer="view.layer" :rows="mapRows" :focus="focus" :focus-from-list="focusFromList" :hero-path="profile?.heroPath" :hero-path-visible="view.heroPathVisible" :active="active && (!compact || mobilePage === 'atlas') && !detailOpen && !filtersOpen" :panel-open="!compact && panelOpen" @select="select" @playback-layer="view.layer = $event" />
-    <CollapsibleRoot v-show="compact ? mobilePage === 'checklist' : panelOpen" v-model:open="listOpen" class="exploration-panel">
+  <div v-show="active" class="explorer" :class="{ 'mobile-list': compact && mobilePage === 'checklist' }">
+    <CollapsibleRoot v-show="compact ? mobilePage === 'checklist' : panelOpen" v-model:open="listOpen" class="exploration-panel explorer-drawer">
       <slot v-if="!compact" name="drawer-top">
         <header class="exploration-heading">
           <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ t('explore.heading') }}</h1></div><CollapsibleTrigger class="icon-button panel-collapse" :aria-label="panelOpen ? t('explore.collapse') : t('explore.expand')">
@@ -260,7 +351,7 @@ async function toggleChecklistCompletion(row: ProgressRow) {
       </h1>
       <CollapsibleContent class="exploration-body">
         <div v-if="error" class="error-message" role="alert">
-          {{ t(error.key, error.values) }}<button @click="load">
+          {{ t(error.key, error.values) }}<button @click="reload">
             {{ t('common.reload') }}
           </button>
         </div>
@@ -406,6 +497,11 @@ async function toggleChecklistCompletion(row: ProgressRow) {
         </DialogContent>
       </DialogPortal>
     </DialogRoot>
+    <HeroPathPlayer
+      v-if="controlsOpen && view.heroPathVisible && profile?.heroPath?.segments.length && active"
+      :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="pointsVisible"
+      @play="play" @pause="playback.pause" @seek="seek" @speed="speed = (speed + 1) % 3" @points="togglePathPoints" @close="controlsOpen = false"
+    />
     <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" />
   </div>
 </template>

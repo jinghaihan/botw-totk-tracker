@@ -27,7 +27,7 @@ export interface MaterialLocation {
   revival?: 'random' | 'blood-moon'
 }
 
-export interface MaterialConditions {
+interface MaterialConditions {
   invalidTimes: string[]
   invalidWeathers: string[]
 }

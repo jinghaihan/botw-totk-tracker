@@ -454,6 +454,14 @@ summary {
   position: absolute;
   inset: 0;
 }
+.explorer {
+  pointer-events: none;
+}
+.exploration-panel,
+.mobile-map-layers,
+.explorer .hero-path-player {
+  pointer-events: auto;
+}
 .map-page[hidden] {
   display: none;
 }

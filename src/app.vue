@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import type { MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
-import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import AtlasSelect from '@/components/atlas-select.vue'
 import ImportDialog from '@/components/import-dialog.vue'
 import LanguageToggle from '@/components/language-toggle.vue'
+import MapCanvas from '@/components/map-canvas.vue'
 import PanelResize from '@/components/panel-resize.vue'
 import ProfileManager from '@/components/profile-manager.vue'
 import SaveContents from '@/components/save-contents.vue'
+import { ATLAS_CATALOG_KEY, provideAtlasCatalog } from '@/composables/atlas-catalog'
 import { AppError } from '@/domain/errors'
 import { currentLocale, setLocale, tr as t } from '@/modules/i18n'
 import { downloadBackup } from '@/storage/backup'
@@ -48,6 +51,8 @@ function acceptManualProfile(profile: SaveProfile) {
   profiles.value = [profile, ...profiles.value]
   activeId.value = profile.id
 }
+provide(ATLAS_CATALOG_KEY, provideAtlasCatalog(() => ({ game: game.value, mode: mode.value, profile: current.value }), acceptManualProfile))
+
 const exporting = ref(false)
 async function download() {
   if (exporting.value)
@@ -84,6 +89,11 @@ const moreOpen = ref(false)
 const validTabs = ['atlas', 'checklist', 'materials', 'route', 'progress']
 const hasRoute = computed(() => game.value === 'botw')
 const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'atlas')
+const materialsVisited = ref(tab.value === 'materials')
+const routeVisited = ref(tab.value === 'route')
+const exploreLayer = ref<MapLayer>('surface')
+const activeMapLayer = computed<MapLayer>(() => (tab.value === 'atlas' || tab.value === 'checklist') && game.value === 'totk' ? exploreLayer.value : 'surface')
+
 watch([busy, hasRoute], ([loading, available]) => {
   if (!loading && !available && (tab.value === 'route' || tab.value === 'materials'))
     tab.value = 'atlas'
@@ -94,6 +104,10 @@ watch(compact, (mobile) => {
   moreOpen.value = false
 })
 watch(tab, (value) => {
+  if (value === 'materials')
+    materialsVisited.value = true
+  else if (value === 'route')
+    routeVisited.value = true
   if (value === 'atlas')
     delete urlParams.view
   else urlParams.view = value
@@ -191,45 +205,74 @@ onMounted(async () => {
         <p v-if="error" class="error-message app-error" role="alert">
           {{ t(error.key, error.values) }}
         </p>
-        <TabsContent v-if="!busy || current" value="atlas" class="map-page" force-mount :hidden="tab !== 'atlas' && tab !== 'checklist'">
-          <ExplorerPanel ref="explorer" :key="explorerKey" v-model:panel-open="panelOpen" :mobile-page="tab" :active="(tab === 'atlas' || tab === 'checklist') && !managerOpen && !importOpen && !moreOpen" :profile="current" :game="game" :mode="mode" @navigate="tab = $event" @profile-created="acceptManualProfile">
-            <template v-if="!compact" #drawer-top>
-              <div class="drawer-top">
-                <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-                <button type="button" class="icon-button panel-collapse" :aria-label="t('explore.collapse')" :title="t('explore.collapse')" @click="panelOpen = false">
-                  <span class="i-lucide:panel-left-close" aria-hidden="true" />
-                </button>
-              </div>
-              <PanelResize v-model="panelWidth" :steps="panelWidths" />
-            </template>
-          </ExplorerPanel>
-        </TabsContent>
-        <TabsContent v-if="tab === 'materials' && hasRoute && !busy" value="materials" class="map-page material-page">
-          <MaterialAtlas :key="explorerKey" v-model:panel-open="panelOpen" :active="tab === 'materials' && !managerOpen && !importOpen && !moreOpen" :profile="current" :mode="mode" @profile-created="acceptManualProfile">
-            <template v-if="!compact" #drawer-top>
-              <div class="drawer-top">
-                <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-                <button type="button" class="icon-button panel-collapse" :aria-label="t('material.collapse')" :title="t('material.collapse')" @click="panelOpen = false">
-                  <span class="i-lucide:panel-left-close" aria-hidden="true" />
-                </button>
-              </div>
-              <PanelResize v-model="panelWidth" :steps="panelWidths" />
-            </template>
-          </MaterialAtlas>
-        </TabsContent>
-        <TabsContent v-if="tab === 'route' && hasRoute && !busy" value="route" class="map-page route-page">
-          <CollectionRoute :key="explorerKey" v-model:panel-open="panelOpen" :profile="current" :mode="mode" @profile-created="acceptManualProfile">
-            <template v-if="!compact" #drawer-top>
-              <div class="drawer-top">
-                <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-                <button type="button" class="icon-button panel-collapse" :aria-label="t('route.collapse')" :title="t('route.collapse')" @click="panelOpen = false">
-                  <span class="i-lucide:panel-left-close" aria-hidden="true" />
-                </button>
-              </div>
-              <PanelResize v-model="panelWidth" :steps="panelWidths" />
-            </template>
-          </CollectionRoute>
-        </TabsContent>
+        <div v-if="!busy || current" class="map-page" :hidden="tab === 'progress'">
+          <MapCanvas
+            :game="game"
+            :layer="activeMapLayer"
+            :panel-open="!compact && panelOpen"
+            :visible="tab !== 'progress'"
+            :hide-map-on-mobile="tab === 'checklist'"
+            :docked-bottom-on-mobile="tab === 'materials' || tab === 'route'"
+          >
+            <ExplorerPanel
+              ref="explorer"
+              :key="explorerKey"
+              v-model:panel-open="panelOpen"
+              :mobile-page="tab"
+              :active="tab === 'atlas' || tab === 'checklist'"
+              :profile="current"
+              :game="game"
+              :mode="mode"
+              @navigate="tab = $event"
+              @layer="exploreLayer = $event"
+            >
+              <template v-if="!compact" #drawer-top>
+                <div class="drawer-top">
+                  <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <button type="button" class="icon-button panel-collapse" :aria-label="t('explore.collapse')" :title="t('explore.collapse')" @click="panelOpen = false">
+                    <span class="i-lucide:panel-left-close" aria-hidden="true" />
+                  </button>
+                </div>
+                <PanelResize v-model="panelWidth" :steps="panelWidths" />
+              </template>
+            </ExplorerPanel>
+            <MaterialAtlas
+              v-if="hasRoute && materialsVisited && !busy"
+              :key="explorerKey"
+              v-model:panel-open="panelOpen"
+              :active="tab === 'materials'"
+              :profile="current"
+            >
+              <template v-if="!compact" #drawer-top>
+                <div class="drawer-top">
+                  <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <button type="button" class="icon-button panel-collapse" :aria-label="t('material.collapse')" :title="t('material.collapse')" @click="panelOpen = false">
+                    <span class="i-lucide:panel-left-close" aria-hidden="true" />
+                  </button>
+                </div>
+                <PanelResize v-model="panelWidth" :steps="panelWidths" />
+              </template>
+            </MaterialAtlas>
+            <CollectionRoute
+              v-if="hasRoute && routeVisited && !busy"
+              :key="explorerKey"
+              v-model:panel-open="panelOpen"
+              :active="tab === 'route'"
+              :profile="current"
+              :mode="mode"
+            >
+              <template v-if="!compact" #drawer-top>
+                <div class="drawer-top">
+                  <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <button type="button" class="icon-button panel-collapse" :aria-label="t('route.collapse')" :title="t('route.collapse')" @click="panelOpen = false">
+                    <span class="i-lucide:panel-left-close" aria-hidden="true" />
+                  </button>
+                </div>
+                <PanelResize v-model="panelWidth" :steps="panelWidths" />
+              </template>
+            </CollectionRoute>
+          </MapCanvas>
+        </div>
         <div v-if="tab === 'progress' && !busy" class="journal-page">
           <header class="journal-heading">
             <div>
@@ -240,7 +283,7 @@ onMounted(async () => {
             <AtlasSelect v-if="!compact && profiles.length" v-model="activeId" class="journal-profile" :label="t('profile.switch')" :options="options" />
           </header>
           <SaveContents v-if="current" :key="current.id" :profile="current" />
-          <TabsContent v-else value="progress" class="journal-empty">
+          <div v-else class="journal-empty">
             <span class="journal-empty-badge" aria-hidden="true">
               <span class="i-lucide:book-open" />
             </span>
@@ -254,7 +297,7 @@ onMounted(async () => {
                 <span class="i-lucide:settings-2" aria-hidden="true" />{{ t('profile.manage') }}
               </button>
             </div>
-          </TabsContent>
+          </div>
         </div>
         <div v-if="busy" class="map-loading" role="status">
           {{ t('common.loading') }}
