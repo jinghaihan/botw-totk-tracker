@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
 import type { CatalogPoint, GameMode } from '@/domain/game'
+import type { RouteLeg } from '@/games/collection-route/geometry'
 import type { RouteBounds } from '@/games/collection-route/viewport'
 import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
@@ -10,7 +11,6 @@ import HeroPathPlayer from '@/components/hero-path-player.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
 import PointDetail from '@/components/point-detail.vue'
 import { useAtlasCatalog } from '@/composables/atlas-catalog'
-import { useGameLabels } from '@/composables/game-labels'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useRouteList } from '@/composables/route-list'
@@ -30,9 +30,8 @@ import { tr as t } from '@/modules/i18n'
 
 const props = defineProps<{ profile?: SaveProfile, mode?: GameMode, active: boolean }>()
 const mapCanvas = useMapCanvas()
-const { catalog, rows: catalogRows, loading, error: catalogError, saving, creatingProfile, toggleCompletion } = useAtlasCatalog()
+const { catalog, points: catalogPoints, rows: catalogRows, localize, loading, error: catalogError, saving, creatingProfile, toggleCompletion } = useAtlasCatalog()
 const profile = computed(() => props.profile)
-const gameLabels = useGameLabels('botw')
 const panel = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
 const search = ref('')
@@ -49,9 +48,17 @@ const lineVisible = ref(true)
 const busy = computed(() => creatingProfile.value || saving.size > 0)
 const error = computed(() => Boolean(catalogError.value))
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
+const localizedById = computed(() => new Map(catalogPoints.value.map(point => [point.id, point])))
 const activeCatalog = computed(() => catalog.value.filter(point => !point.mode || point.mode === (profile.value?.mode ?? props.mode)))
-const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(activeCatalog.value.map(gameLabels.localize)), profile.value?.mode ?? props.mode))
-const points = computed(() => objectives.value.map(objective => gameLabels.localize(objective.point)))
+const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(activeCatalog.value), profile.value?.mode ?? props.mode))
+const points = computed(() => objectives.value.map(({ point }) => {
+  const base = localizedById.value.get(point.id)
+  if (!base)
+    return localize(point)
+  if (point.region !== base.region)
+    return localize(point)
+  return point.guide !== base.guide ? { ...base, guide: point.guide } : base
+}))
 const routePointIds = computed(() => new Set(points.value.map(point => point.id)))
 const searchIndex = computed(() => routeSearchIndex(points.value))
 const searching = computed(() => !!search.value.trim())
@@ -78,12 +85,36 @@ const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, i
   return path.length ? [[index, path] as const] : []
 })))
 const markerGroups = computed(() => {
-  const groups: { at: [number, number], indices: number[] }[] = []
+  const cellSize = 35
+  const groups: { id: number, at: [number, number], indices: number[] }[] = []
+  const cells = new Map<string, { id: number, at: [number, number], indices: number[] }[]>()
   anchors.value.forEach((at, index) => {
-    const group = groups.find(group => Math.hypot(group.at[0] - at[0], group.at[1] - at[1]) < 35)
-    if (group)
-      group.indices.push(index)
-    else groups.push({ at, indices: [index] })
+    const cx = Math.floor(at[0] / cellSize)
+    const cy = Math.floor(at[1] / cellSize)
+    let match: { id: number, at: [number, number], indices: number[] } | undefined
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        const bucket = cells.get(`${cx + dx},${cy + dy}`)
+        if (!bucket)
+          continue
+        for (const candidate of bucket) {
+          if ((!match || candidate.id < match.id) && Math.hypot(candidate.at[0] - at[0], candidate.at[1] - at[1]) < 35)
+            match = candidate
+        }
+      }
+    }
+    if (match) {
+      match.indices.push(index)
+    }
+    else {
+      const group = { id: groups.length, at, indices: [index] }
+      groups.push(group)
+      const key = `${cx},${cy}`
+      const bucket = cells.get(key)
+      if (bucket)
+        bucket.push(group)
+      else cells.set(key, [group])
+    }
   })
   return groups
 })
@@ -98,9 +129,14 @@ const { progress, playing, direction, speed } = playback
 let trail: HeroPathLayer | undefined
 let korokPathLayer: KorokPathLayer | undefined
 const outline = L.layerGroup()
-const routeLegs: { line: L.Polyline, bounds: RouteBounds }[] = []
+interface RouteLegLayer {
+  leg: RouteLeg
+  bounds: RouteBounds
+  line?: L.Polyline
+  completed?: boolean
+}
+const routeLegs: RouteLegLayer[] = []
 let routeRenderer: L.SVG | undefined
-const routeCompletion: boolean[] = []
 const markers = L.layerGroup()
 const markerCache = new Map<number, { marker: L.Marker, content: string }>()
 let landmarkLayer: LandmarkLayer | undefined
@@ -248,19 +284,44 @@ function drawPoints() {
   korokPathLayer?.draw(rows.value, inspectedId.value ? undefined : current.value?.point.id)
 }
 
+function isLegCompleted(leg: RouteLeg) {
+  return rows.value[leg.from]?.status === 'complete' && rows.value[leg.to]?.status === 'complete'
+}
+
+function ensureLegLine(entry: RouteLegLayer) {
+  if (!entry.line && routeRenderer) {
+    const completed = isLegCompleted(entry.leg)
+    entry.completed = completed
+    entry.line = L.polyline(entry.leg.points.map(worldToMap), {
+      renderer: routeRenderer,
+      className: 'ordered-route-leg',
+      color: completed ? '#a3b39a' : '#94e8b0',
+      weight: 3,
+      opacity: completed ? 0.2 : 0.65,
+      dashArray: '7 8',
+      lineCap: 'round',
+      lineJoin: 'round',
+      smoothFactor: 0.2,
+      interactive: false,
+    })
+  }
+  return entry.line
+}
+
 function drawVisibleRoute() {
   const map = mapCanvas.map.value
   if (!map || !props.active || !lineVisible.value)
     return
   const bounds = map.getBounds().pad(0.3)
   const viewport: RouteBounds = [bounds.getWest(), -bounds.getNorth(), bounds.getEast(), -bounds.getSouth()]
-  for (const { line, bounds } of routeLegs) {
-    if (intersectsRouteBounds(viewport, bounds)) {
-      if (!outline.hasLayer(line))
+  for (const entry of routeLegs) {
+    if (intersectsRouteBounds(viewport, entry.bounds)) {
+      const line = ensureLegLine(entry)
+      if (line && !outline.hasLayer(line))
         outline.addLayer(line)
     }
-    else if (outline.hasLayer(line)) {
-      outline.removeLayer(line)
+    else if (entry.line && outline.hasLayer(entry.line)) {
+      outline.removeLayer(entry.line)
     }
   }
 }
@@ -268,16 +329,18 @@ function drawVisibleRoute() {
 function drawCompletion() {
   if (!props.active)
     return
-  geometry.value.forEach((leg, index) => {
-    const completed = rows.value[leg.from]?.status === 'complete' && rows.value[leg.to]?.status === 'complete'
-    if (routeCompletion[index] === completed)
-      return
-    routeCompletion[index] = completed
-    routeLegs[index]?.line.setStyle({ opacity: completed ? 0.2 : 0.65, color: completed ? '#a3b39a' : '#94e8b0' })
-  })
+  for (const entry of routeLegs) {
+    if (!entry.line)
+      continue
+    const completed = isLegCompleted(entry.leg)
+    if (entry.completed === completed)
+      continue
+    entry.completed = completed
+    entry.line.setStyle({ opacity: completed ? 0.2 : 0.65, color: completed ? '#a3b39a' : '#94e8b0' })
+  }
 }
 
-function drawRoute() {
+function drawRoute(render = true) {
   const map = mapCanvas.map.value
   if (!map || !routeRenderer)
     return
@@ -287,28 +350,11 @@ function drawRoute() {
   markerCache.clear()
   outline.clearLayers()
   routeLegs.length = 0
-  routeCompletion.length = 0
-  for (const leg of geometry.value) {
-    routeLegs.push({
-      line: L.polyline(leg.points.map(worldToMap), {
-        renderer: routeRenderer,
-        className: 'ordered-route-leg',
-        color: '#94e8b0',
-        weight: 3,
-        opacity: 0.65,
-        dashArray: '7 8',
-        lineCap: 'round',
-        lineJoin: 'round',
-        smoothFactor: 0.2,
-        interactive: false,
-      }),
-      bounds: routeBounds(leg.points),
-    })
-  }
+  for (const leg of geometry.value)
+    routeLegs.push({ leg, bounds: routeBounds(leg.points) })
   selected.value = Math.min(selected.value, Math.max(0, points.value.length - 1))
-  if (props.active) {
+  if (render && props.active && initializedCamera) {
     drawPoints()
-    drawCompletion()
     drawVisibleRoute()
   }
 }
@@ -342,16 +388,20 @@ async function playRoute() {
 function initializeCameraIfNeeded() {
   const map = mapCanvas.map.value
   if (initializedCamera || !props.active || !map || !rows.value.length)
-    return
+    return false
   initializedCamera = true
   selected.value = routeResumeIndex(rows.value)
-  const point = points.value[selected.value]
-  if (point)
-    map.setView(worldToMap(position(point)), 6, { animate: false })
+  const anchor = anchors.value[selected.value]
+  if (anchor)
+    map.setView(worldToMap(anchor), 6, { animate: false })
   nextTick(() => {
-    choose(selected.value)
+    const point = points.value[selected.value]
+    if (props.active && point && mapCanvas.map.value && mapCanvas.host.value)
+      centerMapPoint(mapCanvas.map.value, anchors.value[selected.value], padding(), point.korokPath?.points)
+    routeList.scrollTo(selected.value)
     playback.seek(0)
   })
+  return true
 }
 
 function syncActiveLayers() {
@@ -359,17 +409,18 @@ function syncActiveLayers() {
   if (!map)
     return
   if (props.active) {
+    const justInitialized = initializeCameraIfNeeded()
     map.on('moveend zoomend', onMapMove)
     if (lineVisible.value)
       outline.addTo(map)
     markers.addTo(map)
     landmarkLayer?.attach()
-    initializeCameraIfNeeded()
     drawCompletion()
     drawVisibleRoute()
     drawPoints()
     drawPlayback()
-    nextTick(() => routeList.scrollTo(selected.value))
+    if (!justInitialized)
+      nextTick(() => routeList.scrollTo(selected.value))
   }
   else {
     map.off('moveend zoomend', onMapMove)
@@ -405,12 +456,12 @@ watch(mapCanvas.map, (map, previous) => {
     if (index >= 0)
       choose(index, true, false)
   })
-  drawRoute()
+  drawRoute(false)
   syncActiveLayers()
 }, { immediate: true })
 
 watch(() => props.active, syncActiveLayers)
-watch(geometry, drawRoute)
+watch(geometry, () => drawRoute())
 watch(landmarkCategories, drawPoints, { deep: true })
 watch(panelOpen, (open) => {
   if (open && props.active && !compact.value)
@@ -422,7 +473,9 @@ watch(detailOpen, (open) => {
   drawLandmarks()
 })
 watch(rows, () => {
-  initializeCameraIfNeeded()
+  const justInitialized = initializeCameraIfNeeded()
+  if (justInitialized)
+    drawVisibleRoute()
   drawPoints()
   drawCompletion()
 })

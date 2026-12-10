@@ -1,13 +1,24 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { CatalogPoint, GameId } from '@/domain/game'
 import type { MessageKey } from '@/modules/i18n'
-import { z } from 'zod'
+import { AppError } from '@/domain/errors'
 import { isExChest } from '@/games/chests'
 import { readJsonResource } from '@/games/data-resource'
 import { currentLocale, tr } from '@/modules/i18n'
 
-const schema = z.object({ ids: z.record(z.string(), z.string()), english: z.record(z.string(), z.string()) })
-type Labels = z.infer<typeof schema>
+interface Labels {
+  ids: Record<string, string>
+  english: Record<string, string>
+}
+
+function parseLabels(raw: unknown): Labels {
+  if (!raw || typeof raw !== 'object')
+    throw new AppError('error.game-labels-load')
+  const data = raw as Partial<Labels>
+  if (!data.ids || typeof data.ids !== 'object' || Array.isArray(data.ids) || !data.english || typeof data.english !== 'object' || Array.isArray(data.english))
+    throw new AppError('error.game-labels-load')
+  return data as Labels
+}
 const chineseCatalogTerms = new Map<string, MessageKey>([
   ['Korok', 'category.korok'],
   ['Lynel', 'category.lynel'],
@@ -24,11 +35,19 @@ const chineseCatalogTerms = new Map<string, MessageKey>([
   ['Zonai Device Dispenser', 'category.dispenser'],
 ])
 const cache = new Map<string, Promise<Labels>>()
-function loadGameLabels(game: GameId, locale: string) {
+const resolvedCache = new Map<string, Labels>()
+function labelKey(game: GameId, locale: string) {
   // The current game-text source has no Korean records; use its English names.
-  const key = `${game}-${locale === 'ko-KR' ? 'en-US' : locale}`
+  return `${game}-${locale === 'ko-KR' ? 'en-US' : locale}`
+}
+function loadGameLabels(game: GameId, locale: string) {
+  const key = labelKey(game, locale)
   if (!cache.has(key)) {
-    const request = readJsonResource(`labels/${key}.json`, 'error.game-labels-load').then(data => schema.parse(data)).catch((error) => {
+    const request = readJsonResource(`labels/${key}.json`, 'error.game-labels-load').then((data) => {
+      const parsed = parseLabels(data)
+      resolvedCache.set(key, parsed)
+      return parsed
+    }).catch((error) => {
       cache.delete(key)
       throw error
     })
@@ -62,10 +81,17 @@ export function catalogEquipmentLabels(point: CatalogPoint, labels: Labels) {
 }
 
 export function useGameLabels(game: MaybeRefOrGetter<GameId>) {
-  const labels = shallowRef<Labels>({ ids: {}, english: {} })
+  const initialKey = labelKey(toValue(game), currentLocale.value)
+  const labels = shallowRef<Labels>(resolvedCache.get(initialKey) ?? { ids: {}, english: {} })
   let generation = 0
   watch(() => [toValue(game), currentLocale.value] as const, async ([gameId, locale]) => {
     const revision = ++generation
+    const key = labelKey(gameId, locale)
+    const cached = resolvedCache.get(key)
+    if (cached) {
+      labels.value = cached
+      return
+    }
     labels.value = { ids: {}, english: {} }
     try {
       const data = await loadGameLabels(gameId, locale)

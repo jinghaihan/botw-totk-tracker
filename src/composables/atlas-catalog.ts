@@ -16,6 +16,7 @@ export interface AtlasCatalogContext {
   annotations: ShallowRef<PointAnnotation[]>
   points: ComputedRef<CatalogPoint[]>
   rows: ComputedRef<ProgressRow[]>
+  localize: (point: CatalogPoint) => CatalogPoint
   loading: Ref<boolean>
   error: ShallowRef<AppError | undefined>
   saving: Set<string>
@@ -150,7 +151,7 @@ export function provideAtlasCatalog(
     unsubscribe?.()
   })
 
-  return { catalog, annotations, points, rows, loading, error, saving, creatingProfile, reload, toggleCompletion }
+  return { catalog, annotations, points, rows, localize: gameLabels.localize, loading, error, saving, creatingProfile, reload, toggleCompletion }
 }
 
 export function useAtlasCatalog() {
