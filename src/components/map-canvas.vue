@@ -23,7 +23,8 @@ const zoomHost = ref<HTMLElement>()
 const mapRef = shallowRef<L.Map>()
 const tileError = ref(false)
 const pointer = ref('')
-const hasPathControls = ref(false)
+const pathControlOwners = reactive(new Set<symbol>())
+const hasPathControls = computed(() => pathControlOwners.size > 0)
 const compact = useMediaQuery('(max-width: 760px)')
 let tiles: L.TileLayer | undefined
 let backdrop: L.ImageOverlay | undefined
@@ -95,8 +96,11 @@ provide(MAP_CANVAS_KEY, {
   host,
   invalidate,
   updatePanBounds,
-  setHasPathControls(open: boolean) {
-    hasPathControls.value = open
+  setHasPathControls(owner: symbol, open: boolean) {
+    if (open)
+      pathControlOwners.add(owner)
+    else
+      pathControlOwners.delete(owner)
   },
 })
 

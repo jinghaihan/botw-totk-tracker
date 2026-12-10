@@ -48,4 +48,10 @@ export class KorokPathLayer {
         .addTo(this.layer)
     }
   }
+
+  destroy() {
+    this.layer.clearLayers()
+    this.layer.remove()
+    this.renderer.remove()
+  }
 }

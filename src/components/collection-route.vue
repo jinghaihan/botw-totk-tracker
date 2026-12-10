@@ -391,6 +391,8 @@ watch(mapCanvas.map, (map, previous) => {
   markers.remove()
   trail?.remove()
   landmarkLayer?.destroy()
+  korokPathLayer?.destroy()
+  routeRenderer?.remove()
   landmarkLayer = undefined
   korokPathLayer = undefined
   routeRenderer = undefined
@@ -456,7 +458,8 @@ onBeforeUnmount(() => {
   outline.remove()
   markers.remove()
   trail?.remove()
-  korokPathLayer?.draw([])
+  korokPathLayer?.destroy()
+  routeRenderer?.remove()
   landmarkLayer?.destroy()
   mapCanvas.setHasPathControls(false)
 })

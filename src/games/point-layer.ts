@@ -233,5 +233,6 @@ export class PointLayer {
     this.detach()
     this.cluster?.clearLayers()
     this.pinned.clearLayers()
+    this.korokPathLayer?.destroy()
   }
 }
