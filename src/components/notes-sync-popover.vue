@@ -47,6 +47,7 @@ function openSettings() {
       <button
         type="button"
         class="icon-button notes-sync-trigger"
+        :class="{ 'is-open': open }"
         :aria-label="t('notes.sync-tooltip')"
         :title="`${t('notes.sync-tooltip')} · ${accountLabel}`"
       >
@@ -54,31 +55,35 @@ function openSettings() {
       </button>
     </PopoverTrigger>
     <PopoverPortal>
-      <PopoverContent class="notes-sync-popover" side="bottom" align="end" :side-offset="8" :collision-padding="12">
-        <div class="notes-popover-head">
-          <span class="notes-popover-account">
+      <PopoverContent class="notes-sync-popover" side="bottom" align="end" :side-offset="6" :collision-padding="12">
+        <div class="notes-popover-header">
+          <div class="notes-popover-account">
             <span class="notes-popover-dot" :class="{ 'is-online': isReady }" aria-hidden="true" />
             <strong>{{ accountLabel }}</strong>
-          </span>
-          <span class="notes-popover-tag">{{ t('notes.title') }}</span>
+            <span class="notes-popover-tag">{{ t('notes.title') }}</span>
+          </div>
+          <span class="notes-popover-meta">{{ syncedLabel }}</span>
         </div>
-        <p class="notes-popover-meta">
-          {{ syncedLabel }}
-        </p>
-        <button type="button" class="button primary notes-popover-action" :disabled="!isReady || notes.busy.value" @click="triggerSync">
-          <span :class="notes.busy.value ? 'i-lucide:loader-circle notes-popover-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
-          <span>{{ notes.busy.value ? t('common.processing') : t('notes.sync') }}</span>
-        </button>
+
+        <div class="notes-popover-divider" />
+
+        <div class="notes-popover-actions">
+          <button type="button" class="notes-popover-item is-primary" :disabled="!isReady || notes.busy.value" @click="triggerSync">
+            <span :class="notes.busy.value ? 'i-lucide:loader-circle notes-popover-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
+            <span>{{ notes.busy.value ? t('common.processing') : t('notes.sync') }}</span>
+          </button>
+          <button type="button" class="notes-popover-item" @click="openSettings">
+            <span class="i-lucide:settings" aria-hidden="true" />
+            <span>{{ t('notes.manage') }}</span>
+          </button>
+        </div>
+
         <p v-if="notes.syncPendingProfileId.value === profile.id" role="status" class="notes-popover-notice">
           {{ t('notes.sync-pending') }}
         </p>
         <p v-if="notes.errorCode.value" role="alert" class="notes-popover-error">
           {{ t(`notes.error-${notes.errorCode.value}`) }}
         </p>
-        <button type="button" class="notes-popover-manage" @click="openSettings">
-          <span>{{ t('notes.manage') }}</span>
-          <span class="i-lucide:chevron-right" aria-hidden="true" />
-        </button>
       </PopoverContent>
     </PopoverPortal>
   </PopoverRoot>
@@ -86,32 +91,33 @@ function openSettings() {
 
 <style>
 .notes-sync-trigger {
-  color: #aeb6c1;
+  color: #9ba3af;
 }
-.notes-sync-trigger:hover {
+.notes-sync-trigger:hover,
+.notes-sync-trigger.is-open {
   color: var(--gold);
 }
 .notes-sync-popover {
   z-index: 90;
   display: grid;
-  gap: 10px;
-  width: 244px;
+  width: 216px;
   max-width: calc(100vw - 24px);
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #24282bf7;
+  padding: 6px;
+  border: 1px solid #8f97a338;
+  border-radius: 10px;
+  background: #1f2227;
   color: var(--ink);
-  box-shadow: 0 10px 30px #0006;
+  box-shadow:
+    0 12px 32px #0009,
+    0 2px 6px #0005;
 }
-.notes-popover-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.notes-popover-header {
+  display: grid;
+  gap: 3px;
+  padding: 6px 8px 8px;
 }
 .notes-popover-account {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 7px;
   min-width: 0;
@@ -120,71 +126,111 @@ function openSettings() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #eceef1;
   font-size: 13px;
   font-weight: 500;
 }
 .notes-popover-dot {
   flex: none;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
   background: #d6ac88;
 }
 .notes-popover-dot.is-online {
-  background: #84b896;
-  box-shadow: 0 0 0 3px #84b89624;
+  background: #7ec293;
+  box-shadow: 0 0 0 2.5px #7ec29324;
 }
 .notes-popover-tag {
   flex: none;
-  color: var(--muted);
-  font-size: 11px;
+  margin-left: auto;
+  color: #7e8691;
+  font-size: 10px;
+  letter-spacing: 0.02em;
 }
 .notes-popover-meta {
-  margin: -4px 0 0;
-  color: var(--muted);
+  padding-left: 13px;
+  color: #7e8691;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
-.notes-popover-action {
+.notes-popover-divider {
+  height: 1px;
+  margin: 2px 4px 4px;
+  background: #8f97a322;
+}
+.notes-popover-actions {
+  display: grid;
+  gap: 2px;
+}
+.notes-popover-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
-  min-height: 34px;
-  padding: 6px 10px;
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: #a9b1bc;
   font-size: 13px;
+  font-weight: 450;
+  text-align: left;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+.notes-popover-item > [class*='i-'] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #848d99;
+  transition: color 120ms ease;
+}
+.notes-popover-item:hover:not(:disabled),
+.notes-popover-item:focus-visible {
+  background: #ffffff0a;
+  color: #eceef1;
+}
+.notes-popover-item:hover:not(:disabled) > [class*='i-'] {
+  color: #d0d5dc;
+}
+.notes-popover-item.is-primary {
+  color: #ebe4ce;
+  font-weight: 500;
+}
+.notes-popover-item.is-primary > [class*='i-'] {
+  color: var(--gold);
+}
+.notes-popover-item.is-primary:hover:not(:disabled),
+.notes-popover-item.is-primary:focus-visible {
+  background: #d1bb861a;
+  color: #f5eed8;
+}
+.notes-popover-item.is-primary:hover:not(:disabled) > [class*='i-'] {
+  color: #e6cf96;
+}
+.notes-popover-item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 .notes-popover-notice,
 .notes-popover-error {
-  margin: 0;
-  padding: 8px 10px;
-  border-radius: 5px;
+  margin: 6px 4px 2px;
+  padding: 7px 9px;
+  border-radius: 6px;
   font-size: 11px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .notes-popover-notice {
-  border: 1px solid #d1bb8638;
-  background: #d1bb8610;
-  color: #dcd4ba;
+  border: 1px solid #d1bb8630;
+  background: #d1bb860e;
+  color: #d8cfa8;
 }
 .notes-popover-error {
-  border: 1px solid #bc8e6945;
+  border: 1px solid #bc8e6940;
   background: #69463624;
   color: #d6ac88;
-}
-.notes-popover-manage {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 2px 0;
-  border-top: 1px solid #8f97a324;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-}
-.notes-popover-manage:hover {
-  color: var(--ink);
-}
-.notes-popover-manage > [class*='i-'] {
-  width: 14px;
-  height: 14px;
 }
 .notes-popover-spin {
   animation: notes-popover-spin 1s linear infinite;
