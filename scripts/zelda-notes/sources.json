@@ -1,0 +1,8 @@
+{
+  "game": "botw",
+  "source": "https://api.lp1.87abc152.srv.nintendo.net/_next/static/chunks/7755-416549bebe9129e3.js?dpl=463c96ad87f6b17536e76e37ca86568d55dc04f0",
+  "sourceSha256": "80d951690776447de2f62544ba85343e35c4d34918e6cc27c46554b7cf2d9b10",
+  "placesSha256": "423dd66c8417f4862160ba46ecb0cf722864eda12052791b4e67ff7e7d8b51bd",
+  "placeCount": 1725,
+  "note": "Static map metadata only. No account data, progress flags, cookies or tokens. Coordinates retain the official X/Y/Z order. Duplicate markers are retained; UID is not a save-bit index."
+}

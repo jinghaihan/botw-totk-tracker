@@ -1,0 +1,3230 @@
+{
+  "method": "reviewed-puzzle-site",
+  "sources": {
+    "A-4": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/A-4/A-4_Static.json",
+      "sha256": "6b02d3156e659b2329873680a35d30ecf4b174f7eeba880236dcdd064a5546ea"
+    },
+    "B-2": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/B-2/B-2_Static.json",
+      "sha256": "6a21e0680b82198fc74316a81916fa36b9c9025985b2af220b9256fe96fa017e"
+    },
+    "C-6": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-6/C-6_Static.json",
+      "sha256": "2b319fb3f32b2634aabf8ba2f72eab038eee08b1af5b3b02058b51a9e2dbd6cd"
+    },
+    "C-8": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/C-8/C-8_Static.json",
+      "sha256": "2e53a43f214113233235cfc2238e753a64b1f50aec2c3b60ed0cab819465cb9e"
+    },
+    "D-2": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-2/D-2_Static.json",
+      "sha256": "95627f5d969e46665e93d9f432fe36ed96cfc401e0589feaf62ecb358634b900"
+    },
+    "D-5": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/D-5/D-5_Static.json",
+      "sha256": "12426e7a4b707c14024a85689a0a064f60030d41d8c183d5b2dfbbc828f5089b"
+    },
+    "E-4": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Static.json",
+      "sha256": "5c1bd661348396cfa3bb2a7abd9d8644b9f499cab93dceaec93792e157ae6db5"
+    },
+    "E-6": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-6/E-6_Static.json",
+      "sha256": "58ed1326f662a36cfb06813ae30ce03c80351f7eca641becff8ed7ff93000f06"
+    },
+    "E-7": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-7/E-7_Static.json",
+      "sha256": "87d154cdaed607ed8adc54d52162d92a8836d8aa8a3c743932704554fee361d3"
+    },
+    "E-8": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-8/E-8_Static.json",
+      "sha256": "613d0c2037ded25d422a0c5302f922ac93288742b6af79b3bbeaa7c5877fc9ed"
+    },
+    "F-4": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-4/F-4_Static.json",
+      "sha256": "ddc6e543bac4beb7c5c0a935e3ec4ef8b2b677aff63f144a42b3f4e75a3e48e6"
+    },
+    "H-3": {
+      "url": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/H-3/H-3_Static.json",
+      "sha256": "2d4e91d70ed6dc1856e68194bfb6c3d17ec0411d7bd240db8654ebe4644389c3"
+    }
+  },
+  "sites": [
+    {
+      "uid": 872,
+      "bit": 24,
+      "pointId": "korok:R32",
+      "officialAt": [
+        -4241.405,
+        171.9353,
+        -79.01248
+      ],
+      "rewardActor": 2338426315,
+      "note": "The official marker is east of the pinwheel activation area. Its height matches the save actor; the pinwheel and three balloon targets link to this single reward actor.",
+      "nodes": [
+        {
+          "hash": 136373889,
+          "actor": "LinkTagNAnd",
+          "at": [
+            -4254.7373046875,
+            176.49783325195312,
+            -82.8099365234375
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 214386312,
+          "actor": "LinkTagOr",
+          "at": [
+            -4252.21484375,
+            174.4353485107422,
+            -84.47488403320312
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 424917516,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4258.5986328125,
+            177.99783325195312,
+            -86.56378173828125
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 683384977,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4258.65380859375,
+            174.99783325195312,
+            -81.17889404296875
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 969473052,
+          "actor": "LinkTagNAnd",
+          "at": [
+            -4253.2138671875,
+            176.49783325195312,
+            -86.50836181640625
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 1040659771,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4252.02392578125,
+            177.9353485107422,
+            -84.93707275390625
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 1215226779,
+          "actor": "KorokAnswerResponce",
+          "at": [
+            -4251.26220703125,
+            175.9353485107422,
+            -86.78628540039062
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 1265341867,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4251.20166015625,
+            175.99783325195312,
+            -83.51638793945312
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 1511573798,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4253.9755859375,
+            179.49783325195312,
+            -84.65914916992188
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 1599937804,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4252.59521484375,
+            174.4353485107422,
+            -83.55010986328125
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 2055442230,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            -4256.29541015625,
+            173.26345825195312,
+            -92.15554809570312
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 2338426315,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            -4252.40478515625,
+            171.9353485107422,
+            -84.01248168945312
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 2395777829,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4254.8447265625,
+            174.99783325195312,
+            -90.42495727539062
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 2680158120,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4253.2138671875,
+            177.99783325195312,
+            -86.50836181640625
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 2924997941,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4254.7373046875,
+            177.99783325195312,
+            -82.8099365234375
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 3206853048,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            -4260.44775390625,
+            178.49783325195312,
+            -87.32562255859375
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 3503133835,
+          "actor": "SwitchTimeLag",
+          "at": [
+            -4252.02392578125,
+            177.9353485107422,
+            -84.93707275390625
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 3690989910,
+          "actor": "LinkTagAnd",
+          "at": [
+            -4241.73486328125,
+            170.41648864746094,
+            -79.61587524414062
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 3698913699,
+          "actor": "FldObj_KorokPinwheel_A_01",
+          "at": [
+            -4245.75830078125,
+            169.9419403076172,
+            -79.93707275390625
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 3707012226,
+          "actor": "Area",
+          "at": [
+            -4241.73486328125,
+            170.41648864746094,
+            -79.61587524414062
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 3978075679,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            -4260.9599609375,
+            163.58377075195312,
+            -80.83914184570312
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 4011576037,
+          "actor": "LinkTagOr",
+          "at": [
+            -4251.20166015625,
+            179.99783325195312,
+            -83.51638793945312
+          ],
+          "cell": "A-4"
+        },
+        {
+          "hash": 4235182738,
+          "actor": "LinkTagNAnd",
+          "at": [
+            -4253.9755859375,
+            177.99783325195312,
+            -84.65914916992188
+          ],
+          "cell": "A-4"
+        }
+      ],
+      "links": [
+        {
+          "from": 136373889,
+          "to": 2924997941,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 214386312,
+          "to": 2338426315,
+          "relation": "Create"
+        },
+        {
+          "from": 424917516,
+          "to": 1265341867,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 424917516,
+          "to": 4235182738,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 683384977,
+          "to": 1265341867,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 683384977,
+          "to": 136373889,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 969473052,
+          "to": 2680158120,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1040659771,
+          "to": 1215226779,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1265341867,
+          "to": 214386312,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1265341867,
+          "to": 3503133835,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1511573798,
+          "to": 3206853048,
+          "relation": "Create"
+        },
+        {
+          "from": 1599937804,
+          "to": 2338426315,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 1599937804,
+          "to": 214386312,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1599937804,
+          "to": 1215226779,
+          "relation": "Delete"
+        },
+        {
+          "from": 1599937804,
+          "to": 3707012226,
+          "relation": "Delete"
+        },
+        {
+          "from": 1599937804,
+          "to": 3698913699,
+          "relation": "Delete"
+        },
+        {
+          "from": 2055442230,
+          "to": 2395777829,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2395777829,
+          "to": 1265341867,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2395777829,
+          "to": 969473052,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2680158120,
+          "to": 2055442230,
+          "relation": "Create"
+        },
+        {
+          "from": 2924997941,
+          "to": 3978075679,
+          "relation": "Create"
+        },
+        {
+          "from": 3206853048,
+          "to": 424917516,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3503133835,
+          "to": 1040659771,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3690989910,
+          "to": 4011576037,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3690989910,
+          "to": 3978075679,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3690989910,
+          "to": 3206853048,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3690989910,
+          "to": 2055442230,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3707012226,
+          "to": 3690989910,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3978075679,
+          "to": 683384977,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 4011576037,
+          "to": 2924997941,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 4011576037,
+          "to": 2680158120,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 4011576037,
+          "to": 1511573798,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 4235182738,
+          "to": 1511573798,
+          "relation": "BasicSig"
+        }
+      ]
+    },
+    {
+      "uid": 922,
+      "bit": 73,
+      "pointId": "korok:H43",
+      "officialAt": [
+        -3279.824,
+        585.327,
+        -2613.865
+      ],
+      "rewardActor": 2203056445,
+      "note": "The marker is in front of the acorn-in-a-hole puzzle. Its height matches the reward actor. The acorn, constraint and signal chain lead to this reward.",
+      "nodes": [
+        {
+          "hash": 82391678,
+          "actor": "LinkTagOr",
+          "at": [
+            -3276.355712890625,
+            587.5265502929688,
+            -2619.587158203125
+          ],
+          "cell": "B-2"
+        },
+        {
+          "hash": 1467181562,
+          "actor": "LinkTagAnd",
+          "at": [
+            -3277.2333984375,
+            587.5687866210938,
+            -2620.064208984375
+          ],
+          "cell": "B-2"
+        },
+        {
+          "hash": 2078840115,
+          "actor": "ConstraintDummy",
+          "at": [
+            -3276.12060546875,
+            584.2705078125,
+            -2617.160400390625
+          ],
+          "cell": "B-2"
+        },
+        {
+          "hash": 2203056445,
+          "actor": "Npc_HiddenKorokGround",
+          "at": [
+            -3277.423583984375,
+            585.3269653320312,
+            -2618.864990234375
+          ],
+          "cell": "B-2"
+        },
+        {
+          "hash": 2463712813,
+          "actor": "Obj_KorokPot_A_01",
+          "at": [
+            -3277.776611328125,
+            584.3759765625,
+            -2618.056640625
+          ],
+          "cell": "B-2"
+        },
+        {
+          "hash": 3846673629,
+          "actor": "LinkTagOr",
+          "at": [
+            -3276.74658203125,
+            585.2008666992188,
+            -2618.022216796875
+          ],
+          "cell": "B-2"
+        }
+      ],
+      "links": [
+        {
+          "from": 82391678,
+          "to": 2203056445,
+          "relation": "Create"
+        },
+        {
+          "from": 1467181562,
+          "to": 2203056445,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 1467181562,
+          "to": 82391678,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1467181562,
+          "to": 2463712813,
+          "relation": "Delete"
+        },
+        {
+          "from": 2463712813,
+          "to": 3846673629,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2463712813,
+          "to": 2078840115,
+          "relation": "FixedCs"
+        },
+        {
+          "from": 3846673629,
+          "to": 82391678,
+          "relation": "BasicSigOnOnly"
+        }
+      ]
+    },
+    {
+      "uid": 1051,
+      "bit": 197,
+      "pointId": "korok:W08",
+      "officialAt": [
+        -2418.311,
+        189.1999,
+        1920.725
+      ],
+      "rewardActor": 585183142,
+      "note": "Invisible stationary-light actor. Official XYZ is the actor XYZ shifted by approximately (-1, -2, -3) metres. The neighboring Korok has a separate already resolved bit and actor.",
+      "nodes": [
+        {
+          "hash": 585183142,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            -2417.310546875,
+            191.19989013671875,
+            1923.7249755859375
+          ],
+          "cell": "C-6"
+        },
+        {
+          "hash": 1915534869,
+          "actor": "LinkTagOr",
+          "at": [
+            -2417.526123046875,
+            193.22332763671875,
+            1923.8968505859375
+          ],
+          "cell": "C-6"
+        },
+        {
+          "hash": 3111153072,
+          "actor": "Area",
+          "at": [
+            -2419.185546875,
+            193.16864013671875,
+            1919.4906005859375
+          ],
+          "cell": "C-6"
+        },
+        {
+          "hash": 4105751739,
+          "actor": "LinkTagOr",
+          "at": [
+            -2418.626220703125,
+            193.22332763671875,
+            1923.8968505859375
+          ],
+          "cell": "C-6"
+        }
+      ],
+      "links": [
+        {
+          "from": 1915534869,
+          "to": 585183142,
+          "relation": "Create"
+        },
+        {
+          "from": 3111153072,
+          "to": 1915534869,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 4105751739,
+          "to": 3111153072,
+          "relation": "Delete"
+        },
+        {
+          "from": 4105751739,
+          "to": 1915534869,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 4105751739,
+          "to": 585183142,
+          "relation": "CopyWaitRevival"
+        }
+      ],
+      "excludedNeighbor": {
+        "uid": 1053,
+        "bit": 205,
+        "pointId": "korok:G32",
+        "method": "puzzle-path"
+      }
+    },
+    {
+      "uid": 1080,
+      "bit": 231,
+      "pointId": "korok:W52",
+      "officialAt": [
+        -2624.607,
+        98.7104,
+        3306.774
+      ],
+      "rewardActor": 4172831163,
+      "note": "The marker lies within this block-puzzle component. The fixed blocks, movable block and observer signals lead to this reward, west of the block construction.",
+      "nodes": [
+        {
+          "hash": 85755292,
+          "actor": "LinkTagOr",
+          "at": [
+            -2618.346435546875,
+            103.05056762695312,
+            3312.450927734375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 179051024,
+          "actor": "Area",
+          "at": [
+            -2617.540771484375,
+            103.89453887939453,
+            3313.00732421875
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 217546152,
+          "actor": "FldObj_KorokStoneLift_A_01",
+          "at": [
+            -2622.5458984375,
+            108.2322006225586,
+            3310.01806640625
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 344180516,
+          "actor": "LinkTagAnd",
+          "at": [
+            -2636.31982421875,
+            104.3104019165039,
+            3303.058837890625
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 991105483,
+          "actor": "Area",
+          "at": [
+            -2617.62646484375,
+            103.76360321044922,
+            3312.17333984375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 1233620666,
+          "actor": "ActorObserverTag",
+          "at": [
+            -2617.918701171875,
+            105.48233795166016,
+            3312.005615234375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 1250014661,
+          "actor": "ActorObserverTag",
+          "at": [
+            -2617.536376953125,
+            105.5914535522461,
+            3312.308837890625
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 1662850516,
+          "actor": "LinkTagOr",
+          "at": [
+            -2636.07373046875,
+            104.3104019165039,
+            3302.089599609375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 1904887148,
+          "actor": "LinkTagAnd",
+          "at": [
+            -2618.224853515625,
+            107.48868560791016,
+            3312.081787109375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 2100480224,
+          "actor": "ActorObserverTag",
+          "at": [
+            -2618.2294921875,
+            105.48233795166016,
+            3312.397216796875
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 2433308287,
+          "actor": "Area",
+          "at": [
+            -2618.10205078125,
+            104.34913635253906,
+            3312.56201171875
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 2458096821,
+          "actor": "LinkTagOr",
+          "at": [
+            -2618.346435546875,
+            101.11306762695312,
+            3312.450927734375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 2696306084,
+          "actor": "LinkTagAnd",
+          "at": [
+            -2618.053955078125,
+            106.51278686523438,
+            3312.217529296875
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 2741734952,
+          "actor": "LinkTagOr",
+          "at": [
+            -2619.346435546875,
+            101.11306762695312,
+            3312.450927734375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 2780565541,
+          "actor": "SwitchTimeLag",
+          "at": [
+            -2618.224853515625,
+            107.48868560791016,
+            3312.081787109375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 2797218650,
+          "actor": "Area",
+          "at": [
+            -2617.2705078125,
+            104.4800796508789,
+            3312.4560546875
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 3233528594,
+          "actor": "LinkTagOr",
+          "at": [
+            -2619.346435546875,
+            98.55056762695312,
+            3312.450927734375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 3512188561,
+          "actor": "KorokAnswerResponce",
+          "at": [
+            -2617.346435546875,
+            97.05056762695312,
+            3312.450927734375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 3525493461,
+          "actor": "FldObj_KorokStone_A_01",
+          "at": [
+            -2617.541015625,
+            103.58509826660156,
+            3312.62451171875
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 3868689551,
+          "actor": "ActorObserverTag",
+          "at": [
+            -2617.84716796875,
+            105.5914535522461,
+            3312.70068359375
+          ],
+          "cell": "C-8"
+        },
+        {
+          "hash": 4172831163,
+          "actor": "Npc_HiddenKorokGround",
+          "at": [
+            -2636.19677734375,
+            101.8104019165039,
+            3302.57421875
+          ],
+          "cell": "C-8"
+        }
+      ],
+      "links": [
+        {
+          "from": 85755292,
+          "to": 3512188561,
+          "relation": "Delete"
+        },
+        {
+          "from": 217546152,
+          "to": 3525493461,
+          "relation": "Reference"
+        },
+        {
+          "from": 217546152,
+          "to": 3233528594,
+          "relation": "GimmickSuccess"
+        },
+        {
+          "from": 344180516,
+          "to": 4172831163,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 344180516,
+          "to": 1662850516,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 344180516,
+          "to": 2797218650,
+          "relation": "Delete"
+        },
+        {
+          "from": 344180516,
+          "to": 179051024,
+          "relation": "Delete"
+        },
+        {
+          "from": 344180516,
+          "to": 991105483,
+          "relation": "Delete"
+        },
+        {
+          "from": 344180516,
+          "to": 2433308287,
+          "relation": "Delete"
+        },
+        {
+          "from": 344180516,
+          "to": 2741734952,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 344180516,
+          "to": 85755292,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1233620666,
+          "to": 991105483,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 1233620666,
+          "to": 2696306084,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1250014661,
+          "to": 2797218650,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 1250014661,
+          "to": 2696306084,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1662850516,
+          "to": 4172831163,
+          "relation": "Create"
+        },
+        {
+          "from": 1904887148,
+          "to": 217546152,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2100480224,
+          "to": 2433308287,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 2100480224,
+          "to": 2696306084,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2458096821,
+          "to": 3512188561,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2458096821,
+          "to": 2741734952,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2696306084,
+          "to": 2780565541,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2741734952,
+          "to": 3525493461,
+          "relation": "Create"
+        },
+        {
+          "from": 2741734952,
+          "to": 217546152,
+          "relation": "Delete"
+        },
+        {
+          "from": 2780565541,
+          "to": 1904887148,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3233528594,
+          "to": 1662850516,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3233528594,
+          "to": 2458096821,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3512188561,
+          "to": 2797218650,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 1250014661,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 2780565541,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 3525493461,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 1233620666,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 991105483,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 179051024,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 2433308287,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 3868689551,
+          "relation": "Reference"
+        },
+        {
+          "from": 3512188561,
+          "to": 2100480224,
+          "relation": "Reference"
+        },
+        {
+          "from": 3868689551,
+          "to": 179051024,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 3868689551,
+          "to": 2696306084,
+          "relation": "BasicSig"
+        }
+      ]
+    },
+    {
+      "uid": 1100,
+      "bit": 239,
+      "pointId": "korok:K15",
+      "officialAt": [
+        -1581.488,
+        77.04883,
+        -2132.502
+      ],
+      "rewardActor": 2436092716,
+      "note": "Lift-rock puzzle beside the approach marker. The official position differs from the save actor by approximately (+5, +8.9, +0.5) metres; the linked lift rock identifies the same puzzle.",
+      "nodes": [
+        {
+          "hash": 147961133,
+          "actor": "Area",
+          "at": [
+            -1586.375,
+            69.0416030883789,
+            -2133.02490234375
+          ],
+          "cell": "D-2"
+        },
+        {
+          "hash": 411821840,
+          "actor": "Obj_LiftRockWhite_A_01",
+          "at": [
+            -1586.5,
+            68.04965209960938,
+            -2133.0
+          ],
+          "cell": "D-2"
+        },
+        {
+          "hash": 1354566892,
+          "actor": "LinkTagOr",
+          "at": [
+            -1585.67919921875,
+            70.56600189208984,
+            -2133.064697265625
+          ],
+          "cell": "D-2"
+        },
+        {
+          "hash": 1917589459,
+          "actor": "LinkTagAnd",
+          "at": [
+            -1584.3907470703125,
+            68.79168701171875,
+            -2133.02197265625
+          ],
+          "cell": "D-2"
+        },
+        {
+          "hash": 2436092716,
+          "actor": "Npc_HiddenKorokGround",
+          "at": [
+            -1586.487548828125,
+            68.14883422851562,
+            -2133.00244140625
+          ],
+          "cell": "D-2"
+        },
+        {
+          "hash": 3104883830,
+          "actor": "LinkTagPulse",
+          "at": [
+            -1585.3829345703125,
+            68.91659545898438,
+            -2133.0234375
+          ],
+          "cell": "D-2"
+        },
+        {
+          "hash": 3378473709,
+          "actor": "LinkTagAnd",
+          "at": [
+            -1586.67138671875,
+            70.69091796875,
+            -2133.06591796875
+          ],
+          "cell": "D-2"
+        }
+      ],
+      "links": [
+        {
+          "from": 147961133,
+          "to": 1917589459,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 411821840,
+          "to": 3104883830,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1354566892,
+          "to": 2436092716,
+          "relation": "Create"
+        },
+        {
+          "from": 1917589459,
+          "to": 1354566892,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3104883830,
+          "to": 1917589459,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3378473709,
+          "to": 2436092716,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 3378473709,
+          "to": 1354566892,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3378473709,
+          "to": 411821840,
+          "relation": "Delete"
+        }
+      ]
+    },
+    {
+      "uid": 1130,
+      "bit": 300,
+      "pointId": "korok:C68",
+      "officialAt": [
+        -1128.064,
+        139.5477,
+        1028.472
+      ],
+      "rewardActor": 498318607,
+      "note": "Hanging acorn puzzle. Chain, eye bolt, constrained acorn and reward share one signal component. Official position is approximately (+6.4, -4.3, -2) metres from the reward actor.",
+      "nodes": [
+        {
+          "hash": 393655318,
+          "actor": "Obj_KorokPot_A_01",
+          "at": [
+            -1134.464111328125,
+            145.81021118164062,
+            1030.472412109375
+          ],
+          "cell": "D-5"
+        },
+        {
+          "hash": 498318607,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            -1134.464111328125,
+            143.84771728515625,
+            1030.472412109375
+          ],
+          "cell": "D-5"
+        },
+        {
+          "hash": 1999241565,
+          "actor": "ConstraintDummy",
+          "at": [
+            -1134.464111328125,
+            149.06021118164062,
+            1030.472412109375
+          ],
+          "cell": "D-5"
+        },
+        {
+          "hash": 2087117321,
+          "actor": "LinkTagOr",
+          "at": [
+            -1133.464111328125,
+            145.34771728515625,
+            1030.472412109375
+          ],
+          "cell": "D-5"
+        },
+        {
+          "hash": 2112817220,
+          "actor": "LinkTagAnd",
+          "at": [
+            -1134.964111328125,
+            146.34771728515625,
+            1030.47265625
+          ],
+          "cell": "D-5"
+        },
+        {
+          "hash": 3223676042,
+          "actor": "LinkTagOr",
+          "at": [
+            -1133.964111328125,
+            146.34771728515625,
+            1030.47216796875
+          ],
+          "cell": "D-5"
+        },
+        {
+          "hash": 3403705747,
+          "actor": "FldObj_Chain_A_03",
+          "at": [
+            -1134.464111328125,
+            148.95864868164062,
+            1030.472412109375
+          ],
+          "cell": "D-5"
+        },
+        {
+          "hash": 4163693811,
+          "actor": "FldObj_ChainEyeBolt_A_01",
+          "at": [
+            -1134.464111328125,
+            148.84771728515625,
+            1030.472412109375
+          ],
+          "cell": "D-5"
+        }
+      ],
+      "links": [
+        {
+          "from": 393655318,
+          "to": 2087117321,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2087117321,
+          "to": 3223676042,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2112817220,
+          "to": 498318607,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 2112817220,
+          "to": 3223676042,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2112817220,
+          "to": 393655318,
+          "relation": "Delete"
+        },
+        {
+          "from": 2112817220,
+          "to": 3403705747,
+          "relation": "Delete"
+        },
+        {
+          "from": 2112817220,
+          "to": 4163693811,
+          "relation": "Delete"
+        },
+        {
+          "from": 3223676042,
+          "to": 498318607,
+          "relation": "Create"
+        },
+        {
+          "from": 3403705747,
+          "to": 1999241565,
+          "relation": "BAndSLimitAngYCs"
+        },
+        {
+          "from": 3403705747,
+          "to": 393655318,
+          "relation": "BAndSLimitAngYCs"
+        },
+        {
+          "from": 3403705747,
+          "to": 4163693811,
+          "relation": "Reference"
+        }
+      ]
+    },
+    {
+      "uid": 1250,
+      "bit": 390,
+      "pointId": "korok:X22",
+      "officialAt": [
+        -246.1635,
+        211.8434,
+        -745.713
+      ],
+      "rewardActor": 3590025154,
+      "note": "Pinwheel puzzle at Hyrule Castle. The pinwheel, balloon target and reward are linked. Official position is approximately (+1, 0, -6.1) metres from this actor; the adjacent Korok is independently resolved.",
+      "nodes": [
+        {
+          "hash": 106636720,
+          "actor": "LinkTagAnd",
+          "at": [
+            -245.44422912597656,
+            217.68719482421875,
+            -730.783203125
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 211692713,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            -237.50857543945312,
+            190.42156982421875,
+            -632.5137329101562
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 984209699,
+          "actor": "LinkTagOr",
+          "at": [
+            -247.65118408203125,
+            214.34344482421875,
+            -739.5028076171875
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 985583799,
+          "actor": "FldObj_KorokPinwheel_A_01",
+          "at": [
+            -245.08335876464844,
+            210.30990600585938,
+            -742.456787109375
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 1149117133,
+          "actor": "LinkTagAnd",
+          "at": [
+            -246.54315185546875,
+            219.18719482421875,
+            -735.660888671875
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 1320889300,
+          "actor": "LinkTagAnd",
+          "at": [
+            -247.20249938964844,
+            215.68719482421875,
+            -738.5875244140625
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 1614413040,
+          "actor": "LinkTagAnd",
+          "at": [
+            -248.1314697265625,
+            210.89031982421875,
+            -742.70751953125
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 2182163274,
+          "actor": "Area",
+          "at": [
+            -248.1314697265625,
+            210.89031982421875,
+            -742.70751953125
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 2295603795,
+          "actor": "LinkTagNAnd",
+          "at": [
+            -246.54315185546875,
+            217.68719482421875,
+            -735.660888671875
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 2710207949,
+          "actor": "KorokAnswerResponce",
+          "at": [
+            -250.09011840820312,
+            215.84344482421875,
+            -738.9536743164062
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 3164983006,
+          "actor": "SwitchTimeLag",
+          "at": [
+            -248.13902282714844,
+            217.84344482421875,
+            -739.3931884765625
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 3224644663,
+          "actor": "LinkTagOr",
+          "at": [
+            -247.20249938964844,
+            219.68719482421875,
+            -738.5875244140625
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 3492742209,
+          "actor": "LinkTagAnd",
+          "at": [
+            -246.6757354736328,
+            214.34344482421875,
+            -739.7230834960938
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 3590025154,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            -247.16346740722656,
+            211.84344482421875,
+            -739.613037109375
+          ],
+          "cell": "E-4"
+        },
+        {
+          "hash": 4180133012,
+          "actor": "LinkTagAnd",
+          "at": [
+            -248.13902282714844,
+            217.84344482421875,
+            -739.3931884765625
+          ],
+          "cell": "E-4"
+        }
+      ],
+      "links": [
+        {
+          "from": 106636720,
+          "to": 1320889300,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 106636720,
+          "to": 2295603795,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 211692713,
+          "to": 106636720,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 984209699,
+          "to": 3590025154,
+          "relation": "Create"
+        },
+        {
+          "from": 1149117133,
+          "to": 211692713,
+          "relation": "Create"
+        },
+        {
+          "from": 1320889300,
+          "to": 3164983006,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1320889300,
+          "to": 984209699,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1614413040,
+          "to": 3224644663,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1614413040,
+          "to": 211692713,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2182163274,
+          "to": 1614413040,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2295603795,
+          "to": 1149117133,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3164983006,
+          "to": 4180133012,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3224644663,
+          "to": 1149117133,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3492742209,
+          "to": 3590025154,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 3492742209,
+          "to": 984209699,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3492742209,
+          "to": 2710207949,
+          "relation": "Delete"
+        },
+        {
+          "from": 3492742209,
+          "to": 2182163274,
+          "relation": "Delete"
+        },
+        {
+          "from": 3492742209,
+          "to": 985583799,
+          "relation": "Delete"
+        },
+        {
+          "from": 4180133012,
+          "to": 2710207949,
+          "relation": "BasicSigOnOnly"
+        }
+      ],
+      "excludedNeighbor": {
+        "uid": 1242,
+        "bit": 389,
+        "pointId": "korok:X21",
+        "method": "coordinates"
+      }
+    },
+    {
+      "uid": 1265,
+      "bit": 421,
+      "pointId": "korok:P12",
+      "officialAt": [
+        -428.0228,
+        162.4002,
+        1993.361
+      ],
+      "rewardActor": 379311799,
+      "note": "Rock underneath an iron door. The linked iron board and lift rock identify this reward. Official marker is approximately (-5, -7, 0) metres from the reward.",
+      "nodes": [
+        {
+          "hash": 323992884,
+          "actor": "LinkTagAnd",
+          "at": [
+            -423.34869384765625,
+            171.3856964111328,
+            1994.927001953125
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 379311799,
+          "actor": "Npc_HiddenKorokGround",
+          "at": [
+            -423.0227966308594,
+            169.4002227783203,
+            1993.361083984375
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 776376940,
+          "actor": "Area",
+          "at": [
+            -423.0635070800781,
+            169.80506896972656,
+            1993.568603515625
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 1583754105,
+          "actor": "Obj_LiftRockWhite_A_01",
+          "at": [
+            -423.0138854980469,
+            169.31155395507812,
+            1993.3157958984375
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 1681476959,
+          "actor": "LinkTagPulse",
+          "at": [
+            -422.89599609375,
+            170.6603546142578,
+            1992.9072265625
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 1818465553,
+          "actor": "Obj_BoardIron_C_01",
+          "at": [
+            -423.3478698730469,
+            169.3727264404297,
+            1995.173095703125
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 3115291866,
+          "actor": "LinkTagAnd",
+          "at": [
+            -422.6890869140625,
+            171.12252807617188,
+            1992.044921875
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 3807154930,
+          "actor": "ActorObserverTag",
+          "at": [
+            -420.3581848144531,
+            171.91969299316406,
+            1995.3511962890625
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 3895041003,
+          "actor": "LinkTagAnd",
+          "at": [
+            -421.8196105957031,
+            171.9453887939453,
+            1995.0142822265625
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 4190724182,
+          "actor": "LinkTagOr",
+          "at": [
+            -423.1422424316406,
+            171.84786987304688,
+            1994.064453125
+          ],
+          "cell": "E-6"
+        },
+        {
+          "hash": 4229762005,
+          "actor": "Area",
+          "at": [
+            -423.1029357910156,
+            170.19827270507812,
+            1993.769775390625
+          ],
+          "cell": "E-6"
+        }
+      ],
+      "links": [
+        {
+          "from": 323992884,
+          "to": 379311799,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 323992884,
+          "to": 4190724182,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 323992884,
+          "to": 1583754105,
+          "relation": "Delete"
+        },
+        {
+          "from": 323992884,
+          "to": 1818465553,
+          "relation": "Delete"
+        },
+        {
+          "from": 1583754105,
+          "to": 1681476959,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1681476959,
+          "to": 3115291866,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1681476959,
+          "to": 776376940,
+          "relation": "Delete"
+        },
+        {
+          "from": 3115291866,
+          "to": 4190724182,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3807154930,
+          "to": 3895041003,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3807154930,
+          "to": 776376940,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 3895041003,
+          "to": 1583754105,
+          "relation": "ForbidAttention"
+        },
+        {
+          "from": 4190724182,
+          "to": 379311799,
+          "relation": "Create"
+        },
+        {
+          "from": 4229762005,
+          "to": 3115291866,
+          "relation": "BasicSig"
+        }
+      ]
+    },
+    {
+      "uid": 1284,
+      "bit": 431,
+      "pointId": "korok:D54",
+      "officialAt": [
+        -102.6,
+        194.9,
+        2299
+      ],
+      "rewardActor": 1754988899,
+      "note": "Torch puzzle. The official X/Z is beside the unlit torch, not the reward position. Both torch actors share the reward component; the marker falls within its horizontal extent.",
+      "nodes": [
+        {
+          "hash": 388662248,
+          "actor": "LinkTagNAnd",
+          "at": [
+            -117.9771728515625,
+            189.06585693359375,
+            2306.46435546875
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 1052719911,
+          "actor": "LinkTagNone",
+          "at": [
+            -115.48483276367188,
+            187.8434600830078,
+            2303.39208984375
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 1191549193,
+          "actor": "FidObj_TorchStandOn_A_01",
+          "at": [
+            -128.15530395507812,
+            185.89462280273438,
+            2307.80322265625
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 1500716030,
+          "actor": "Area",
+          "at": [
+            -115.48483276367188,
+            187.8434600830078,
+            2303.39208984375
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 1754988899,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            -115.48483276367188,
+            186.8434600830078,
+            2303.39208984375
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 2730737614,
+          "actor": "KorokAnswerResponce",
+          "at": [
+            -113.61984252929688,
+            192.29306030273438,
+            2307.35107421875
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 3051511837,
+          "actor": "LinkTagAnd",
+          "at": [
+            -114.82296752929688,
+            190.93368530273438,
+            2307.35107421875
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 3471575767,
+          "actor": "LinkTagOr",
+          "at": [
+            -115.01382446289062,
+            189.3434600830078,
+            2303.22412109375
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 3550913552,
+          "actor": "FidObj_TorchStandOff_A_01",
+          "at": [
+            -103.69839477539062,
+            185.89462280273438,
+            2299.4150390625
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 3669954969,
+          "actor": "LinkTagAnd",
+          "at": [
+            -114.61917114257812,
+            186.12173461914062,
+            2307.84716796875
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 3882186409,
+          "actor": "SwitchTimeLag",
+          "at": [
+            -114.82296752929688,
+            190.93368530273438,
+            2307.35107421875
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 4278456394,
+          "actor": "LinkTagAnd",
+          "at": [
+            -115.95587158203125,
+            189.3434600830078,
+            2303.559814453125
+          ],
+          "cell": "E-7"
+        }
+      ],
+      "links": [
+        {
+          "from": 388662248,
+          "to": 3669954969,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1191549193,
+          "to": 3669954969,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1191549193,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        },
+        {
+          "from": 1500716030,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        },
+        {
+          "from": 1754988899,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        },
+        {
+          "from": 2730737614,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        },
+        {
+          "from": 3051511837,
+          "to": 2730737614,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3051511837,
+          "to": 3471575767,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3471575767,
+          "to": 1754988899,
+          "relation": "Create"
+        },
+        {
+          "from": 3471575767,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        },
+        {
+          "from": 3550913552,
+          "to": 3669954969,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3550913552,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        },
+        {
+          "from": 3669954969,
+          "to": 3882186409,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3882186409,
+          "to": 3051511837,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3882186409,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        },
+        {
+          "from": 4278456394,
+          "to": 1754988899,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 4278456394,
+          "to": 3471575767,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 4278456394,
+          "to": 388662248,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 4278456394,
+          "to": 2730737614,
+          "relation": "Delete"
+        },
+        {
+          "from": 4278456394,
+          "to": 1052719911,
+          "relation": "SyncLink"
+        }
+      ]
+    },
+    {
+      "uid": 1291,
+      "bit": 433,
+      "pointId": "korok:P18",
+      "officialAt": [
+        -798.036,
+        209.3972,
+        2257.223
+      ],
+      "rewardActor": 3945127084,
+      "note": "Invisible stationary-light actor. Official position is approximately (-6, +8, 0) metres from the save actor, retaining its X/Z fractional coordinates.",
+      "nodes": [
+        {
+          "hash": 759878955,
+          "actor": "LinkTagOr",
+          "at": [
+            -792.06396484375,
+            203.89720153808594,
+            2257.772216796875
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 1869599318,
+          "actor": "Area",
+          "at": [
+            -788.0589599609375,
+            201.15261840820312,
+            2257.42529296875
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 2747650760,
+          "actor": "LinkTagOr",
+          "at": [
+            -792.008056640625,
+            203.89720153808594,
+            2256.673583984375
+          ],
+          "cell": "E-7"
+        },
+        {
+          "hash": 3945127084,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            -792.0360107421875,
+            201.39720153808594,
+            2257.222900390625
+          ],
+          "cell": "E-7"
+        }
+      ],
+      "links": [
+        {
+          "from": 759878955,
+          "to": 1869599318,
+          "relation": "Delete"
+        },
+        {
+          "from": 759878955,
+          "to": 2747650760,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 759878955,
+          "to": 3945127084,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 1869599318,
+          "to": 2747650760,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2747650760,
+          "to": 3945127084,
+          "relation": "Create"
+        }
+      ]
+    },
+    {
+      "uid": 1301,
+      "bit": 458,
+      "pointId": "korok:L50",
+      "officialAt": [
+        -41.28759,
+        107.8101,
+        3054.022
+      ],
+      "rewardActor": 2011220059,
+      "note": "Block puzzle. Official X/Z is within 0.03 metres of the movable block, while its Y matches the reward actor. The movable block and the offset reward are explicitly linked.",
+      "nodes": [
+        {
+          "hash": 5687066,
+          "actor": "ActorObserverTag",
+          "at": [
+            -43.066497802734375,
+            117.48036193847656,
+            3007.339111328125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 350227176,
+          "actor": "Area",
+          "at": [
+            -43.616485595703125,
+            116.33036041259766,
+            3007.2890625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 398228752,
+          "actor": "LinkTagAnd",
+          "at": [
+            -26.39398193359375,
+            110.31006622314453,
+            3042.689453125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 656806447,
+          "actor": "Area",
+          "at": [
+            -43.016510009765625,
+            115.73036193847656,
+            3007.2890625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 1380892675,
+          "actor": "LinkTagOr",
+          "at": [
+            -23.278778076171875,
+            111.1355972290039,
+            3044.369384765625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 1499767954,
+          "actor": "KorokAnswerResponce",
+          "at": [
+            -21.278778076171875,
+            107.0730972290039,
+            3044.369384765625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 1611297361,
+          "actor": "SwitchTimeLag",
+          "at": [
+            -43.316497802734375,
+            119.48036193847656,
+            3007.589111328125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 1958526883,
+          "actor": "ActorObserverTag",
+          "at": [
+            -43.566497802734375,
+            117.48036193847656,
+            3007.339111328125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 2011220059,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            -26.89398193359375,
+            107.81006622314453,
+            3042.689697265625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 2485242244,
+          "actor": "LinkTagOr",
+          "at": [
+            -23.278778076171875,
+            108.5730972290039,
+            3044.369384765625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 2665791645,
+          "actor": "LinkTagOr",
+          "at": [
+            -22.278778076171875,
+            113.0730972290039,
+            3044.369384765625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 2696091847,
+          "actor": "Area",
+          "at": [
+            -43.016510009765625,
+            116.33036041259766,
+            3007.88916015625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 2838128166,
+          "actor": "ActorObserverTag",
+          "at": [
+            -43.566497802734375,
+            117.48036193847656,
+            3007.839111328125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 2859864542,
+          "actor": "LinkTagOr",
+          "at": [
+            -27.39398193359375,
+            110.31006622314453,
+            3042.68994140625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 3236933004,
+          "actor": "ActorObserverTag",
+          "at": [
+            -43.066497802734375,
+            117.48036193847656,
+            3007.839111328125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 3380007789,
+          "actor": "Area",
+          "at": [
+            -43.616485595703125,
+            115.73036193847656,
+            3007.88916015625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 3703687136,
+          "actor": "LinkTagOr",
+          "at": [
+            -22.278778076171875,
+            111.1355972290039,
+            3044.369384765625
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 3720355487,
+          "actor": "FldObj_KorokStone_A_01",
+          "at": [
+            -43.316497802734375,
+            115.48036193847656,
+            3007.589111328125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 3814408212,
+          "actor": "LinkTagAnd",
+          "at": [
+            -43.316497802734375,
+            119.48036193847656,
+            3007.589111328125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 4088055457,
+          "actor": "FldObj_KorokStoneLift_A_01",
+          "at": [
+            -41.266204833984375,
+            96.67650604248047,
+            3054.03125
+          ],
+          "cell": "E-8"
+        },
+        {
+          "hash": 4205890474,
+          "actor": "LinkTagAnd",
+          "at": [
+            -43.316497802734375,
+            118.48036193847656,
+            3007.589111328125
+          ],
+          "cell": "E-8"
+        }
+      ],
+      "links": [
+        {
+          "from": 5687066,
+          "to": 656806447,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 5687066,
+          "to": 4205890474,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 398228752,
+          "to": 2011220059,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 398228752,
+          "to": 2859864542,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 398228752,
+          "to": 2696091847,
+          "relation": "Delete"
+        },
+        {
+          "from": 398228752,
+          "to": 3380007789,
+          "relation": "Delete"
+        },
+        {
+          "from": 398228752,
+          "to": 656806447,
+          "relation": "Delete"
+        },
+        {
+          "from": 398228752,
+          "to": 350227176,
+          "relation": "Delete"
+        },
+        {
+          "from": 398228752,
+          "to": 1380892675,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 398228752,
+          "to": 2665791645,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1380892675,
+          "to": 3720355487,
+          "relation": "Create"
+        },
+        {
+          "from": 1380892675,
+          "to": 4088055457,
+          "relation": "Delete"
+        },
+        {
+          "from": 1499767954,
+          "to": 2696091847,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 3236933004,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 1611297361,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 3720355487,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 5687066,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 656806447,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 3380007789,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 350227176,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 2838128166,
+          "relation": "Reference"
+        },
+        {
+          "from": 1499767954,
+          "to": 1958526883,
+          "relation": "Reference"
+        },
+        {
+          "from": 1611297361,
+          "to": 3814408212,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1958526883,
+          "to": 350227176,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 1958526883,
+          "to": 4205890474,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2485242244,
+          "to": 2859864542,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2485242244,
+          "to": 3703687136,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2665791645,
+          "to": 1499767954,
+          "relation": "Delete"
+        },
+        {
+          "from": 2838128166,
+          "to": 3380007789,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 2838128166,
+          "to": 4205890474,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2859864542,
+          "to": 2011220059,
+          "relation": "Create"
+        },
+        {
+          "from": 3236933004,
+          "to": 2696091847,
+          "relation": "AreaCol"
+        },
+        {
+          "from": 3236933004,
+          "to": 4205890474,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3703687136,
+          "to": 1499767954,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3703687136,
+          "to": 1380892675,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3814408212,
+          "to": 4088055457,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 4088055457,
+          "to": 3720355487,
+          "relation": "Reference"
+        },
+        {
+          "from": 4088055457,
+          "to": 2485242244,
+          "relation": "GimmickSuccess"
+        },
+        {
+          "from": 4205890474,
+          "to": 1611297361,
+          "relation": "BasicSig"
+        }
+      ]
+    },
+    {
+      "uid": 1326,
+      "bit": 468,
+      "pointId": "korok:C19",
+      "officialAt": [
+        690,
+        172.7,
+        -628.7
+      ],
+      "rewardActor": 3564894439,
+      "note": "Pinwheel and three balloon targets identify this reward component. The rounded official approach marker lies inside the horizontal extent of these linked puzzle actors.",
+      "nodes": [
+        {
+          "hash": 53994447,
+          "actor": "LinkTagAnd",
+          "at": [
+            686.942626953125,
+            173.934814453125,
+            -635.5299072265625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 109977979,
+          "actor": "LinkTagNAnd",
+          "at": [
+            685.6350708007812,
+            173.30987548828125,
+            -635.9667358398438
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 143493101,
+          "actor": "LinkTagOr",
+          "at": [
+            686.9129028320312,
+            175.30987548828125,
+            -633.25244140625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 279405019,
+          "actor": "SwitchTimeLag",
+          "at": [
+            686.942626953125,
+            173.934814453125,
+            -635.5299072265625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 402928928,
+          "actor": "FldObj_KorokPinwheel_A_01",
+          "at": [
+            684.9644775390625,
+            165.5045623779297,
+            -629.10498046875
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 462098883,
+          "actor": "LinkTagNAnd",
+          "at": [
+            687.444580078125,
+            171.80987548828125,
+            -636.818603515625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 797103653,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            688.0291137695312,
+            170.30987548828125,
+            -642.6201782226562
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 847767197,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            690.5596923828125,
+            158.7003936767578,
+            -614.7803955078125
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 1406918020,
+          "actor": "LinkTagAnd",
+          "at": [
+            685.5856323242188,
+            170.434814453125,
+            -634.8908081054688
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 1447276744,
+          "actor": "LinkTagAnd",
+          "at": [
+            683.8255615234375,
+            173.30987548828125,
+            -635.1148681640625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 1479117325,
+          "actor": "LinkTagAnd",
+          "at": [
+            689.211669921875,
+            165.35531616210938,
+            -628.5020141601562
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 1643171225,
+          "actor": "KorokAnswerResponce",
+          "at": [
+            688.7521362304688,
+            171.934814453125,
+            -636.3817749023438
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 1649047342,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            678.9816284179688,
+            170.30987548828125,
+            -638.3607788085938
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 2048092534,
+          "actor": "LinkTagOr",
+          "at": [
+            686.4901733398438,
+            170.434814453125,
+            -635.3171997070312
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 2135902102,
+          "actor": "LinkTagAnd",
+          "at": [
+            679.83349609375,
+            170.30987548828125,
+            -636.55126953125
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 2636079981,
+          "actor": "LinkTagNAnd",
+          "at": [
+            683.8255615234375,
+            171.80987548828125,
+            -635.1148681640625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 2836833419,
+          "actor": "LinkTagAnd",
+          "at": [
+            686.9129028320312,
+            171.30987548828125,
+            -633.25244140625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 3021182003,
+          "actor": "LinkTagAnd",
+          "at": [
+            688.8809814453125,
+            170.30987548828125,
+            -640.8106689453125
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 3453154014,
+          "actor": "LinkTagAnd",
+          "at": [
+            685.6350708007812,
+            174.80987548828125,
+            -635.9667358398438
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 3503800934,
+          "actor": "LinkTagAnd",
+          "at": [
+            687.444580078125,
+            173.30987548828125,
+            -636.818603515625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 3564894439,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            686.0379028320312,
+            167.934814453125,
+            -635.10400390625
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 3839755648,
+          "actor": "Area",
+          "at": [
+            689.211669921875,
+            165.35531616210938,
+            -628.5020141601562
+          ],
+          "cell": "F-4"
+        },
+        {
+          "hash": 4191892792,
+          "actor": "LinkTagAnd",
+          "at": [
+            683.50537109375,
+            173.30987548828125,
+            -640.490478515625
+          ],
+          "cell": "F-4"
+        }
+      ],
+      "links": [
+        {
+          "from": 53994447,
+          "to": 1643171225,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 109977979,
+          "to": 3453154014,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 143493101,
+          "to": 1447276744,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 143493101,
+          "to": 3503800934,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 143493101,
+          "to": 3453154014,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 279405019,
+          "to": 53994447,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 462098883,
+          "to": 3503800934,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 797103653,
+          "to": 3021182003,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 847767197,
+          "to": 4191892792,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1406918020,
+          "to": 3564894439,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 1406918020,
+          "to": 2048092534,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1406918020,
+          "to": 1643171225,
+          "relation": "Delete"
+        },
+        {
+          "from": 1406918020,
+          "to": 3839755648,
+          "relation": "Delete"
+        },
+        {
+          "from": 1406918020,
+          "to": 402928928,
+          "relation": "Delete"
+        },
+        {
+          "from": 1447276744,
+          "to": 1649047342,
+          "relation": "Create"
+        },
+        {
+          "from": 1479117325,
+          "to": 143493101,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 1479117325,
+          "to": 1649047342,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1479117325,
+          "to": 847767197,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1479117325,
+          "to": 797103653,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 1649047342,
+          "to": 2135902102,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2048092534,
+          "to": 3564894439,
+          "relation": "Create"
+        },
+        {
+          "from": 2135902102,
+          "to": 2836833419,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2135902102,
+          "to": 2636079981,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2636079981,
+          "to": 1447276744,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2836833419,
+          "to": 2048092534,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2836833419,
+          "to": 279405019,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3021182003,
+          "to": 2836833419,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3021182003,
+          "to": 462098883,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3453154014,
+          "to": 847767197,
+          "relation": "Create"
+        },
+        {
+          "from": 3503800934,
+          "to": 797103653,
+          "relation": "Create"
+        },
+        {
+          "from": 3839755648,
+          "to": 1479117325,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 4191892792,
+          "to": 2836833419,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 4191892792,
+          "to": 109977979,
+          "relation": "BasicSigOnOnly"
+        }
+      ]
+    },
+    {
+      "uid": 1528,
+      "bit": 692,
+      "pointId": "korok:E28",
+      "officialAt": [
+        2265.7,
+        420.7688,
+        -1828.4
+      ],
+      "rewardActor": 400790366,
+      "note": "Pinwheel puzzle beside a skull rock. The pinwheel is approximately 3.1 horizontal metres from the official marker and links to the reward and balloon target. The reward is at a higher position.",
+      "nodes": [
+        {
+          "hash": 400790366,
+          "actor": "Npc_HiddenKorokFly",
+          "at": [
+            2273.79931640625,
+            431.7688293457031,
+            -1823.224609375
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 514170374,
+          "actor": "Area",
+          "at": [
+            2266.666015625,
+            428.7134704589844,
+            -1827.5650634765625
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 793609371,
+          "actor": "FldObj_KorokTarget_A_01",
+          "at": [
+            2367.09423828125,
+            462.2063293457031,
+            -1788.303466796875
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 1158514899,
+          "actor": "KorokAnswerResponce",
+          "at": [
+            2272.716796875,
+            435.7688293457031,
+            -1820.4267578125
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 1953206592,
+          "actor": "FldObj_KorokPinwheel_A_01",
+          "at": [
+            2268.77197265625,
+            429.0093688964844,
+            -1828.2789306640625
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 2104863548,
+          "actor": "LinkTagAnd",
+          "at": [
+            2272.62060546875,
+            438.1361389160156,
+            -1824.86474609375
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 2237700774,
+          "actor": "LinkTagAnd",
+          "at": [
+            2273.4384765625,
+            437.7688293457031,
+            -1822.2919921875
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 2302316335,
+          "actor": "LinkTagOr",
+          "at": [
+            2269.82275390625,
+            438.6361389160156,
+            -1825.9473876953125
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 2420463645,
+          "actor": "LinkTagOr",
+          "at": [
+            2273.619140625,
+            434.2688293457031,
+            -1822.75830078125
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 2676399922,
+          "actor": "LinkTagAnd",
+          "at": [
+            2266.666015625,
+            428.7134704589844,
+            -1827.5650634765625
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 3100808626,
+          "actor": "LinkTagAnd",
+          "at": [
+            2269.82275390625,
+            434.6361389160156,
+            -1825.9473876953125
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 3286172569,
+          "actor": "LinkTagAnd",
+          "at": [
+            2273.9794921875,
+            434.2688293457031,
+            -1823.6910400390625
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 3674382472,
+          "actor": "LinkTagNAnd",
+          "at": [
+            2272.62060546875,
+            436.6361389160156,
+            -1824.86474609375
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 3719233475,
+          "actor": "SwitchTimeLag",
+          "at": [
+            2273.4384765625,
+            437.7688293457031,
+            -1822.2919921875
+          ],
+          "cell": "H-3"
+        },
+        {
+          "hash": 3941251605,
+          "actor": "LinkTagAnd",
+          "at": [
+            2277.28369140625,
+            436.6361389160156,
+            -1823.0604248046875
+          ],
+          "cell": "H-3"
+        }
+      ],
+      "links": [
+        {
+          "from": 514170374,
+          "to": 2676399922,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 793609371,
+          "to": 3941251605,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 2104863548,
+          "to": 793609371,
+          "relation": "Create"
+        },
+        {
+          "from": 2237700774,
+          "to": 1158514899,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2302316335,
+          "to": 2104863548,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2420463645,
+          "to": 400790366,
+          "relation": "Create"
+        },
+        {
+          "from": 2676399922,
+          "to": 2302316335,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 2676399922,
+          "to": 793609371,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3100808626,
+          "to": 3719233475,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3100808626,
+          "to": 2420463645,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3286172569,
+          "to": 400790366,
+          "relation": "CopyWaitRevival"
+        },
+        {
+          "from": 3286172569,
+          "to": 2420463645,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3286172569,
+          "to": 1158514899,
+          "relation": "Delete"
+        },
+        {
+          "from": 3286172569,
+          "to": 514170374,
+          "relation": "Delete"
+        },
+        {
+          "from": 3286172569,
+          "to": 1953206592,
+          "relation": "Delete"
+        },
+        {
+          "from": 3674382472,
+          "to": 2104863548,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3719233475,
+          "to": 2237700774,
+          "relation": "BasicSig"
+        },
+        {
+          "from": 3941251605,
+          "to": 3100808626,
+          "relation": "BasicSigOnOnly"
+        },
+        {
+          "from": 3941251605,
+          "to": 3674382472,
+          "relation": "BasicSigOnOnly"
+        }
+      ]
+    }
+  ]
+}
