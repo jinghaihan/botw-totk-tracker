@@ -1,6 +1,5 @@
 import type { ProgressRow } from '@/domain/exploration'
 import type { CatalogPoint, GameMode } from '@/domain/game'
-import { shrineState } from '@/domain/exploration'
 import { isExChest } from '@/games/chests'
 
 export interface RouteItem {
@@ -25,13 +24,10 @@ export function routeObjectives(items: RouteItem[], catalog: CatalogPoint[], mod
 }
 
 export function routeResumeIndex(rows: Pick<ProgressRow, 'point' | 'status' | 'annotation'>[]) {
-  const required = (row: Pick<ProgressRow, 'point' | 'status' | 'annotation'>) => {
-    const { point } = row
-    return shrineState(row) !== 'discovered' && (point.category !== 'chest' || !!point.interior || !!point.parentId || isExChest('botw', point))
-  }
+  const required = ({ point }: Pick<ProgressRow, 'point'>) => point.category !== 'chest' || !!point.interior || !!point.parentId || isExChest('botw', point)
   const first = rows.findIndex(row => required(row) && row.status !== 'complete')
   if (first >= 0)
     return first
-  // Optional chests and discovered shrines must not rewind the route.
+  // Once required objectives are complete, optional chests must not rewind the route.
   return Math.max(0, rows.findLastIndex(required))
 }
