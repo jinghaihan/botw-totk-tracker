@@ -17,7 +17,7 @@ const props = defineProps<{ profile?: SaveProfile, active: boolean }>()
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const compact = useMediaQuery('(max-width: 760px)')
 const mapCanvas = useMapCanvas()
-const { points, rows: catalogRows, saving, creatingProfile, toggleCompletion } = useAtlasCatalog()
+const { points, rows: catalogRows, saving, creatingProfile, toggleCompletion, setShrineState } = useAtlasCatalog()
 const materialRows = shallowRef<ProgressRow[]>([])
 const landmarkCategories = useLocalStorage<string[]>('wilds-atlas:material-landmarks', [...defaultMaterialLandmarkCategories])
 const landmarkMenuOpen = ref(false)
@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
     <PointDetail
       v-model:open="detailOpen" game="botw" :row="current" :profile-id="profile?.id" :children="children"
       :show-completion="Boolean(current && !current.point.material && current.point.category !== 'landmark')"
-      :busy="creatingProfile || saving.size > 0" @toggle-complete="toggleCompletion"
+      :busy="creatingProfile || saving.size > 0" @toggle-complete="toggleCompletion" @set-shrine-state="setShrineState"
     />
   </div>
 </template>

@@ -30,6 +30,7 @@
     "skipLibCheck": true
   },
   "exclude": [
+    "extensions",
     "dist",
     "node_modules",
     ".local"

@@ -13,6 +13,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Interactive maps for BOTW and TOTK's Sky, Surface, and Depths, with category and text filters.
 - Separate profiles for BOTW Normal Mode, BOTW Master Mode, and TOTK.
 - Import a save file or a folder. Folder imports can detect BOTW mode from companion metadata.
+- Sync supported BOTW progress from Zelda Notes through the optional [Chrome extension](docs/zelda-notes-extension.md), with separate Nintendo account links for local profiles.
 - Replay Hero’s Path from complete save folders, with forward and reverse playback, seeking, three speeds, and warp and death effects.
 - Browse both maps without a save, or create a profile and mark progress by hand.
 - Track shrines, treasure chests, Koroks, quests, and other collection records. Updating a profile from a save preserves manual marks for points whose progress cannot be read from that save.

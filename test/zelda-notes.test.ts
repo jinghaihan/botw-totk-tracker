@@ -67,14 +67,16 @@ describe('zelda Notes data adaptation', () => {
     expect(Object.keys(result.completion).some(id => id.includes('Dungeon12'))).toBe(false)
   })
 
-  it('keeps quest completion and global Lynel-tier flags out of shared checkboxes', () => {
-    const quest = mapping.rows.find(row => row.flag === 'Challenge')!
+  it('checks completed quests as accepted without clearing incomplete quests, and excludes global Lynel-tier flags', () => {
+    const quest = mapping.rows.find(row => row.flag === 'Challenge' && row.pointIds?.length)!
     const lynel = mapping.rows.find(row => row.flag === 'EnemyDefeatedStrong' && row.pointIds)!
     const input = snapshot({ challenge: [quest.bit], enemyDefeatedStrong: [lynel.bit] })
     const result = mapZeldaNotesProgress(input, mapping, catalog)
     expect(result.observations.find(point => point.uid === quest.uid)?.value).toBe(true)
     expect(result.observations.find(point => point.uid === lynel.uid)?.meaning).toBe('enemy-type-defeated')
-    expect(Object.keys(result.completion).some(id => /^(?:quest|shrine-quest|lynel):/.test(id))).toBe(false)
+    expect(result.completion[quest.pointIds![0]]).toBe('complete')
+    expect(Object.keys(result.completion).some(id => id.startsWith('lynel:'))).toBe(false)
+    expect(mapZeldaNotesProgress(snapshot({ challenge: [] }), mapping, catalog).completion).toEqual({})
   })
 
   it('treats marker visibility independently of whether an item was collected', () => {

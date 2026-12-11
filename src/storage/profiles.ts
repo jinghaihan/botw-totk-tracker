@@ -14,6 +14,8 @@ export interface SaveProfile {
   updatedAt: string
   snapshot?: GameSnapshot
   heroPath?: HeroPath
+  zeldaNotesAccountId?: string
+  zeldaNotesSyncedAt?: string
 }
 export interface ProfileView {
   profileId: string
@@ -152,6 +154,8 @@ export function saveProfile(snapshot: GameSnapshot, name: string, id?: string, m
       updatedAt: new Date().toISOString(),
       snapshot: collectionSnapshot(snapshot),
       heroPath,
+      ...(existing?.zeldaNotesAccountId ? { zeldaNotesAccountId: existing.zeldaNotesAccountId } : {}),
+      ...(existing?.zeldaNotesSyncedAt ? { zeldaNotesSyncedAt: existing.zeldaNotesSyncedAt } : {}),
     } satisfies SaveProfile
     await db.profiles.put(profile)
     return profile
@@ -161,6 +165,21 @@ export function saveProfile(snapshot: GameSnapshot, name: string, id?: string, m
 export async function renameProfile(id: string, name: string) {
   if (await db.profiles.update(id, { name: validateProfileName(name) }) === 0)
     throw new AppError('error.profile-missing')
+}
+
+export async function setProfileNotesAccount(id: string, accountId?: string) {
+  const existing = await db.profiles.get(id)
+  if (!existing)
+    throw new AppError('error.profile-missing')
+  if (existing.game !== 'botw')
+    return
+  const nextAccountId = accountId?.trim() || undefined
+  const changed = existing.zeldaNotesAccountId !== nextAccountId
+  await db.profiles.put({
+    ...existing,
+    zeldaNotesAccountId: nextAccountId,
+    zeldaNotesSyncedAt: changed ? undefined : existing.zeldaNotesSyncedAt,
+  })
 }
 
 export function deleteProfile(id: string) {
@@ -181,7 +200,7 @@ export function putAnnotation(annotation: PointAnnotation) {
   return db.transaction('rw', db.profiles, db.annotations, async () => {
     if (!await db.profiles.get(annotation.profileId))
       throw new AppError('error.profile-missing')
-    if (!annotation.status) {
+    if (!annotation.status && annotation.discovered === undefined) {
       await db.annotations.delete([annotation.profileId, annotation.pointId])
       return
     }

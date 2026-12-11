@@ -2,7 +2,7 @@ import type { CatalogPoint } from '@/domain/game'
 import { describe, expect, it } from 'vitest'
 import { createProgressReader } from '@/domain/completion'
 import { mapToWorld, worldToMap } from '@/domain/coordinates'
-import { categoryProgress, filterRows, resolveRows, trackableRows } from '@/domain/exploration'
+import { categoryProgress, filterRows, resolveRows, shrineState, trackableRows } from '@/domain/exploration'
 import { snapshot } from './helpers/snapshot'
 
 const view = { categories: null, status: 'all' as const, layer: 'surface' as const, search: '' }
@@ -118,4 +118,14 @@ describe('exploration filters', () => {
 it('shows points as unfinished when browsing without a save', () => {
   const points: CatalogPoint[] = [{ id: 'chest:1', name: 'Chest', category: 'chest', key: 'guid:123', rule: 'guid' }]
   expect(resolveRows(undefined, points, [])).toEqual([{ point: points[0], status: 'incomplete' }])
+})
+
+it('keeps shrine discovery separate from completion counts and chest records', () => {
+  const points: CatalogPoint[] = ['a', 'b', 'c'].map(id => ({ id, name: id, category: 'shrine' }))
+  const rows = resolveRows(undefined, points, [
+    { profileId: 'p', pointId: 'b', discovered: true, updatedAt: '2026-12-10T00:00:00Z' },
+    { profileId: 'p', pointId: 'c', status: 'complete', discovered: false, updatedAt: '2026-12-10T00:00:00Z' },
+  ])
+  expect(rows.map(shrineState)).toEqual(['undiscovered', 'discovered', 'complete'])
+  expect(categoryProgress(rows).get('shrine')).toEqual({ done: 1, total: 3 })
 })

@@ -8,7 +8,7 @@ import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { worldToMap } from '@/domain/coordinates'
 import { AppError } from '@/domain/errors'
-import { categoryProgress as countProgress, filterRows, isExplorationRow } from '@/domain/exploration'
+import { categoryProgress as countProgress, filterRows, isExplorationRow, shrineState } from '@/domain/exploration'
 import { categoryDisplayOrder, categoryLabel } from '@/games/catalog'
 import { categoryIcon, pointIcon } from '@/games/category-icons'
 import { isExChest } from '@/games/chests'
@@ -24,7 +24,7 @@ import PointDetail from './point-detail.vue'
 const props = defineProps<{ profile?: SaveProfile, game: GameId, mode: GameMode, mobilePage: string, active: boolean }>()
 const emit = defineEmits<{ navigate: [page: 'atlas' | 'checklist'], layer: [layer: MapLayer] }>()
 const mapCanvas = useMapCanvas()
-const { catalog, points, rows, loading, error: catalogError, saving, creatingProfile, reload, toggleCompletion } = useAtlasCatalog()
+const { catalog, points, rows, loading, error: catalogError, saving, creatingProfile, reload, toggleCompletion, setShrineState } = useAtlasCatalog()
 const viewError = shallowRef<AppError>()
 const error = computed(() => viewError.value ?? catalogError.value)
 const page = ref(1)
@@ -409,8 +409,8 @@ onBeforeUnmount(() => {
                 </div>
                 <div v-for="row in paged" :key="row.point.id" class="point-row" :class="{ selected: row.point.id === selected, complete: row.status === 'complete' }">
                   <button type="button" class="point-row-details" @click="select(row.point.id, true)">
-                    <span class="point-symbol" :class="pointIcon(game, row.point)" aria-hidden="true" />
-                    <span class="point-copy"><strong><span v-if="isExChest(game, row.point)" class="point-chest-type" :aria-label="t('category.ex-chest')" translate="no">EX</span>{{ row.point.name }}</strong><small>{{ row.point.regionLabel ?? row.point.region ?? categoryLabel(game, row.point.category) }}</small></span>
+                    <span class="point-symbol" :class="pointIcon(game, row.point)" :data-shrine-state="shrineState(row)" aria-hidden="true" />
+                    <span class="point-copy"><strong><span v-if="isExChest(game, row.point)" class="point-chest-type" :aria-label="t('category.ex-chest')" translate="no">EX</span>{{ row.point.name }}</strong><small><span v-if="shrineState(row)" class="shrine-state" :data-shrine-state="shrineState(row)">{{ t(`status.${shrineState(row) ?? 'undiscovered'}`) }} · </span>{{ row.point.regionLabel ?? row.point.region ?? categoryLabel(game, row.point.category) }}</small></span>
                     <span v-if="row.status === 'complete'" class="sr-only">{{ t('status.complete') }}</span>
                     <span v-if="row.annotation?.status" class="point-state">
                       <small>{{ t('status.manual') }}</small>
@@ -502,6 +502,6 @@ onBeforeUnmount(() => {
       :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="pointsVisible"
       @play="play" @pause="playback.pause" @seek="seek" @speed="speed = (speed + 1) % 3" @points="togglePathPoints" @close="controlsOpen = false"
     />
-    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" />
+    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" @set-shrine-state="setShrineState" />
   </div>
 </template>

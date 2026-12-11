@@ -192,6 +192,11 @@ summary {
   background: #ffffff0e;
   color: #ece6d3;
 }
+.rail-tool.is-active {
+  background: #d1bb861a;
+  border: 1px solid #d1bb8638;
+  color: #efe3bc;
+}
 .rail-tool > [class*='i-lucide:'] {
   width: 17px;
   height: 17px;
@@ -1007,6 +1012,7 @@ summary {
   filter: drop-shadow(0 2px 3px #10261c60);
 }
 .point-detail {
+  --detail-heading-background: #1e2125;
   position: fixed;
   top: 16px;
   right: 16px;
@@ -1015,15 +1021,30 @@ summary {
   max-height: calc(100dvh - 180px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px;
+  padding: 0 16px 16px;
   color: var(--ink);
-  background: #1e2125ed;
+  background: var(--detail-heading-background);
   border: 1px solid #b6b28a42;
   box-shadow:
-    0 4px 16px #0e0f1133,
+    0 6px 20px #0e0f114d,
     0 1px 3px #0e0f1140;
   border-radius: var(--radius-surface);
-  backdrop-filter: blur(16px);
+}
+.detail-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -16px 0;
+  padding: 16px 16px 10px;
+  background: var(--detail-heading-background);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+.detail-heading.is-scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: 0 4px 12px #0b0c0d45;
 }
 .detail-header {
   display: flex;
@@ -1071,7 +1092,8 @@ summary {
   justify-content: space-between;
   gap: 4px 10px;
 }
-.point-detail > p {
+.point-detail > p,
+.point-detail .detail-meta {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.6;
@@ -1742,7 +1764,7 @@ summary {
     top: 16px;
     right: 16px;
     width: 296px;
-    padding: 16px;
+    padding: 0 16px 16px;
     max-height: calc(100dvh - 180px);
   }
   .journal-page {
@@ -1867,7 +1889,7 @@ summary {
     right: 12px;
     width: auto;
     max-height: 53dvh;
-    padding: 16px 18px;
+    padding: 0 18px 16px;
   }
   .journal-page {
     padding: 138px 20px 45px;
@@ -2209,4 +2231,86 @@ summary {
   .route-next {
     width: 100%;
   }
+}
+
+/* Shrine discovery and completion follow the in-game amber / blue palette. */
+:is(.point-symbol, .ordered-point-icon, .ordered-marker-icon)[data-shrine-state='discovered'] {
+  color: #e4af56;
+}
+:is(.point-symbol, .ordered-point-icon, .ordered-marker-icon)[data-shrine-state='complete'] {
+  color: #68b9ee;
+}
+.point-copy .shrine-state[data-shrine-state='discovered'] {
+  color: #e4af56;
+}
+.point-copy .shrine-state[data-shrine-state='complete'] {
+  color: #68b9ee;
+}
+.detail-status[data-shrine-state='discovered'] {
+  background: #e4af5618;
+  color: #e4af56;
+}
+.detail-status[data-shrine-state='complete'] {
+  background: #68b9ee18;
+  color: #68b9ee;
+}
+.atlas-marker.complete svg[data-shrine-state='complete'] .atlas-marker-body {
+  opacity: 1;
+}
+
+.shrine-state-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.shrine-state-trigger:hover,
+.shrine-state-trigger[data-state='open'] {
+  border-color: currentColor;
+}
+.shrine-state-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.shrine-state-menu {
+  z-index: 100;
+  min-width: 152px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #25292c;
+  box-shadow: 0 8px 24px #0006;
+}
+.shrine-state-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+.shrine-state-option[data-shrine-state='discovered'] {
+  color: #e4af56;
+}
+.shrine-state-option[data-shrine-state='complete'] {
+  color: #68b9ee;
+}
+.shrine-state-option[data-highlighted] {
+  background: #ffffff0a;
+}
+.shrine-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.shrine-state-check {
+  display: flex;
+  margin-left: auto;
 }

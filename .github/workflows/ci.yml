@@ -74,6 +74,9 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      - name: Build extension download
+        run: pnpm run extension:build
+
       - name: Build
         run: pnpm run build
 

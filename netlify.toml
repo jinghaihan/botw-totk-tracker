@@ -2,7 +2,7 @@
 # Git pushes are skipped; release build hooks bypass this check.
 ignore = "exit 0"
 publish = "dist"
-command = "pnpm run build"
+command = "pnpm run extension:build && pnpm run build"
 
 [build.environment]
 NODE_VERSION = "22"

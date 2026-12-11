@@ -15,6 +15,7 @@ import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useRouteList } from '@/composables/route-list'
 import { worldToMap } from '@/domain/coordinates'
+import { shrineState } from '@/domain/exploration'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
@@ -30,7 +31,7 @@ import { tr as t } from '@/modules/i18n'
 
 const props = defineProps<{ profile?: SaveProfile, mode?: GameMode, active: boolean }>()
 const mapCanvas = useMapCanvas()
-const { catalog, points: catalogPoints, rows: catalogRows, localize, loading, error: catalogError, saving, creatingProfile, toggleCompletion } = useAtlasCatalog()
+const { catalog, points: catalogPoints, rows: catalogRows, localize, loading, error: catalogError, saving, creatingProfile, toggleCompletion, setShrineState } = useAtlasCatalog()
 const profile = computed(() => props.profile)
 const panel = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
@@ -243,7 +244,7 @@ function drawMarkers() {
     const contiguous = digits.every((digit, index) => index === 0 || digit === digits[index - 1] + 1)
     const compactLabel = digits.length > 2 && contiguous ? `${digits[0]}–${digits.at(-1)}` : digits.join('/')
     const body = explorationIcons.icons[pointIconName('botw', point)].body
-    const html = `<span class="ordered-marker-icon"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order">${active ? index + 1 : compactLabel}${completed ? ' ✓' : ''}</b>`
+    const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order">${active ? index + 1 : compactLabel}${completed ? ' ✓' : ''}</b>`
     const className = `ordered-marker ${active ? 'active' : ''}  ${completed ? 'complete' : ''}`
     const title = group.indices.map(index => name(points.value[index])).join(' · ')
     const content = index + className + html + title
@@ -562,13 +563,13 @@ onBeforeUnmount(() => {
       <p v-if="error && !panelCollapsed" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
-      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" />
+      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" @set-shrine-state="setShrineState" />
       <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops" @scroll="routeList.onScroll">
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
         <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, true)">
             <span class="step-number">{{ index + 1 }}</span>
-            <svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
+            <svg class="ordered-point-icon" :data-shrine-state="shrineState(row)" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
             <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>
           </button>
           <button class="icon-button ordered-toggle completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(row)">
@@ -599,7 +600,7 @@ onBeforeUnmount(() => {
         </template>
       </footer>
     </aside>
-    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" />
+    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
     <HeroPathPlayer v-if="showControls && active" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="showControls = false" />
   </section>
 </template>
@@ -826,6 +827,12 @@ onBeforeUnmount(() => {
 .ordered-marker.complete {
   opacity: 0.5;
 }
+.ordered-marker.complete:has([data-shrine-state='complete']) {
+  opacity: 1;
+}
+.ordered-row.completed:has([data-shrine-state='complete']) .ordered-point {
+  opacity: 1;
+}
 .ordered-marker.active .ordered-marker-icon {
   display: block;
   border-radius: 50%;
@@ -931,12 +938,13 @@ onBeforeUnmount(() => {
     background: transparent;
   }
   .route-panel .point-detail-embedded {
+    --detail-heading-background: #202327;
     position: static;
     flex: 1;
     min-height: 0;
     width: 100%;
     max-height: none;
-    padding: 16px;
+    padding: 0 16px 16px;
     border: 0;
     border-radius: 0;
     box-shadow: none;

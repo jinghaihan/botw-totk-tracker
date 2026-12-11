@@ -46,6 +46,7 @@ export interface PointAnnotation {
   profileId: string
   pointId: string
   status?: PointStatus
+  discovered?: boolean
   completedAt?: string
   updatedAt: string
 }

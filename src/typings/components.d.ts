@@ -11,22 +11,23 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    AtlasSelect: typeof import('./../components/atlas-select.vue')['default']
     CategoryPicker: typeof import('./../components/category-picker.vue')['default']
     CollectionChecklist: typeof import('./../components/collection-checklist.vue')['default']
     CollectionRoute: typeof import('./../components/collection-route.vue')['default']
     ExplorerPanel: typeof import('./../components/explorer-panel.vue')['default']
     HeroPathPlayer: typeof import('./../components/hero-path-player.vue')['default']
-    ImportDialog: typeof import('./../components/import-dialog.vue')['default']
-    LanguageToggle: typeof import('./../components/language-toggle.vue')['default']
+    ImportPanel: typeof import('./../components/import-panel.vue')['default']
     MapCanvas: typeof import('./../components/map-canvas.vue')['default']
     MapLandmarkMenu: typeof import('./../components/map-landmark-menu.vue')['default']
     MaterialAtlas: typeof import('./../components/material-atlas.vue')['default']
     MaterialBrowser: typeof import('./../components/material-browser.vue')['default']
     MaterialDetails: typeof import('./../components/material-details.vue')['default']
+    NotesSyncConflicts: typeof import('./../components/notes-sync-conflicts.vue')['default']
+    NotesSyncPopover: typeof import('./../components/notes-sync-popover.vue')['default']
     PanelResize: typeof import('./../components/panel-resize.vue')['default']
     PointDetail: typeof import('./../components/point-detail.vue')['default']
-    ProfileManager: typeof import('./../components/profile-manager.vue')['default']
     SaveContents: typeof import('./../components/save-contents.vue')['default']
+    SelectField: typeof import('./../components/select-field.vue')['default']
+    SettingsPage: typeof import('./../components/settings-page.vue')['default']
   }
 }

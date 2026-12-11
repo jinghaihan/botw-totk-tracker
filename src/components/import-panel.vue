@@ -2,7 +2,7 @@
 import type { GameSnapshot } from '@/domain/game'
 import type { FolderSaveGroup } from '@/games/import-folder'
 import type { SaveProfile } from '@/storage/profiles'
-import { CheckboxIndicator, CheckboxRoot, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
+import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
 import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
@@ -13,12 +13,12 @@ import { readSave } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import { backupSchema, isBackupTargetCompatible, restoreBackup } from '@/storage/backup'
 import { db, listAnnotations, saveProfile } from '@/storage/profiles'
-import AtlasSelect from './atlas-select.vue'
+import SelectField from './select-field.vue'
 
 type ImportSource = 'file' | 'folder'
 const props = defineProps<{ profiles: SaveProfile[], activeId: string }>()
-const emit = defineEmits<{ selected: [], imported: [profileId: string] }>()
-const open = defineModel<boolean>('open', { required: true })
+const emit = defineEmits<{ imported: [profileId: string] }>()
+
 const fileInput = ref<HTMLInputElement>()
 const folderInput = ref<HTMLInputElement>()
 const source = ref<ImportSource>('file')
@@ -41,11 +41,11 @@ const compact = useMediaQuery('(max-width: 760px)')
 const count = computed(() => groups.value.filter(group => enabled.value[group.id]).length)
 const gameLabel = (group: FolderSaveGroup) => group.game === 'botw' ? t('game.botw') : t('game.totk')
 const modeLabel = (group: FolderSaveGroup) => group.mode === 'master' ? t('game.master-mode') : t('game.normal-mode')
-const title = computed(() => backup.value ? t('import.backup-import') : groups.value.length ? t(source.value === 'folder' ? 'import.folder' : 'import.save') : t('import.open-picker'))
 const backupAction = computed(() => {
-  const targets = backup.value?.profiles.map(profile => backupTargets.value[profile.id]) ?? []
-  return targets.every(target => target === 'new') ? t('import.backup-copy-action') : targets.every(target => target !== 'new') ? t('import.backup-replace-action') : t('import.backup-import')
+  const targetsList = backup.value?.profiles.map(profile => backupTargets.value[profile.id]) ?? []
+  return targetsList.every(target => target === 'new') ? t('import.backup-copy-action') : targetsList.every(target => target !== 'new') ? t('import.backup-replace-action') : t('import.backup-import')
 })
+
 function options(group: FolderSaveGroup) {
   const compatible = props.profiles.filter(profile => profile.game === group.game && (group.mode === 'unknown' || profile.mode === group.mode || (!profile.snapshot && profile.mode === 'unknown')))
   return [{ value: 'new', label: t('import.create-profile') }, ...compatible.map(profile => ({ value: profile.id, label: t('import.update-profile', { name: profile.name }) }))]
@@ -68,37 +68,27 @@ function chooseFile(from: ImportSource = 'file') {
   input.value = ''
   input.click()
 }
-function openPicker() {
+function clearSelection() {
   if (busy.value)
     return
   error.value = undefined
   backup.value = undefined
   groups.value = []
   dragDepth.value = 0
-  emit('selected')
-  open.value = true
 }
-defineExpose({ openPicker })
 
 function dragEnter(event: DragEvent) {
   if (event.dataTransfer?.types.includes('Files'))
     dragDepth.value++
 }
-
 function dragLeave(event: DragEvent) {
   if (event.dataTransfer?.types.includes('Files'))
     dragDepth.value = Math.max(0, dragDepth.value - 1)
 }
-
 function dragOver(event: DragEvent) {
   if (event.dataTransfer)
     event.dataTransfer.dropEffect = busy.value ? 'none' : 'copy'
 }
-
-watch(open, (isOpen) => {
-  if (!isOpen)
-    dragDepth.value = 0
-})
 
 async function drop(event: DragEvent) {
   dragDepth.value = 0
@@ -107,11 +97,11 @@ async function drop(event: DragEvent) {
   busy.value = true
   error.value = undefined
   try {
-    const { files, source } = await readDroppedFiles(event.dataTransfer)
+    const { files, source: droppedSource } = await readDroppedFiles(event.dataTransfer)
     busy.value = false
     if (!files.length)
-      throw new AppError(source === 'folder' ? 'error.folder-no-save' : 'error.save-unrecognized')
-    await readFiles(files, source)
+      throw new AppError(droppedSource === 'folder' ? 'error.folder-no-save' : 'error.save-unrecognized')
+    await readFiles(files, droppedSource)
   }
   catch (e) {
     error.value = AppError.from(e, 'error.save-read')
@@ -128,6 +118,7 @@ async function parseSave(file: File, path: string) {
     parsedFiles.set(file, file.arrayBuffer().then(buffer => readSave(buffer, path)))
   return parsedFiles.get(file)!
 }
+
 watch(() => [groups.value, { ...selected.value }, { ...targets.value }, { ...enabled.value }, { ...modes.value }], async (_, __, cleanup) => {
   let cancelled = false
   cleanup(() => {
@@ -157,6 +148,7 @@ watch(() => [groups.value, { ...selected.value }, { ...targets.value }, { ...ena
       previewing.value = false
   }
 })
+
 async function previewBackup(file: File) {
   if (file.size > 30_000_000)
     throw new AppError('error.backup-too-large')
@@ -167,11 +159,13 @@ async function previewBackup(file: File) {
     throw new AppError('error.backup-invalid')
   }
 }
+
 async function choose(event: Event) {
   const input = event.target as HTMLInputElement
   const files = Array.from(input.files ?? [])
   await readFiles(files, input === folderInput.value ? 'folder' : 'file')
 }
+
 async function readFiles(files: File[], from: ImportSource) {
   const file = files[0]
   if (!file || busy.value)
@@ -179,7 +173,6 @@ async function readFiles(files: File[], from: ImportSource) {
   const fromFolder = from === 'folder'
   source.value = from
   busy.value = true
-  emit('selected')
   error.value = undefined
   groups.value = []
   backup.value = undefined
@@ -225,9 +218,9 @@ async function readFiles(files: File[], from: ImportSource) {
   }
   finally {
     busy.value = false
-    open.value = true
   }
 }
+
 async function save() {
   if (busy.value || previewing.value || (!backup.value && count.value === 0))
     return
@@ -236,6 +229,7 @@ async function save() {
   try {
     if (backup.value) {
       const [first] = await restoreBackup(backup.value, backupTargets.value)
+      clearSelection()
       if (first)
         emit('imported', first)
     }
@@ -265,10 +259,10 @@ async function save() {
         }
         return last?.id
       })
+      clearSelection()
       if (id)
         emit('imported', id)
     }
-    open.value = false
   }
   catch (e) {
     error.value = AppError.from(e, 'error.save-failed')
@@ -280,155 +274,151 @@ async function save() {
 </script>
 
 <template>
-  <input ref="fileInput" type="file" accept=".sav,.json,application/json" :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
-  <input ref="folderInput" type="file" webkitdirectory multiple :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
-  <span v-if="busy && !open" class="import-reading" role="status">{{ t('common.loading') }}</span>
-  <DialogRoot v-model:open="open">
-    <DialogPortal>
-      <DialogOverlay class="dialog-overlay" />
-      <DialogContent class="dialog-content folder-import" :class="{ 'import-picker': !backup && !groups.length, 'is-dragging': dragDepth > 0 }" :aria-describedby="undefined" @interact-outside="busy && $event.preventDefault()" @escape-key-down="busy && $event.preventDefault()" @dragenter.prevent="dragEnter" @dragover.prevent="dragOver" @dragleave.prevent="dragLeave" @drop.prevent.stop="drop">
-        <DialogTitle>{{ title }}</DialogTitle>
-        <form v-if="backup || groups.length" @submit.prevent="save">
-          <div v-if="backup" class="backup-profiles">
-            <div v-for="profile in backup.profiles" :key="profile.id" class="backup-import-profile">
-              <p class="backup-summary">
-                <strong>{{ profile.name }}</strong>
-                <span>{{ t('import.backup-marks', { count: backup.annotations.filter(annotation => annotation.profileId === profile.id && annotation.status && !annotation.pointId.startsWith('custom:')).length }) }}</span>
-              </p>
-              <fieldset class="backup-choices" :aria-label="t('import.target')" :disabled="busy">
-                <label v-if="backupReplacement(profile)" class="backup-choice" :class="{ 'is-selected': backupTargets[profile.id] !== 'new' }">
-                  <input v-model="backupTargets[profile.id]" type="radio" :name="`backup-target-${profile.id}`" :value="backupReplacements[profile.id]">
-                  <span>
-                    <strong>{{ t(backupReplacements[profile.id] === activeId ? 'import.backup-replace-current' : 'import.backup-replace-existing') }}</strong>
-                    <small>{{ t('import.backup-replace-description', { name: backupReplacement(profile)!.name }) }}</small>
-                  </span>
-                </label>
-                <label class="backup-choice" :class="{ 'is-selected': backupTargets[profile.id] === 'new' }">
-                  <input v-model="backupTargets[profile.id]" type="radio" :name="`backup-target-${profile.id}`" value="new">
-                  <span>
-                    <strong>{{ t('import.backup-copy') }}</strong>
-                    <small>{{ t('import.backup-copy-description') }}</small>
-                  </span>
-                </label>
-              </fieldset>
-              <details v-if="backupOptions(profile).length > 1" class="backup-other-target">
-                <summary>{{ t('import.backup-other-target') }}</summary>
-                <AtlasSelect :model-value="backupReplacements[profile.id]" :label="t('import.target')" :options="backupOptions(profile)" :disabled="busy" @update:model-value="changeBackupReplacement(profile.id, $event)" />
-              </details>
-            </div>
-          </div>
-          <div v-for="group in groups" :key="group.id" class="folder-save-group">
-            <label class="folder-save-heading">
-              <CheckboxRoot v-if="source === 'folder'" :model-value="enabled[group.id]" class="checkbox" :disabled="busy" @update:model-value="enabled[group.id] = $event === true"><CheckboxIndicator>✓</CheckboxIndicator></CheckboxRoot>
-              <strong>{{ gameLabel(group) }}<template v-if="group.mode !== 'unknown'"> · {{ modeLabel(group) }}</template></strong>
+  <div
+    class="import-panel"
+    :class="{ 'is-dragging': dragDepth > 0 }"
+    :aria-busy="busy"
+    @dragenter.prevent="dragEnter"
+    @dragover.prevent="dragOver"
+    @dragleave.prevent="dragLeave"
+    @drop.prevent.stop="drop"
+  >
+    <input ref="fileInput" type="file" accept=".sav,.json,application/json" :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
+    <input ref="folderInput" type="file" webkitdirectory multiple :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
+
+    <form v-if="backup || groups.length" class="import-review-form" @submit.prevent="save">
+      <div v-if="backup" class="backup-profiles">
+        <div v-for="profile in backup.profiles" :key="profile.id" class="backup-import-profile">
+          <p class="backup-summary">
+            <strong>{{ profile.name }}</strong>
+            <span>{{ t('import.backup-marks', { count: backup.annotations.filter(annotation => annotation.profileId === profile.id && annotation.status && !annotation.pointId.startsWith('custom:')).length }) }}</span>
+          </p>
+          <fieldset class="backup-choices" :aria-label="t('import.target')" :disabled="busy">
+            <label v-if="backupReplacement(profile)" class="backup-choice" :class="{ 'is-selected': backupTargets[profile.id] !== 'new' }">
+              <input v-model="backupTargets[profile.id]" type="radio" :name="`backup-target-${profile.id}`" :value="backupReplacements[profile.id]">
+              <span>
+                <strong>{{ t(backupReplacements[profile.id] === activeId ? 'import.backup-replace-current' : 'import.backup-replace-existing') }}</strong>
+                <small>{{ t('import.backup-replace-description', { name: backupReplacement(profile)!.name }) }}</small>
+              </span>
             </label>
-            <span class="folder-save-path">{{ selected[group.id] }}</span>
-            <small v-if="source === 'folder'">{{ new Date(group.candidates.find(item => item.path === selected[group.id])!.savedAt).toLocaleString(currentLocale, { hour12: false }) }}</small>
-            <details v-if="group.candidates.length > 1">
-              <summary>{{ t('import.select-other-save') }} · {{ group.candidates.length }}</summary>
-              <AtlasSelect v-model="selected[group.id]" :label="t('import.file')" :options="group.candidates.map(candidate => ({ value: candidate.path, label: candidate.path }))" :disabled="busy" />
-            </details>
-            <AtlasSelect v-if="options(group).length > 1" v-model="targets[group.id]" :label="t('import.target')" :options="options(group)" :disabled="busy" />
-            <AtlasSelect v-if="group.game === 'botw' && group.mode === 'unknown' && targets[group.id] === 'new'" v-model="modes[group.id]" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" />
-            <div v-if="previews[group.id]" class="import-preview" aria-live="polite">
-              <span>{{ t('import.newly-complete', { count: previews[group.id]!.completed }) }}</span>
-              <span>{{ t('import.newly-incomplete', { count: previews[group.id]!.incomplete }) }}</span>
-              <span>{{ t('import.replace-manual', { count: previews[group.id]!.replaced }) }}</span>
-              <span v-if="previews[group.id]!.preserved">{{ t('import.keep-manual', { count: previews[group.id]!.preserved }) }}</span>
-            </div>
-          </div>
-          <p v-if="error" role="alert" class="error-message">
-            {{ t(error.key, error.values) }}
-          </p>
-          <div class="dialog-actions">
-            <button type="button" class="button secondary" :disabled="busy" @click="backup ? open = false : chooseFile(source)">
-              {{ t(backup ? 'common.cancel' : source === 'folder' ? 'import.reselect-folder' : 'import.reselect-file') }}
-            </button>
-            <button class="button primary" type="submit" :disabled="busy || previewing || (!backup && count === 0)">
-              {{ busy || previewing ? t('common.processing') : backup ? backupAction : count === 1 && groups.some(group => enabled[group.id] && targets[group.id] !== 'new') ? t('import.update-progress') : source === 'folder' ? t('import.save-count', { count }) : t('import.save') }}
-            </button>
-          </div>
-        </form>
-        <div v-else class="import-picker-body" :aria-busy="busy">
-          <template v-if="compact">
-            <p class="import-mobile-hint">
-              {{ t(busy ? 'common.loading' : 'import.supported-files') }}
-            </p>
-            <div class="import-mobile-choices">
-              <button type="button" class="import-mobile-choice" :disabled="busy" @click="chooseFile()">
-                <span class="import-choice-icon" aria-hidden="true">
-                  <span class="i-lucide:file-up" />
-                </span>
-                <strong>{{ t('import.choose-file') }}</strong>
-                <span class="i-lucide:chevron-right import-choice-arrow" aria-hidden="true" />
-              </button>
-              <button type="button" class="import-mobile-choice" :disabled="busy" @click="chooseFile('folder')">
-                <span class="import-choice-icon" aria-hidden="true">
-                  <span class="i-lucide:folder-open" />
-                </span>
-                <strong>{{ t('import.choose-folder') }}</strong>
-                <span class="i-lucide:chevron-right import-choice-arrow" aria-hidden="true" />
-              </button>
-            </div>
-          </template>
-          <div v-else class="import-drop-zone" :class="{ 'is-dragging': dragDepth > 0 }">
-            <span class="import-drop-icon" aria-hidden="true">
-              <span :class="busy ? 'i-lucide:loader-circle import-spin' : 'i-lucide:upload'" />
-            </span>
-            <strong>{{ t(busy ? 'common.loading' : dragDepth > 0 ? 'import.drop-release' : 'import.drop-files') }}</strong>
-            <span class="import-file-types">{{ t('import.supported-files') }}</span>
-            <div class="import-picker-actions">
-              <button type="button" class="import-action" :disabled="busy" @click="chooseFile()">
-                <span class="i-lucide:file-up" aria-hidden="true" />
-                <span>{{ t('import.choose-file') }}</span>
-              </button>
-              <button type="button" class="import-action" :disabled="busy" @click="chooseFile('folder')">
-                <span class="i-lucide:folder-open" aria-hidden="true" />
-                <span>{{ t('import.choose-folder') }}</span>
-              </button>
-            </div>
-          </div>
-          <p v-if="error" role="alert" class="error-message">
-            {{ t(error.key, error.values) }}
-          </p>
+            <label class="backup-choice" :class="{ 'is-selected': backupTargets[profile.id] === 'new' }">
+              <input v-model="backupTargets[profile.id]" type="radio" :name="`backup-target-${profile.id}`" value="new">
+              <span>
+                <strong>{{ t('import.backup-copy') }}</strong>
+                <small>{{ t('import.backup-copy-description') }}</small>
+              </span>
+            </label>
+          </fieldset>
+          <details v-if="backupOptions(profile).length > 1" class="backup-other-target">
+            <summary>{{ t('import.backup-other-target') }}</summary>
+            <SelectField :model-value="backupReplacements[profile.id]" :label="t('import.target')" :options="backupOptions(profile)" :disabled="busy" @update:model-value="changeBackupReplacement(profile.id, $event)" />
+          </details>
         </div>
-        <DialogClose class="dialog-close icon-button" :disabled="busy" :aria-label="t('import.close')">
-          <span class="i-lucide:x" aria-hidden="true" />
-        </DialogClose>
-      </DialogContent>
-    </DialogPortal>
-  </DialogRoot>
+      </div>
+
+      <div v-for="group in groups" :key="group.id" class="folder-save-group">
+        <label class="folder-save-heading">
+          <CheckboxRoot v-if="source === 'folder'" :model-value="enabled[group.id]" class="checkbox" :disabled="busy" @update:model-value="enabled[group.id] = $event === true"><CheckboxIndicator>✓</CheckboxIndicator></CheckboxRoot>
+          <strong>{{ gameLabel(group) }}<template v-if="group.mode !== 'unknown'"> · {{ modeLabel(group) }}</template></strong>
+        </label>
+        <span class="folder-save-path">{{ selected[group.id] }}</span>
+        <small v-if="source === 'folder'">{{ new Date(group.candidates.find(item => item.path === selected[group.id])!.savedAt).toLocaleString(currentLocale, { hour12: false }) }}</small>
+        <details v-if="group.candidates.length > 1">
+          <summary>{{ t('import.select-other-save') }} · {{ group.candidates.length }}</summary>
+          <SelectField v-model="selected[group.id]" :label="t('import.file')" :options="group.candidates.map(candidate => ({ value: candidate.path, label: candidate.path }))" :disabled="busy" />
+        </details>
+        <SelectField v-if="options(group).length > 1" v-model="targets[group.id]" :label="t('import.target')" :options="options(group)" :disabled="busy" />
+        <SelectField v-if="group.game === 'botw' && group.mode === 'unknown' && targets[group.id] === 'new'" v-model="modes[group.id]" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" />
+        <div v-if="previews[group.id]" class="import-preview" aria-live="polite">
+          <span>{{ t('import.newly-complete', { count: previews[group.id]!.completed }) }}</span>
+          <span>{{ t('import.newly-incomplete', { count: previews[group.id]!.incomplete }) }}</span>
+          <span>{{ t('import.replace-manual', { count: previews[group.id]!.replaced }) }}</span>
+          <span v-if="previews[group.id]!.preserved">{{ t('import.keep-manual', { count: previews[group.id]!.preserved }) }}</span>
+        </div>
+      </div>
+
+      <p v-if="error" role="alert" class="error-message">
+        {{ t(error.key, error.values) }}
+      </p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" :disabled="busy" @click="clearSelection">
+          {{ t('common.cancel') }}
+        </button>
+        <button class="button primary" type="submit" :disabled="busy || previewing || (!backup && count === 0)">
+          {{ busy || previewing ? t('common.processing') : backup ? backupAction : count === 1 && groups.some(group => enabled[group.id] && targets[group.id] !== 'new') ? t('import.update-progress') : source === 'folder' ? t('import.save-count', { count }) : t('import.save') }}
+        </button>
+      </div>
+    </form>
+
+    <template v-else>
+      <div v-if="compact" class="import-mobile-stack">
+        <p class="import-mobile-hint">
+          {{ t(busy ? 'common.loading' : 'import.supported-files') }}
+        </p>
+        <div class="import-mobile-choices">
+          <button type="button" class="import-mobile-choice" :disabled="busy" @click="chooseFile()">
+            <span class="import-choice-icon" aria-hidden="true">
+              <span class="i-lucide:file-up" />
+            </span>
+            <strong>{{ t('import.choose-file') }}</strong>
+            <span class="i-lucide:chevron-right import-choice-arrow" aria-hidden="true" />
+          </button>
+          <button type="button" class="import-mobile-choice" :disabled="busy" @click="chooseFile('folder')">
+            <span class="import-choice-icon" aria-hidden="true">
+              <span class="i-lucide:folder-open" />
+            </span>
+            <strong>{{ t('import.choose-folder') }}</strong>
+            <span class="i-lucide:chevron-right import-choice-arrow" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <div v-else class="import-drop-zone" :class="{ 'is-dragging': dragDepth > 0 }">
+        <span class="import-drop-icon" aria-hidden="true">
+          <span :class="busy ? 'i-lucide:loader-circle import-spin' : 'i-lucide:upload'" />
+        </span>
+        <div class="import-drop-copy">
+          <strong>{{ t(busy ? 'common.loading' : dragDepth > 0 ? 'import.drop-release' : 'import.drop-files') }}</strong>
+          <span class="import-file-types">{{ t('import.supported-files') }}</span>
+        </div>
+        <div class="import-picker-actions">
+          <button type="button" class="import-action" :disabled="busy" @click="chooseFile()">
+            <span class="i-lucide:file-up" aria-hidden="true" />
+            <span>{{ t('import.choose-file') }}</span>
+          </button>
+          <button type="button" class="import-action" :disabled="busy" @click="chooseFile('folder')">
+            <span class="i-lucide:folder-open" aria-hidden="true" />
+            <span>{{ t('import.choose-folder') }}</span>
+          </button>
+        </div>
+      </div>
+      <p v-if="error" role="alert" class="error-message">
+        {{ t(error.key, error.values) }}
+      </p>
+    </template>
+  </div>
 </template>
 
 <style scoped>
-.folder-import.is-dragging:not(.import-picker) {
-  border-color: var(--gold);
-}
-.import-picker {
-  width: min(440px, calc(100vw - 32px));
-}
-.import-picker h2 {
-  margin-bottom: 0;
-}
-.import-picker-body {
+.import-panel {
   display: grid;
   gap: 14px;
-  margin-top: 16px;
 }
-.import-picker-body .error-message {
+.import-panel .error-message {
   margin: 0;
+}
+.import-review-form {
+  display: grid;
+  gap: 14px;
 }
 .import-drop-zone {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 28px 20px 20px;
+  gap: 14px;
+  padding: 18px 20px;
   border: 1px dashed #8f97a34d;
   border-radius: 8px;
   background: #171a1d78;
-  text-align: center;
   transition:
     border-color 140ms ease,
     background-color 140ms ease;
@@ -439,11 +429,11 @@ async function save() {
 }
 .import-drop-icon {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  margin-bottom: 4px;
   border: 1px solid #8f97a32b;
   border-radius: 10px;
   background: #abb1ba10;
@@ -454,25 +444,23 @@ async function save() {
     color 140ms ease;
 }
 .import-drop-icon > span {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 }
 .import-drop-zone.is-dragging .import-drop-icon {
   border-color: #d1bb8666;
   background: #d1bb8618;
   color: var(--gold);
 }
-.import-spin {
-  animation: import-spin 1s linear infinite;
+.import-drop-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin-right: auto;
 }
-@keyframes import-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.import-drop-zone strong {
+.import-drop-copy strong {
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
 }
 .import-file-types {
@@ -480,11 +468,9 @@ async function save() {
   font-size: 12px;
 }
 .import-picker-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  margin-top: 14px;
+  display: flex;
+  flex: none;
+  gap: 8px;
   transition: opacity 140ms ease;
 }
 .import-drop-zone.is-dragging .import-picker-actions {
@@ -496,8 +482,8 @@ async function save() {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 38px;
-  padding: 8px 12px;
+  min-height: 36px;
+  padding: 7px 12px;
   border: 1px solid #8f97a340;
   border-radius: var(--radius-control);
   background: #292d33;
@@ -536,11 +522,14 @@ async function save() {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.import-mobile-stack {
+  display: grid;
+  gap: 10px;
+}
 .import-mobile-hint {
-  margin: -4px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.5;
 }
 .import-mobile-choices {
   display: grid;
@@ -558,14 +547,6 @@ async function save() {
   background: #1b1e23;
   color: var(--ink);
   text-align: left;
-  transition:
-    border-color 140ms ease,
-    background-color 140ms ease;
-}
-.import-mobile-choice:active:not(:disabled),
-.import-mobile-choice:hover:not(:disabled) {
-  border-color: #d1bb8678;
-  background: #282c32;
 }
 .import-choice-icon {
   display: inline-flex;
@@ -595,14 +576,14 @@ async function save() {
   color: var(--muted);
 }
 .backup-import-profile + .backup-import-profile {
-  margin-top: 24px;
+  margin-top: 20px;
 }
 .backup-summary {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 14px;
 }
 .backup-summary strong {
@@ -631,17 +612,11 @@ async function save() {
   border-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 7%, transparent);
 }
-.backup-choice:focus-within {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
 .backup-choice input {
   flex: 0 0 auto;
   width: 18px;
   height: 18px;
-  min-height: 0;
   margin: 3px 0 0;
-  padding: 0;
   accent-color: var(--gold);
 }
 .backup-choice > span {
@@ -651,16 +626,15 @@ async function save() {
 }
 .backup-choice strong {
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14px;
 }
 .backup-choice small {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
-  overflow-wrap: anywhere;
 }
 .backup-other-target {
-  margin-top: 12px;
+  margin-top: 10px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -670,5 +644,13 @@ async function save() {
 .backup-other-target :deep(.filter-trigger) {
   width: 100%;
   margin-top: 10px;
+}
+.import-spin {
+  animation: import-spin 1s linear infinite;
+}
+@keyframes import-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>

@@ -59,3 +59,12 @@ describe('game-asset exploration icons', () => {
     expect(categoryIcon('totk', 'shrine-quest')).toBe('i-hyrule:shrine-quest')
   })
 })
+
+it('uses amber for discovered shrines and blue for completed shrines without changing ordinary markers', () => {
+  const shrine = catalog('botw').find(point => point.category === 'shrine')!
+  expect(mapMarkerSvg('botw', shrine, 'incomplete', true)).toContain('color:#e4af56')
+  expect(mapMarkerSvg('botw', shrine, 'complete', false)).toContain('color:#68b9ee')
+  expect(mapMarkerSvg('botw', shrine, 'incomplete')).toContain('color:#d8bd7f')
+  const chest = catalog('botw').find(point => point.category === 'chest')!
+  expect(mapMarkerSvg('botw', chest, 'incomplete', true)).toContain('color:#d8bd7f')
+})

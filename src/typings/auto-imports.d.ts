@@ -9,6 +9,7 @@ declare global {
   const ATLAS_CATALOG_KEY: typeof import('../composables/atlas-catalog').ATLAS_CATALOG_KEY
   const EffectScope: typeof import('vue').EffectScope
   const MAP_CANVAS_KEY: typeof import('../composables/map-canvas').MAP_CANVAS_KEY
+  const ZELDA_NOTES_SYNC_KEY: typeof import('../composables/zelda-notes-sync').ZELDA_NOTES_SYNC_KEY
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
   const catalogEquipmentLabels: typeof import('../composables/game-labels').catalogEquipmentLabels
@@ -31,6 +32,7 @@ declare global {
   const createSharedComposable: typeof import('@vueuse/core').createSharedComposable
   const createTemplatePromise: typeof import('@vueuse/core').createTemplatePromise
   const createUnrefFn: typeof import('@vueuse/core').createUnrefFn
+  const createZeldaNotesSync: typeof import('../composables/zelda-notes-sync').createZeldaNotesSync
   const customRef: typeof import('vue').customRef
   const debouncedRef: typeof import('@vueuse/core').debouncedRef
   const debouncedWatch: typeof import('@vueuse/core').debouncedWatch
@@ -291,6 +293,7 @@ declare global {
   const useWindowFocus: typeof import('@vueuse/core').useWindowFocus
   const useWindowScroll: typeof import('@vueuse/core').useWindowScroll
   const useWindowSize: typeof import('@vueuse/core').useWindowSize
+  const useZeldaNotesSync: typeof import('../composables/zelda-notes-sync').useZeldaNotesSync
   const watch: typeof import('vue').watch
   const watchArray: typeof import('@vueuse/core').watchArray
   const watchAtMost: typeof import('@vueuse/core').watchAtMost
@@ -319,6 +322,9 @@ declare global {
   // @ts-ignore
   export type { MapCanvasContext } from '../composables/map-canvas'
   import('../composables/map-canvas')
+  // @ts-ignore
+  export type { ZeldaNotesAccount, ZeldaNotesConnectionPhase, ZeldaNotesSyncContext } from '../composables/zelda-notes-sync'
+  import('../composables/zelda-notes-sync')
 }
 
 // for vue template auto import
@@ -329,6 +335,7 @@ declare module 'vue' {
     readonly ATLAS_CATALOG_KEY: UnwrapRef<typeof import('../composables/atlas-catalog')['ATLAS_CATALOG_KEY']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly MAP_CANVAS_KEY: UnwrapRef<typeof import('../composables/map-canvas')['MAP_CANVAS_KEY']>
+    readonly ZELDA_NOTES_SYNC_KEY: UnwrapRef<typeof import('../composables/zelda-notes-sync')['ZELDA_NOTES_SYNC_KEY']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly catalogEquipmentLabels: UnwrapRef<typeof import('../composables/game-labels')['catalogEquipmentLabels']>
@@ -351,6 +358,7 @@ declare module 'vue' {
     readonly createSharedComposable: UnwrapRef<typeof import('@vueuse/core')['createSharedComposable']>
     readonly createTemplatePromise: UnwrapRef<typeof import('@vueuse/core')['createTemplatePromise']>
     readonly createUnrefFn: UnwrapRef<typeof import('@vueuse/core')['createUnrefFn']>
+    readonly createZeldaNotesSync: UnwrapRef<typeof import('../composables/zelda-notes-sync')['createZeldaNotesSync']>
     readonly customRef: UnwrapRef<typeof import('vue')['customRef']>
     readonly debouncedRef: UnwrapRef<typeof import('@vueuse/core')['debouncedRef']>
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
@@ -611,6 +619,7 @@ declare module 'vue' {
     readonly useWindowFocus: UnwrapRef<typeof import('@vueuse/core')['useWindowFocus']>
     readonly useWindowScroll: UnwrapRef<typeof import('@vueuse/core')['useWindowScroll']>
     readonly useWindowSize: UnwrapRef<typeof import('@vueuse/core')['useWindowSize']>
+    readonly useZeldaNotesSync: UnwrapRef<typeof import('../composables/zelda-notes-sync')['useZeldaNotesSync']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>
     readonly watchArray: UnwrapRef<typeof import('@vueuse/core')['watchArray']>
     readonly watchAtMost: UnwrapRef<typeof import('@vueuse/core')['watchAtMost']>

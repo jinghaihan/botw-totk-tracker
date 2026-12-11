@@ -190,7 +190,7 @@ export class PointLayer {
       if (spec)
         icon.innerHTML = spec.html
       else
-        icon.innerHTML = mapMarkerSvg(this.game, row.point, row.status)
+        icon.innerHTML = mapMarkerSvg(this.game, row.point, row.status, row.annotation?.discovered)
       const label = document.createElement('span')
       label.textContent = title
       if (village) {

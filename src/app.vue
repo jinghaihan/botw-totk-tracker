@@ -1,20 +1,19 @@
 <script setup lang="ts">
 import type { MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
-import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { h } from 'vue'
-import AtlasSelect from '@/components/atlas-select.vue'
-import ImportDialog from '@/components/import-dialog.vue'
-import LanguageToggle from '@/components/language-toggle.vue'
 import MapCanvas from '@/components/map-canvas.vue'
+import NotesSyncConflicts from '@/components/notes-sync-conflicts.vue'
+import NotesSyncPopover from '@/components/notes-sync-popover.vue'
 import PanelResize from '@/components/panel-resize.vue'
-import ProfileManager from '@/components/profile-manager.vue'
 import SaveContents from '@/components/save-contents.vue'
+import SelectField from '@/components/select-field.vue'
 import { ATLAS_CATALOG_KEY, provideAtlasCatalog } from '@/composables/atlas-catalog'
+import { createZeldaNotesSync, ZELDA_NOTES_SYNC_KEY } from '@/composables/zelda-notes-sync'
 import { AppError } from '@/domain/errors'
 import { loadMaterials } from '@/games/materials'
-import { currentLocale, setLocale, tr as t } from '@/modules/i18n'
-import { downloadBackup } from '@/storage/backup'
+import { tr as t } from '@/modules/i18n'
 import { listProfiles } from '@/storage/profiles'
 import './assets/app.css'
 import './assets/mobile.css'
@@ -34,6 +33,7 @@ const loadCollectionRoute = () => import('@/components/collection-route.vue')
 const ExplorerPanel = defineAsyncComponent(() => import('@/components/explorer-panel.vue'))
 const MaterialAtlas = defineAsyncComponent({ loader: loadMaterialAtlas, loadingComponent: PanelLoading, delay: 80 })
 const CollectionRoute = defineAsyncComponent({ loader: loadCollectionRoute, loadingComponent: PanelLoading, delay: 80 })
+const SettingsPage = defineAsyncComponent(() => import('@/components/settings-page.vue'))
 
 let materialsWarmed = false
 let routeWarmed = false
@@ -51,6 +51,7 @@ function warmRoute() {
     void loadCollectionRoute()
   }
 }
+
 const profiles = shallowRef<SaveProfile[]>([])
 const activeId = useLocalStorage('wilds-atlas:active-profile', '')
 const current = computed(() => profiles.value.find(p => p.id === activeId.value))
@@ -69,8 +70,6 @@ const options = computed(() => profiles.value.map(p => ({ value: p.id, label: p.
 const gameName = computed(() => current.value?.game === 'totk' ? t('game.totk') : current.value?.game === 'botw' ? t('game.botw') : t('game.hyrule-adventure'))
 const error = shallowRef<AppError>()
 const busy = ref(true)
-const importOpen = ref(false)
-const importer = ref<InstanceType<typeof ImportDialog>>()
 const browseGame = useLocalStorage('wilds-atlas:browse-game', 'botw')
 const game = computed(() => current.value?.game ?? (browseGame.value === 'totk' ? 'totk' : 'botw'))
 const mode = computed(() => current.value?.mode ?? (browseGame.value === 'botw-master' ? 'master' : 'normal'))
@@ -84,25 +83,11 @@ function acceptManualProfile(profile: SaveProfile) {
 }
 provide(ATLAS_CATALOG_KEY, provideAtlasCatalog(() => ({ game: game.value, mode: mode.value, profile: current.value }), acceptManualProfile))
 
-const exporting = ref(false)
-async function download() {
-  if (exporting.value)
-    return
-  exporting.value = true
-  error.value = undefined
-  try {
-    await downloadBackup()
-  }
-  catch (e) {
-    error.value = AppError.from(e, 'error.operation-failed')
-  }
-  finally {
-    exporting.value = false
-  }
-}
+const notesSync = createZeldaNotesSync({ onSynced: reload })
+provide(ZELDA_NOTES_SYNC_KEY, notesSync)
+
 useHead(() => ({ title: t('app.title'), htmlAttrs: { 'data-game': game.value } }))
 
-const managerOpen = ref(false)
 const panelOpen = ref(true)
 const urlParams = useUrlSearchParams('history')
 const compact = useMediaQuery('(max-width: 760px)')
@@ -116,14 +101,15 @@ const panelWidth = computed({
   set: (width: number) => { preferredPanelWidth.value = width },
 })
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
-const moreOpen = ref(false)
-const validTabs = ['atlas', 'checklist', 'materials', 'route', 'progress']
+const validTabs = ['atlas', 'checklist', 'materials', 'route', 'progress', 'settings']
 const hasRoute = computed(() => game.value === 'botw')
 const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'atlas')
+const isMapTab = computed(() => tab.value !== 'progress' && tab.value !== 'settings')
 const materialsVisited = ref(tab.value === 'materials')
 const routeVisited = ref(tab.value === 'route')
 const exploreLayer = ref<MapLayer>('surface')
 const activeMapLayer = computed<MapLayer>(() => (tab.value === 'atlas' || tab.value === 'checklist') && game.value === 'totk' ? exploreLayer.value : 'surface')
+const showHeaderSync = computed(() => !compact.value && Boolean(current.value?.game === 'botw' && current.value.zeldaNotesAccountId))
 
 watch([busy, hasRoute], ([loading, available]) => {
   if (!loading && !available && (tab.value === 'route' || tab.value === 'materials'))
@@ -132,7 +118,6 @@ watch([busy, hasRoute], ([loading, available]) => {
 watch(compact, (mobile) => {
   if (!mobile && tab.value === 'checklist')
     tab.value = 'atlas'
-  moreOpen.value = false
 })
 watch(tab, (value) => {
   if (value === 'materials')
@@ -147,6 +132,16 @@ watch(() => urlParams.view, (value) => {
   const next = validTabs.includes(String(value)) ? String(value) : 'atlas'
   tab.value = (next === 'route' || next === 'materials') && !busy.value && !hasRoute.value ? 'atlas' : next
 })
+
+function openSettings(sectionId?: string) {
+  tab.value = 'settings'
+  if (sectionId) {
+    nextTick(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+}
+
 async function reload() {
   profiles.value = await listProfiles()
   if (!current.value)
@@ -166,6 +161,8 @@ onMounted(async () => {
   }
   finally {
     busy.value = false
+    if (!compact.value && profiles.value.some(profile => profile.zeldaNotesAccountId))
+      void notesSync.refreshStatus(true)
     if (hasRoute.value && !compact.value) {
       const schedule = globalThis.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200))
       schedule(() => {
@@ -178,7 +175,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="atlas-app" :class="{ 'is-map': tab !== 'progress' }" :data-game="game" :style="{ '--panel-width': `${panelWidth}px` }">
+  <div class="atlas-app" :class="{ 'is-map': isMapTab }" :data-game="game" :style="{ '--panel-width': `${panelWidth}px` }">
     <a class="skip-link" href="#atlas-main">{{ t('app.skip-to-content') }}</a>
     <TabsRoot v-model="tab" class="app-frame">
       <aside v-if="!compact" class="atlas-rail" :aria-label="t('profile.contents')">
@@ -207,17 +204,17 @@ onMounted(async () => {
           <span class="i-lucide:panel-left-open" aria-hidden="true" />
         </button>
         <div class="rail-tools">
-          <button type="button" class="rail-tool" :aria-label="t('import.open-picker')" :title="t('import.open-picker')" @click="importer?.openPicker()">
-            <span class="i-lucide:upload" aria-hidden="true" />
+          <button
+            type="button"
+            class="rail-tool"
+            :class="{ 'is-active': tab === 'settings' }"
+            :aria-current="tab === 'settings' ? 'page' : undefined"
+            :aria-label="t('settings.title')"
+            :title="t('settings.title')"
+            @click="tab = 'settings'"
+          >
+            <span class="i-lucide:settings" aria-hidden="true" />
           </button>
-          <button type="button" class="rail-tool" :aria-label="t('profile.export')" :title="t('profile.export')" :disabled="exporting || !profiles.length" @click="download">
-            <span class="i-lucide:save" aria-hidden="true" />
-          </button>
-          <button type="button" class="rail-tool" :aria-label="t('profile.manage')" :title="t('profile.manage')" @click="managerOpen = true">
-            <span class="i-lucide:settings-2" aria-hidden="true" />
-          </button>
-          <span class="rail-divider" aria-hidden="true" />
-          <LanguageToggle class="rail-tool" side="right" />
           <a class="rail-tool" href="https://github.com/jinghaihan/botw-totk-tracker" target="_blank" rel="noopener noreferrer" :aria-label="t('app.github')" :title="t('app.github')">
             <span class="i-lucide:github" aria-hidden="true" />
           </a>
@@ -225,14 +222,14 @@ onMounted(async () => {
       </aside>
       <header v-if="compact" class="atlas-header">
         <div class="header-main">
-          <AtlasSelect v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+          <SelectField v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
         </div>
         <div class="mobile-header-actions">
           <button v-if="tab === 'atlas' || tab === 'checklist'" class="mobile-filter-button" @click="explorer?.openFilters()">
             <span class="i-lucide:sliders-horizontal" aria-hidden="true" />{{ t('mobile.filters') }}
           </button>
-          <button class="icon-button" :aria-label="t('mobile.more')" @click="moreOpen = true">
-            <span class="i-lucide:ellipsis" aria-hidden="true" />
+          <button class="icon-button" :aria-label="t('settings.title')" :aria-current="tab === 'settings' ? 'page' : undefined" @click="tab = tab === 'settings' ? 'atlas' : 'settings'">
+            <span class="i-lucide:settings" aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -240,12 +237,12 @@ onMounted(async () => {
         <p v-if="error" class="error-message app-error" role="alert">
           {{ t(error.key, error.values) }}
         </p>
-        <div v-if="!busy || current" class="map-page" :hidden="tab === 'progress'">
+        <div v-if="!busy || current" class="map-page" :hidden="!isMapTab">
           <MapCanvas
             :game="game"
             :layer="activeMapLayer"
             :panel-open="!compact && panelOpen"
-            :visible="tab !== 'progress'"
+            :visible="isMapTab"
             :hide-map-on-mobile="tab === 'checklist'"
             :docked-bottom-on-mobile="tab === 'materials' || tab === 'route'"
           >
@@ -263,7 +260,8 @@ onMounted(async () => {
             >
               <template v-if="!compact" #drawer-top>
                 <div class="drawer-top">
-                  <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <SelectField v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
                   <button type="button" class="icon-button panel-collapse" :aria-label="t('explore.collapse')" :title="t('explore.collapse')" @click="panelOpen = false">
                     <span class="i-lucide:panel-left-close" aria-hidden="true" />
                   </button>
@@ -280,7 +278,8 @@ onMounted(async () => {
             >
               <template v-if="!compact" #drawer-top>
                 <div class="drawer-top">
-                  <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <SelectField v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
                   <button type="button" class="icon-button panel-collapse" :aria-label="t('material.collapse')" :title="t('material.collapse')" @click="panelOpen = false">
                     <span class="i-lucide:panel-left-close" aria-hidden="true" />
                   </button>
@@ -298,7 +297,8 @@ onMounted(async () => {
             >
               <template v-if="!compact" #drawer-top>
                 <div class="drawer-top">
-                  <AtlasSelect v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <SelectField v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
                   <button type="button" class="icon-button panel-collapse" :aria-label="t('route.collapse')" :title="t('route.collapse')" @click="panelOpen = false">
                     <span class="i-lucide:panel-left-close" aria-hidden="true" />
                   </button>
@@ -315,7 +315,7 @@ onMounted(async () => {
                 {{ progressSubtitle }}
               </p>
             </div>
-            <AtlasSelect v-if="!compact && profiles.length" v-model="activeId" class="journal-profile" :label="t('profile.switch')" :options="options" />
+            <SelectField v-if="!compact && profiles.length" v-model="activeId" class="journal-profile" :label="t('profile.switch')" :options="options" />
           </header>
           <SaveContents v-if="current" :key="current.id" :profile="current" />
           <div v-else class="journal-empty">
@@ -325,15 +325,25 @@ onMounted(async () => {
             <h2>{{ t('profile.empty') }}</h2>
             <p>{{ t('progress.empty-description') }}</p>
             <div class="journal-empty-actions">
-              <button type="button" class="button primary" @click="importer?.openPicker()">
+              <button type="button" class="button primary" @click="openSettings('settings-import')">
                 <span class="i-lucide:upload" aria-hidden="true" />{{ t('import.save') }}
               </button>
-              <button type="button" class="button secondary" @click="managerOpen = true">
-                <span class="i-lucide:settings-2" aria-hidden="true" />{{ t('profile.manage') }}
+              <button type="button" class="button secondary" @click="openSettings()">
+                <span class="i-lucide:settings" aria-hidden="true" />{{ t('settings.title') }}
               </button>
             </div>
           </div>
         </div>
+        <SettingsPage
+          v-if="tab === 'settings' && !busy"
+          :profiles="profiles"
+          :active-id="activeId"
+          :game="game"
+          :mode="mode"
+          @changed="reload"
+          @created="openProfile"
+          @select="activeId = $event"
+        />
         <div v-if="busy" class="map-loading" role="status">
           {{ t('common.loading') }}
         </div>
@@ -356,45 +366,6 @@ onMounted(async () => {
         </button>
       </nav>
     </TabsRoot>
-    <DialogRoot v-if="compact" v-model:open="moreOpen">
-      <DialogPortal>
-        <DialogOverlay class="dialog-overlay mobile-sheet-overlay" />
-        <DialogContent class="dialog-content mobile-sheet mobile-menu" :aria-describedby="undefined">
-          <header class="mobile-sheet-heading">
-            <DialogTitle>{{ t('mobile.more') }}</DialogTitle>
-            <DialogClose class="icon-button" :aria-label="t('point.close')">
-              <span class="i-lucide:x" aria-hidden="true" />
-            </DialogClose>
-          </header>
-          <div class="mobile-menu-actions">
-            <button @click="moreOpen = false; managerOpen = true">
-              <span class="i-lucide:settings-2" aria-hidden="true" />{{ t('profile.manage') }}
-            </button>
-            <button :disabled="exporting || !profiles.length" @click="moreOpen = false; download()">
-              <span class="i-lucide:save" aria-hidden="true" />{{ t('profile.export') }}
-            </button>
-            <button @click="moreOpen = false; importer?.openPicker()">
-              <span class="i-lucide:upload" aria-hidden="true" />{{ t('import.open-picker') }}
-            </button>
-          </div>
-          <label class="mobile-language">
-            <span><span class="i-lucide:languages" aria-hidden="true" />{{ t('mobile.language') }}</span>
-            <AtlasSelect :model-value="currentLocale" :label="t('mobile.language')" :options="[{ value: 'zh-CN', label: '简体中文' }, { value: 'zh-TW', label: '繁體中文' }, { value: 'ja-JP', label: '日本語' }, { value: 'ko-KR', label: '한국어' }, { value: 'en-US', label: 'English' }]" @update:model-value="setLocale" />
-          </label>
-        </DialogContent>
-      </DialogPortal>
-    </DialogRoot>
-    <ImportDialog ref="importer" v-model:open="importOpen" :profiles="profiles" :active-id="activeId" @selected="managerOpen = false" @imported="openProfile" />
-    <ProfileManager
-      v-model:open="managerOpen"
-      :profiles="profiles"
-      :active-id="activeId"
-      :game="game"
-      :mode="mode"
-      @changed="reload"
-      @created="openProfile"
-      @import="importer?.openPicker()"
-      @select="activeId = $event"
-    />
+    <NotesSyncConflicts />
   </div>
 </template>

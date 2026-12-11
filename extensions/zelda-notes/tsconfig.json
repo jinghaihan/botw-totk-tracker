@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "types": ["chrome", "node"], "noUnusedLocals": true },
+  "include": ["./*.ts", "../../src/domain/zelda-notes*.ts"],
+  "exclude": []
+}
