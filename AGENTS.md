@@ -18,6 +18,11 @@
 - Save each successful screenshot immediately and verify the image before replacing README assets.
 - Screenshot updates do not require rerunning the full test suite or deploying the site.
 
+## Data lists
+
+- Use the shared measured virtual list for scrollable data lists. Do not add manual pagination, show-more buttons, or a separate list-window implementation. Keep search, selection, and return scroll positions working with virtualized rows.
+- Perform local UI checks yourself. Request Gemini or another external UI review only when the user explicitly asks for that review.
+
 ## Language
 
 - Write documentation, code comments, and developer-facing messages in English.

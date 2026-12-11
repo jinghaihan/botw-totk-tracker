@@ -806,6 +806,7 @@ summary {
   color: #9ba3ae;
 }
 .point-list {
+  overflow-anchor: none;
   min-height: 72px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -915,33 +916,6 @@ summary {
   font-size: 12px;
   min-height: 35px;
 }
-.pagination {
-  flex: none;
-  padding: 8px 10px;
-  border-top: 1px solid var(--line);
-}
-.pagination > div {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  justify-content: center;
-}
-.pagination button {
-  min-width: var(--control-compact-height);
-  height: var(--control-compact-height);
-  background: transparent;
-  color: #949ca7;
-  border-radius: var(--radius-control);
-  font-size: 12px;
-}
-.pagination button[data-selected] {
-  color: #d4dfc5;
-  background: #99a0ab21;
-}
-.pagination span {
-  color: #818b98;
-  font-size: 11px;
-}
 .map-banner {
   position: absolute;
   top: 20px;
@@ -1044,6 +1018,7 @@ summary {
     box-shadow 140ms ease;
 }
 .detail-body {
+  overflow-anchor: none;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -1247,6 +1222,7 @@ summary {
   margin: 0;
 }
 .collection-checklist .point-list {
+  overflow-anchor: none;
   max-height: 60dvh;
   overflow: auto;
   border: 1px solid var(--line);
@@ -2207,10 +2183,6 @@ summary {
   .ordered-point-icon {
     width: 16px;
     height: 16px;
-  }
-  .pagination button {
-    min-width: 24px;
-    padding-inline: 3px;
   }
 }
 @container atlas-panel (width < 240px) {

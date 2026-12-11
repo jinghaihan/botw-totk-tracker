@@ -3,6 +3,7 @@ import type { ProgressRow, ShrineState } from '@/domain/exploration'
 import type { GameId } from '@/domain/game'
 import type { RouteVideoGuide } from '@/games/collection-route/videos'
 import { DialogClose, DialogContent, DialogDescription, DialogPortal, DialogRoot, DialogTitle, DropdownMenuContent, DropdownMenuItemIndicator, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
+import { useMeasuredList } from '@/composables/measured-list'
 import { coordinateLabel } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
 import { categoryLabel, pointCategoryLabel, statusLabels } from '@/games/catalog'
@@ -19,6 +20,9 @@ const emit = defineEmits<{ toggleComplete: [row: ProgressRow], setShrineState: [
 const open = defineModel<boolean>('open', { required: true })
 const body = ref<HTMLElement>()
 const scrolled = ref(false)
+const chestList = ref<HTMLElement>()
+const chestVirtual = useMeasuredList(chestList, () => props.children, () => 57, { scrollElement: () => body.value })
+const visibleChests = computed(() => chestVirtual.indices.value.map(index => ({ child: props.children[index], index })))
 const stateMenuOpen = ref(false)
 const shrineStates: ShrineState[] = ['undiscovered', 'discovered', 'complete']
 const shrine = computed(() => props.row && shrineState(props.row))
@@ -144,12 +148,16 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
               <h3>{{ chestLabel }}</h3>
               <span>{{ openedChests }} / {{ children.length }}</span>
             </div>
-            <div v-for="child in children" :key="child.point.id" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
-              <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
-              <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
-              <button type="button" class="icon-button completion-toggle" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
-                <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
-              </button>
+            <div ref="chestList">
+              <div aria-hidden="true" :style="{ height: `${chestVirtual.window.value.top}px` }" />
+              <div v-for="{ child, index } in visibleChests" :key="child.point.id" :data-virtual-index="index" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
+                <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
+                <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
+                <button type="button" class="icon-button completion-toggle" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
+                  <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+                </button>
+              </div>
+              <div aria-hidden="true" :style="{ height: `${chestVirtual.window.value.bottom}px` }" />
             </div>
           </section>
           <div v-else-if="row.chests?.complete !== undefined" class="shrine-chests shrine-chests-heading">

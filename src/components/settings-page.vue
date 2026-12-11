@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { GameId, GameMode } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
+import { useMeasuredList } from '@/composables/measured-list'
 import { useZeldaNotesSync } from '@/composables/zelda-notes-sync'
 import { AppError } from '@/domain/errors'
 import { currentLocale, setLocale, tr as t } from '@/modules/i18n'
@@ -17,6 +18,13 @@ const extensionDownload = `${import.meta.env.BASE_URL}downloads/zelda-notes-exte
 const unlinkedAccount = '__none__'
 
 const notes = useZeldaNotesSync()
+const page = ref<HTMLElement>()
+const profileList = ref<HTMLElement>()
+const accountList = ref<HTMLElement>()
+const profileVirtual = useMeasuredList(profileList, () => props.profiles, () => 110, { scrollElement: () => page.value })
+const accountVirtual = useMeasuredList(accountList, () => notes.accounts.value, () => 58, { scrollElement: () => page.value })
+const visibleProfiles = computed(() => profileVirtual.indices.value.map(index => ({ profile: props.profiles[index], index })))
+const visibleAccounts = computed(() => accountVirtual.indices.value.map(index => ({ account: notes.accounts.value[index], index })))
 
 const profileError = shallowRef<AppError>()
 const profileBusy = ref(false)
@@ -174,7 +182,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="settings-page">
+  <div ref="page" class="settings-page">
     <div class="settings-container">
       <header class="settings-heading">
         <h1>{{ t('settings.title') }}</h1>
@@ -232,8 +240,9 @@ onMounted(() => {
           </div>
         </form>
 
-        <ul v-if="profiles.length" class="settings-profile-list">
-          <li v-for="profile in profiles" :key="profile.id" class="settings-card settings-profile-item" :class="{ 'is-active': profile.id === activeId }">
+        <ul v-if="profiles.length" ref="profileList" class="settings-profile-list">
+          <li role="presentation" aria-hidden="true" :style="{ height: `${profileVirtual.window.value.top}px` }" />
+          <li v-for="{ profile, index } in visibleProfiles" :key="profile.id" :data-virtual-index="index" :style="{ marginBottom: index < profiles.length - 1 ? '10px' : 0 }" class="settings-card settings-profile-item" :class="{ 'is-active': profile.id === activeId }">
             <form v-if="editing === profile.id" class="settings-rename-form" @submit.prevent="saveRename(profile)">
               <input v-model="draft" maxlength="80" :disabled="profileBusy" :aria-label="t('profile.name')">
               <button type="submit" class="button primary" :disabled="profileBusy">
@@ -303,6 +312,7 @@ onMounted(() => {
               </div>
             </template>
           </li>
+          <li role="presentation" aria-hidden="true" :style="{ height: `${profileVirtual.window.value.bottom}px` }" />
         </ul>
 
         <div v-else-if="!creating" class="settings-card settings-empty">
@@ -400,8 +410,9 @@ onMounted(() => {
               </button>
             </div>
 
-            <ul v-if="notes.accounts.value.length" class="settings-account-list">
-              <li v-for="account in notes.accounts.value" :key="account.id" class="settings-account-row">
+            <ul v-if="notes.accounts.value.length" ref="accountList" class="settings-account-list">
+              <li role="presentation" aria-hidden="true" :style="{ height: `${accountVirtual.window.value.top}px` }" />
+              <li v-for="{ account, index } in visibleAccounts" :key="account.id" :data-virtual-index="index" :style="{ marginBottom: index < notes.accounts.value.length - 1 ? '8px' : 0 }" class="settings-account-row">
                 <span class="settings-account-info">
                   <span class="settings-status-dot" aria-hidden="true" />
                   <strong>{{ account.nickname }}</strong>
@@ -410,6 +421,7 @@ onMounted(() => {
                   {{ t('notes.remove-account') }}
                 </button>
               </li>
+              <li role="presentation" aria-hidden="true" :style="{ height: `${accountVirtual.window.value.bottom}px` }" />
             </ul>
             <p v-else-if="!notes.authenticating.value" class="settings-muted-row">
               {{ t('notes.no-accounts') }}
@@ -473,6 +485,7 @@ onMounted(() => {
 .settings-page {
   height: 100%;
   overflow-y: auto;
+  overflow-anchor: none;
   padding: 40px 28px 72px;
   background: #1c1e22;
 }
@@ -595,7 +608,6 @@ onMounted(() => {
 }
 .settings-profile-list {
   display: grid;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -822,7 +834,6 @@ onMounted(() => {
 }
 .settings-account-list {
   display: grid;
-  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;

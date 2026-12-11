@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
-import type { MaterialDataset, MaterialLocation } from '@/domain/material'
+import type { MaterialDataset, MaterialDefinition, MaterialLocation } from '@/domain/material'
+import { useMeasuredList } from '@/composables/measured-list'
 import { coordinateLabel } from '@/domain/coordinates'
 import { searchMaterials } from '@/domain/material'
 import { materialKindIcon } from '@/games/material-marker'
@@ -18,7 +19,6 @@ const chosen = ref('')
 const kindFilter = ref<'all' | MaterialLocation['kind']>('all')
 const list = ref<HTMLElement>()
 const savedScroll = ref(0)
-const limit = ref(60)
 const kindOrder: MaterialLocation['kind'][] = ['shop', 'gather', 'animal', 'ore', 'area']
 
 const material = computed(() => data.value?.materials.find(item => item.id === chosen.value))
@@ -38,6 +38,9 @@ const kindCounts = computed(() => {
   return kindOrder.filter(kind => counts.has(kind)).map(kind => ({ kind, count: counts.get(kind)! }))
 })
 const rows = computed(() => kindFilter.value === 'all' ? allRows.value : allRows.value.filter(row => row.point.material?.location.kind === kindFilter.value))
+const virtual = useMeasuredList<ProgressRow | MaterialDefinition>(list, () => material.value ? rows.value : materials.value, () => 64)
+const visibleMaterials = computed(() => virtual.indices.value.map(index => ({ item: materials.value[index], index })))
+const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: rows.value[index], index })))
 const showRowKind = computed(() => kindCounts.value.length > 1 && kindFilter.value === 'all')
 const selectedMeta = computed(() => {
   const count = t('material.locations', { count: rows.value.length })
@@ -47,8 +50,7 @@ const selectedMeta = computed(() => {
 })
 
 watch(rows, rows => emit('rows', rows), { immediate: true })
-watch(kindFilter, () => {
-  limit.value = 60
+watch([search, kindFilter], () => {
   list.value?.scrollTo({ top: 0 })
 })
 
@@ -56,7 +58,6 @@ function chooseMaterial(id: string) {
   savedScroll.value = list.value?.scrollTop ?? 0
   chosen.value = id
   kindFilter.value = 'all'
-  limit.value = 60
   nextTick(() => list.value?.scrollTo({ top: 0 }))
 }
 
@@ -66,6 +67,7 @@ function backToList() {
   nextTick(() => {
     if (list.value)
       list.value.scrollTop = savedScroll.value
+    virtual.onScroll()
   })
 }
 
@@ -126,18 +128,19 @@ watch(() => props.active, active => active && !data.value && load(), { immediate
         </button>
       </div>
       <section ref="list" class="point-list material-list" :aria-label="t(material ? 'material.location-list' : 'material.list')">
+        <div aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
         <template v-if="!material">
           <div v-if="!materials.length" class="empty-results">
             <h3>{{ t('explore.no-results') }}</h3>
           </div>
-          <button v-for="item in materials" :key="item.id" type="button" class="material-choice" @click="chooseMaterial(item.id)">
+          <button v-for="{ item, index } in visibleMaterials" :key="item.id" :data-virtual-index="index" :data-item-id="item.id" type="button" class="material-choice" @click="chooseMaterial(item.id)">
             <span class="material-icon" :style="materialIconStyle(item.icon, 40)" aria-hidden="true" />
             <span class="point-copy"><strong>{{ item.names[currentLocale] }}</strong><small>{{ t(`material.${item.group}`) }} · {{ t('material.locations', { count: item.locations.length }) }}</small></span>
             <span class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
           </button>
         </template>
         <template v-else>
-          <div v-for="row in rows.slice(0, limit)" :key="row.point.id" class="point-row material-location" :class="{ selected: selected === row.point.id }">
+          <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row material-location" :class="{ selected: selected === row.point.id }">
             <button type="button" class="point-row-details" @click="emit('select', row.point.id)">
               <span class="point-copy">
                 <strong>{{ t('material.nearby', { name: row.point.regionLabel ?? '' }) }}</strong>
@@ -150,10 +153,8 @@ watch(() => props.active, active => active && !data.value && load(), { immediate
               </span>
             </button>
           </div>
-          <button v-if="rows.length > limit" type="button" class="button secondary material-more" @click="limit += 60">
-            {{ t('material.show-more') }}
-          </button>
         </template>
+        <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
       </section>
     </template>
   </div>

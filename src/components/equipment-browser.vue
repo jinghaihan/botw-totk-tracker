@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import type { EquipmentDataset, EquipmentKind } from '@/domain/equipment'
+import type { EquipmentDataset, EquipmentDefinition, EquipmentKind } from '@/domain/equipment'
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameMode } from '@/domain/game'
+import { useMeasuredList } from '@/composables/measured-list'
 import { equipmentModifierKey, searchEquipment } from '@/domain/equipment'
 import { equipmentIconStyle, equipmentRows, equipmentSourceIcon, loadEquipment } from '@/games/equipment'
 import { currentLocale, tr as t } from '@/modules/i18n'
@@ -18,7 +19,6 @@ const chosen = ref('')
 const list = ref<HTMLElement>()
 const browser = ref<HTMLElement>()
 const savedScroll = ref(0)
-const limit = ref(60)
 const sourceKind = ref('')
 const kinds: EquipmentKind[] = ['weapon', 'bow', 'shield', 'armor']
 const item = computed(() => data.value?.items.find(item => item.id === chosen.value))
@@ -26,10 +26,12 @@ const items = computed(() => searchEquipment(data.value?.items ?? [], query.valu
 const allRows = computed(() => data.value && item.value ? equipmentRows(data.value, item.value, props.mode, currentLocale.value) : [])
 const sourceKinds = computed(() => [...new Set(allRows.value.map(row => row.point.equipmentSource!.location.kind))])
 const rows = computed(() => sourceKind.value ? allRows.value.filter(row => row.point.equipmentSource!.location.kind === sourceKind.value) : allRows.value)
+const virtual = useMeasuredList<ProgressRow | EquipmentDefinition>(list, () => item.value ? rows.value : items.value, () => item.value ? 72 : 64, { scrollElement: () => item.value ? browser.value : list.value })
+const visibleItems = computed(() => virtual.indices.value.map(index => ({ entry: items.value[index], index })))
+const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: rows.value[index], index })))
 const upgrades = computed(() => item.value?.upgrades?.filter(upgrade => upgrade.stars > 0) ?? [])
 watch(rows, rows => emit('rows', rows), { immediate: true })
 watch([query, kind, sourceKind], () => {
-  limit.value = 60
   const target = chosen.value ? browser.value : list.value
   target?.scrollTo({ top: 0 })
 })
@@ -39,11 +41,11 @@ function choose(id: string) {
     savedScroll.value = list.value?.scrollTop ?? 0
   chosen.value = id
   sourceKind.value = ''
-  limit.value = 60
   nextTick(() => {
     const target = id ? browser.value : list.value
     if (target)
       target.scrollTop = id ? 0 : savedScroll.value
+    virtual.onScroll()
   })
 }
 function modifier(row: ProgressRow) {
@@ -128,21 +130,20 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
       {{ t('common.loading') }}
     </p>
     <section v-else ref="list" class="point-list material-list equipment-list" :aria-label="t(item ? 'gear.sources' : 'gear.list')">
+      <div aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
       <template v-if="!item">
         <div v-if="!items.length" class="empty-results">
           <h3>{{ t('explore.no-results') }}</h3>
         </div>
-        <button v-for="entry in items.slice(0, limit)" :key="entry.id" type="button" class="material-choice equipment-choice" @click="choose(entry.id)">
+        <button v-for="{ entry, index } in visibleItems" :key="entry.id" :data-virtual-index="index" :data-item-id="entry.id" type="button" class="material-choice equipment-choice" @click="choose(entry.id)">
           <span class="material-icon" :style="equipmentIconStyle(entry.icon)" aria-hidden="true" />
           <span class="point-copy"><strong>{{ entry.names[currentLocale] }}</strong><small>{{ t(`gear.${entry.kind}`) }}<template v-if="entry.kind === 'armor'"> · {{ t('gear.defense') }} {{ entry.defense }}</template><template v-else> · {{ entry.guard ?? entry.attack }}<template v-if="entry.arrows && entry.arrows > 1"> × {{ entry.arrows }}</template> · {{ t('gear.durability') }} {{ entry.durability }}</template></small></span>
           <span class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
         </button>
-        <button v-if="items.length > limit" type="button" class="button secondary material-more" @click="limit += 60">
-          {{ t('material.show-more') }}
-        </button>
+        <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
       </template>
       <template v-else>
-        <div v-for="row in rows.slice(0, limit)" :key="row.point.id" class="point-row material-location equipment-location" :class="{ selected: selected === row.point.id }">
+        <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row material-location equipment-location" :class="{ selected: selected === row.point.id }">
           <button type="button" class="point-row-details" @click="emit('select', row.point.id)">
             <span class="equipment-source-icon" aria-hidden="true"><span :class="equipmentSourceIcon(row.point.equipmentSource!.location.kind, row.point)" /></span>
             <span class="point-copy"><strong>{{ row.point.equipmentSource!.location.kind === 'interior' ? row.point.regionLabel : t('material.nearby', { name: row.point.regionLabel ?? '' }) }}</strong>
@@ -151,9 +152,7 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
             </span>
           </button>
         </div>
-        <button v-if="rows.length > limit" type="button" class="button secondary material-more" @click="limit += 60">
-          {{ t('material.show-more') }}
-        </button>
+        <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
         <p v-if="item.amiiboSources?.length" class="equipment-empty equipment-amiibo">
           {{ t('gear.obtain') }} · {{ t('gear.amiibo') }}
         </p>

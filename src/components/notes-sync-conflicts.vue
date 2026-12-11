@@ -2,6 +2,7 @@
 import type { ZeldaNotesConflict } from '@/domain/zelda-notes-sync'
 import { CheckboxIndicator, CheckboxRoot, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import { useGameLabels } from '@/composables/game-labels'
+import { useMeasuredList } from '@/composables/measured-list'
 import { useZeldaNotesSync } from '@/composables/zelda-notes-sync'
 import { pointIcon } from '@/games/category-icons'
 import { tr as t } from '@/modules/i18n'
@@ -9,8 +10,11 @@ import { tr as t } from '@/modules/i18n'
 const notes = useZeldaNotesSync()
 const labels = useGameLabels(() => 'botw')
 const selected = ref<string[]>([])
+const list = ref<HTMLElement>()
 const review = notes.pendingSync
 const rows = computed(() => review.value?.conflicts.map(conflict => ({ ...conflict, point: labels.localize(conflict.point) })) ?? [])
+const virtual = useMeasuredList(list, () => rows.value, () => 64)
+const visibleRows = computed(() => virtual.indices.value.map(index => ({ conflict: rows.value[index], index })))
 let returnFocus: HTMLElement | undefined
 watch(review, (next, previous) => {
   selected.value = []
@@ -73,8 +77,9 @@ function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
           </span>
           <span class="notes-conflict-col-adopt">{{ t('notes.adopt-official') }}</span>
         </div>
-        <ul class="notes-conflict-list">
-          <li v-for="conflict in rows" :key="conflict.point.id" class="notes-conflict-row" :class="{ 'is-selected': selected.includes(conflict.point.id) }">
+        <ul ref="list" class="notes-conflict-list">
+          <li role="presentation" aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
+          <li v-for="{ conflict, index } in visibleRows" :key="conflict.point.id" :data-virtual-index="index" class="notes-conflict-row" :class="{ 'is-selected': selected.includes(conflict.point.id) }">
             <label class="notes-conflict-main" :for="`notes-conflict-${conflict.point.id}`">
               <span class="notes-conflict-name">
                 <span :class="pointIcon('botw', conflict.point)" aria-hidden="true" />
@@ -90,6 +95,7 @@ function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
               <CheckboxIndicator><span class="i-lucide:check" aria-hidden="true" /></CheckboxIndicator>
             </CheckboxRoot>
           </li>
+          <li role="presentation" aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
         </ul>
         <p v-if="notes.errorCode.value" class="error-message" role="alert">
           {{ t(`notes.error-${notes.errorCode.value}`) }}
@@ -175,6 +181,7 @@ function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
   text-align: center;
 }
 .notes-conflict-list {
+  overflow-anchor: none;
   flex: 1 1 auto;
   min-height: 0;
   margin: 0;
@@ -192,7 +199,7 @@ function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
   border-top: 1px solid #8f97a31c;
   transition: background-color 120ms ease;
 }
-.notes-conflict-row:first-child {
+.notes-conflict-row[data-virtual-index='0'] {
   border-top: 0;
 }
 .notes-conflict-row:hover {

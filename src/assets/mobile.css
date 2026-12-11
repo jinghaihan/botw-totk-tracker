@@ -215,16 +215,6 @@
     height: 44px;
     min-width: 44px;
   }
-  .mobile-list .pagination {
-    flex: none;
-    padding: 6px 12px;
-    min-height: 56px;
-  }
-  .mobile-list .pagination button {
-    min-width: 40px;
-    height: 40px;
-    font-size: 14px;
-  }
   .mobile-map-layers {
     position: absolute;
     top: 16px;

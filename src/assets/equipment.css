@@ -20,13 +20,14 @@
 }
 .equipment-showing-info {
   overflow-y: auto;
+  overflow-anchor: none;
 }
 .equipment-showing-info > .equipment-list {
   flex: none;
   overflow: visible;
   padding-top: 0;
 }
-.equipment-showing-info > .equipment-list > .equipment-location:first-child {
+.equipment-showing-info > .equipment-list > .equipment-location[data-virtual-index='0'] {
   border-top: 0;
 }
 .equipment-stats {

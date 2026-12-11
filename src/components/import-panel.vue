@@ -3,6 +3,7 @@ import type { GameSnapshot } from '@/domain/game'
 import type { FolderSaveGroup } from '@/games/import-folder'
 import type { SaveProfile } from '@/storage/profiles'
 import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
+import { useMeasuredList } from '@/composables/measured-list'
 import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
@@ -28,6 +29,14 @@ const backupReplacements = ref<Record<string, string>>({})
 const singleSave = shallowRef<GameSnapshot>()
 const groups = shallowRef<FolderSaveGroup[]>([])
 const selected = ref<Record<string, string>>({})
+const host = ref<HTMLElement>()
+const backupList = ref<HTMLElement>()
+const groupList = ref<HTMLElement>()
+const scrollElement = () => host.value?.closest<HTMLElement>('.settings-page') ?? undefined
+const backupVirtual = useMeasuredList(backupList, () => backup.value?.profiles ?? [], () => 240, { scrollElement })
+const groupVirtual = useMeasuredList(groupList, () => groups.value, () => 200, { scrollElement })
+const visibleBackups = computed(() => backupVirtual.indices.value.map(index => ({ profile: backup.value!.profiles[index], index })))
+const visibleGroups = computed(() => groupVirtual.indices.value.map(index => ({ group: groups.value[index], index })))
 const targets = ref<Record<string, string>>({})
 const modes = ref<Record<string, string>>({})
 const previews = shallowRef<Record<string, ReturnType<typeof planProgressImport>>>({})
@@ -275,6 +284,7 @@ async function save() {
 
 <template>
   <div
+    ref="host"
     class="import-panel"
     :class="{ 'is-dragging': dragDepth > 0 }"
     :aria-busy="busy"
@@ -287,8 +297,9 @@ async function save() {
     <input ref="folderInput" type="file" webkitdirectory multiple :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
 
     <form v-if="backup || groups.length" class="import-review-form" @submit.prevent="save">
-      <div v-if="backup" class="backup-profiles">
-        <div v-for="profile in backup.profiles" :key="profile.id" class="backup-import-profile">
+      <div v-if="backup" ref="backupList" class="backup-profiles">
+        <div aria-hidden="true" :style="{ height: `${backupVirtual.window.value.top}px` }" />
+        <div v-for="{ profile, index } in visibleBackups" :key="profile.id" :data-virtual-index="index" :style="{ marginBottom: index < backup.profiles.length - 1 ? '20px' : 0 }" class="backup-import-profile">
           <p class="backup-summary">
             <strong>{{ profile.name }}</strong>
             <span>{{ t('import.backup-marks', { count: backup.annotations.filter(annotation => annotation.profileId === profile.id && annotation.status && !annotation.pointId.startsWith('custom:')).length }) }}</span>
@@ -314,29 +325,34 @@ async function save() {
             <SelectField :model-value="backupReplacements[profile.id]" :label="t('import.target')" :options="backupOptions(profile)" :disabled="busy" @update:model-value="changeBackupReplacement(profile.id, $event)" />
           </details>
         </div>
+        <div aria-hidden="true" :style="{ height: `${backupVirtual.window.value.bottom}px` }" />
       </div>
 
-      <div v-for="group in groups" :key="group.id" class="folder-save-group">
-        <label class="folder-save-heading">
-          <CheckboxRoot v-if="source === 'folder'" :model-value="enabled[group.id]" class="checkbox" :disabled="busy" @update:model-value="enabled[group.id] = $event === true"><CheckboxIndicator>✓</CheckboxIndicator></CheckboxRoot>
-          <strong>{{ gameLabel(group) }}<template v-if="group.mode !== 'unknown'"> · {{ modeLabel(group) }}</template></strong>
-        </label>
-        <span class="folder-save-path">{{ selected[group.id] }}</span>
-        <small v-if="source === 'folder'">{{ new Date(group.candidates.find(item => item.path === selected[group.id])!.savedAt).toLocaleString(currentLocale, { hour12: false }) }}</small>
-        <details v-if="group.candidates.length > 1">
-          <summary>{{ t('import.select-other-save') }} · {{ group.candidates.length }}</summary>
-          <SelectField v-model="selected[group.id]" :label="t('import.file')" :options="group.candidates.map(candidate => ({ value: candidate.path, label: candidate.path }))" :disabled="busy" />
-        </details>
-        <SelectField v-if="options(group).length > 1" v-model="targets[group.id]" :label="t('import.target')" :options="options(group)" :disabled="busy" />
-        <SelectField v-if="group.game === 'botw' && group.mode === 'unknown' && targets[group.id] === 'new'" v-model="modes[group.id]" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" />
-        <div v-if="previews[group.id]" class="import-preview" aria-live="polite">
-          <span>{{ t('import.newly-complete', { count: previews[group.id]!.completed }) }}</span>
-          <span>{{ t('import.newly-incomplete', { count: previews[group.id]!.incomplete }) }}</span>
-          <span>{{ t('import.replace-manual', { count: previews[group.id]!.replaced }) }}</span>
-          <span v-if="previews[group.id]!.preserved">{{ t('import.keep-manual', { count: previews[group.id]!.preserved }) }}</span>
+      <div v-if="groups.length" ref="groupList">
+        <div aria-hidden="true" :style="{ height: `${groupVirtual.window.value.top}px` }" />
+        <div v-for="{ group, index } in visibleGroups" :key="group.id" :data-virtual-index="index" :style="{ marginBottom: index < groups.length - 1 ? '14px' : 0 }" class="folder-save-group">
+          <label class="folder-save-heading">
+            <CheckboxRoot v-if="source === 'folder'" :model-value="enabled[group.id]" class="checkbox" :disabled="busy" @update:model-value="enabled[group.id] = $event === true"><CheckboxIndicator>✓</CheckboxIndicator></CheckboxRoot>
+            <strong>{{ gameLabel(group) }}<template v-if="group.mode !== 'unknown'"> · {{ modeLabel(group) }}</template></strong>
+          </label>
+          <span class="folder-save-path">{{ selected[group.id] }}</span>
+          <small v-if="source === 'folder'">{{ new Date(group.candidates.find(item => item.path === selected[group.id])!.savedAt).toLocaleString(currentLocale, { hour12: false }) }}</small>
+          <details v-if="group.candidates.length > 1">
+            <summary>{{ t('import.select-other-save') }} · {{ group.candidates.length }}</summary>
+            <SelectField v-model="selected[group.id]" :label="t('import.file')" :options="group.candidates.map(candidate => ({ value: candidate.path, label: candidate.path }))" :disabled="busy" />
+          </details>
+          <SelectField v-if="options(group).length > 1" v-model="targets[group.id]" :label="t('import.target')" :options="options(group)" :disabled="busy" />
+          <SelectField v-if="group.game === 'botw' && group.mode === 'unknown' && targets[group.id] === 'new'" v-model="modes[group.id]" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" />
+          <div v-if="previews[group.id]" class="import-preview" aria-live="polite">
+            <span>{{ t('import.newly-complete', { count: previews[group.id]!.completed }) }}</span>
+            <span>{{ t('import.newly-incomplete', { count: previews[group.id]!.incomplete }) }}</span>
+            <span>{{ t('import.replace-manual', { count: previews[group.id]!.replaced }) }}</span>
+            <span v-if="previews[group.id]!.preserved">{{ t('import.keep-manual', { count: previews[group.id]!.preserved }) }}</span>
+          </div>
         </div>
-      </div>
 
+        <div aria-hidden="true" :style="{ height: `${groupVirtual.window.value.bottom}px` }" />
+      </div>
       <p v-if="error" role="alert" class="error-message">
         {{ t(error.key, error.values) }}
       </p>
@@ -574,9 +590,6 @@ async function save() {
   width: 16px;
   height: 16px;
   color: var(--muted);
-}
-.backup-import-profile + .backup-import-profile {
-  margin-top: 20px;
 }
 .backup-summary {
   display: flex;

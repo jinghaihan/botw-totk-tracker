@@ -564,7 +564,7 @@ onBeforeUnmount(() => {
         {{ t('route.failure') }}
       </p>
       <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" @set-shrine-state="setShrineState" />
-      <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops" @scroll="routeList.onScroll">
+      <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops">
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
         <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, true)">

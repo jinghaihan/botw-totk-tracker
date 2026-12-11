@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId } from '@/domain/game'
-import { PaginationEllipsis, PaginationList, PaginationListItem, PaginationNext, PaginationPrev, PaginationRoot, SwitchRoot, SwitchThumb } from 'reka-ui'
+import { SwitchRoot, SwitchThumb } from 'reka-ui'
+import { useMeasuredList } from '@/composables/measured-list'
 import { pointIcon } from '@/games/category-icons'
 import { tr as t } from '@/modules/i18n'
 
@@ -9,21 +10,17 @@ const props = defineProps<{ rows: ProgressRow[], game: GameId, busy: boolean }>(
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow] }>()
 const search = ref('')
 const showCompleted = ref(false)
-const page = ref(1)
-const pageSize = 40
 const list = ref<HTMLElement>()
 const filtered = computed(() => {
   const query = search.value.trim().toLocaleLowerCase()
   return props.rows.filter(row => (showCompleted.value || row.status === 'incomplete')
     && (!query || `${row.point.name} ${row.point.aliases?.join(' ') ?? ''}`.toLocaleLowerCase().includes(query)))
 })
-const paged = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
-const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / pageSize)))
+const virtual = useMeasuredList(list, () => filtered.value, () => 53)
+const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: filtered.value[index], index })))
 watch([search, showCompleted], () => {
-  page.value = 1
+  list.value?.scrollTo({ top: 0 })
 })
-watch(pageCount, count => page.value = Math.min(page.value, count))
-watch(page, () => list.value?.scrollTo({ top: 0 }))
 </script>
 
 <template>
@@ -39,31 +36,15 @@ watch(page, () => list.value?.scrollTo({ top: 0 }))
       <div v-if="!filtered.length" class="empty-results">
         <h3>{{ t('explore.no-results') }}</h3>
       </div>
-      <div v-for="row in paged" :key="row.point.id" class="point-row" :class="{ complete: row.status === 'complete' }">
+      <div aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
+      <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row" :class="{ complete: row.status === 'complete' }">
         <span class="point-symbol" :class="pointIcon(game, row.point)" aria-hidden="true" />
         <span class="point-copy"><strong>{{ row.point.name }}</strong></span>
         <button type="button" class="icon-button point-complete completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`" :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', row)">
           <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
         </button>
       </div>
+      <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
     </section>
-    <PaginationRoot v-if="pageCount > 1" v-model:page="page" :total="filtered.length" :items-per-page="pageSize" :sibling-count="0" show-edges class="pagination">
-      <PaginationList v-slot="{ items }">
-        <PaginationPrev :aria-label="t('common.previous-page')">
-          ‹
-        </PaginationPrev>
-        <template v-for="(item, index) in items" :key="index">
-          <PaginationListItem v-if="item.type === 'page'" :value="item.value">
-            {{ item.value }}
-          </PaginationListItem>
-          <PaginationEllipsis v-else :index="index">
-            …
-          </PaginationEllipsis>
-        </template>
-        <PaginationNext :aria-label="t('common.next-page')">
-          ›
-        </PaginationNext>
-      </PaginationList>
-    </PaginationRoot>
   </div>
 </template>

@@ -2,10 +2,11 @@
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { ProfileView, SaveProfile } from '@/storage/profiles'
-import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, PaginationEllipsis, PaginationList, PaginationListItem, PaginationNext, PaginationPrev, PaginationRoot, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
+import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { useAtlasCatalog } from '@/composables/atlas-catalog'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
+import { useMeasuredList } from '@/composables/measured-list'
 import { worldToMap } from '@/domain/coordinates'
 import { AppError } from '@/domain/errors'
 import { categoryProgress as countProgress, filterRows, isExplorationRow, shrineState } from '@/domain/exploration'
@@ -27,7 +28,6 @@ const mapCanvas = useMapCanvas()
 const { catalog, points, rows, loading, error: catalogError, saving, creatingProfile, reload, toggleCompletion, setShrineState } = useAtlasCatalog()
 const viewError = shallowRef<AppError>()
 const error = computed(() => viewError.value ?? catalogError.value)
-const page = ref(1)
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const compact = useMediaQuery('(max-width: 760px)')
 const filtersOpen = ref(false)
@@ -41,7 +41,6 @@ const listOpen = computed({
   get: () => compact.value || panelOpen.value,
   set: (value) => { panelOpen.value = value },
 })
-const pageSize = 40
 const selected = ref('')
 const detailOpen = ref(false)
 const detailFromChecklist = ref(false)
@@ -94,8 +93,8 @@ const mapRows = computed(() => {
   return view.value.status === 'all' ? filtered.value : [...filtered.value, ...filterRows(hiddenVillages, { ...activeView.value, status: 'all' })]
 })
 const categoryProgress = computed(() => countProgress(rows.value))
-const pageCount = computed(() => Math.ceil(filtered.value.length / pageSize))
-const paged = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
+const virtual = useMeasuredList(pointList, () => filtered.value, () => 65)
+const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: filtered.value[index], index })))
 const current = computed(() => rows.value.find(r => r.point.id === selected.value))
 const children = computed(() => rows.value.filter(r => r.point.parentId === selected.value))
 
@@ -130,7 +129,6 @@ async function loadSavedView() {
     else {
       view.value = defaultView(profileId ?? `browse:${props.game}`)
     }
-    page.value = 1
   }
   catch (e) {
     if (revision === viewGeneration)
@@ -151,12 +149,7 @@ watch(categories, (availableList) => {
 })
 watch(() => view.value.layer, layer => emit('layer', layer), { immediate: true })
 watch(() => [view.value.search, view.value.categories?.join(), view.value.layer, view.value.status], () => {
-  page.value = 1
-})
-watch(pageCount, count => page.value = Math.min(page.value, Math.max(1, count)))
-watch(page, () => {
-  if (pointList.value)
-    pointList.value.scrollTop = 0
+  pointList.value?.scrollTo({ top: 0 })
 })
 watchDebounced(view, async (value) => {
   if (!props.profile || loading.value || value.profileId !== props.profile.id)
@@ -407,7 +400,8 @@ onBeforeUnmount(() => {
                 <div v-if="!filtered.length" class="empty-results">
                   <h3>{{ t('explore.no-results') }}</h3>
                 </div>
-                <div v-for="row in paged" :key="row.point.id" class="point-row" :class="{ selected: row.point.id === selected, complete: row.status === 'complete' }">
+                <div aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
+                <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row" :class="{ selected: row.point.id === selected, complete: row.status === 'complete' }">
                   <button type="button" class="point-row-details" @click="select(row.point.id, true)">
                     <span class="point-symbol" :class="pointIcon(game, row.point)" :data-shrine-state="shrineState(row)" aria-hidden="true" />
                     <span class="point-copy"><strong><span v-if="isExChest(game, row.point)" class="point-chest-type" :aria-label="t('category.ex-chest')" translate="no">EX</span>{{ row.point.name }}</strong><small><span v-if="shrineState(row)" class="shrine-state" :data-shrine-state="shrineState(row)">{{ t(`status.${shrineState(row) ?? 'undiscovered'}`) }} · </span>{{ row.point.regionLabel ?? row.point.region ?? categoryLabel(game, row.point.category) }}</small></span>
@@ -427,22 +421,8 @@ onBeforeUnmount(() => {
                     <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
                   </button>
                 </div>
+                <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
               </section>
-              <PaginationRoot v-if="pageCount > 1" v-model:page="page" :total="filtered.length" :items-per-page="pageSize" :sibling-count="0" show-edges class="pagination">
-                <PaginationList v-slot="{ items }">
-                  <PaginationPrev :aria-label="t('common.previous-page')">
-                    ‹
-                  </PaginationPrev><template v-for="(item, index) in items" :key="index">
-                    <PaginationListItem v-if="item.type === 'page'" :value="item.value">
-                      {{ item.value }}
-                    </PaginationListItem><PaginationEllipsis v-else :index="index">
-                      …
-                    </PaginationEllipsis>
-                  </template><PaginationNext :aria-label="t('common.next-page')">
-                    ›
-                  </PaginationNext>
-                </PaginationList>
-              </PaginationRoot>
             </TabsContent>
           </TabsRoot>
         </template>
