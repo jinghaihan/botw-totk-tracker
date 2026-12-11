@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer'
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import process from 'node:process'
 import { deflateRawSync } from 'node:zlib'
 import CRC32 from 'crc-32'
@@ -36,12 +36,19 @@ await build({
   define: { __NXAPI_CLIENT_ID__: JSON.stringify(clientId), __PROJECT_VERSION__: JSON.stringify(project.version) },
 })
 await writeFile(resolve(directory, 'manifest.json'), await readFile(resolve(root, 'extensions/zelda-notes/manifest.json')))
+const manifest = JSON.parse(await readFile(resolve(directory, 'manifest.json'), 'utf8'))
+const icons = [...new Set(Object.values(manifest.icons ?? {}))]
+for (const icon of icons) {
+  await mkdir(dirname(resolve(directory, icon)), { recursive: true })
+  await copyFile(resolve(root, 'extensions/zelda-notes', icon), resolve(directory, icon))
+}
+const files = ['manifest.json', 'background.js', 'content.js', ...icons]
 
 // Portable ZIP creation without depending on a system zip executable.
 const locals = []
 const central = []
 let offset = 0
-for (const name of ['manifest.json', 'background.js', 'content.js']) {
+for (const name of files) {
   const filename = Buffer.from(name)
   const data = await readFile(resolve(directory, name))
   const compressed = deflateRawSync(data)
@@ -66,8 +73,8 @@ for (const name of ['manifest.json', 'background.js', 'content.js']) {
 const index = Buffer.concat(central)
 const end = Buffer.alloc(22)
 end.writeUInt32LE(0x06054B50)
-end.writeUInt16LE(3, 8)
-end.writeUInt16LE(3, 10)
+end.writeUInt16LE(files.length, 8)
+end.writeUInt16LE(files.length, 10)
 end.writeUInt32LE(index.length, 12)
 end.writeUInt32LE(offset, 16)
 const archive = resolve(root, '.local/zelda-notes-extension.zip')
