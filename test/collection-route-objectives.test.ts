@@ -62,6 +62,19 @@ describe('collection-route resume position', () => {
     expect(routeResumeIndex([row('chest'), row('location'), row('korok')])).toBe(1)
   })
 
+  it('skips discovered shrines without completing them or skipping their chests', () => {
+    const shrine = { ...row('shrine'), annotation: { pointId: 'shrine', discovered: true, updatedAt: '' } }
+    expect(routeResumeIndex([shrine, row('korok')])).toBe(1)
+    expect(shrine.status).toBe('incomplete')
+    expect(routeResumeIndex([shrine, row('chest', 'incomplete', { parentId: 'shrine' }), row('korok')])).toBe(1)
+    expect(routeResumeIndex([row('shrine'), row('korok')])).toBe(0)
+  })
+
+  it('does not fall back to a discovered shrine after required objectives are complete', () => {
+    const shrine = { ...row('shrine'), annotation: { pointId: 'shrine', discovered: true, updatedAt: '' } }
+    expect(routeResumeIndex([row('korok', 'complete'), shrine, row('chest')])).toBe(0)
+  })
+
   it('stays at the last required objective when only optional chests remain', () => {
     expect(routeResumeIndex([row('chest'), row('korok', 'complete'), row('shrine', 'complete'), row('chest')])).toBe(2)
     expect(routeResumeIndex([row('korok', 'complete'), row('shrine', 'complete')])).toBe(1)

@@ -4,6 +4,7 @@ import type { SaveProfile } from '@/storage/profiles'
 import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { h } from 'vue'
 import MapCanvas from '@/components/map-canvas.vue'
+import NotesSyncConflicts from '@/components/notes-sync-conflicts.vue'
 import NotesSyncPopover from '@/components/notes-sync-popover.vue'
 import PanelResize from '@/components/panel-resize.vue'
 import SaveContents from '@/components/save-contents.vue'
@@ -365,5 +366,6 @@ onMounted(async () => {
         </button>
       </nav>
     </TabsRoot>
+    <NotesSyncConflicts />
   </div>
 </template>

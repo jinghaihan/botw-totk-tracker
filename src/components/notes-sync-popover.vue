@@ -33,6 +33,8 @@ async function triggerSync() {
   if (!props.profile.zeldaNotesAccountId)
     return
   await notes.syncProfile(props.profile.id, props.profile.zeldaNotesAccountId)
+  if (notes.pendingSync.value)
+    open.value = false
 }
 
 function openSettings() {

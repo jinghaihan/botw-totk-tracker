@@ -86,6 +86,13 @@ preserving its local save, hero path and unrelated manual marks. Completed quest
 can check their shared task records; incomplete quests never clear manual checks.
 Shrine visits update a separate discovery field without changing completion or
 chest marks. Discovered shrines use amber icons; completed shrines use blue.
+Sync checks current local progress before writing. Regressions in comparable records
+open a conflict dialog; all conflicts default to keeping local progress. Only selected
+entries adopt official records, and closing the dialog cancels the sync without
+changing progress or its sync timestamp. Shrine discovery and clearance remain
+distinct, and unfinished quests do not contradict accepted tasks. Confirmation
+rechecks current progress in the same transaction as the write.
+
 Syncing updates the profile's sync timestamp and refreshes the app only after the database transaction commits.
 
 ## Credential and transport boundaries

@@ -1,5 +1,7 @@
 import type { InjectionKey } from 'vue'
 import type { NotesAccount, NotesErrorCode, NotesStatus } from '@/domain/zelda-notes-protocol'
+import type { ZeldaNotesConflict, ZeldaNotesSyncDecision } from '@/domain/zelda-notes-sync'
+import type { ZeldaNotesSyncInput } from '@/storage/zelda-notes'
 import { computed, inject, ref, shallowRef } from 'vue'
 import { NotesConnectionError } from '@/domain/zelda-notes-protocol'
 import { loadCatalog } from '@/games/catalog'
@@ -26,6 +28,8 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
   const accounts = shallowRef<ZeldaNotesAccount[]>([])
   const errorCode = shallowRef<NotesErrorCode>()
   const syncedProfileId = ref<string>()
+  const pendingSync = shallowRef<{ profileId: string, profileName: string, conflicts: ZeldaNotesConflict[] }>()
+  let pendingInput: ZeldaNotesSyncInput | undefined
 
   const phase = computed<ZeldaNotesConnectionPhase>(() => {
     if (checking.value && !initialized.value)
@@ -86,7 +90,7 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
   }
 
   async function addAccount() {
-    if (busy.value)
+    if (busy.value || pendingSync.value)
       return
     busy.value = true
     errorCode.value = undefined
@@ -109,7 +113,7 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
   }
 
   async function removeAccount(accountId: string) {
-    if (busy.value)
+    if (busy.value || pendingSync.value)
       return
     busy.value = true
     errorCode.value = undefined
@@ -127,7 +131,7 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
   }
 
   async function syncProfile(profileId: string, accountId: string): Promise<boolean> {
-    if (busy.value)
+    if (busy.value || pendingSync.value)
       return false
     busy.value = true
     errorCode.value = undefined
@@ -141,10 +145,7 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
         loadZeldaNotesMapping(),
         loadCatalog('botw', profile.mode),
       ])
-      await applyZeldaNotesProgress({ profileId, accountId, mode: profile.mode, snapshot, mapping, catalog })
-      await options.onSynced?.(profileId)
-      syncedProfileId.value = profileId
-      return true
+      return await commitSync({ profileId, accountId, mode: profile.mode, snapshot, mapping, catalog })
     }
     catch (error) {
       errorCode.value = resolveErrorCode(error)
@@ -153,6 +154,47 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
     finally {
       busy.value = false
     }
+  }
+
+  async function commitSync(input: ZeldaNotesSyncInput, decision?: ZeldaNotesSyncDecision) {
+    const result = await applyZeldaNotesProgress(input, decision)
+    if (result.state === 'conflicts') {
+      pendingInput = input
+      pendingSync.value = { profileId: input.profileId, profileName: result.profileName, conflicts: result.conflicts }
+      return false
+    }
+    pendingInput = undefined
+    pendingSync.value = undefined
+    await options.onSynced?.(input.profileId)
+    syncedProfileId.value = input.profileId
+    return true
+  }
+
+  async function confirmSync(adoptOfficial: string[]) {
+    if (busy.value || !pendingSync.value || !pendingInput)
+      return false
+    busy.value = true
+    errorCode.value = undefined
+    try {
+      const reviewed = pendingSync.value.conflicts
+      const allowed = new Set(reviewed.map(row => row.point.id))
+      return await commitSync(pendingInput, { reviewed, adoptOfficial: adoptOfficial.filter(id => allowed.has(id)) })
+    }
+    catch (error) {
+      errorCode.value = resolveErrorCode(error)
+      return false
+    }
+    finally {
+      busy.value = false
+    }
+  }
+
+  function cancelSync() {
+    if (busy.value)
+      return
+    pendingInput = undefined
+    pendingSync.value = undefined
+    errorCode.value = undefined
   }
 
   function clearNotice() {
@@ -177,6 +219,9 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
     accounts,
     errorCode,
     syncedProfileId,
+    pendingSync,
+    confirmSync,
+    cancelSync,
     refreshStatus,
     addAccount,
     removeAccount,
