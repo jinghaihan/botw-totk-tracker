@@ -1019,9 +1019,10 @@ summary {
   z-index: 50;
   width: 316px;
   max-height: calc(100dvh - 180px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
   color: var(--ink);
   background: var(--detail-heading-background);
   border: 1px solid #b6b28a42;
@@ -1031,16 +1032,26 @@ summary {
   border-radius: var(--radius-surface);
 }
 .detail-heading {
-  position: sticky;
-  top: 0;
+  position: relative;
+  flex: none;
   z-index: 2;
-  margin: 0 -16px 0;
+  margin: 0;
   padding: 16px 16px 10px;
   background: var(--detail-heading-background);
   border-bottom: 1px solid transparent;
   transition:
     border-color 140ms ease,
     box-shadow 140ms ease;
+}
+.detail-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 16px 12px;
+}
+.detail-body:empty {
+  display: none;
 }
 .detail-heading.is-scrolled {
   border-bottom-color: var(--line);
@@ -1092,7 +1103,7 @@ summary {
   justify-content: space-between;
   gap: 4px 10px;
 }
-.point-detail > p,
+.detail-body > p,
 .point-detail .detail-meta {
   font-size: 12px;
   color: var(--muted);
@@ -1246,11 +1257,12 @@ summary {
 }
 .detail-main-actions {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin: 0;
+  padding: 12px 16px 16px;
   border-top: 1px solid var(--line);
 }
 .detail-main-actions .button {
@@ -1764,7 +1776,6 @@ summary {
     top: 16px;
     right: 16px;
     width: 296px;
-    padding: 0 16px 16px;
     max-height: calc(100dvh - 180px);
   }
   .journal-page {
@@ -1889,7 +1900,6 @@ summary {
     right: 12px;
     width: auto;
     max-height: 53dvh;
-    padding: 0 18px 16px;
   }
   .journal-page {
     padding: 138px 20px 45px;

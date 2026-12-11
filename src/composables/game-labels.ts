@@ -4,6 +4,7 @@ import type { MessageKey } from '@/modules/i18n'
 import { AppError } from '@/domain/errors'
 import { isExChest } from '@/games/chests'
 import { readJsonResource } from '@/games/data-resource'
+import { questDetails } from '@/games/quest-details'
 import { currentLocale, tr } from '@/modules/i18n'
 
 interface Labels {
@@ -57,6 +58,9 @@ function loadGameLabels(game: GameId, locale: string) {
 }
 
 export function catalogPointName(game: GameId, point: CatalogPoint, labels: Labels) {
+  const quest = questDetails(game, point.id)
+  if (quest)
+    return tr(quest.title)
   if (point.category === 'rematch') {
     const boss = game === 'botw' ? point.name.replace(/^Illusory /, '') : point.name
     const label = labels.english[boss]

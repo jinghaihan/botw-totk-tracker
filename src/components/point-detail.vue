@@ -9,6 +9,7 @@ import { categoryLabel, pointCategoryLabel, statusLabels } from '@/games/catalog
 import { categoryIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
 import { materialIconStyle } from '@/games/materials'
+import { questDetails } from '@/games/quest-details'
 import { tr as t } from '@/modules/i18n'
 import EquipmentDetails from './equipment-details.vue'
 import MaterialDetails from './material-details.vue'
@@ -16,7 +17,7 @@ import MaterialDetails from './material-details.vue'
 const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean, videoGuide?: RouteVideoGuide }>()
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow], setShrineState: [row: ProgressRow, state: ShrineState], back: [] }>()
 const open = defineModel<boolean>('open', { required: true })
-const content = ref<InstanceType<typeof DialogContent>>()
+const body = ref<HTMLElement>()
 const scrolled = ref(false)
 const stateMenuOpen = ref(false)
 const shrineStates: ShrineState[] = ['undiscovered', 'discovered', 'complete']
@@ -36,14 +37,13 @@ function onScroll(event: Event) {
 watch([() => props.row?.point.id, open], () => {
   scrolled.value = false
   stateMenuOpen.value = false
-  const element = content.value?.$el
-  if (element instanceof HTMLElement)
-    element.scrollTop = 0
+  body.value?.scrollTo({ top: 0 })
 }, { flush: 'post' })
 const stateLabel = computed(() => shrine.value && shrine.value !== 'complete' ? `status.${shrine.value}` as const : statusLabels[props.row?.status ?? 'incomplete'])
 const category = computed(() => props.row?.point.equipmentSource ? t('gear.tab') : props.row?.point.material ? t('material.tab') : props.row ? pointCategoryLabel(props.game, props.row.point) : '')
 const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.region ?? t('game.hyrule'))
-const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
+const quest = computed(() => props.row && questDetails(props.game, props.row.point.id))
+const guideUrl = computed(() => pointGuideUrl(quest.value?.guide ?? props.row?.point.guide))
 const openedChests = computed(() => props.children.filter(child => child.status === 'complete').length)
 const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' ? 'point.final-trial-chests' : props.row?.point.category === 'temple' && props.game === 'botw' ? 'point.divine-beast-chests' : 'point.shrine-chests'))
 </script>
@@ -51,7 +51,7 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
 <template>
   <DialogRoot v-model:open="open" :modal="false">
     <DialogPortal :disabled="embedded">
-      <DialogContent v-if="row" ref="content" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @interact-outside="$event.preventDefault()" @scroll="onScroll">
+      <DialogContent v-if="row" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @interact-outside="$event.preventDefault()">
         <header class="detail-heading" :class="{ 'is-scrolled': scrolled }">
           <template v-if="row.point.material">
             <div class="detail-header detail-material-header">
@@ -109,52 +109,62 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
             </DialogDescription>
           </template>
         </header>
-        <MaterialDetails v-if="row.point.material" :material="row.point.material" />
-        <EquipmentDetails v-if="row.point.equipmentSource" :equipment="row.point.equipmentSource" />
-        <p v-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
-          {{ row.point.detail }}
-        </p>
-        <dl v-if="row.point.korokPath" class="detail-equipment detail-korok-path">
-          <div>
-            <dt>{{ t(`${row.point.korokPath.kind}.start`) }}</dt><dd translate="no">
-              {{ coordinateLabel(row.point.korokPath.points[0]) }}
-            </dd>
-          </div>
-          <div>
-            <dt>{{ t(`${row.point.korokPath.kind}.goal`) }}</dt><dd translate="no">
-              {{ coordinateLabel(row.point.korokPath.points[row.point.korokPath.points.length - 1]) }}
-            </dd>
-          </div>
-        </dl>
-        <dl v-if="row.point.equipmentLabel" class="detail-equipment">
-          <div><dt>{{ t('equipment.weapon-type') }}</dt><dd>{{ row.point.equipmentLabel.weapon }}</dd></div>
-          <div><dt>{{ t('equipment.arrows') }}</dt><dd>{{ row.point.equipmentLabel.arrow }}</dd></div>
-        </dl>
-        <section v-if="children.length" class="shrine-chests" :aria-label="chestLabel">
-          <div v-if="children.length > 1" class="shrine-chests-heading">
-            <h3>{{ chestLabel }}</h3>
-            <span>{{ openedChests }} / {{ children.length }}</span>
-          </div>
-          <div v-for="child in children" :key="child.point.id" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
+        <div ref="body" class="detail-body" @scroll="onScroll">
+          <MaterialDetails v-if="row.point.material" :material="row.point.material" />
+          <EquipmentDetails v-if="row.point.equipmentSource" :equipment="row.point.equipmentSource" />
+          <section v-if="quest" class="quest-details" :aria-label="t('quest.details')">
+            <div v-for="field in quest.fields" :key="field.text" class="quest-field">
+              <h3>{{ t(field.label) }}</h3>
+              <p class="detail-copy">
+                {{ t(field.text) }}
+              </p>
+            </div>
+          </section>
+          <p v-else-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
+            {{ row.point.detail }}
+          </p>
+          <dl v-if="row.point.korokPath" class="detail-equipment detail-korok-path">
+            <div>
+              <dt>{{ t(`${row.point.korokPath.kind}.start`) }}</dt><dd translate="no">
+                {{ coordinateLabel(row.point.korokPath.points[0]) }}
+              </dd>
+            </div>
+            <div>
+              <dt>{{ t(`${row.point.korokPath.kind}.goal`) }}</dt><dd translate="no">
+                {{ coordinateLabel(row.point.korokPath.points[row.point.korokPath.points.length - 1]) }}
+              </dd>
+            </div>
+          </dl>
+          <dl v-if="row.point.equipmentLabel" class="detail-equipment">
+            <div><dt>{{ t('equipment.weapon-type') }}</dt><dd>{{ row.point.equipmentLabel.weapon }}</dd></div>
+            <div><dt>{{ t('equipment.arrows') }}</dt><dd>{{ row.point.equipmentLabel.arrow }}</dd></div>
+          </dl>
+          <section v-if="children.length" class="shrine-chests" :aria-label="chestLabel">
+            <div v-if="children.length > 1" class="shrine-chests-heading">
+              <h3>{{ chestLabel }}</h3>
+              <span>{{ openedChests }} / {{ children.length }}</span>
+            </div>
+            <div v-for="child in children" :key="child.point.id" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
+              <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
+              <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
+              <button type="button" class="icon-button completion-toggle" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
+                <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+              </button>
+            </div>
+          </section>
+          <div v-else-if="row.chests?.complete !== undefined" class="shrine-chests shrine-chests-heading">
             <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
-            <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
-            <button type="button" class="icon-button completion-toggle" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
-              <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
-            </button>
+            <span>{{ t('point.shrine-chests') }}</span>
+            <span class="shrine-chests-total">{{ row.chests.total !== null ? `${row.chests.opened} / ${row.chests.total}` : t(row.chests.complete ? 'status.chests-all-opened' : 'status.chests-not-all-opened') }}</span>
           </div>
-        </section>
-        <div v-else-if="row.chests?.complete !== undefined" class="shrine-chests shrine-chests-heading">
-          <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
-          <span>{{ t('point.shrine-chests') }}</span>
-          <span class="shrine-chests-total">{{ row.chests.total !== null ? `${row.chests.opened} / ${row.chests.total}` : t(row.chests.complete ? 'status.chests-all-opened' : 'status.chests-not-all-opened') }}</span>
+          <a v-if="videoGuide" :href="videoGuide.url" target="_blank" rel="noopener noreferrer" class="detail-guide detail-video-guide">
+            <span class="i-lucide:circle-play" aria-hidden="true" />
+            {{ t(videoGuide.scope === 'shrine' ? 'point.video-shrine-guide' : 'point.video-guide') }}
+            <small translate="no">P{{ videoGuide.part }} · {{ videoGuide.time }}</small>
+            <span class="i-lucide:external-link" aria-hidden="true" />
+          </a>
         </div>
-        <a v-if="videoGuide" :href="videoGuide.url" target="_blank" rel="noopener noreferrer" class="detail-guide detail-video-guide">
-          <span class="i-lucide:circle-play" aria-hidden="true" />
-          {{ t(videoGuide.scope === 'shrine' ? 'point.video-shrine-guide' : 'point.video-guide') }}
-          <small translate="no">P{{ videoGuide.part }} · {{ videoGuide.time }}</small>
-          <span class="i-lucide:external-link" aria-hidden="true" />
-        </a>
-        <div v-if="guideUrl || returnToList || showCompletion" class="detail-main-actions">
+        <footer v-if="guideUrl || returnToList || showCompletion" class="detail-main-actions">
           <button v-if="returnToList" class="detail-back" @click="emit('back')">
             <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('mobile.back-to-list') }}
           </button>
@@ -165,13 +175,31 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
             <span class="detail-action-icon" :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             <span class="detail-action-label">{{ row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete') }}</span>
           </button>
-        </div>
+        </footer>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>
 </template>
 
 <style scoped>
+.quest-details {
+  display: grid;
+  gap: 14px;
+  padding: 8px 0 12px;
+}
+.quest-field h3 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.quest-field .detail-copy {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
 .detail-video-guide {
   display: flex;
   min-height: 44px;
