@@ -6,6 +6,11 @@
 - Create a release only when the user explicitly requests one.
 - Verify UI changes using a local development or preview server.
 
+## Git history
+
+- Keep branch history linear. Merge pull requests with squash merge so each PR contributes one commit.
+- Update branches with rebase. Do not create merge commits or use merge-based pulls.
+
 ## UI screenshots
 
 - Use an isolated headless browser for local screenshots; do not attach to the user's interactive browser unless the task needs that session.
@@ -17,6 +22,15 @@
 
 - Write documentation, code comments, and developer-facing messages in English.
 - Keep localized UI copy in the i18n resources; Chinese text is appropriate only for localization data and tests that verify it.
+
+## Icon reuse
+
+- Before choosing or drawing an icon, check `src/games/category-icons.ts`, `src/assets/icons/hyrule.json`, and the existing source-icon helpers. Reuse an existing icon whenever it already represents the intended meaning.
+- The same meaning must use the same underlying icon across navigation, lists, details, and map markers. Do not introduce a Lucide substitute, a handwritten SVG, or another icon variant for an existing meaning.
+- Use `categoryIcon()` for existing categories and `pointIcon()` / `pointIconName()` for individual points. Use `mapMarkerSvg()` for their map markers. Preserve established distinctions such as ordinary chests and purple EX chests through these shared resolvers.
+- Source-icon helpers must delegate to the existing category or point resolver when applicable; they must not define a parallel visual vocabulary for chests, shops, or other existing categories.
+- Add an icon only for a meaning that has no suitable existing icon. A different page, layout, size, or color does not justify another icon for the same meaning.
+- During implementation and UI review, verify the rendered icons across lists, details, maps, and mobile layouts against the existing design. Checking that an icon is visible or aligned is not sufficient.
 
 ## Collection route evidence
 

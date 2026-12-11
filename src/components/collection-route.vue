@@ -944,7 +944,7 @@ onBeforeUnmount(() => {
     min-height: 0;
     width: 100%;
     max-height: none;
-    padding: 0 16px 16px;
+    padding: 0;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -965,7 +965,7 @@ onBeforeUnmount(() => {
     margin-top: 10px;
   }
   .route-panel .point-detail-embedded .detail-main-actions {
-    margin-top: 12px;
+    margin-top: 0;
     padding-top: 12px;
   }
   .route-panel .point-detail-embedded .shrine-chests {

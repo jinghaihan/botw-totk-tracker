@@ -1,3 +1,4 @@
+import type { EquipmentPointDetails } from './equipment'
 import type { MaterialPointDetails } from './material'
 
 export type GameId = 'botw' | 'totk'
@@ -37,6 +38,7 @@ export interface CatalogPoint {
   equipment?: { weaponType: 'sword-shield' | 'two-handed' | 'spear', arrow: string }
   equipmentLabel?: { weapon: string, arrow: string }
   material?: MaterialPointDetails
+  equipmentSource?: EquipmentPointDetails
   interior?: boolean
   parentId?: string
   rule?: 'positive' | 'boolean' | 'guid' | 'enum' | 'manual'

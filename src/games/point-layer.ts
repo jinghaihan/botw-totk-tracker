@@ -6,6 +6,7 @@ import { worldToMap } from '@/domain/coordinates'
 import { materialTimeRanges } from '@/domain/material'
 import { pointCategoryLabel } from '@/games/catalog'
 import { isExChest } from '@/games/chests'
+import { equipmentSourceIcon } from '@/games/equipment-icons'
 import { KorokPathLayer } from '@/games/korok-path-layer'
 import { centerMapPoint } from '@/games/map-focus'
 import { mapMarkerSvg } from '@/games/map-marker'
@@ -61,7 +62,7 @@ export class PointLayer {
   private renderedRows?: ProgressRow[]
   private renderedGame?: GameId
   private renderedSelectedId?: string
-  private hasMaterialRows = false
+  private hasResourceRows = false
   private dirty = false
   private focus?: [number, number]
 
@@ -121,8 +122,8 @@ export class PointLayer {
   setData(rows: ProgressRow[], game: GameId, selectedId?: string) {
     const rowsChanged = rows !== this.renderedRows || game !== this.renderedGame
     if (rowsChanged)
-      this.hasMaterialRows = rows.some(row => Boolean(row.point.material))
-    const selectionAffectsMarkers = this.hasMaterialRows && selectedId !== this.renderedSelectedId
+      this.hasResourceRows = rows.some(row => Boolean(row.point.material || row.point.equipmentSource))
+    const selectionAffectsMarkers = this.hasResourceRows && selectedId !== this.renderedSelectedId
     this.rows = rows
     this.game = game
     this.selectedId = selectedId
@@ -152,7 +153,7 @@ export class PointLayer {
     }
     const row = options?.row ?? this.rows.find(item => this.selectedId ? item.point.id === this.selectedId : item.point.at?.every((value, index) => value === focus[index]))
     if (options?.fromList && options.padding) {
-      if (row?.point.material && this.map.getZoom() < 7)
+      if ((row?.point.material || row?.point.equipmentSource) && this.map.getZoom() < 7)
         this.map.setZoom(7, { animate: false })
       centerMapPoint(this.map, focus, options.padding, row?.point.korokPath?.points)
     }
@@ -179,29 +180,43 @@ export class PointLayer {
       if (!row.point.at)
         continue
       const material = row.point.material
+      const equipment = row.point.equipmentSource
       const title = material
         ? materialTooltip(row)
-        : isExChest(this.game, row.point)
-          ? `${row.point.name} · ${pointCategoryLabel(this.game, row.point)}`
-          : row.point.name
+        : equipment
+          ? `${row.point.name} · ${t(`gear.${equipment.location.kind}`)}`
+          : isExChest(this.game, row.point)
+            ? `${row.point.name} · ${pointCategoryLabel(this.game, row.point)}`
+            : row.point.name
       const village = row.point.category === 'village'
       const icon = document.createElement('span')
+      const equipmentPickup = equipment && (equipment.location.kind === 'ground' || (equipment.location.kind === 'enemy' && row.point.category === 'location'))
       const spec = material ? materialMarkerSpec(material.location.kind) : undefined
-      if (spec)
+      if (spec) {
         icon.innerHTML = spec.html
-      else
+      }
+      else if (equipmentPickup) {
+        icon.className = 'equipment-map-symbol'
+        icon.innerHTML = mapMarkerSvg(this.game, row.point, row.status, undefined, '')
+        const glyph = document.createElement('span')
+        glyph.className = `equipment-map-glyph ${equipmentSourceIcon(equipment.location.kind, row.point)}`
+        glyph.setAttribute('aria-hidden', 'true')
+        icon.append(glyph)
+      }
+      else {
         icon.innerHTML = mapMarkerSvg(this.game, row.point, row.status, row.annotation?.discovered)
+      }
       const label = document.createElement('span')
       label.textContent = title
       if (village) {
         label.className = 'village-name'
         icon.append(label)
       }
-      const selectedMaterial = Boolean(material && this.selectedId && this.selectedId === row.point.id)
+      const selectedResource = Boolean((material || row.point.equipmentSource) && this.selectedId && this.selectedId === row.point.id)
       const marker = L.marker(worldToMap(row.point.at), {
         title,
         icon: L.divIcon({
-          className: material ? `atlas-marker material-map-marker material-kind-${material.location.kind}${selectedMaterial ? ' selected' : ''}` : `atlas-marker ${row.status}`,
+          className: material ? `atlas-marker material-map-marker material-kind-${material.location.kind}${selectedResource ? ' selected' : ''}` : `atlas-marker ${row.status}`,
           html: icon,
           iconSize: spec ? spec.size : [24, 28],
           iconAnchor: spec ? spec.anchor : [12, 14],
@@ -214,7 +229,7 @@ export class PointLayer {
         L.DomEvent.stopPropagation(event)
         this.onSelect(row.point.id)
       })
-      if (village || selectedMaterial)
+      if (village || selectedResource)
         marker.setZIndexOffset(10000).addTo(this.pinned)
       else
         markers.push(marker)

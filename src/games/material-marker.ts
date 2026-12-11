@@ -1,4 +1,6 @@
 import type { MaterialDefinition, MaterialLocation } from '@/domain/material'
+import { categoryIcon } from './category-icons'
+import { mapMarkerSvg } from './map-marker'
 
 export interface MaterialMarkerSpec {
   html: string
@@ -12,13 +14,13 @@ export const materialKindIconClasses = [
   'i-lucide:bug',
   'i-lucide:fish',
   'i-lucide:gem',
-  'i-lucide:store',
+  categoryIcon('botw', 'shop'),
   'i-lucide:circle-dashed',
 ]
 
 export function materialKindIcon(kind: MaterialLocation['kind'], group?: MaterialDefinition['group']) {
   if (kind === 'shop')
-    return 'i-lucide:store'
+    return categoryIcon('botw', 'shop')
   if (kind === 'ore')
     return 'i-lucide:gem'
   if (kind === 'area')
@@ -31,10 +33,10 @@ export function materialKindIcon(kind: MaterialLocation['kind'], group?: Materia
 export function materialMarkerSpec(kind: MaterialLocation['kind']): MaterialMarkerSpec {
   if (kind === 'shop') {
     return {
-      html: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#1b2729" stroke="#7ec9c2" stroke-width="1.8"/><path d="M7.2 10.2h9.6l-.8-3H8l-.8 3Zm1 0v6.2h7.6v-6.2m-4.8 6.2v-3.2h2v3.2" fill="none" stroke="#a6e2dc" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      size: [24, 24],
-      anchor: [12, 12],
-      tooltipOffset: -14,
+      html: mapMarkerSvg('botw', { id: 'material-shop', category: 'shop', name: '', layer: 'surface' }, 'incomplete'),
+      size: [24, 28],
+      anchor: [12, 14],
+      tooltipOffset: -18,
     }
   }
   if (kind === 'area') {

@@ -10,10 +10,11 @@ import {
   transformerVariantGroup,
 } from 'unocss'
 import { categoryIconClasses, explorationIcons } from './src/games/category-icons'
+import { equipmentSourceIconClasses } from './src/games/equipment-icons'
 import { materialKindIconClasses } from './src/games/material-marker'
 
 export default defineConfig({
-  safelist: [...categoryIconClasses, ...materialKindIconClasses],
+  safelist: [...categoryIconClasses, ...materialKindIconClasses, ...equipmentSourceIconClasses],
   shortcuts: [
     ['flex-center', 'flex items-center justify-center'],
     ['flex-col-center', 'flex flex-col items-center justify-center'],
