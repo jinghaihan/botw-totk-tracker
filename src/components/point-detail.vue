@@ -10,6 +10,7 @@ import { categoryIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
 import { materialIconStyle } from '@/games/materials'
 import { tr as t } from '@/modules/i18n'
+import EquipmentDetails from './equipment-details.vue'
 import MaterialDetails from './material-details.vue'
 
 const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean, videoGuide?: RouteVideoGuide }>()
@@ -40,7 +41,7 @@ watch([() => props.row?.point.id, open], () => {
     element.scrollTop = 0
 }, { flush: 'post' })
 const stateLabel = computed(() => shrine.value && shrine.value !== 'complete' ? `status.${shrine.value}` as const : statusLabels[props.row?.status ?? 'incomplete'])
-const category = computed(() => props.row?.point.material ? t('material.tab') : props.row ? pointCategoryLabel(props.game, props.row.point) : '')
+const category = computed(() => props.row?.point.equipmentSource ? t('gear.tab') : props.row?.point.material ? t('material.tab') : props.row ? pointCategoryLabel(props.game, props.row.point) : '')
 const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.region ?? t('game.hyrule'))
 const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
 const openedChests = computed(() => props.children.filter(child => child.status === 'complete').length)
@@ -95,7 +96,7 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
                   </DropdownMenuContent>
                 </DropdownMenuPortal>
               </DropdownMenuRoot>
-              <span v-else-if="profileId && row.point.category !== 'landmark'" class="detail-status" :data-status="row.status">{{ t(stateLabel) }}</span>
+              <span v-else-if="profileId && row.point.category !== 'landmark' && !row.point.equipmentSource" class="detail-status" :data-status="row.status">{{ t(stateLabel) }}</span>
               <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
                 <span class="i-lucide:x" aria-hidden="true" />
               </DialogClose>
@@ -109,6 +110,7 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
           </template>
         </header>
         <MaterialDetails v-if="row.point.material" :material="row.point.material" />
+        <EquipmentDetails v-if="row.point.equipmentSource" :equipment="row.point.equipmentSource" />
         <p v-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
           {{ row.point.detail }}
         </p>

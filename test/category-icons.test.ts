@@ -4,10 +4,15 @@ import { describe, expect, it } from 'vitest'
 import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
 import { isExChest } from '@/games/chests'
 import { mapMarkerSvg } from '@/games/map-marker'
+import { materialKindIcon, materialMarkerSpec } from '@/games/material-marker'
 
 const catalog = (game: GameId): CatalogPoint[] => JSON.parse(readFileSync(`public/catalogs/${game}.json`, 'utf8'))
 
 describe('game-asset exploration icons', () => {
+  it('uses the existing shop symbol for material sources in the list and on the map', () => {
+    expect(materialKindIcon('shop')).toBe(categoryIcon('botw', 'shop'))
+    expect(materialMarkerSpec('shop').html).toBe(mapMarkerSvg('botw', { id: 'shop', category: 'shop', name: '' }, 'incomplete'))
+  })
   it('uses the purple EX chest in both map markers and point icons', () => {
     const chests = catalog('botw').filter(point => isExChest('botw', point))
     expect(chests).toHaveLength(24)

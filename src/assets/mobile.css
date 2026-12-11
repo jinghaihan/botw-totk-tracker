@@ -98,11 +98,13 @@
     backdrop-filter: blur(16px);
   }
   .mobile-navigation.has-route {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     padding-inline: 6px;
   }
   .mobile-navigation.has-route button {
+    min-width: 0;
     font-size: 11px;
+    white-space: nowrap;
   }
   .mobile-navigation button {
     display: flex;
