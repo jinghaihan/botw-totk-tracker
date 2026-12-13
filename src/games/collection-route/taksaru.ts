@@ -40,7 +40,11 @@ export function taksaruArticleGuide(id?: string): RouteArticleGuide | undefined 
 
 export function taksaruCatalog(catalog: CatalogPoint[]) {
   const regions = new Map(taksaru.items.filter(item => item.region).map(item => [item.pointId, item.region]))
-  return catalog.map(point => ({ ...point, region: regions.get(point.id) ?? point.region, guide: taksaruArticleGuide(point.id)?.url ?? point.guide }))
+  return catalog.map(point => ({
+    ...point,
+    region: regions.get(point.id) ?? point.region,
+    guide: point.category === 'korok' ? point.guide : taksaruArticleGuide(point.id)?.url ?? point.guide,
+  }))
 }
 
 export function taksaruRouteItems() {

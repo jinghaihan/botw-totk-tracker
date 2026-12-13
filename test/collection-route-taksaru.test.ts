@@ -26,7 +26,18 @@ describe('taksaru 2.05 collection route', () => {
     for (const { point } of objectives) {
       expect(point.at ?? byId.get(point.parentId ?? '')?.at, point.id).toHaveLength(2)
       expect(taksaruArticleGuide(point.id)?.url, point.id).toMatch(point.parentId === 'temple:FinalTrial' ? /\/wiki\/Final_Trial$/ : point.parentId?.startsWith('temple:') ? /\/vah-(?:ruta|medoh|rudania|naboris)-dungeon\/$/ : /\/76921\/\d+-[a-z0-9-]+$/)
-      expect(point.guide, point.id).toBe(taksaruArticleGuide(point.id)?.url)
+      expect(point.guide, point.id).toBe(point.category === 'korok' ? byId.get(point.id)?.guide : taksaruArticleGuide(point.id)?.url)
+    }
+  })
+
+  it('opens individual Korok puzzle solutions instead of route chapters', () => {
+    const points = new Map(objectives.map(({ point }) => [point.id, point]))
+    expect(points.get('korok:P10')?.guide).toBe('https://www.zeldadungeon.net/wiki/Great_Plateau#Seed001')
+    expect(points.get('korok:H23')?.guide).toBe('https://www.zeldadungeon.net/wiki/Hebra_West_Summit#Seed388')
+    for (const id of ['korok:L17', 'korok:L18']) {
+      expect(points.has(id)).toBe(true)
+      expect(points.get(id)?.guide).toBeUndefined()
+      expect(taksaruArticleGuide(id)?.url).toContain('gamefaqs.gamespot.com')
     }
   })
 
