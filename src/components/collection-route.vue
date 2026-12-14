@@ -20,7 +20,7 @@ import { isRollingPuzzle } from '@/domain/game'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
-import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
+import { firstIncompleteIndex, routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import { routeSearchIndex, searchRoute } from '@/games/collection-route/search'
 import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
 import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
@@ -29,6 +29,7 @@ import { KorokPathLayer } from '@/games/korok-path-layer'
 import { LandmarkLayer } from '@/games/landmark-layer'
 import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
 import { tr as t } from '@/modules/i18n'
+import { db, updateProfileView } from '@/storage/profiles'
 
 const props = defineProps<{ profile?: SaveProfile, mode?: GameMode, active: boolean }>()
 const mapCanvas = useMapCanvas()
@@ -48,7 +49,9 @@ const panelCollapsed = computed(() => !compact.value && !panelOpen.value)
 const showControls = ref(false)
 const lineVisible = ref(true)
 const busy = computed(() => creatingProfile.value || saving.size > 0)
-const error = computed(() => Boolean(catalogError.value))
+const positionError = ref(false)
+const positionReady = ref(!props.profile)
+const error = computed(() => Boolean(catalogError.value) || positionError.value)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
 const localizedById = computed(() => new Map(catalogPoints.value.map(point => [point.id, point])))
 const activeCatalog = computed(() => catalog.value.filter(point => !point.mode || point.mode === (profile.value?.mode ?? props.mode)))
@@ -68,6 +71,7 @@ const searchMatches = computed(() => searching.value ? searchRoute(searchIndex.v
 const matchPosition = computed(() => searchMatches.value.indexOf(selected.value))
 const routeList = useRouteList(stops, () => points.value, () => compact.value)
 const rows = computed(() => taksaruRows(points.value, catalogRows.value))
+const firstIncomplete = computed(() => firstIncompleteIndex(rows.value))
 const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
 const current = computed(() => rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
@@ -155,19 +159,61 @@ function padding() {
   })
 }
 
-function choose(index: number, showDetail = false, recenter = true) {
+let savedPointId: string | undefined
+let pendingScroll = false
+
+// The panel is keyed by profile, except when the first manual mark creates one.
+async function loadPosition(profileId: string) {
+  try {
+    savedPointId = (await db.views.get(profileId))?.routePointId
+  }
+  catch {
+    positionError.value = true
+  }
+  finally {
+    positionReady.value = true
+  }
+}
+if (props.profile)
+  void loadPosition(props.profile.id)
+
+async function rememberPosition() {
+  const profileId = profile.value?.id
+  const routePointId = current.value?.point.id
+  if (!profileId || !routePointId)
+    return
+  try {
+    await updateProfileView(profileId, { routePointId })
+    positionError.value = false
+  }
+  catch {
+    positionError.value = true
+  }
+}
+
+function scrollToSelection() {
+  pendingScroll = !stops.value?.clientHeight
+  if (!pendingScroll)
+    routeList.scrollTo(selected.value, 'start')
+}
+
+function choose(index: number, source: 'navigation' | 'list' | 'map' = 'navigation') {
+  if (!rows.value[index])
+    return
   inspectedId.value = undefined
   selected.value = index
-  if (showDetail)
+  void rememberPosition()
+  if (source !== 'navigation')
     detailOpen.value = true
   playback.pause()
   drawPoints()
   nextTick(() => {
     const point = points.value[index]
     const map = mapCanvas.map.value
-    if (props.active && point && map && mapCanvas.host.value && (recenter || isRollingPuzzle(point.korokPath)))
+    if (props.active && point && map && mapCanvas.host.value && (source !== 'map' || isRollingPuzzle(point.korokPath)))
       centerMapPoint(map, anchors.value[index], padding(), point.korokPath)
-    routeList.scrollTo(index)
+    if (source !== 'list')
+      scrollToSelection()
   })
 }
 
@@ -193,7 +239,8 @@ function searchKeydown(event: KeyboardEvent) {
   }
 }
 
-watch(searchMatches, (matches) => {
+watch(search, () => {
+  const matches = searchMatches.value
   if (matches.length)
     choose(matches[0])
 })
@@ -264,7 +311,7 @@ function drawMarkers() {
       element.title = title
     marker.off('click').on('click', (event) => {
       L.DomEvent.stopPropagation(event)
-      choose(index, true, false)
+      choose(index, 'map')
     })
     markerCache.set(groupId, { marker, content })
     if (!markers.hasLayer(marker))
@@ -389,10 +436,10 @@ async function playRoute() {
 
 function initializeCameraIfNeeded() {
   const map = mapCanvas.map.value
-  if (initializedCamera || !props.active || !map || !rows.value.length)
+  if (initializedCamera || loading.value || !positionReady.value || !props.active || !map || !rows.value.length)
     return false
   initializedCamera = true
-  selected.value = routeResumeIndex(rows.value)
+  selected.value = routeResumeIndex(rows.value, savedPointId)
   const anchor = anchors.value[selected.value]
   if (anchor)
     map.setView(worldToMap(anchor), 6, { animate: false })
@@ -400,7 +447,7 @@ function initializeCameraIfNeeded() {
     const point = points.value[selected.value]
     if (props.active && point && mapCanvas.map.value && mapCanvas.host.value)
       centerMapPoint(mapCanvas.map.value, anchors.value[selected.value], padding(), point.korokPath)
-    routeList.scrollTo(selected.value)
+    scrollToSelection()
     playback.seek(0)
   })
   return true
@@ -422,7 +469,7 @@ function syncActiveLayers() {
     drawPoints()
     drawPlayback()
     if (!justInitialized)
-      nextTick(() => routeList.scrollTo(selected.value))
+      nextTick(scrollToSelection)
   }
   else {
     map.off('moveend zoomend', onMapMove)
@@ -456,25 +503,33 @@ watch(mapCanvas.map, (map, previous) => {
   korokPathLayer = new KorokPathLayer(map, (id) => {
     const index = points.value.findIndex(point => point.id === id)
     if (index >= 0)
-      choose(index, true, false)
+      choose(index, 'map')
   })
   drawRoute(false)
   syncActiveLayers()
 }, { immediate: true })
 
 watch(() => props.active, syncActiveLayers)
+watch(() => props.profile?.id, (id, previous) => {
+  if (id && !previous && props.active)
+    void rememberPosition()
+})
 watch(geometry, () => drawRoute())
 watch(landmarkCategories, drawPoints, { deep: true })
 watch(panelOpen, (open) => {
   if (open && props.active && !compact.value)
-    nextTick(() => routeList.scrollTo(selected.value))
+    nextTick(scrollToSelection)
+})
+watch([stops, detailOpen, compact], () => {
+  if (pendingScroll)
+    nextTick(scrollToSelection)
 })
 watch(detailOpen, (open) => {
   if (!open)
     inspectedId.value = undefined
   drawLandmarks()
 })
-watch(rows, () => {
+watch([rows, loading, positionReady], () => {
   const justInitialized = initializeCameraIfNeeded()
   if (justInitialized)
     drawVisibleRoute()
@@ -504,6 +559,7 @@ watch(playback.position, () => {
   if (selected.value !== index) {
     selected.value = index
     drawPoints()
+    nextTick(scrollToSelection)
   }
 })
 watch(playback.warp, value => trail?.setWarp(value))
@@ -522,7 +578,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section v-show="active" class="collection-route" :class="{ 'route-collapsed': panelCollapsed, 'route-searching': searching }" :aria-label="t('route.title')">
-    <p v-if="loading" class="map-loading" role="status">
+    <p v-if="loading || !positionReady" class="map-loading" role="status">
       {{ t('common.loading') }}
     </p>
     <aside v-else v-show="compact || panelOpen" ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen }">
@@ -537,6 +593,9 @@ onBeforeUnmount(() => {
         <div class="route-heading-row">
           <h2>{{ t('route.title') }}</h2>
           <div class="route-tools">
+            <button class="icon-button route-first-incomplete" :disabled="firstIncomplete < 0 || busy" :aria-label="t('route.first-incomplete')" :title="t('route.first-incomplete')" @click="choose(firstIncomplete)">
+              <span class="i-lucide:list-start" aria-hidden="true" />
+            </button>
             <MapLandmarkMenu v-model="landmarkCategories" v-model:open="landmarkMenuOpen" game="botw" :categories="availableLandmarkCategories" :compact="compact" :close-label="t('route.return')" />
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
@@ -568,7 +627,7 @@ onBeforeUnmount(() => {
       <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops">
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
         <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
-          <button class="ordered-point" @click="choose(index, true)">
+          <button class="ordered-point" @click="choose(index, 'list')">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" :data-shrine-state="shrineState(row)" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
             <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>

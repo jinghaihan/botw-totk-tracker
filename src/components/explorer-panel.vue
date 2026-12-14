@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
-import type { ProfileView, SaveProfile } from '@/storage/profiles'
+import type { SaveProfile } from '@/storage/profiles'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
@@ -17,7 +17,7 @@ import { HeroPathLayer } from '@/games/hero-path-layer'
 import { mapFocusPadding } from '@/games/map-focus'
 import { PointLayer } from '@/games/point-layer'
 import { currentLocale, tr as t } from '@/modules/i18n'
-import { db } from '@/storage/profiles'
+import { db, defaultView, updateProfileView } from '@/storage/profiles'
 import CategoryPicker from './category-picker.vue'
 import HeroPathPlayer from './hero-path-player.vue'
 import PointDetail from './point-detail.vue'
@@ -52,16 +52,7 @@ let pointLayer: PointLayer | undefined
 let trail: HeroPathLayer | undefined
 let viewGeneration = 0
 
-function defaultView(profileId: string): ProfileView {
-  return {
-    profileId,
-    categories: props.profile ? ['shrine', 'korok', 'chest', 'village'] : ['shrine', 'village'],
-    status: 'incomplete',
-    layer: 'surface',
-    search: '',
-  }
-}
-const view = ref(defaultView(props.profile?.id ?? `browse:${props.game}`))
+const view = ref(defaultView(props.profile?.id ?? `browse:${props.game}`, !props.profile))
 
 const playbackActive = computed(() => props.active && (!compact.value || props.mobilePage === 'map') && !detailOpen.value && !filtersOpen.value && Boolean(view.value.heroPathVisible))
 const playback = useHeroPathPlayback(() => props.profile?.heroPath, () => playbackActive.value)
@@ -127,7 +118,7 @@ async function loadSavedView() {
       view.value = { profileId, categories, layer, search, heroPathVisible, status: status === 'all' ? 'all' : 'incomplete' }
     }
     else {
-      view.value = defaultView(profileId ?? `browse:${props.game}`)
+      view.value = defaultView(profileId ?? `browse:${props.game}`, !profileId)
     }
   }
   catch (e) {
@@ -143,7 +134,7 @@ watch(categories, (availableList) => {
   const available = new Set(availableList)
   const selectedCategories = view.value.categories.filter(category => available.has(category))
   if (!selectedCategories.length)
-    view.value.categories = defaultView(view.value.profileId).categories
+    view.value.categories = defaultView(view.value.profileId, !props.profile).categories
   else if (selectedCategories.length !== view.value.categories.length)
     view.value.categories = selectedCategories
 })
@@ -155,7 +146,7 @@ watchDebounced(view, async (value) => {
   if (!props.profile || loading.value || value.profileId !== props.profile.id)
     return
   try {
-    await db.views.put(toRaw(value))
+    await updateProfileView(value.profileId, toRaw(value))
   }
   catch {
     viewError.value = new AppError('error.filters-save')

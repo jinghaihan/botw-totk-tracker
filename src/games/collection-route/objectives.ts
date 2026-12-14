@@ -23,9 +23,21 @@ export function routeObjectives(items: RouteItem[], catalog: CatalogPoint[], mod
   return objectives
 }
 
-export function routeResumeIndex(rows: Pick<ProgressRow, 'point' | 'status' | 'annotation'>[]) {
-  const required = ({ point }: Pick<ProgressRow, 'point'>) => point.category !== 'chest' || !!point.interior || !!point.parentId || isExChest('botw', point)
-  const first = rows.findIndex(row => required(row) && row.status !== 'complete')
+type RouteRow = Pick<ProgressRow, 'point' | 'status' | 'annotation'>
+
+function required({ point }: RouteRow) {
+  return point.category !== 'chest' || !!point.interior || !!point.parentId || isExChest('botw', point)
+}
+
+export function firstIncompleteIndex(rows: RouteRow[]) {
+  return rows.findIndex(row => required(row) && row.status !== 'complete')
+}
+
+export function routeResumeIndex(rows: RouteRow[], savedPointId?: string) {
+  const saved = savedPointId ? rows.findIndex(row => row.point.id === savedPointId) : -1
+  if (saved >= 0)
+    return saved
+  const first = firstIncompleteIndex(rows)
   if (first >= 0)
     return first
   // Once required objectives are complete, optional chests must not rewind the route.

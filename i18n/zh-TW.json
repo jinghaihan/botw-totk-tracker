@@ -364,6 +364,7 @@
     "title": "收集路線",
     "collapse": "收起路線面板",
     "expand": "展開路線面板",
+    "first-incomplete": "跳至首個未完成項目（略過普通野外寶箱）",
     "play": "播放路線順序",
     "done": "已完成",
     "step": "第 {current} / {total} 步",

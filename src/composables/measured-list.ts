@@ -31,7 +31,8 @@ export function useMeasuredList<T>(element: Ref<HTMLElement | undefined>, items:
   useEventListener(root, 'scroll', onScroll, { passive: true })
 
   function keepAnchor(update: () => void) {
-    const anchor = listIndex(offsets.value, Math.max(0, scrollTop.value - origin.value))
+    // Anchor the row at the padded start, even when scrollTop rounds to an integer.
+    const anchor = listIndex(offsets.value, Math.max(0, scrollTop.value - origin.value + (options.padding ?? 0) + 0.5))
     const before = offsets.value[anchor] ?? 0
     update()
     const delta = (offsets.value[anchor] ?? 0) - before
@@ -40,14 +41,16 @@ export function useMeasuredList<T>(element: Ref<HTMLElement | undefined>, items:
       scrollTop.value = root.value.scrollTop
     }
   }
-  function scrollTo(index: number) {
+  function scrollTo(index: number, align: 'nearest' | 'start' = 'nearest') {
     const host = root.value
     if (!host?.clientHeight || index < 0 || index >= items().length)
       return
     onScroll()
     const top = offsets.value[index] + origin.value
     const bottom = offsets.value[index + 1] + origin.value
-    if (top < host.scrollTop + 8)
+    if (align === 'start')
+      host.scrollTop = Math.max(0, top - (options.padding ?? 0))
+    else if (top < host.scrollTop + 8)
       host.scrollTop = Math.max(0, top - 8)
     else if (bottom > host.scrollTop + host.clientHeight - 8)
       host.scrollTop = bottom - host.clientHeight + 8

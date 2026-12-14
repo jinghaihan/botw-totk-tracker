@@ -1,6 +1,6 @@
 import type { CatalogPoint, PointStatus } from '@/domain/game'
 import { describe, expect, it } from 'vitest'
-import { routeObjectives, routeResumeIndex } from '../src/games/collection-route/objectives'
+import { firstIncompleteIndex, routeObjectives, routeResumeIndex } from '../src/games/collection-route/objectives'
 
 const catalog: CatalogPoint[] = [
   { id: 'start', category: 'korok', name: 'Start', at: [0, 0] },
@@ -38,6 +38,16 @@ describe('collection-route resume position', () => {
   const row = (category: string, status: PointStatus = 'incomplete', extra: Partial<CatalogPoint> = {}) => ({
     point: { id: category, name: category, category, ...extra },
     status,
+  })
+
+  it('restores the exact saved point even after reordering or completion', () => {
+    const rows = [row('chest'), row('korok'), row('shrine', 'complete')]
+    expect(routeResumeIndex(rows, 'shrine')).toBe(2)
+    expect(routeResumeIndex(rows.slice(1), 'shrine')).toBe(1)
+    expect(routeResumeIndex(rows, 'chest')).toBe(0)
+    expect(routeResumeIndex(rows, 'missing')).toBe(1)
+    expect(firstIncompleteIndex(rows)).toBe(1)
+    expect(firstIncompleteIndex([rows[0], rows[2]])).toBe(-1)
   })
 
   it('skips unfinished ordinary overworld chests without changing their status', () => {

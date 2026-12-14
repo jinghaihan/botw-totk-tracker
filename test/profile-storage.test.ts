@@ -2,7 +2,7 @@ import type { CatalogPoint } from '@/domain/game'
 import { Dexie } from 'dexie'
 import { afterEach, describe, expect, it } from 'vitest'
 import { resolveRows } from '@/domain/exploration'
-import { createProfile, db, deleteProfile, listAnnotations, listProfiles, putAnnotation, renameProfile, saveProfile, setProfileMode } from '../src/storage/profiles'
+import { createProfile, db, deleteProfile, listAnnotations, listProfiles, putAnnotation, renameProfile, saveProfile, setProfileMode, updateProfileView } from '../src/storage/profiles'
 import { snapshot } from './helpers/snapshot'
 
 afterEach(async () => {
@@ -14,6 +14,22 @@ afterEach(async () => {
 })
 
 describe('profile isolation', () => {
+  it('keeps route positions independent of map filters, annotations and other profiles', async () => {
+    const a = await createProfile('botw', 'A')
+    const b = await createProfile('botw', 'B')
+    await Promise.all([
+      updateProfileView(a.id, { routePointId: 'korok:P10' }),
+      updateProfileView(a.id, { categories: ['korok'], search: 'P10' }),
+      updateProfileView(b.id, { routePointId: 'korok:A07' }),
+    ])
+    expect(await db.views.get(a.id)).toMatchObject({ routePointId: 'korok:P10', categories: ['korok'], search: 'P10' })
+    expect(await db.views.get(b.id)).toMatchObject({ routePointId: 'korok:A07', search: '' })
+    expect(await listAnnotations(a.id)).toEqual([])
+    await deleteProfile(a.id)
+    await updateProfileView(a.id, { routePointId: 'korok:P11' })
+    expect(await db.views.get(a.id)).toBeUndefined()
+  })
+
   it('preserves earlier route marks in the shared quest records and keeps newer choices', async () => {
     await db.delete()
     const legacy = new Dexie(db.name)

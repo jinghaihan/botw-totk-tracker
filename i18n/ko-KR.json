@@ -364,6 +364,7 @@
     "title": "수집 경로",
     "collapse": "경로 패널 접기",
     "expand": "경로 패널 펼치기",
+    "first-incomplete": "첫 번째 미완료 단계로 이동 (일반 필드 보물 상자 제외)",
     "play": "경로 순서 재생",
     "done": "완료",
     "step": "{current} / {total} 단계",

@@ -25,6 +25,17 @@ export interface ProfileView {
   layer: 'surface' | 'sky' | 'depths'
   search: string
   heroPathVisible?: boolean
+  routePointId?: string
+}
+
+export function defaultView(profileId: string, browsing = false): ProfileView {
+  return {
+    profileId,
+    categories: browsing ? ['shrine', 'village'] : ['shrine', 'korok', 'chest', 'village'],
+    status: 'incomplete',
+    layer: 'surface',
+    search: '',
+  }
 }
 
 export const db = new Dexie('zelda-notes') as Dexie & {
@@ -135,6 +146,16 @@ async function migrateLegacyDatabase(target: Dexie) {
     return
   }
   await migrations.put({ id, done: true })
+}
+
+// The map and route panels can write independently, including delayed filter updates.
+export function updateProfileView(profileId: string, changes: Partial<Omit<ProfileView, 'profileId'>>) {
+  return db.transaction('rw', db.profiles, db.views, async () => {
+    if (!await db.profiles.where('id').equals(profileId).count())
+      return
+    const previous = await db.views.get(profileId) ?? defaultView(profileId)
+    await db.views.put({ ...previous, ...changes, profileId })
+  })
 }
 
 export async function listProfiles() {

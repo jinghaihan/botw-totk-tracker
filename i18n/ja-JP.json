@@ -364,6 +364,7 @@
     "title": "収集ルート",
     "collapse": "ルートパネルを閉じる",
     "expand": "ルートパネルを開く",
+    "first-incomplete": "最初の未完了の項目へ（フィールドの通常の宝箱を除く）",
     "play": "ルート順に再生",
     "done": "完了",
     "step": "{current} / {total} ステップ",

@@ -364,6 +364,7 @@
     "title": "Collection route",
     "collapse": "Collapse route panel",
     "expand": "Expand route panel",
+    "first-incomplete": "Go to the first incomplete step (skip regular overworld chests)",
     "play": "Play route order",
     "done": "completed",
     "step": "Step {current} / {total}",
