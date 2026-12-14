@@ -112,6 +112,12 @@
     "equipment-load": "無法載入裝備資料，請重試。"
   },
   "explore": {
+    "region": "塔區",
+    "all-regions": "全部區域",
+    "only-region": "只看此區域",
+    "show-regions": "查看全部區域",
+    "region-progress": "{category} · 各區剩餘",
+    "remaining": "剩 {count}",
     "resize-panel": "調整面板寬度",
     "panel-width": "面板寬度 {width} 像素",
     "checklist": "清單",

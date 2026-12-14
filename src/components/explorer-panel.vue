@@ -9,7 +9,7 @@ import { useMapCatalog } from '@/composables/map-catalog'
 import { useMeasuredList } from '@/composables/measured-list'
 import { worldToMap } from '@/domain/coordinates'
 import { AppError } from '@/domain/errors'
-import { categoryProgress as countProgress, filterRows, isExplorationRow, shrineState } from '@/domain/exploration'
+import { categoryProgress as countProgress, filterRows, isExplorationRow, regionRemaining, shrineState, towerScope } from '@/domain/exploration'
 import { categoryDisplayOrder, categoryLabel } from '@/games/catalog'
 import { categoryIcon, pointIcon } from '@/games/category-icons'
 import { isExChest } from '@/games/chests'
@@ -21,6 +21,7 @@ import { db, defaultView, updateProfileView } from '@/storage/profiles'
 import CategoryPicker from './category-picker.vue'
 import HeroPathPlayer from './hero-path-player.vue'
 import PointDetail from './point-detail.vue'
+import RegionPicker from './region-picker.vue'
 
 const props = defineProps<{ profile?: SaveProfile, game: GameId, mode: GameMode, mobilePage: string, active: boolean }>()
 const emit = defineEmits<{ navigate: [page: 'map' | 'checklist'], layer: [layer: MapLayer] }>()
@@ -70,6 +71,24 @@ function categoryName(category: string) {
 }
 
 const explorationRows = computed(() => rows.value.filter(row => row.point.at && isExplorationRow(row)))
+const towers = computed(() => points.value.filter(p => p.category === 'tower' && p.region && p.at))
+const tower = computed(() => towers.value.find(p => p.id === view.value.towerId))
+const scopedRows = computed(() => towerScope(explorationRows.value, tower.value))
+const regionPicker = computed(() => {
+  const categories = view.value.categories
+  const single = categories?.length === 1 && categories[0] !== 'landmark' ? categories[0] : undefined
+  const counts = single ? regionRemaining(explorationRows.value, view.value.layer, single) : undefined
+  const remaining = (key: string) => counts ? counts.get(key) ?? 0 : undefined
+  return {
+    game: props.game,
+    selected: tower.value?.id,
+    category: single ? categoryName(single) : undefined,
+    options: [
+      { id: 'all', name: t('explore.all-regions'), remaining: remaining('all') },
+      ...towers.value.map(p => ({ id: p.id, name: p.name, remaining: remaining(p.region!) })),
+    ],
+  }
+})
 const categories = computed(() => {
   const available = new Set(explorationRows.value.map(row => row.point.category))
   return [
@@ -78,12 +97,14 @@ const categories = computed(() => {
   ]
 })
 const activeView = computed(() => ({ ...view.value, search: panelTab.value === 'results' ? view.value.search : '' }))
-const filtered = computed(() => filterRows(explorationRows.value, activeView.value, selected.value))
+const filtered = computed(() => filterRows(scopedRows.value, activeView.value, selected.value))
 const mapRows = computed(() => {
-  const hiddenVillages = explorationRows.value.filter(row => row.point.category === 'village' && row.status === 'complete' && row.point.id !== selected.value)
+  const hiddenVillages = scopedRows.value.filter(row => row.point.category === 'village' && row.status === 'complete' && row.point.id !== selected.value)
   return view.value.status === 'all' ? filtered.value : [...filtered.value, ...filterRows(hiddenVillages, { ...activeView.value, status: 'all' })]
 })
-const categoryProgress = computed(() => countProgress(rows.value))
+const regionRows = computed(() => scopedRows.value.filter(row => (row.point.layer ?? 'surface') === view.value.layer))
+const localCategories = computed(() => new Set(regionRows.value.map(row => row.point.category)))
+const categoryProgress = computed(() => countProgress(tower.value ? regionRows.value : rows.value))
 const virtual = useMeasuredList(pointList, () => filtered.value, () => 65)
 const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: filtered.value[index], index })))
 const current = computed(() => rows.value.find(r => r.point.id === selected.value))
@@ -95,10 +116,11 @@ const categoryItems = computed(() => categories.value.map((id) => {
     id,
     label: categoryName(id),
     icon: categoryIcon(props.game, id),
-    progress: count ? `${count.done.toLocaleString(currentLocale.value)} / ${count.total.toLocaleString(currentLocale.value)}` : '',
+    empty: !!tower.value && !localCategories.value.has(id),
+    progress: count ? `${count.done.toLocaleString(currentLocale.value)} / ${count.total.toLocaleString(currentLocale.value)}` : tower.value && id !== 'landmark' ? '0 / 0' : '',
     complete: Boolean(count && count.total > 0 && count.done === count.total),
   }
-}))
+}).sort((a, b) => Number(a.empty) - Number(b.empty)))
 
 async function loadSavedView() {
   const revision = ++viewGeneration
@@ -114,8 +136,8 @@ async function loadSavedView() {
     if (revision !== viewGeneration)
       return
     if (savedView) {
-      const { profileId, categories, layer, search, status, heroPathVisible } = savedView
-      view.value = { profileId, categories, layer, search, heroPathVisible, status: status === 'all' ? 'all' : 'incomplete' }
+      const { profileId, categories, layer, search, status, heroPathVisible, towerId } = savedView
+      view.value = { profileId, categories, layer, search, heroPathVisible, towerId, status: status === 'all' ? 'all' : 'incomplete' }
     }
     else {
       view.value = defaultView(profileId ?? `browse:${props.game}`, !profileId)
@@ -139,7 +161,7 @@ watch(categories, (availableList) => {
     view.value.categories = selectedCategories
 })
 watch(() => view.value.layer, layer => emit('layer', layer), { immediate: true })
-watch(() => [view.value.search, view.value.categories?.join(), view.value.layer, view.value.status], () => {
+watch(() => [view.value.towerId, view.value.search, view.value.categories?.join(), view.value.layer, view.value.status], () => {
   pointList.value?.scrollTo({ top: 0 })
 })
 watchDebounced(view, async (value) => {
@@ -166,6 +188,41 @@ function focusPadding() {
     bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
   })
 }
+
+function changeRegion(id?: string) {
+  if (id && detailOpen.value && view.value.search.trim() === current.value?.point.name)
+    view.value.search = ''
+  detailOpen.value = false
+  selected.value = ''
+  focus.value = undefined
+  view.value.towerId = id
+}
+
+// Fit once per selection, including a restored profile. Layer and status changes keep the camera.
+let framedTower: string | undefined
+watch([() => tower.value?.id, mapCanvas.map, () => props.active], async ([id, map, active]) => {
+  if (!id) {
+    framedTower = undefined
+    return
+  }
+  if (!active || !map || id === framedTower)
+    return
+  await nextTick()
+  if (tower.value?.id !== id || !props.active || mapCanvas.map.value !== map)
+    return
+  const coordinates = scopedRows.value.flatMap(({ point }) => point.at ? [worldToMap(point.at)] : [])
+  if (!coordinates.length)
+    return
+  const host = map.getContainer()
+  const shell = host.closest('.map-shell')
+  const padding = mapFocusPadding(host.getBoundingClientRect(), {
+    left: !compact.value && panelOpen.value ? shell?.querySelector('.explorer-drawer')?.getBoundingClientRect() : undefined,
+    top: shell?.querySelector('.region-floating')?.getBoundingClientRect(),
+    right: shell?.querySelector('.map-control-stack')?.getBoundingClientRect(),
+  })
+  map.stop().fitBounds(coordinates, { ...padding, maxZoom: 7, animate: false })
+  framedTower = id
+}, { immediate: true, flush: 'post' })
 
 function drawHeroPath() {
   trail?.remove()
@@ -343,6 +400,7 @@ onBeforeUnmount(() => {
           {{ t('explore.loading-catalog') }}
         </p>
         <template v-else-if="!error || catalog.length">
+          <RegionPicker v-if="!compact" v-bind="regionPicker" @change="changeRegion" />
           <div v-if="!compact && profile?.heroPath?.segments.length" class="filter-completed hero-path-toggle" role="group" :aria-label="t('map.hero-path')">
             <span><span class="i-lucide:route" aria-hidden="true" />{{ t('map.hero-path') }}</span>
             <div class="hero-path-actions">
@@ -387,9 +445,13 @@ onBeforeUnmount(() => {
             </TabsContent>
             <TabsContent value="results" class="checklist-content">
               <label class="app-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="view.search" name="places" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="view.search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="view.search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
+              <RegionPicker v-if="compact && tower" v-bind="regionPicker" @change="changeRegion" />
               <section ref="pointList" class="point-list" :aria-label="t('explore.point-list')">
                 <div v-if="!filtered.length" class="empty-results">
                   <h3>{{ t('explore.no-results') }}</h3>
+                  <button v-if="tower" class="button secondary" @click="changeRegion()">
+                    {{ t('explore.show-regions') }}
+                  </button>
                 </div>
                 <div aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
                 <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row" :class="{ selected: row.point.id === selected, complete: row.status === 'complete' }">
@@ -430,6 +492,7 @@ onBeforeUnmount(() => {
         {{ t('map.depths') }}
       </ToggleGroupItem>
     </ToggleGroupRoot>
+    <RegionPicker v-if="tower && (compact ? mobilePage === 'map' : !panelOpen)" class="region-floating" v-bind="regionPicker" @change="changeRegion" />
     <DialogRoot v-if="compact" v-model:open="filtersOpen">
       <DialogPortal>
         <DialogOverlay class="dialog-overlay mobile-sheet-overlay" />
@@ -440,6 +503,7 @@ onBeforeUnmount(() => {
               <span class="i-lucide:x" aria-hidden="true" />
             </DialogClose>
           </header>
+          <RegionPicker v-bind="regionPicker" @change="changeRegion" />
           <label v-if="profile" class="filter-completed mobile-completed">
             <span>{{ t('explore.show-completed') }}</span>
             <SwitchRoot class="filter-completed-switch" :model-value="view.status === 'all'" @update:model-value="view.status = $event ? 'all' : 'incomplete'">
@@ -473,6 +537,13 @@ onBeforeUnmount(() => {
       :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="pointsVisible"
       @play="play" @pause="playback.pause" @seek="seek" @speed="speed = (speed + 1) % 3" @points="togglePathPoints" @close="controlsOpen = false"
     />
-    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" @set-shrine-state="setShrineState" />
+    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" @set-shrine-state="setShrineState">
+      <template #region-action>
+        <button v-if="current?.point.category === 'tower'" class="button secondary region-action" @click="changeRegion(tower ? undefined : current.point.id)">
+          <span :class="categoryIcon(game, 'tower')" aria-hidden="true" />
+          {{ t(tower ? 'explore.show-regions' : 'explore.only-region') }}
+        </button>
+      </template>
+    </PointDetail>
   </div>
 </template>

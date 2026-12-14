@@ -112,6 +112,12 @@
     "equipment-load": "Could not load equipment. Please try again."
   },
   "explore": {
+    "region": "Tower region",
+    "all-regions": "All regions",
+    "only-region": "Show only this region",
+    "show-regions": "Show all regions",
+    "region-progress": "{category} · Remaining by region",
+    "remaining": "{count} left",
     "resize-panel": "Resize sidebar",
     "panel-width": "Sidebar width: {width} pixels",
     "checklist": "Checklist",

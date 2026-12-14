@@ -2,11 +2,34 @@ import type { CatalogPoint } from '@/domain/game'
 import { describe, expect, it } from 'vitest'
 import { createProgressReader } from '@/domain/completion'
 import { mapToWorld, worldToMap } from '@/domain/coordinates'
-import { categoryProgress, filterRows, resolveRows, shrineState, trackableRows } from '@/domain/exploration'
+import { categoryProgress, filterRows, regionRemaining, resolveRows, shrineState, towerScope, trackableRows } from '@/domain/exploration'
 import { snapshot } from './helpers/snapshot'
 
 const view = { categories: null, status: 'all' as const, layer: 'surface' as const, search: '' }
 describe('exploration filters', () => {
+  it('uses the tower region across translations and layers while keeping unassigned points in all regions', () => {
+    const tower: CatalogPoint = { id: 'tower:a', category: 'tower', name: '初始之塔', region: 'Great Plateau Tower', at: [0, 0] }
+    const points: CatalogPoint[] = [
+      tower,
+      { id: 'one', category: 'korok', name: 'First', region: tower.region, at: [1, 1] },
+      { id: 'two', category: 'korok', name: 'Second', region: tower.region, at: [2, 1] },
+      { id: 'sky', category: 'korok', name: 'Island', region: tower.region, at: [2, 1], layer: 'sky' },
+      { id: 'other', category: 'korok', name: 'Third', region: 'Another Tower', at: [3, 1] },
+      { id: 'missing', category: 'korok', name: 'Unassigned', at: [4, 1] },
+      { id: 'inside', category: 'chest', name: 'Shrine chest', region: tower.region, interior: true, at: [1, 1] },
+    ]
+    const rows = resolveRows(undefined, points, [{ profileId: 'a', pointId: 'two', status: 'complete', updatedAt: '' }])
+    const scoped = towerScope(rows, tower)
+    const filters = { ...view, categories: ['korok'], status: 'incomplete' as const }
+    expect(filterRows(scoped, filters, 'other').map(row => row.point.id)).toEqual(['one'])
+    expect(filterRows(scoped, { ...filters, layer: 'sky' }).map(row => row.point.id)).toEqual(['sky'])
+    expect(filterRows(scoped, { ...filters, status: 'all', search: 'second' })).toMatchObject([{ point: { id: 'two' } }])
+    expect(towerScope(rows)).toBe(rows)
+    expect(Object.fromEntries(regionRemaining(rows, 'surface', 'korok'))).toEqual({ 'all': 3, 'Great Plateau Tower': 1, 'Another Tower': 1 })
+    expect(regionRemaining(rows, 'sky', 'korok').get('all')).toBe(1)
+    expect(regionRemaining(rows, 'surface', 'chest').size).toBe(0)
+  })
+
   it('retains the active completed point until another point is selected', () => {
     const points: CatalogPoint[] = [
       { id: 'a', name: 'Active point', category: 'shrine', at: [0, 0] },

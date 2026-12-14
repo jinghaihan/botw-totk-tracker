@@ -112,6 +112,12 @@
     "equipment-load": "无法加载装备数据，请重试。"
   },
   "explore": {
+    "region": "塔区",
+    "all-regions": "全部区域",
+    "only-region": "只看此区域",
+    "show-regions": "查看全部区域",
+    "region-progress": "{category} · 各区剩余",
+    "remaining": "剩 {count}",
     "resize-panel": "调整面板宽度",
     "panel-width": "面板宽度 {width} 像素",
     "checklist": "清单",

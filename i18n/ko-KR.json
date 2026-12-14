@@ -112,6 +112,12 @@
     "equipment-load": "장비 데이터를 불러올 수 없습니다. 다시 시도해 주세요."
   },
   "explore": {
+    "region": "탑 지역",
+    "all-regions": "모든 지역",
+    "only-region": "이 지역만 보기",
+    "show-regions": "모든 지역 보기",
+    "region-progress": "{category} · 지역별 잔여 수",
+    "remaining": "남은 수 {count}",
     "resize-panel": "패널 너비 조절",
     "panel-width": "패널 너비 {width}픽셀",
     "checklist": "목록",

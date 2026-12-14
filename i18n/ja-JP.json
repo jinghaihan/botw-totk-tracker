@@ -112,6 +112,12 @@
     "equipment-load": "装備データを読み込めませんでした。再試行してください。"
   },
   "explore": {
+    "region": "塔のエリア",
+    "all-regions": "全エリア",
+    "only-region": "このエリアのみ表示",
+    "show-regions": "全エリアを表示",
+    "region-progress": "{category} · エリア別の残り",
+    "remaining": "残り {count}",
     "resize-panel": "パネルの幅を調整",
     "panel-width": "パネルの幅：{width} ピクセル",
     "checklist": "リスト",

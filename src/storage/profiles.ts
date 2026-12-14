@@ -25,6 +25,7 @@ export interface ProfileView {
   layer: 'surface' | 'sky' | 'depths'
   search: string
   heroPathVisible?: boolean
+  towerId?: string
   routePointId?: string
 }
 

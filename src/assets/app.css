@@ -772,6 +772,12 @@ summary {
   border-color: #d1bb865c;
   color: #f0e8d2;
 }
+.category-tiles button[data-empty]:not([aria-pressed='true']):not(:hover) {
+  color: var(--muted);
+}
+.category-tiles button[data-empty]:not([aria-pressed='true']) .category-symbol {
+  opacity: 0.55;
+}
 .category-symbol {
   font-size: 20px;
   color: #8b939f;

@@ -1,4 +1,4 @@
-import type { CatalogPoint, GameSnapshot, PointAnnotation, PointStatus } from './game'
+import type { CatalogPoint, GameSnapshot, MapLayer, PointAnnotation, PointStatus } from './game'
 import type { ProfileView } from '@/storage/profiles'
 import { createProgressReader } from './completion'
 
@@ -34,6 +34,23 @@ export function categoryProgress(rows: ProgressRow[]) {
     count.total++
     count.done += Number(status === 'complete')
     counts.set(point.category, count)
+  }
+  return counts
+}
+
+// The catalog keeps the original region key when localizing tower names.
+export function towerScope(rows: ProgressRow[], tower?: CatalogPoint) {
+  return tower?.region ? rows.filter(row => row.point.region === tower.region) : rows
+}
+
+export function regionRemaining(rows: ProgressRow[], layer: MapLayer, category: string) {
+  const counts = new Map<string, number>()
+  for (const { point, status } of trackableRows(rows)) {
+    if (!point.at || point.category !== category || (point.layer ?? 'surface') !== layer || status === 'complete')
+      continue
+    counts.set('all', (counts.get('all') ?? 0) + 1)
+    if (point.region)
+      counts.set(point.region, (counts.get(point.region) ?? 0) + 1)
   }
   return counts
 }

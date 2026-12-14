@@ -115,6 +115,7 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
           </template>
         </header>
         <div ref="body" class="detail-body" @scroll="onScroll">
+          <slot name="region-action" />
           <MaterialDetails v-if="row.point.material" :material="row.point.material" />
           <EquipmentDetails v-if="row.point.equipmentSource" :equipment="row.point.equipmentSource" />
           <section v-if="quest" class="quest-details" :aria-label="t('quest.details')">

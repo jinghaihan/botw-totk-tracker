@@ -22,7 +22,7 @@ describe('portable backups', () => {
   it('replaces a selected profile completely while preserving its identity and other playthroughs', async () => {
     const original = await createProfile('botw', 'Original master playthrough', 'master')
     await putAnnotation({ profileId: original.id, pointId: 'chest:backup', status: 'complete', updatedAt: original.updatedAt })
-    await db.views.put({ profileId: original.id, categories: ['hinox'], status: 'incomplete', layer: 'surface', search: 'backup', routePointId: 'korok:P10' })
+    await db.views.put({ profileId: original.id, categories: ['hinox'], status: 'incomplete', layer: 'surface', search: 'backup', towerId: 'tower:great-plateau-tower', routePointId: 'korok:P10' })
     const backup = await exportBackup(original.id)
     const other = await createProfile('botw', 'Another playthrough', 'master')
     await putAnnotation({ profileId: other.id, pointId: 'chest:other', status: 'complete', updatedAt: other.updatedAt })
