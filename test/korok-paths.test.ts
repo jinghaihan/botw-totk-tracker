@@ -7,18 +7,18 @@ import { routeApproachGeometry } from '../src/games/collection-route/geometry'
 const catalog = JSON.parse(readFileSync('public/catalogs/botw.json', 'utf8')) as CatalogPoint[]
 
 describe('botw Korok paths', () => {
-  it('preserves all 900 identities and covers the reference map’s 51 races and 46 flower trails', () => {
+  it('preserves all 900 identities across races, flower trails and rolling puzzles', () => {
     const koroks = catalog.filter(point => point.category === 'korok')
     expect(koroks).toHaveLength(900)
     const marked = koroks.filter(point => point.korokPath)
-    expect(marked).toHaveLength(97)
+    expect(marked).toHaveLength(128)
     expect(marked.filter(point => point.korokPath!.kind === 'race')).toHaveLength(51)
     expect(marked.filter(point => point.korokPath!.kind === 'flowers')).toHaveLength(46)
-    expect(new Set(Object.values(paths.points).map(point => point.actors[0])).size).toBe(97)
+    expect(new Set(Object.values(paths.points).map(point => point.actors[0])).size).toBe(128)
     for (const point of marked) {
       const source = paths.points[point.id as keyof typeof paths.points]
       expect(point.key).toMatch(new RegExp(`^MainField_Npc_HiddenKorok(?:Fly|Ground)_${source.korokActor}$`))
-      expect(point.korokPath).toEqual({ kind: source.kind, points: source.points })
+      expect(point.korokPath).toEqual({ kind: source.kind, points: source.points, otherStarts: 'otherStarts' in source ? source.otherStarts : undefined })
       expect(point.korokPath!.points[0]).not.toEqual(point.korokPath!.points.at(-1))
       expect(source.points).toHaveLength(source.actors.length)
       expect(new Set(source.actors).size).toBe(source.actors.length)
@@ -29,6 +29,32 @@ describe('botw Korok paths', () => {
       expect(koroks.find(point => point.id === id)?.korokPath?.kind).toBe('race')
     expect(paths.points['korok:A35'].kind).toBe('flowers')
     expect(paths.points['korok:A35'].points).toHaveLength(10)
+  })
+
+  it('identifies all rolling starts, including separate placements and the empty slots in rock patterns', () => {
+    const rolling = catalog.filter(point => point.detail === 'Roll a Boulder')
+    expect(rolling).toHaveLength(31)
+    expect(rolling.filter(point => point.korokPath?.kind === 'boulder')).toHaveLength(28)
+    expect(rolling.filter(point => point.korokPath?.kind === 'snowball').map(p => p.id)).toEqual(['korok:G26', 'korok:H57'])
+    expect(paths.points['korok:Z19'].kind).toBe('ironball')
+    expect(paths.points['korok:D24'].points).toEqual([[605.8, 1468.4], [664.6, 1468.8]])
+    expect(paths.points['korok:C51'].actors).toEqual([1171444427, 1357554238])
+    expect(paths.points['korok:L34'].actors).toEqual([2410372881, 4086602143])
+    expect(paths.points['korok:N13'].actors).toEqual([707719713, 1076112657])
+    const starts = rolling.flatMap(({ korokPath }) => {
+      expect(korokPath?.points).toHaveLength(2)
+      return [korokPath!.points[0], ...korokPath!.otherStarts ?? []]
+    })
+    expect(new Set(starts.map(at => at.join(','))).size).toBe(63)
+  })
+
+  it('approaches one of the three A07 boulders without adding stops for the others', () => {
+    const { points, otherStarts } = catalog.find(p => p.id === 'korok:A07')!.korokPath!
+    expect(otherStarts).toHaveLength(2)
+    const data = routeApproachGeometry([points[1]], new Set(), new Map([[0, points.slice(0, -1)]])).playback()
+    expect(data.playback[0]).toEqual([4010.3, -3207.7])
+    expect(data.offsets).toHaveLength(1)
+    expect(data.playback[data.offsets[0]]).toEqual([3783.2, -3360.2])
   })
 
   it('keeps the entire flower activation chain, including the first and final flower', () => {

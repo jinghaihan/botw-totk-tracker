@@ -1,8 +1,14 @@
 import type { ProgressRow } from '@/domain/exploration'
 import * as L from 'leaflet'
 import { worldToMap } from '@/domain/coordinates'
+import { isRollingPuzzle } from '@/domain/game'
 import { tr } from '@/modules/i18n'
 import '@/assets/korok-paths.css'
+
+function labelPosition(direction: 'top' | 'bottom' | 'auto', gap: number): L.TooltipOptions {
+  const y = direction === 'auto' ? 0 : direction === 'top' ? -gap : gap
+  return { permanent: true, direction, offset: [0, y], className: 'korok-path-label' }
+}
 
 export class KorokPathLayer {
   private layer = L.layerGroup()
@@ -17,18 +23,21 @@ export class KorokPathLayer {
     this.layer.clearLayers()
     const bounds = this.map.getBounds().pad(0.15)
     for (const { point, status } of rows) {
-      if (!point.korokPath)
+      const puzzle = point.korokPath
+      if (!puzzle)
         continue
       const selected = point.id === selectedId
-      const start = worldToMap(point.korokPath.points[0])
-      if (!selected && (this.map.getZoom() < 6 || !bounds.intersects(L.latLngBounds(point.korokPath.points.map(worldToMap)))))
+      const start = worldToMap(puzzle.points[0])
+      const extent = puzzle.otherStarts ? [...puzzle.points, ...puzzle.otherStarts] : puzzle.points
+      if (!selected && (this.map.getZoom() < 6 || !bounds.intersects(L.latLngBounds(extent.map(worldToMap)))))
         continue
       const label = document.createElement('span')
-      label.textContent = `${point.name} · ${tr(`${point.korokPath.kind}.start`)}`
-      const goal = worldToMap(point.korokPath.points[point.korokPath.points.length - 1])
+      label.textContent = `${point.name} · ${tr(`${puzzle.kind}.start`)}`
+      const goal = worldToMap(puzzle.points[puzzle.points.length - 1])
       // Zelda Dungeon uses one seed marker plus a white path, with no second collectible icon.
       // https://github.com/zeldadungeon/maps/blob/develop/src/common/ZDMarker.ts
-      const path = L.polyline(point.korokPath.points.map(worldToMap), { renderer: this.renderer, color: '#ffffff', weight: 3, opacity: status === 'complete' ? 0.5 : 1 }).addTo(this.layer)
+      const opacity = status === 'complete' ? 0.5 : 1
+      const path = L.polyline(puzzle.points.map(worldToMap), { renderer: this.renderer, color: '#ffffff', weight: 3, opacity }).addTo(this.layer)
       path.bindTooltip(label, { sticky: true, className: 'korok-path-label' })
       path.on('click', () => this.select(point.id))
       const element = path.getElement()
@@ -36,15 +45,37 @@ export class KorokPathLayer {
         element.setAttribute('data-korok-path', point.id)
         element.setAttribute('aria-label', label.textContent)
       }
+      const rolling = isRollingPuzzle(puzzle)
+      const startAbove = start[0] >= goal[0]
+      let labelStart = start
+      if (rolling) {
+        for (const at of [...puzzle.otherStarts ?? [], puzzle.points[0]]) {
+          const position = worldToMap(at)
+          if (startAbove ? position[0] > labelStart[0] : position[0] < labelStart[0])
+            labelStart = position
+          const dot = L.circleMarker(position, {
+            renderer: this.renderer,
+            radius: selected ? 5 : 4,
+            color: '#fff',
+            weight: 2,
+            opacity,
+            fillColor: '#24282b',
+            fillOpacity: opacity,
+          }).addTo(this.layer)
+          dot.getElement()?.setAttribute('data-korok-start', point.id)
+          dot.bindTooltip(label.cloneNode(true) as HTMLElement, { className: 'korok-path-label' })
+          dot.on('click', () => this.select(point.id))
+        }
+      }
       if (!selected)
         continue
-      L.tooltip({ permanent: true, direction: 'auto', offset: [0, 0], className: 'korok-path-label' })
-        .setLatLng(start)
-        .setContent(tr(`${point.korokPath.kind}.start`))
+      L.tooltip(labelPosition(rolling ? startAbove ? 'top' : 'bottom' : 'auto', 7))
+        .setLatLng(labelStart)
+        .setContent(tr(`${puzzle.kind}.start`))
         .addTo(this.layer)
-      L.tooltip({ permanent: true, direction: 'auto', offset: [0, 0], className: 'korok-path-label' })
+      L.tooltip(labelPosition(rolling ? startAbove ? 'bottom' : 'top' : 'auto', 18))
         .setLatLng(goal)
-        .setContent(tr(`${point.korokPath.kind}.goal`))
+        .setContent(tr(`${puzzle.kind}.goal`))
         .addTo(this.layer)
     }
   }

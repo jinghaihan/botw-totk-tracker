@@ -653,6 +653,18 @@
     },
     {
       "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-6/F-6_Dynamic.json",
+      "sha256": "679c959003d8b2c0c6f40e8a8ece69c752b589a094c0bdb76d191d2c68982c9a",
+      "note": "Loose boulders for Korok puzzles, reviewed against their target areas and guide locations."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Dynamic.json",
+      "sha256": "c079c4bb3a9efcd5e70e8b24cc842eb08340a3f0b9a9f183476133a7c6dc228c",
+      "note": "Loose boulders for Korok puzzles, reviewed against their target areas and guide locations."
+    },
+    {
+      "game": "botw",
       "source": "https://radar.zeldamods.org/objs/MainFieldDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
       "sha256": "cf105c49b679444ec201f17d675f8f374ede013b826da409fdd3a452965eeb95",
       "flagSource": "https://raw.githubusercontent.com/leoetlino/botw/master/GameData/Flag/revival_bool_data.yml",

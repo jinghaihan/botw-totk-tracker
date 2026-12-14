@@ -3,6 +3,7 @@ import type { GameId } from '@/domain/game'
 import type { FocusPadding } from '@/games/map-focus'
 import * as L from 'leaflet'
 import { worldToMap } from '@/domain/coordinates'
+import { isRollingPuzzle } from '@/domain/game'
 import { materialTimeRanges } from '@/domain/material'
 import { pointCategoryLabel } from '@/games/catalog'
 import { isExChest } from '@/games/chests'
@@ -152,10 +153,10 @@ export class PointLayer {
       return
     }
     const row = options?.row ?? this.rows.find(item => this.selectedId ? item.point.id === this.selectedId : item.point.at?.every((value, index) => value === focus[index]))
-    if (options?.fromList && options.padding) {
+    if (options?.padding && (options.fromList || isRollingPuzzle(row?.point.korokPath))) {
       if ((row?.point.material || row?.point.equipmentSource) && this.map.getZoom() < 7)
         this.map.setZoom(7, { animate: false })
-      centerMapPoint(this.map, focus, options.padding, row?.point.korokPath?.points)
+      centerMapPoint(this.map, focus, options.padding, row?.point.korokPath)
     }
     if (!options?.isLandmark) {
       const radius = row?.point.material?.location.kind === 'area' ? 21 : row?.point.material ? 14 : 15

@@ -6,6 +6,7 @@ import { tr } from '@/modules/i18n'
 import { isExChest } from './chests'
 import { readJsonResource } from './data-resource'
 
+const coordinate = z.tuple([z.number(), z.number()])
 const point = z.object({
   id: z.string(),
   alternateIds: z.array(z.string()).optional(),
@@ -15,8 +16,12 @@ const point = z.object({
   category: z.string(),
   key: z.union([z.string(), z.number()]).optional(),
   layer: z.enum(['surface', 'sky', 'depths']).optional(),
-  at: z.tuple([z.number(), z.number()]).optional(),
-  korokPath: z.object({ kind: z.enum(['race', 'flowers']), points: z.array(z.tuple([z.number(), z.number()])).min(2) }).optional(),
+  at: coordinate.optional(),
+  korokPath: z.object({
+    kind: z.enum(['race', 'flowers', 'boulder', 'snowball', 'ironball']),
+    points: z.array(coordinate).min(2),
+    otherStarts: z.array(coordinate).optional(),
+  }).optional(),
   rule: z.enum(['positive', 'boolean', 'guid', 'enum', 'manual']).optional(),
   values: z.array(z.string()).optional(),
   detail: z.string().optional(),

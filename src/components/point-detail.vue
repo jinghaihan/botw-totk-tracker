@@ -6,6 +6,7 @@ import { DialogClose, DialogContent, DialogDescription, DialogPortal, DialogRoot
 import { useMeasuredList } from '@/composables/measured-list'
 import { coordinateLabel } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
+import { isRollingPuzzle } from '@/domain/game'
 import { categoryLabel, pointCategoryLabel, statusLabels } from '@/games/catalog'
 import { categoryIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
@@ -124,13 +125,19 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
               </p>
             </div>
           </section>
+          <p v-else-if="isRollingPuzzle(row.point.korokPath)" class="detail-copy">
+            {{ t(row.point.korokPath?.otherStarts ? 'boulder.choose' : 'boulder.roll') }}
+          </p>
           <p v-else-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
             {{ row.point.detail }}
           </p>
-          <dl v-if="row.point.korokPath" class="detail-equipment detail-korok-path">
+          <dl v-if="row.point.korokPath" class="detail-equipment detail-korok-path" :class="{ 'rolling-coordinates': isRollingPuzzle(row.point.korokPath) }">
             <div>
               <dt>{{ t(`${row.point.korokPath.kind}.start`) }}</dt><dd translate="no">
-                {{ coordinateLabel(row.point.korokPath.points[0]) }}
+                <div>{{ coordinateLabel(row.point.korokPath.points[0]) }}</div>
+                <div v-for="at in row.point.korokPath.otherStarts" :key="at.join(',')">
+                  {{ coordinateLabel(at) }}
+                </div>
               </dd>
             </div>
             <div>
@@ -190,6 +197,25 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
 </template>
 
 <style scoped>
+@media (max-width: 760px) {
+  .point-detail-embedded:has(.rolling-coordinates) .detail-heading {
+    padding-block: 8px 0;
+  }
+  .point-detail-embedded:has(.rolling-coordinates) .detail-main-actions {
+    padding-block: 4px;
+  }
+  .rolling-coordinates {
+    grid-template-columns: 1fr 1fr;
+    margin: 6px 0 0;
+  }
+  .rolling-coordinates > div {
+    display: block;
+  }
+  .rolling-coordinates dd {
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+}
 .quest-details {
   display: grid;
   gap: 14px;

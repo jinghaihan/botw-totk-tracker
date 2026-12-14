@@ -124,5 +124,84 @@ for (const point of catalog.filter(point => point.category === 'korok')) {
 }
 if (Object.keys(points).length !== 97)
   throw new Error(`Unexpected reference coverage: ${Object.keys(points).length}`)
+
+// These four loose rocks are dynamic placements, not linked to the puzzle's
+// save actor. Only load the reviewed cells and keep dynamic objects out of the graph.
+for (const cell of ['F-6', 'F-7']) {
+  const file = `${cell}_Dynamic.json`
+  const url = `https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/${cell}/${file}`
+  const text = await readSource(url, file)
+  for (const object of JSON.parse(text).Objs.filter(object => object.UnitConfigName === 'FldObj_PushRock_A_M_01')) {
+    objects.set(object.HashId, object)
+    cells.set(object.HashId, cell)
+  }
+  sources.push({ game: 'botw', source: url, sha256: createHash('sha256').update(text).digest('hex'), note: 'Loose boulders for Korok puzzles, reviewed against their target areas and guide locations.' })
+}
+// The last two sets have their own SyncLink group on the ledge above the goal.
+// Pin the reviewed IDs instead of inferring puzzle membership by proximity.
+const detached = {
+  'korok:D24': [313358565], // Squabble River #Seed106, west hill
+  'korok:D31': [1079808898], // Hylia River #Seed095, south hill
+  'korok:L42': [1786625071], // Lake Hylia #Seed233
+  'korok:L44': [948721480], // Finra Woods #Seed544
+  'korok:L74': [817316866, 1922188159, 3191358433], // Nette Plateau #Seed530
+  'korok:E26': [431073195, 1536467158, 2537463880], // Goronbi River #Seed834
+}
+const rollingKinds = {
+  FldObj_PushRock_A_M_01: 'boulder',
+  FldObj_PushRock_Korok: 'boulder',
+  FldObj_PushRockIron_A_M_01: 'ironball',
+  BrokenSnowBall: 'snowball',
+}
+const rolling = catalog.filter(point => point.category === 'korok' && point.detail === 'Roll a Boulder')
+if (rolling.length !== 31)
+  throw new Error('Unexpected rolling puzzle coverage')
+for (const point of rolling) {
+  const actor = Number(point.key.split('_').at(-1))
+  const marker = guides.markers[point.id]
+  if (points[point.id] || !markers.has(marker) || distance(coordinate(objects.get(actor)), point.at) > 0.2)
+    throw new Error(`Invalid rolling puzzle identity: ${point.id}`)
+  const group = component(actor)
+  const observers = group.filter(object => object.UnitConfigName === 'ActorObserverTag')
+  const name = observers[0]?.['!Parameters'].ActorName
+  const kind = rollingKinds[name]
+  const goals = observers.flatMap(object => object.LinksToObj.filter(link => link.DefinitionName === 'AreaCol').map(link => objects.get(link.DestUnitHashId)))
+  if (!kind || goals.length !== observers.length || goals.some(goal => goal?.UnitConfigName !== 'Area') || observers.some(o => o['!Parameters'].ActorName !== name || o['!Parameters'].Count !== 1))
+    throw new Error(`Invalid rolling puzzle target: ${point.id}`)
+  let starts = group.filter(object => object.UnitConfigName === name)
+  let goal = goals[0]
+  if (goals.length > 1) {
+    // C51, L34 and N13 complete a pattern. The solved state replaces the
+    // movable rock (Delete) with a rock in the missing slot (Create).
+    const links = group.flatMap(object => object.LinksToObj ?? [])
+    const linked = type => starts.filter(rock => links.some(link => link.DefinitionName === type && link.DestUnitHashId === rock.HashId))
+    const replacements = linked('Create')
+    const movable = linked('Delete')
+    if (replacements.length !== 1 || movable.length !== 1)
+      throw new Error(`Ambiguous rolling puzzle replacement: ${point.id}`)
+    const slots = goals.filter(area => distance(coordinate(area), coordinate(replacements[0])) < 1)
+    if (slots.length !== 1)
+      throw new Error(`Ambiguous missing slot: ${point.id}`)
+    goal = slots[0]
+    starts = movable
+  }
+  if (!starts.length && detached[point.id])
+    starts = detached[point.id].map(id => objects.get(id))
+  if (![1, 3].includes(starts.length) || starts.some(rock => rock?.UnitConfigName !== name))
+    throw new Error(`Invalid rolling puzzle start: ${point.id}`)
+  // Navigate to the middle of a cluster, never through all three alternatives.
+  const spread = rock => starts.reduce((sum, other) => sum + distance(coordinate(rock), coordinate(other)), 0)
+  starts.sort((a, b) => spread(a) - spread(b) || a.HashId - b.HashId)
+  const [start, ...others] = starts
+  points[point.id] = {
+    kind,
+    points: [coordinate(start), coordinate(goal)],
+    actors: [start.HashId, goal.HashId],
+    ...(others.length && { otherStarts: others.map(coordinate), otherActors: others.map(o => o.HashId) }),
+    korokActor: actor,
+    marker,
+    cells: [...new Set([...starts, goal].map(object => cells.get(object.HashId)))],
+  }
+}
 await writeFile('scripts/botw-korok-paths.json', `${JSON.stringify({ sources, points }, null, 2)}\n`)
-console.log(`Verified ${Object.keys(points).length} reference paths against linked game actors.`)
+console.log(`Verified ${Object.keys(points).length} Korok paths against game actors.`)

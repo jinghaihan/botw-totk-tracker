@@ -28,7 +28,7 @@ export interface CatalogPoint {
   aliases?: string[]
   layer?: MapLayer
   at?: [number, number]
-  korokPath?: { kind: 'race' | 'flowers', points: [number, number][] }
+  korokPath?: { kind: 'race' | 'flowers' | 'boulder' | 'snowball' | 'ironball', points: [number, number][], otherStarts?: [number, number][] }
   key?: string | number
   values?: string[]
   detail?: string
@@ -42,6 +42,10 @@ export interface CatalogPoint {
   interior?: boolean
   parentId?: string
   rule?: 'positive' | 'boolean' | 'guid' | 'enum' | 'manual'
+}
+
+export function isRollingPuzzle(path: CatalogPoint['korokPath']) {
+  return path?.kind === 'boulder' || path?.kind === 'snowball' || path?.kind === 'ironball'
 }
 
 export interface PointAnnotation {

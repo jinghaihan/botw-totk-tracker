@@ -388,6 +388,20 @@
     "start": "Start (first flower)",
     "goal": "Finish (last flower)"
   },
+  "boulder": {
+    "start": "Boulder start",
+    "goal": "Target",
+    "roll": "Follow the white line to the start, then roll the object to the target.",
+    "choose": "Choose any one of the three starts. The white line connects the middle one to the target."
+  },
+  "snowball": {
+    "start": "Snowball start",
+    "goal": "Target"
+  },
+  "ironball": {
+    "start": "Iron ball start",
+    "goal": "Target"
+  },
   "material": {
     "tab": "Materials",
     "all": "All",

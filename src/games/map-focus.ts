@@ -1,5 +1,7 @@
 import type { Map as LeafletMap, PointTuple } from 'leaflet'
+import type { CatalogPoint } from '@/domain/game'
 import { worldToMap } from '@/domain/coordinates'
+import { isRollingPuzzle } from '@/domain/game'
 
 type At = [number, number]
 type Edge = 'left' | 'right' | 'top' | 'bottom'
@@ -33,10 +35,27 @@ export function mapFocusBounds(at: At, context: At[]): [At, At] {
   return [[at[0] - x, at[1] - z], [at[0] + x, at[1] + z]]
 }
 
-export function centerMapPoint(map: LeafletMap, at: At, padding: FocusPadding, context?: At[]) {
+export function centerMapPoint(map: LeafletMap, at: At, padding: FocusPadding, puzzle?: CatalogPoint['korokPath']) {
   map.stop()
-  if (context?.length) {
-    map.fitBounds(mapFocusBounds(at, context).map(worldToMap), { ...padding, maxZoom: map.getMaxZoom(), animate: false })
+  if (puzzle && isRollingPuzzle(puzzle)) {
+    // Fit the whole slope, leaving space for both labels above the mobile sheet.
+    const positions = [at, ...puzzle.points, ...puzzle.otherStarts ?? []]
+    const host = map.getContainer()
+    const controls = host.parentElement?.querySelector('.map-control-stack')?.getBoundingClientRect()
+    const right = controls?.width ? host.getBoundingClientRect().right - controls.left : 0
+    const [left, top] = padding.paddingTopLeft
+    const [panel, bottom] = padding.paddingBottomRight
+    const extraY = Math.min(40, Math.max(0, (map.getSize().y - top - bottom - 80) / 2))
+    map.fitBounds(positions.map(worldToMap), {
+      paddingTopLeft: [left + 36, top + extraY],
+      paddingBottomRight: [Math.max(panel, right + 16) + 36, bottom + extraY],
+      maxZoom: map.getMaxZoom(),
+      animate: false,
+    })
+    return
+  }
+  if (puzzle) {
+    map.fitBounds(mapFocusBounds(at, puzzle.points).map(worldToMap), { ...padding, maxZoom: map.getMaxZoom(), animate: false })
   }
   const size = map.getSize()
   const center = mapFocusCenter([size.x, size.y], padding)

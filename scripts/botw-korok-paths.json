@@ -485,6 +485,18 @@
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/J-8/J-8_Static.json",
       "sha256": "15b03e28cb9cf676570e0336d6e3e69258f901ea1bec44a5ea9371b8a16fcd73",
       "note": "Korok save actors, race Reference links and flower activation signals; coordinates are X/Z."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-6/F-6_Dynamic.json",
+      "sha256": "679c959003d8b2c0c6f40e8a8ece69c752b589a094c0bdb76d191d2c68982c9a",
+      "note": "Loose boulders for Korok puzzles, reviewed against their target areas and guide locations."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/F-7/F-7_Dynamic.json",
+      "sha256": "c079c4bb3a9efcd5e70e8b24cc842eb08340a3f0b9a9f183476133a7c6dc228c",
+      "note": "Loose boulders for Korok puzzles, reviewed against their target areas and guide locations."
     }
   ],
   "points": {
@@ -3607,6 +3619,912 @@
       "referenceOrderMatches": true,
       "cells": [
         "J-7"
+      ]
+    },
+    "korok:G01": {
+      "kind": "boulder",
+      "points": [
+        [
+          -4430.1,
+          336.6
+        ],
+        [
+          -4412.3,
+          331.7
+        ]
+      ],
+      "actors": [
+        3952057114,
+        774415764
+      ],
+      "otherStarts": [
+        [
+          -4431.2,
+          341.3
+        ],
+        [
+          -4435.3,
+          335.6
+        ]
+      ],
+      "otherActors": [
+        1308135598,
+        3664216455
+      ],
+      "korokActor": 2620796805,
+      "marker": "Seed511",
+      "cells": [
+        "A-5"
+      ]
+    },
+    "korok:T28": {
+      "kind": "boulder",
+      "points": [
+        [
+          -3817.2,
+          -832.1
+        ],
+        [
+          -3840.1,
+          -809.5
+        ]
+      ],
+      "actors": [
+        1573310925,
+        2844390878
+      ],
+      "korokActor": 415897415,
+      "marker": "Seed636",
+      "cells": [
+        "B-4"
+      ]
+    },
+    "korok:G26": {
+      "kind": "snowball",
+      "points": [
+        [
+          -3666.8,
+          1564.6
+        ],
+        [
+          -3713.9,
+          1564.6
+        ]
+      ],
+      "actors": [
+        3940621333,
+        514734086
+      ],
+      "korokActor": 2967053528,
+      "marker": "Seed600",
+      "cells": [
+        "B-6"
+      ]
+    },
+    "korok:H57": {
+      "kind": "snowball",
+      "points": [
+        [
+          -2267.5,
+          -2281.6
+        ],
+        [
+          -2298.6,
+          -2278.7
+        ]
+      ],
+      "actors": [
+        2199355884,
+        123571990
+      ],
+      "otherStarts": [
+        [
+          -2270,
+          -2284.2
+        ],
+        [
+          -2265.4,
+          -2284.9
+        ]
+      ],
+      "otherActors": [
+        3241313937,
+        403870781
+      ],
+      "korokActor": 4092649321,
+      "marker": "Seed856",
+      "cells": [
+        "C-2"
+      ]
+    },
+    "korok:R73": {
+      "kind": "boulder",
+      "points": [
+        [
+          -2351.3,
+          741.9
+        ],
+        [
+          -2350.8,
+          843.2
+        ]
+      ],
+      "actors": [
+        831923785,
+        4096858311
+      ],
+      "otherStarts": [
+        [
+          -2348.6,
+          739.1
+        ],
+        [
+          -2355.2,
+          740.6
+        ]
+      ],
+      "otherActors": [
+        8273108,
+        2548116989
+      ],
+      "korokActor": 1319766043,
+      "marker": "Seed631",
+      "cells": [
+        "C-5"
+      ]
+    },
+    "korok:W16": {
+      "kind": "boulder",
+      "points": [
+        [
+          -2244.5,
+          2212.2
+        ],
+        [
+          -2255.7,
+          2221.1
+        ]
+      ],
+      "actors": [
+        3123638878,
+        1046805668
+      ],
+      "korokActor": 1495013638,
+      "marker": "Seed212",
+      "cells": [
+        "C-7"
+      ]
+    },
+    "korok:H22": {
+      "kind": "boulder",
+      "points": [
+        [
+          -1265.8,
+          -3219.4
+        ],
+        [
+          -1119.2,
+          -3040.4
+        ]
+      ],
+      "actors": [
+        738276369,
+        3919973023
+      ],
+      "otherStarts": [
+        [
+          -1267.9,
+          -3216
+        ],
+        [
+          -1254.7,
+          -3230.5
+        ]
+      ],
+      "otherActors": [
+        2323005349,
+        501821068
+      ],
+      "korokActor": 2636187612,
+      "marker": "Seed682",
+      "cells": [
+        "D-1"
+      ]
+    },
+    "korok:H59": {
+      "kind": "boulder",
+      "points": [
+        [
+          -1459.3,
+          -2365.5
+        ],
+        [
+          -1417.1,
+          -2396.6
+        ]
+      ],
+      "actors": [
+        3977694339,
+        682750477
+      ],
+      "otherStarts": [
+        [
+          -1462.2,
+          -2368.4
+        ],
+        [
+          -1461.5,
+          -2361.7
+        ]
+      ],
+      "otherActors": [
+        3707688478,
+        1264699191
+      ],
+      "korokActor": 2703244554,
+      "marker": "Seed383",
+      "cells": [
+        "D-2"
+      ]
+    },
+    "korok:R19": {
+      "kind": "boulder",
+      "points": [
+        [
+          -1201.5,
+          -627.2
+        ],
+        [
+          -1128.3,
+          -675.4
+        ]
+      ],
+      "actors": [
+        1563139795,
+        2559352925
+      ],
+      "otherStarts": [
+        [
+          -1203.3,
+          -631
+        ],
+        [
+          -1203,
+          -622.8
+        ]
+      ],
+      "otherActors": [
+        1824752718,
+        4217148775
+      ],
+      "korokActor": 809627027,
+      "marker": "Seed697",
+      "cells": [
+        "D-4"
+      ]
+    },
+    "korok:C51": {
+      "kind": "boulder",
+      "points": [
+        [
+          634,
+          182.6
+        ],
+        [
+          626.6,
+          182.2
+        ]
+      ],
+      "actors": [
+        1171444427,
+        1357554238
+      ],
+      "korokActor": 3382019260,
+      "marker": "Seed051",
+      "cells": [
+        "F-5"
+      ]
+    },
+    "korok:D37": {
+      "kind": "boulder",
+      "points": [
+        [
+          655.2,
+          1771.4
+        ],
+        [
+          648.3,
+          1764.8
+        ]
+      ],
+      "actors": [
+        3991551687,
+        1772105789
+      ],
+      "korokActor": 414107933,
+      "marker": "Seed006",
+      "cells": [
+        "F-6"
+      ]
+    },
+    "korok:D31": {
+      "kind": "boulder",
+      "points": [
+        [
+          45.9,
+          1789.4
+        ],
+        [
+          54.6,
+          1761.2
+        ]
+      ],
+      "actors": [
+        1079808898,
+        3289816440
+      ],
+      "korokActor": 3038274648,
+      "marker": "Seed095",
+      "cells": [
+        "F-6"
+      ]
+    },
+    "korok:D24": {
+      "kind": "boulder",
+      "points": [
+        [
+          605.8,
+          1468.4
+        ],
+        [
+          664.6,
+          1468.8
+        ]
+      ],
+      "actors": [
+        313358565,
+        2531751455
+      ],
+      "korokActor": 3890843455,
+      "marker": "Seed106",
+      "cells": [
+        "F-6"
+      ]
+    },
+    "korok:L51": {
+      "kind": "boulder",
+      "points": [
+        [
+          116.6,
+          2960.7
+        ],
+        [
+          150,
+          2980.1
+        ]
+      ],
+      "actors": [
+        494570681,
+        3912607914
+      ],
+      "korokActor": 3026959853,
+      "marker": "Seed876",
+      "cells": [
+        "F-7"
+      ]
+    },
+    "korok:L42": {
+      "kind": "boulder",
+      "points": [
+        [
+          236.4,
+          2876.5
+        ],
+        [
+          227.6,
+          2869.1
+        ]
+      ],
+      "actors": [
+        1786625071,
+        2654115900
+      ],
+      "korokActor": 3278671227,
+      "marker": "Seed233",
+      "cells": [
+        "F-7"
+      ]
+    },
+    "korok:L44": {
+      "kind": "boulder",
+      "points": [
+        [
+          421.9,
+          2882.5
+        ],
+        [
+          418.2,
+          2876.4
+        ]
+      ],
+      "actors": [
+        948721480,
+        3435361115
+      ],
+      "korokActor": 2443011612,
+      "marker": "Seed544",
+      "cells": [
+        "F-7"
+      ]
+    },
+    "korok:L16": {
+      "kind": "boulder",
+      "points": [
+        [
+          341.5,
+          2378.3
+        ],
+        [
+          282.6,
+          2404.2
+        ]
+      ],
+      "actors": [
+        130008551,
+        3256417129
+      ],
+      "otherStarts": [
+        [
+          346.2,
+          2382.4
+        ],
+        [
+          337.6,
+          2372.5
+        ]
+      ],
+      "otherActors": [
+        911728506,
+        2714291795
+      ],
+      "korokActor": 2672225838,
+      "marker": "Seed561",
+      "cells": [
+        "F-7"
+      ]
+    },
+    "korok:L07": {
+      "kind": "boulder",
+      "points": [
+        [
+          1045.8,
+          2179.7
+        ],
+        [
+          915.9,
+          2194.7
+        ]
+      ],
+      "actors": [
+        1891169649,
+        3038759935
+      ],
+      "otherStarts": [
+        [
+          1045.1,
+          2176.3
+        ],
+        [
+          1048.2,
+          2183.4
+        ]
+      ],
+      "otherActors": [
+        3603955397,
+        1095823340
+      ],
+      "korokActor": 3896630968,
+      "marker": "Seed659",
+      "cells": [
+        "F-7"
+      ]
+    },
+    "korok:L34": {
+      "kind": "boulder",
+      "points": [
+        [
+          785.6,
+          2571.8
+        ],
+        [
+          781.2,
+          2583.4
+        ]
+      ],
+      "actors": [
+        2410372881,
+        4086602143
+      ],
+      "korokActor": 2644584578,
+      "marker": "Seed564",
+      "cells": [
+        "F-7"
+      ]
+    },
+    "korok:L76": {
+      "kind": "boulder",
+      "points": [
+        [
+          535.9,
+          3638.2
+        ],
+        [
+          524,
+          3678.4
+        ]
+      ],
+      "actors": [
+        1465640660,
+        1570697165
+      ],
+      "otherStarts": [
+        [
+          533.8,
+          3640.5
+        ],
+        [
+          537.9,
+          3634.9
+        ]
+      ],
+      "otherActors": [
+        2616321610,
+        3654607159
+      ],
+      "korokActor": 3665083853,
+      "marker": "Seed322",
+      "cells": [
+        "F-8"
+      ]
+    },
+    "korok:L74": {
+      "kind": "boulder",
+      "points": [
+        [
+          368,
+          3667.1
+        ],
+        [
+          367.7,
+          3645.2
+        ]
+      ],
+      "actors": [
+        1922188159,
+        3036498680
+      ],
+      "otherStarts": [
+        [
+          365.7,
+          3665.6
+        ],
+        [
+          364.6,
+          3670.1
+        ]
+      ],
+      "otherActors": [
+        817316866,
+        3191358433
+      ],
+      "korokActor": 857151736,
+      "marker": "Seed530",
+      "cells": [
+        "F-8"
+      ]
+    },
+    "korok:E24": {
+      "kind": "boulder",
+      "points": [
+        [
+          1469.5,
+          -1736.6
+        ],
+        [
+          1425.7,
+          -1762.7
+        ]
+      ],
+      "actors": [
+        3431817180,
+        952269775
+      ],
+      "otherStarts": [
+        [
+          1468.6,
+          -1740.4
+        ],
+        [
+          1468.6,
+          -1732.5
+        ]
+      ],
+      "otherActors": [
+        1527926517,
+        4251272513
+      ],
+      "korokActor": 2987318336,
+      "marker": "Seed293",
+      "cells": [
+        "G-3"
+      ]
+    },
+    "korok:E26": {
+      "kind": "boulder",
+      "points": [
+        [
+          1706.3,
+          -1761.8
+        ],
+        [
+          1684.2,
+          -1720.7
+        ]
+      ],
+      "actors": [
+        2537463880,
+        2650515793
+      ],
+      "otherStarts": [
+        [
+          1709.2,
+          -1760.1
+        ],
+        [
+          1705.3,
+          -1766.7
+        ]
+      ],
+      "otherActors": [
+        431073195,
+        1536467158
+      ],
+      "korokActor": 3765893959,
+      "marker": "Seed834",
+      "cells": [
+        "G-3"
+      ]
+    },
+    "korok:D41": {
+      "kind": "boulder",
+      "points": [
+        [
+          1392.1,
+          1860.6
+        ],
+        [
+          1518.7,
+          1850.3
+        ]
+      ],
+      "actors": [
+        1335054391,
+        213831247
+      ],
+      "otherStarts": [
+        [
+          1389.5,
+          1858.4
+        ],
+        [
+          1393,
+          1857.1
+        ]
+      ],
+      "otherActors": [
+        57801961,
+        2602148504
+      ],
+      "korokActor": 362609360,
+      "marker": "Seed220",
+      "cells": [
+        "G-6"
+      ]
+    },
+    "korok:E20": {
+      "kind": "boulder",
+      "points": [
+        [
+          1996,
+          -2106.6
+        ],
+        [
+          2017.3,
+          -2165.8
+        ]
+      ],
+      "actors": [
+        1813027648,
+        2556411731
+      ],
+      "korokActor": 584265466,
+      "marker": "Seed645",
+      "cells": [
+        "H-2"
+      ]
+    },
+    "korok:N13": {
+      "kind": "boulder",
+      "points": [
+        [
+          2728.3,
+          919.8
+        ],
+        [
+          2728.9,
+          894.9
+        ]
+      ],
+      "actors": [
+        707719713,
+        1076112657
+      ],
+      "korokActor": 1133279720,
+      "marker": "Seed334",
+      "cells": [
+        "H-5"
+      ]
+    },
+    "korok:N11": {
+      "kind": "boulder",
+      "points": [
+        [
+          2496,
+          892.1
+        ],
+        [
+          2414,
+          850.8
+        ]
+      ],
+      "actors": [
+        1657042514,
+        2525712961
+      ],
+      "korokActor": 4017749282,
+      "marker": "Seed332",
+      "cells": [
+        "H-5"
+      ]
+    },
+    "korok:N26": {
+      "kind": "boulder",
+      "points": [
+        [
+          2345.4,
+          1529.6
+        ],
+        [
+          2278.7,
+          1504.4
+        ]
+      ],
+      "actors": [
+        3437663169,
+        176790086
+      ],
+      "otherStarts": [
+        [
+          2346.7,
+          1533.8
+        ],
+        [
+          2349.5,
+          1527.4
+        ]
+      ],
+      "otherActors": [
+        2395182268,
+        5018463
+      ],
+      "korokActor": 2936523584,
+      "marker": "Seed396",
+      "cells": [
+        "H-6"
+      ]
+    },
+    "korok:A07": {
+      "kind": "boulder",
+      "points": [
+        [
+          4010.3,
+          -3207.7
+        ],
+        [
+          3783.2,
+          -3360.2
+        ]
+      ],
+      "actors": [
+        1237630298,
+        2355332052
+      ],
+      "otherStarts": [
+        [
+          4013.2,
+          -3211
+        ],
+        [
+          4011.1,
+          -3203
+        ]
+      ],
+      "otherActors": [
+        4021532398,
+        2016192455
+      ],
+      "korokActor": 570662527,
+      "marker": "Seed625",
+      "cells": [
+        "I-1"
+      ]
+    },
+    "korok:Z19": {
+      "kind": "ironball",
+      "points": [
+        [
+          4118.1,
+          -474.4
+        ],
+        [
+          4074.7,
+          -460
+        ]
+      ],
+      "actors": [
+        599961522,
+        3616377761
+      ],
+      "korokActor": 1155006988,
+      "marker": "Seed473",
+      "cells": [
+        "J-4"
+      ]
+    },
+    "korok:N25": {
+      "kind": "boulder",
+      "points": [
+        [
+          4392,
+          1459.3
+        ],
+        [
+          4434.9,
+          1432.7
+        ]
+      ],
+      "actors": [
+        3930910256,
+        803983550
+      ],
+      "otherStarts": [
+        [
+          4389,
+          1457.1
+        ],
+        [
+          4391.2,
+          1463.3
+        ]
+      ],
+      "otherActors": [
+        3685020845,
+        1278993796
+      ],
+      "korokActor": 2743740244,
+      "marker": "Seed192",
+      "cells": [
+        "J-6"
       ]
     }
   }

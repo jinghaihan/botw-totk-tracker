@@ -16,6 +16,7 @@ import { useMapCanvas } from '@/composables/map-canvas'
 import { useRouteList } from '@/composables/route-list'
 import { worldToMap } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
+import { isRollingPuzzle } from '@/domain/game'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
@@ -164,8 +165,8 @@ function choose(index: number, showDetail = false, recenter = true) {
   nextTick(() => {
     const point = points.value[index]
     const map = mapCanvas.map.value
-    if (recenter && props.active && point && map && mapCanvas.host.value)
-      centerMapPoint(map, anchors.value[index], padding(), point.korokPath?.points)
+    if (props.active && point && map && mapCanvas.host.value && (recenter || isRollingPuzzle(point.korokPath)))
+      centerMapPoint(map, anchors.value[index], padding(), point.korokPath)
     routeList.scrollTo(index)
   })
 }
@@ -398,7 +399,7 @@ function initializeCameraIfNeeded() {
   nextTick(() => {
     const point = points.value[selected.value]
     if (props.active && point && mapCanvas.map.value && mapCanvas.host.value)
-      centerMapPoint(mapCanvas.map.value, anchors.value[selected.value], padding(), point.korokPath?.points)
+      centerMapPoint(mapCanvas.map.value, anchors.value[selected.value], padding(), point.korokPath)
     routeList.scrollTo(selected.value)
     playback.seek(0)
   })

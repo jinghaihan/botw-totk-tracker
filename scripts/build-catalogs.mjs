@@ -122,11 +122,11 @@ for (const game of ['botw', 'totk']) {
     if (game === 'botw') {
       if (p.category === 'korok') {
         const path = korokPaths.points[p.id]
-        if (!path && ['Goal Ring (Race)', 'Flower Trail'].includes(p.detail))
+        if (!path && ['Goal Ring (Race)', 'Flower Trail', 'Roll a Boulder'].includes(p.detail))
           throw new Error(`Missing BOTW Korok path: ${p.id}`)
         if (path) {
-          p.korokPath = { kind: path.kind, points: path.points }
-          p.detail ??= path.kind === 'race' ? 'Goal Ring (Race)' : 'Flower Trail'
+          p.korokPath = { kind: path.kind, points: path.points, otherStarts: path.otherStarts }
+          p.detail ??= path.kind === 'race' ? 'Goal Ring (Race)' : path.kind === 'flowers' ? 'Flower Trail' : 'Roll a Boulder'
         }
         const marker = korokGuides.markers[p.id]
         if (korokGuides.unresolved[p.id]) {
