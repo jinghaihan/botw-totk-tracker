@@ -3,6 +3,7 @@ import type { NotesReply } from '@/domain/zelda-notes-protocol'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { notesChannel } from '@/domain/zelda-notes-protocol'
 import { accountCallback } from '../extensions/zelda-notes/auth'
+import manifest from '../extensions/zelda-notes/manifest.json'
 
 const client = vi.hoisted(() => ({ exchangeCode: vi.fn(), openNotes: vi.fn(), readPage: vi.fn() }))
 vi.mock('../extensions/zelda-notes/auth', async original => ({
@@ -36,14 +37,21 @@ async function background() {
   let receive!: (request: unknown, sender: unknown, respond: (reply: NotesReply) => void) => boolean
   let navigate!: (details: { url: string, tabId: number, frameId: number }) => void
   const removeTab = vi.fn(async () => {})
+  let install!: (details: { reason: string }) => Promise<void>
+  const query = vi.fn()
+  const executeScript = vi.fn()
   vi.stubGlobal('__NXAPI_CLIENT_ID__', 'registered-project-client')
   vi.stubGlobal('chrome', {
     storage: { local, session: transient },
     cookies: { get: vi.fn(async () => structuredClone(cookie)), remove: vi.fn(async () => { cookie = null }) },
-    runtime: { id: 'our-extension', onMessage: { addListener: (listener: typeof receive) => {
-      receive = listener
-    } } },
-    tabs: { create: vi.fn(async () => ({ id: 7 })), update: vi.fn(async () => {}), remove: removeTab, onRemoved: { addListener: vi.fn() } },
+    runtime: {
+      id: 'our-extension',
+      getManifest: () => manifest,
+      onInstalled: { addListener: (listener: typeof install) => { install = listener } },
+      onMessage: { addListener: (listener: typeof receive) => { receive = listener } },
+    },
+    scripting: { executeScript },
+    tabs: { query, create: vi.fn(async () => ({ id: 7 })), update: vi.fn(async () => {}), remove: removeTab, onRemoved: { addListener: vi.fn() } },
     webNavigation: { onBeforeNavigate: { addListener: (listener: typeof navigate) => {
       navigate = listener
     } }, onErrorOccurred: { addListener: vi.fn() } },
@@ -71,13 +79,32 @@ async function background() {
     await vi.waitFor(() => expect(transient.data['zelda-notes:pending-login']).toBeUndefined())
     await new Promise(resolve => setTimeout(resolve, 0))
   }
-  return { local, transient, request, signIn, setCookie, cookie: () => cookie, removeTab, receive, sender }
+  return { local, transient, request, signIn, setCookie, cookie: () => cookie, removeTab, receive, sender, install, query, executeScript }
 }
 beforeEach(() => {
   vi.resetModules()
   vi.clearAllMocks()
 })
 afterEach(() => vi.unstubAllGlobals())
+
+describe('extension detection in existing tabs', () => {
+  it.each(['install', 'update'])('attaches only to supported tracker tabs on %s even if another tab closes', async (reason) => {
+    const app = await background()
+    app.query.mockResolvedValue([
+      { id: 1, url: 'http://localhost:5173/' },
+      { id: 2, url: 'https://accounts.nintendo.com/' },
+      { id: 3, url: 'https://botw-totk-tracker.netlify.app/?view=settings' },
+      { id: 4 },
+    ])
+    app.executeScript.mockRejectedValueOnce(new Error('Tab closed'))
+    await app.install({ reason })
+    expect(app.query).toHaveBeenCalledWith({ url: manifest.content_scripts[0].matches })
+    expect(app.executeScript.mock.calls).toEqual([
+      [{ target: { tabId: 1 }, files: ['content.js'] }],
+      [{ target: { tabId: 3 }, files: ['content.js'] }],
+    ])
+  })
+})
 
 describe('multi-account extension sessions', () => {
   it('lists only account identities and never returns stored credentials', async () => {

@@ -20,6 +20,7 @@ function resolveErrorCode(error: unknown): NotesErrorCode {
 /** Shared account state and explicit, profile-scoped progress synchronization. */
 export function createZeldaNotesSync(options: { onSynced?: (profileId: string) => void | Promise<void> } = {}) {
   const checking = ref(false)
+  let statusRevision = 0
   const busy = ref(false)
   const initialized = ref(false)
   const available = ref(false)
@@ -50,27 +51,25 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
     errorCode.value = next.error
   }
 
-  async function refreshStatus(silent = false) {
+  async function refreshStatus(mode: 'initial' | 'silent' | 'manual' = 'manual') {
     if (busy.value)
       return
-    if (!silent) {
+    const revision = ++statusRevision
+    if (mode !== 'silent') {
       checking.value = true
       errorCode.value = undefined
     }
     try {
       const bridge = window.zeldaNotes
-      if (!bridge) {
-        initialized.value = true
-        available.value = false
-        configured.value = false
-        authenticating.value = false
-        accounts.value = []
-        return
-      }
+      if (!bridge)
+        throw new NotesConnectionError('extension-unavailable')
       const next = await bridge.status()
-      applyStatus(next)
+      if (revision === statusRevision)
+        applyStatus(next)
     }
     catch (error) {
+      if (revision !== statusRevision)
+        return
       initialized.value = true
       const code = resolveErrorCode(error)
       if (code === 'extension-unavailable') {
@@ -78,14 +77,15 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
         configured.value = false
         authenticating.value = false
         accounts.value = []
-        errorCode.value = undefined
+        errorCode.value = mode === 'manual' ? code : undefined
       }
       else {
         errorCode.value = code
       }
     }
     finally {
-      checking.value = false
+      if (revision === statusRevision)
+        checking.value = false
     }
   }
 

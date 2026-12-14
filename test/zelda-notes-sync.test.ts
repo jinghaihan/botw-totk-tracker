@@ -55,6 +55,38 @@ beforeEach(async () => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
+describe('extension status checks', () => {
+  it('shows a missing-extension hint only after manual retry and clears it on success', async () => {
+    const notes = createZeldaNotesSync()
+    bridge.status.mockRejectedValueOnce(new NotesConnectionError('extension-unavailable'))
+    await notes.refreshStatus('initial')
+    expect(notes.phase.value).toBe('missing')
+    expect(notes.errorCode.value).toBeUndefined()
+    bridge.status.mockRejectedValueOnce(new NotesConnectionError('extension-unavailable'))
+    await notes.refreshStatus()
+    expect(notes.errorCode.value).toBe('extension-unavailable')
+    bridge.status.mockResolvedValueOnce({ configured: true, authenticated: false, authenticating: false, accounts: [] })
+    await notes.refreshStatus()
+    expect(notes.phase.value).toBe('connected')
+    expect(notes.errorCode.value).toBeUndefined()
+  })
+
+  it('ignores a timeout from a check started before installation when a newer check succeeded', async () => {
+    const notes = createZeldaNotesSync()
+    let timeout!: (error: Error) => void
+    bridge.status.mockReturnValueOnce(new Promise((_, reject) => {
+      timeout = reject
+    }))
+    const previous = notes.refreshStatus('silent')
+    bridge.status.mockResolvedValueOnce({ configured: true, authenticated: false, authenticating: false, accounts: [] })
+    await notes.refreshStatus()
+    timeout(new NotesConnectionError('extension-unavailable'))
+    await previous
+    expect(notes.phase.value).toBe('connected')
+    expect(notes.checking.value).toBe(false)
+  })
+})
+
 describe('official progress merge', () => {
   it('only replaces comparable points and removes conflicting aliases without mutating inputs', () => {
     const now = '2026-12-10T10:00:00.000Z'

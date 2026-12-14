@@ -167,7 +167,7 @@ onMounted(async () => {
   finally {
     busy.value = false
     if (!compact.value && profiles.value.some(profile => profile.zeldaNotesAccountId))
-      void notesSync.refreshStatus(true)
+      void notesSync.refreshStatus('silent')
     if (hasRoute.value && !compact.value) {
       const schedule = globalThis.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200))
       schedule(() => {

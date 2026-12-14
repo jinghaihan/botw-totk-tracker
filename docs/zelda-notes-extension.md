@@ -10,8 +10,11 @@ The extension has no popup or settings screen of its own.
 Run `pnpm extension:build`. Load `.local/zelda-notes-extension` using **Load
 unpacked** at `chrome://extensions` with Developer mode enabled. A portable ZIP
 is also written to `.local/zelda-notes-extension.zip`. Keep the extracted folder
-in place. Rebuild and reload the extension after changing it, then refresh the
-website so its content script is re-injected.
+in place. Rebuild and reload the extension after changing it. On installation
+or update, the extension uses Chrome's scripting permission to attach its bridge
+to already-open tracker tabs. Select **Check again** in Settings without reloading
+the website. If detection still fails, check that the extension is enabled and
+has site access, then reload the page.
 
 The website's settings page offers this ZIP with a short purpose and installation
 description. Netlify and CI run `pnpm extension:build` before the website build,

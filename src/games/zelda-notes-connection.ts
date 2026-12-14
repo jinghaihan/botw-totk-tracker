@@ -10,6 +10,7 @@ export function createZeldaNotesConnection(target: Window = window) {
     const message = notesRequestSchema.parse({ channel: notesChannel, direction: 'request', id, command, ...options })
     const timeout = command === 'status' ? 2000 : command === 'login' ? 10 * 60_000 : 120_000
     return new Promise<unknown>((resolve, reject) => {
+      let probing = false
       const stopListening = useEventListener(target, 'message', receive)
       const timer = setTimeout(() => finish(new NotesConnectionError(command === 'status' ? 'extension-unavailable' : 'timeout')), timeout)
       function finish(error?: Error, value?: unknown) {
@@ -26,6 +27,15 @@ export function createZeldaNotesConnection(target: Window = window) {
         if (!data || data.channel !== notesChannel || data.direction !== 'response' || data.id !== id)
           return
         if (data.ok === false) {
+          // An invalidated 0.1.0 script can reply before the newly installed
+          // bridge. Give status its normal timeout and never replay a user action.
+          if (data.error === 'extension-unavailable') {
+            if (command !== 'status' && !probing) {
+              probing = true
+              void request('status').catch(() => finish(new NotesConnectionError('extension-unavailable')))
+            }
+            return
+          }
           finish(new NotesConnectionError(notesErrors.includes(data.error!) ? data.error! : 'invalid-response'))
           return
         }

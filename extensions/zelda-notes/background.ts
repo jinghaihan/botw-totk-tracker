@@ -210,6 +210,22 @@ async function callback(details: { url: string, tabId: number, frameId: number }
   }
 }
 
+// Declarative content scripts only run on navigation. The settings tab that
+// offered the download is usually already open when Chrome loads the extension.
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason !== 'install' && reason !== 'update')
+    return
+  const matches = chrome.runtime.getManifest().content_scripts?.[0]?.matches
+  if (!matches?.length)
+    return
+  const tabs = await chrome.tabs.query({ url: matches })
+  // A tab can close or lose site access between query and injection.
+  await Promise.allSettled(tabs.map(async ({ id, url }) => {
+    if (id !== undefined && url && allowedWebsite(url))
+      await chrome.scripting.executeScript({ target: { tabId: id }, files: ['content.js'] })
+  }))
+})
+
 chrome.webNavigation.onBeforeNavigate.addListener(details => void callback(details))
 chrome.webNavigation.onErrorOccurred.addListener(details => void callback(details))
 chrome.tabs.onRemoved.addListener((tabId) => {

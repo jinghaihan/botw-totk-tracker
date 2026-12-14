@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "botw-totk-tracker · Zelda Notes Bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sync official Zelda Notes progress with botw-totk-tracker. Authentication stays in the extension.",
   "minimum_chrome_version": "120",
   "icons": {
@@ -10,8 +10,11 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "permissions": ["storage", "webNavigation", "cookies"],
+  "permissions": ["storage", "webNavigation", "cookies", "scripting"],
   "host_permissions": [
+    "https://botw-totk-tracker.netlify.app/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
     "https://accounts.nintendo.com/*",
     "https://api.accounts.nintendo.com/*",
     "https://api-lp1.znc.srv.nintendo.net/*",

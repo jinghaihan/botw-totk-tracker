@@ -50,6 +50,25 @@ describe('website extension connection', () => {
     expect(page.listeners.size).toBe(0)
   })
 
+  it('accepts the current bridge after a stale extension reports it is unavailable', async () => {
+    const page = website()
+    const connection = createZeldaNotesConnection(page.target)
+    const status = { configured: true, authenticated: false, authenticating: false, accounts: [] }
+    const checking = connection.status()
+    page.reply(undefined, { data: { ...page.requests[0], direction: 'response', ok: false, error: 'extension-unavailable' } })
+    page.reply(status)
+    await expect(checking).resolves.toEqual(status)
+
+    const login = connection.login({ allowAuthenticationHelper: true })
+    const action = page.requests[1]
+    page.reply(undefined, { data: { ...action, direction: 'response', ok: false, error: 'extension-unavailable' } })
+    expect(page.requests.map(request => request.command)).toEqual(['status', 'login', 'status'])
+    page.reply(status)
+    page.reply(undefined, { data: { ...action, direction: 'response', ok: true, data: { ...status, authenticating: true } } })
+    await expect(login).resolves.toMatchObject({ authenticating: true })
+    expect(page.listeners.size).toBe(0)
+  })
+
   it('rejects credential-bearing replies without exposing a raw validation error', async () => {
     const page = website()
     const reading = createZeldaNotesConnection(page.target).readProgress({ accountId: 'account-a' })

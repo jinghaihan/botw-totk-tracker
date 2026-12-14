@@ -169,7 +169,7 @@ async function exportAll() {
 
 function onWindowFocus() {
   if (!compact.value && notes.authenticating.value && !document.hidden)
-    void notes.refreshStatus(true)
+    void notes.refreshStatus('silent')
 }
 
 useEventListener(window, 'focus', onWindowFocus)
@@ -177,7 +177,7 @@ useEventListener(document, 'visibilitychange', onWindowFocus)
 
 onMounted(() => {
   if (!compact.value)
-    void notes.refreshStatus()
+    void notes.refreshStatus('initial')
 })
 </script>
 
@@ -368,7 +368,7 @@ onMounted(() => {
               <div class="settings-form-actions">
                 <button type="button" class="button secondary" :disabled="notes.checking.value" @click="notes.refreshStatus()">
                   <span class="i-lucide:refresh-cw" aria-hidden="true" />
-                  <span>{{ t('notes.recheck') }}</span>
+                  <span>{{ notes.checking.value ? t('notes.checking') : t('notes.recheck') }}</span>
                 </button>
                 <a class="button primary" :href="extensionDownload" download="zelda-notes-extension.zip">
                   <span class="i-lucide:download" aria-hidden="true" />
@@ -392,7 +392,7 @@ onMounted(() => {
               <div class="settings-form-actions">
                 <button type="button" class="button secondary" :disabled="notes.checking.value" @click="notes.refreshStatus()">
                   <span class="i-lucide:refresh-cw" aria-hidden="true" />
-                  <span>{{ t('notes.recheck') }}</span>
+                  <span>{{ notes.checking.value ? t('notes.checking') : t('notes.recheck') }}</span>
                 </button>
               </div>
             </div>

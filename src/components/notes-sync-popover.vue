@@ -26,7 +26,7 @@ watch(open, (isOpen) => {
   if (!isOpen)
     return
   notes.clearNotice()
-  void notes.refreshStatus(true)
+  void notes.refreshStatus('silent')
 })
 
 async function triggerSync() {
