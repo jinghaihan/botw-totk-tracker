@@ -1,13 +1,13 @@
 import type { GameMode } from './game'
 import type { MaterialIcon } from './material'
-import type { AtlasLocale } from '@/modules/i18n'
+import type { AppLocale } from '@/modules/i18n'
 
 export type EquipmentKind = 'weapon' | 'bow' | 'shield' | 'armor'
 export type EquipmentSourceKind = 'ground' | 'chest' | 'enemy' | 'shop' | 'interior'
 export type EquipmentModifier = 'none' | 'blue' | 'yellow' | 'scaling' | 'unknown'
 export type EquipmentBonusTier = 'blue' | 'yellow'
 export type EquipmentModifierOutcome = 'none' | EquipmentBonusTier
-type Names = Record<AtlasLocale, string>
+type Names = Record<AppLocale, string>
 export interface EquipmentDefinition {
   id: string
   kind: EquipmentKind

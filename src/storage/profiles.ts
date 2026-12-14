@@ -5,6 +5,7 @@ import { Dexie } from 'dexie'
 import { AppError } from '@/domain/errors'
 import { collectionSnapshot } from '@/domain/game'
 import { planProgressImport } from '@/domain/import-progress'
+import { legacyName } from './legacy'
 
 export interface SaveProfile {
   id: string
@@ -26,69 +27,115 @@ export interface ProfileView {
   heroPathVisible?: boolean
 }
 
-export const db = new Dexie('wilds-atlas') as Dexie & {
+export const db = new Dexie('zelda-notes') as Dexie & {
   profiles: EntityTable<SaveProfile, 'id'>
   annotations: Table<PointAnnotation, [string, string]>
   views: EntityTable<ProfileView, 'profileId'>
 }
-db.version(1).stores({ profiles: '&id, name, game, updatedAt' })
-db.version(2).stores({
-  profiles: '&id, name, game, mode, updatedAt',
-  annotations: '[profileId+pointId], profileId, pointId',
-  imports: '++id, profileId, importedAt',
-  views: '&profileId',
-})
+defineProfileSchema(db)
+db.version(8).stores({ migrations: '&id' })
+db.on('ready', migrateLegacyDatabase, true)
 
-// Historical schema for existing IndexedDB databases.
-db.version(3).stores({ pins: '&id, profileId' })
-db.version(4).stores({}).upgrade((transaction) => {
-  return transaction.table('profiles').toCollection().modify((profile) => {
-    profile.snapshot = collectionSnapshot(profile.snapshot)
+function defineProfileSchema(db: Dexie) {
+  db.version(1).stores({ profiles: '&id, name, game, updatedAt' })
+  db.version(2).stores({
+    profiles: '&id, name, game, mode, updatedAt',
+    annotations: '[profileId+pointId], profileId, pointId',
+    imports: '++id, profileId, importedAt',
+    views: '&profileId',
   })
-})
-db.version(5).stores({}).upgrade((transaction) => {
-  return transaction.table('views').toCollection().modify((view) => {
-    if (view.categories?.length === 0)
-      view.categories = null
-  })
-})
 
-db.version(6).stores({}).upgrade(async (transaction) => {
-  await transaction.table('annotations').toCollection().modify((annotation) => {
-    delete annotation.ignored
-    if (annotation.status === 'unknown')
-      delete annotation.status
+  // Historical schema for existing IndexedDB databases.
+  db.version(3).stores({ pins: '&id, profileId' })
+  db.version(4).stores({}).upgrade((transaction) => {
+    return transaction.table('profiles').toCollection().modify((profile) => {
+      profile.snapshot = collectionSnapshot(profile.snapshot)
+    })
   })
-  await transaction.table('views').toCollection().modify((view) => {
-    delete view.hideIgnored
+  db.version(5).stores({}).upgrade((transaction) => {
+    return transaction.table('views').toCollection().modify((view) => {
+      if (view.categories?.length === 0)
+        view.categories = null
+    })
   })
-})
 
-db.version(7).stores({}).upgrade(async (transaction) => {
-  const table = transaction.table('annotations')
-  const records: PointAnnotation[] = await table.toArray()
-  const key = (record: PointAnnotation) => `${record.profileId}\0${record.pointId}`
-  const shared = new Map(records.map(record => [key(record), record]))
-  const legacy: [string, string][] = []
-  const migrated = new Map<string, PointAnnotation>()
-  // Preserve marks from the earlier route preview in the shared quest records.
-  for (const record of records) {
-    const match = /^route:taksaru:\d+:accept:((?:quest|shrine-quest):[^:]+)(?::\d+)?$/.exec(record.pointId)
-    if (!match)
-      continue
-    const target = { ...record, pointId: match[1] }
-    const existing = shared.get(key(target))
-    if (!existing || target.updatedAt > existing.updatedAt) {
-      shared.set(key(target), target)
-      migrated.set(key(target), target)
+  db.version(6).stores({}).upgrade(async (transaction) => {
+    await transaction.table('annotations').toCollection().modify((annotation) => {
+      delete annotation.ignored
+      if (annotation.status === 'unknown')
+        delete annotation.status
+    })
+    await transaction.table('views').toCollection().modify((view) => {
+      delete view.hideIgnored
+    })
+  })
+
+  db.version(7).stores({}).upgrade(async (transaction) => {
+    const table = transaction.table('annotations')
+    const records: PointAnnotation[] = await table.toArray()
+    const key = (record: PointAnnotation) => `${record.profileId}\0${record.pointId}`
+    const shared = new Map(records.map(record => [key(record), record]))
+    const legacy: [string, string][] = []
+    const migrated = new Map<string, PointAnnotation>()
+    // Preserve marks from the earlier route preview in the shared quest records.
+    for (const record of records) {
+      const match = /^route:taksaru:\d+:accept:((?:quest|shrine-quest):[^:]+)(?::\d+)?$/.exec(record.pointId)
+      if (!match)
+        continue
+      const target = { ...record, pointId: match[1] }
+      const existing = shared.get(key(target))
+      if (!existing || target.updatedAt > existing.updatedAt) {
+        shared.set(key(target), target)
+        migrated.set(key(target), target)
+      }
+      legacy.push([record.profileId, record.pointId])
     }
-    legacy.push([record.profileId, record.pointId])
+    if (migrated.size)
+      await table.bulkPut([...migrated.values()])
+    if (legacy.length)
+      await table.bulkDelete(legacy)
+  })
+}
+
+async function migrateLegacyDatabase(target: Dexie) {
+  const migrations = target.table('migrations')
+  const id = 'storage-rename'
+  const state = await migrations.get(id)
+  if (state?.done)
+    return
+  if (!state) {
+    if (!await Dexie.exists(legacyName)) {
+      await migrations.put({ id, done: true })
+      return
+    }
+    const source = new Dexie(legacyName)
+    defineProfileSchema(source)
+    try {
+      await source.open()
+      const tables = await source.transaction('r', source.tables, () =>
+        Promise.all(source.tables.map(async table => ({ name: table.name, rows: await table.toArray() }))))
+      // Serialize competing tabs. A conflict or quota error rolls back the entire copy.
+      await target.transaction('rw', target.tables, async () => {
+        if (await migrations.get(id))
+          return
+        for (const { name, rows } of tables)
+          await target.table(name).bulkAdd(rows)
+        await migrations.add({ id, done: false })
+      })
+    }
+    finally {
+      source.close()
+    }
   }
-  if (migrated.size)
-    await table.bulkPut([...migrated.values()])
-  if (legacy.length)
-    await table.bulkDelete(legacy)
-})
+  // A failed cleanup can be retried without importing deleted profiles again.
+  try {
+    await Dexie.delete(legacyName)
+  }
+  catch {
+    return
+  }
+  await migrations.put({ id, done: true })
+}
 
 export async function listProfiles() {
   const profiles = await db.profiles.orderBy('updatedAt').reverse().toArray()

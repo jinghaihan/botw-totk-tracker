@@ -11,7 +11,7 @@ import { loadCatalog } from '@/games/catalog'
 import { tr as t } from '@/modules/i18n'
 import { createProfile, db, listAnnotations, putAnnotation } from '@/storage/profiles'
 
-export interface AtlasCatalogContext {
+export interface MapCatalogContext {
   catalog: ShallowRef<CatalogPoint[]>
   annotations: ShallowRef<PointAnnotation[]>
   points: ComputedRef<CatalogPoint[]>
@@ -26,12 +26,12 @@ export interface AtlasCatalogContext {
   toggleCompletion: (row: ProgressRow, savedView?: ProfileView) => Promise<string | undefined>
 }
 
-export const ATLAS_CATALOG_KEY: InjectionKey<AtlasCatalogContext> = Symbol('atlas-catalog')
+export const MAP_CATALOG_KEY: InjectionKey<MapCatalogContext> = Symbol('map-catalog')
 
-export function provideAtlasCatalog(
+export function provideMapCatalog(
   source: () => { game: GameId, mode: GameMode, profile?: SaveProfile },
   onProfileCreated: (profile: SaveProfile) => void,
-): AtlasCatalogContext {
+): MapCatalogContext {
   const gameLabels = useGameLabels(() => source().game)
   const catalog = shallowRef<CatalogPoint[]>([])
   const annotations = shallowRef<PointAnnotation[]>([])
@@ -185,9 +185,9 @@ export function provideAtlasCatalog(
   return { catalog, annotations, points, rows, localize: gameLabels.localize, loading, error, saving, creatingProfile, reload, toggleCompletion, setShrineState }
 }
 
-export function useAtlasCatalog() {
-  const context = inject(ATLAS_CATALOG_KEY)
+export function useMapCatalog() {
+  const context = inject(MAP_CATALOG_KEY)
   if (!context)
-    throw new Error('useAtlasCatalog must be called inside an atlas provider')
+    throw new Error('useMapCatalog must be called inside a map catalog provider')
   return context
 }

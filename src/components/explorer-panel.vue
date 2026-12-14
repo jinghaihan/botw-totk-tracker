@@ -3,9 +3,9 @@ import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { ProfileView, SaveProfile } from '@/storage/profiles'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
-import { useAtlasCatalog } from '@/composables/atlas-catalog'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
+import { useMapCatalog } from '@/composables/map-catalog'
 import { useMeasuredList } from '@/composables/measured-list'
 import { worldToMap } from '@/domain/coordinates'
 import { AppError } from '@/domain/errors'
@@ -23,9 +23,9 @@ import HeroPathPlayer from './hero-path-player.vue'
 import PointDetail from './point-detail.vue'
 
 const props = defineProps<{ profile?: SaveProfile, game: GameId, mode: GameMode, mobilePage: string, active: boolean }>()
-const emit = defineEmits<{ navigate: [page: 'atlas' | 'checklist'], layer: [layer: MapLayer] }>()
+const emit = defineEmits<{ navigate: [page: 'map' | 'checklist'], layer: [layer: MapLayer] }>()
 const mapCanvas = useMapCanvas()
-const { catalog, points, rows, loading, error: catalogError, saving, creatingProfile, reload, toggleCompletion, setShrineState } = useAtlasCatalog()
+const { catalog, points, rows, loading, error: catalogError, saving, creatingProfile, reload, toggleCompletion, setShrineState } = useMapCatalog()
 const viewError = shallowRef<AppError>()
 const error = computed(() => viewError.value ?? catalogError.value)
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
@@ -63,7 +63,7 @@ function defaultView(profileId: string): ProfileView {
 }
 const view = ref(defaultView(props.profile?.id ?? `browse:${props.game}`))
 
-const playbackActive = computed(() => props.active && (!compact.value || props.mobilePage === 'atlas') && !detailOpen.value && !filtersOpen.value && Boolean(view.value.heroPathVisible))
+const playbackActive = computed(() => props.active && (!compact.value || props.mobilePage === 'map') && !detailOpen.value && !filtersOpen.value && Boolean(view.value.heroPathVisible))
 const playback = useHeroPathPlayback(() => props.profile?.heroPath, () => playbackActive.value)
 const { progress, playing, direction, speed } = playback
 
@@ -171,7 +171,7 @@ function focusPadding() {
   return mapFocusPadding(host.getBoundingClientRect(), {
     left: !compact.value && panelOpen.value ? panel?.getBoundingClientRect() : undefined,
     right: compact.value ? undefined : detail?.getBoundingClientRect(),
-    top: document.querySelector('.atlas-header')?.getBoundingClientRect(),
+    top: document.querySelector('.app-header')?.getBoundingClientRect(),
     bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
   })
 }
@@ -222,7 +222,7 @@ async function openPathControls() {
   detailOpen.value = false
   view.value.heroPathVisible = true
   if (compact.value)
-    emit('navigate', 'atlas')
+    emit('navigate', 'map')
   await nextTick()
   controlsOpen.value = true
 }
@@ -236,7 +236,7 @@ function select(id: string, fromChecklist = false) {
   const target = parent ?? point
   if (target?.at) {
     if (compact.value)
-      emit('navigate', 'atlas')
+      emit('navigate', 'map')
     view.value.layer = target.layer ?? 'surface'
     focusFromList.value = fromChecklist
     focus.value = [...target.at]
@@ -286,7 +286,7 @@ watch(() => props.active, (active) => {
 })
 
 watch(() => props.mobilePage, (page) => {
-  if (page !== 'atlas')
+  if (page !== 'map')
     detailOpen.value = false
 })
 
@@ -395,7 +395,7 @@ onBeforeUnmount(() => {
               <CategoryPicker v-model="view.categories" :items="categoryItems" />
             </TabsContent>
             <TabsContent value="results" class="checklist-content">
-              <label class="atlas-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="view.search" name="places" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="view.search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="view.search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
+              <label class="app-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="view.search" name="places" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="view.search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="view.search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
               <section ref="pointList" class="point-list" :aria-label="t('explore.point-list')">
                 <div v-if="!filtered.length" class="empty-results">
                   <h3>{{ t('explore.no-results') }}</h3>
@@ -428,7 +428,7 @@ onBeforeUnmount(() => {
         </template>
       </CollapsibleContent>
     </CollapsibleRoot>
-    <ToggleGroupRoot v-if="compact && mobilePage === 'atlas' && game === 'totk'" :model-value="view.layer" type="single" class="mobile-map-layers filter-layers" :aria-label="t('map.layers')" @update:model-value="value => { if (value === 'sky' || value === 'surface' || value === 'depths') view.layer = value }">
+    <ToggleGroupRoot v-if="compact && mobilePage === 'map' && game === 'totk'" :model-value="view.layer" type="single" class="mobile-map-layers filter-layers" :aria-label="t('map.layers')" @update:model-value="value => { if (value === 'sky' || value === 'surface' || value === 'depths') view.layer = value }">
       <ToggleGroupItem value="sky">
         {{ t('map.sky') }}
       </ToggleGroupItem>

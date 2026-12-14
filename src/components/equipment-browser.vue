@@ -71,7 +71,7 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
 <template>
   <div ref="browser" class="material-browser equipment-browser" :class="{ 'equipment-showing-info': item }">
     <template v-if="!item">
-      <label class="atlas-search">
+      <label class="app-search">
         <span class="i-lucide:search" aria-hidden="true" />
         <input v-model="query" name="equipment" autocomplete="off" :aria-label="t('gear.search')" :placeholder="t('gear.search')">
         <button v-if="query" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="query = ''"><span class="i-lucide:x" aria-hidden="true" /></button>

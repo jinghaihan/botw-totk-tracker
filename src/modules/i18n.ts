@@ -1,5 +1,6 @@
 import type { UserModule } from '@/types'
 import { createI18n } from 'vue-i18n'
+import { migratePreferences } from '@/storage/legacy'
 import en from '../../i18n/en-US.json'
 import ja from '../../i18n/ja-JP.json'
 import ko from '../../i18n/ko-KR.json'
@@ -7,10 +8,10 @@ import cn from '../../i18n/zh-CN.json'
 import tw from '../../i18n/zh-TW.json'
 
 const messages = { 'zh-CN': cn, 'zh-TW': tw, 'ja-JP': ja, 'ko-KR': ko, 'en-US': en }
-export type AtlasLocale = keyof typeof messages
+export type AppLocale = keyof typeof messages
 type Messages = typeof cn
 export type MessageKey = { [Group in keyof Messages]: `${Group}.${keyof Messages[Group] & string}` }[keyof Messages]
-export function resolveLocale(locale: string): AtlasLocale {
+export function resolveLocale(locale: string): AppLocale {
   if (/^zh-(?:TW|HK|MO|Hant)/i.test(locale))
     return 'zh-TW'
   if (/^zh/i.test(locale))
@@ -21,10 +22,11 @@ export function resolveLocale(locale: string): AtlasLocale {
     return 'ko-KR'
   return 'en-US'
 }
-let initial: AtlasLocale = 'zh-CN'
+let initial: AppLocale = 'zh-CN'
 if (typeof window !== 'undefined') {
   try {
-    initial = resolveLocale(localStorage.getItem('wilds-atlas:language') ?? navigator.language)
+    migratePreferences(localStorage)
+    initial = resolveLocale(localStorage.getItem('zelda-notes:language') ?? navigator.language)
   }
   catch {
     initial = resolveLocale(navigator.language)
@@ -48,7 +50,7 @@ export function setLocale(lang: string) {
   if (typeof document !== 'undefined')
     document.documentElement.lang = locale
   try {
-    localStorage.setItem('wilds-atlas:language', locale)
+    localStorage.setItem('zelda-notes:language', locale)
   }
   catch { /* Preferences still work for the current session. */ }
 }

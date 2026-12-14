@@ -31,7 +31,7 @@
   background-repeat: no-repeat;
   vertical-align: middle;
 }
-.material-browser .atlas-search {
+.material-browser .app-search {
   flex: none;
 }
 .material-list {
@@ -131,12 +131,12 @@
 .material-location .point-copy small {
   font-variant-numeric: tabular-nums;
 }
-.atlas-marker.material-map-marker {
+.map-marker.material-map-marker {
   border: 0;
   background: transparent;
   filter: drop-shadow(0 1px 2px #000b);
 }
-.atlas-marker.material-map-marker.selected {
+.map-marker.material-map-marker.selected {
   filter: drop-shadow(0 0 6px #edd794aa);
 }
 .detail-material-header {

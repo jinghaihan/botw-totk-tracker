@@ -6,9 +6,9 @@
 // biome-ignore lint: disable
 export {}
 declare global {
-  const ATLAS_CATALOG_KEY: typeof import('../composables/atlas-catalog').ATLAS_CATALOG_KEY
   const EffectScope: typeof import('vue').EffectScope
   const MAP_CANVAS_KEY: typeof import('../composables/map-canvas').MAP_CANVAS_KEY
+  const MAP_CATALOG_KEY: typeof import('../composables/map-catalog').MAP_CATALOG_KEY
   const ZELDA_NOTES_SYNC_KEY: typeof import('../composables/zelda-notes-sync').ZELDA_NOTES_SYNC_KEY
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
@@ -79,8 +79,8 @@ declare global {
   const onWatcherCleanup: typeof import('vue').onWatcherCleanup
   const pausableWatch: typeof import('@vueuse/core').pausableWatch
   const provide: typeof import('vue').provide
-  const provideAtlasCatalog: typeof import('../composables/atlas-catalog').provideAtlasCatalog
   const provideLocal: typeof import('@vueuse/core').provideLocal
+  const provideMapCatalog: typeof import('../composables/map-catalog').provideMapCatalog
   const reactify: typeof import('@vueuse/core').reactify
   const reactifyObject: typeof import('@vueuse/core').reactifyObject
   const reactive: typeof import('vue').reactive
@@ -134,7 +134,6 @@ declare global {
   const useArrayUnique: typeof import('@vueuse/core').useArrayUnique
   const useAsyncQueue: typeof import('@vueuse/core').useAsyncQueue
   const useAsyncState: typeof import('@vueuse/core').useAsyncState
-  const useAtlasCatalog: typeof import('../composables/atlas-catalog').useAtlasCatalog
   const useAttrs: typeof import('vue').useAttrs
   const useBase64: typeof import('@vueuse/core').useBase64
   const useBattery: typeof import('@vueuse/core').useBattery
@@ -206,6 +205,7 @@ declare global {
   const useMagicKeys: typeof import('@vueuse/core').useMagicKeys
   const useManualRefHistory: typeof import('@vueuse/core').useManualRefHistory
   const useMapCanvas: typeof import('../composables/map-canvas').useMapCanvas
+  const useMapCatalog: typeof import('../composables/map-catalog').useMapCatalog
   const useMeasuredList: typeof import('../composables/measured-list').useMeasuredList
   const useMediaControls: typeof import('@vueuse/core').useMediaControls
   const useMediaQuery: typeof import('@vueuse/core').useMediaQuery
@@ -318,11 +318,11 @@ declare global {
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
   // @ts-ignore
-  export type { AtlasCatalogContext } from '../composables/atlas-catalog'
-  import('../composables/atlas-catalog')
-  // @ts-ignore
   export type { MapCanvasContext } from '../composables/map-canvas'
   import('../composables/map-canvas')
+  // @ts-ignore
+  export type { MapCatalogContext } from '../composables/map-catalog'
+  import('../composables/map-catalog')
   // @ts-ignore
   export type { ZeldaNotesAccount, ZeldaNotesConnectionPhase, ZeldaNotesSyncContext } from '../composables/zelda-notes-sync'
   import('../composables/zelda-notes-sync')
@@ -333,9 +333,9 @@ import { UnwrapRef } from 'vue'
 declare module 'vue' {
   interface GlobalComponents {}
   interface ComponentCustomProperties {
-    readonly ATLAS_CATALOG_KEY: UnwrapRef<typeof import('../composables/atlas-catalog')['ATLAS_CATALOG_KEY']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly MAP_CANVAS_KEY: UnwrapRef<typeof import('../composables/map-canvas')['MAP_CANVAS_KEY']>
+    readonly MAP_CATALOG_KEY: UnwrapRef<typeof import('../composables/map-catalog')['MAP_CATALOG_KEY']>
     readonly ZELDA_NOTES_SYNC_KEY: UnwrapRef<typeof import('../composables/zelda-notes-sync')['ZELDA_NOTES_SYNC_KEY']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
@@ -406,8 +406,8 @@ declare module 'vue' {
     readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
-    readonly provideAtlasCatalog: UnwrapRef<typeof import('../composables/atlas-catalog')['provideAtlasCatalog']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
+    readonly provideMapCatalog: UnwrapRef<typeof import('../composables/map-catalog')['provideMapCatalog']>
     readonly reactify: UnwrapRef<typeof import('@vueuse/core')['reactify']>
     readonly reactifyObject: UnwrapRef<typeof import('@vueuse/core')['reactifyObject']>
     readonly reactive: UnwrapRef<typeof import('vue')['reactive']>
@@ -461,7 +461,6 @@ declare module 'vue' {
     readonly useArrayUnique: UnwrapRef<typeof import('@vueuse/core')['useArrayUnique']>
     readonly useAsyncQueue: UnwrapRef<typeof import('@vueuse/core')['useAsyncQueue']>
     readonly useAsyncState: UnwrapRef<typeof import('@vueuse/core')['useAsyncState']>
-    readonly useAtlasCatalog: UnwrapRef<typeof import('../composables/atlas-catalog')['useAtlasCatalog']>
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>
     readonly useBase64: UnwrapRef<typeof import('@vueuse/core')['useBase64']>
     readonly useBattery: UnwrapRef<typeof import('@vueuse/core')['useBattery']>
@@ -533,6 +532,7 @@ declare module 'vue' {
     readonly useMagicKeys: UnwrapRef<typeof import('@vueuse/core')['useMagicKeys']>
     readonly useManualRefHistory: UnwrapRef<typeof import('@vueuse/core')['useManualRefHistory']>
     readonly useMapCanvas: UnwrapRef<typeof import('../composables/map-canvas')['useMapCanvas']>
+    readonly useMapCatalog: UnwrapRef<typeof import('../composables/map-catalog')['useMapCatalog']>
     readonly useMeasuredList: UnwrapRef<typeof import('../composables/measured-list')['useMeasuredList']>
     readonly useMediaControls: UnwrapRef<typeof import('@vueuse/core')['useMediaControls']>
     readonly useMediaQuery: UnwrapRef<typeof import('@vueuse/core')['useMediaQuery']>

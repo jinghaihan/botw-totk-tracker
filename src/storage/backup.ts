@@ -2,6 +2,7 @@ import type { ProfileView, SaveProfile } from './profiles'
 import { z } from 'zod'
 import { AppError } from '@/domain/errors'
 import { collectionSnapshot } from '@/domain/game'
+import { legacyName } from './legacy'
 import { db } from './profiles'
 
 const id = z.string().min(1).max(200)
@@ -30,7 +31,7 @@ const heroPath = z.object({
     ctx.addIssue({ code: 'custom', message: 'Too many Hero’s Path points.' })
 })
 export const backupSchema = z.object({
-  format: z.enum(['zelda-notes', 'wilds-atlas']),
+  format: z.enum(['zelda-notes', legacyName]),
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   exportedAt: z.iso.datetime(),
   profiles: z.array(z.object({ id, name: z.string().min(1).max(80), game: z.enum(['botw', 'totk']), mode: z.enum(['normal', 'master', 'unknown']), updatedAt: z.iso.datetime(), snapshot: snapshot.optional(), heroPath: heroPath.optional() })).max(100),

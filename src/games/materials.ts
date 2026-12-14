@@ -1,6 +1,6 @@
 import type { ProgressRow } from '@/domain/exploration'
 import type { MaterialDataset, MaterialDefinition, MaterialIcon, MaterialLocation } from '@/domain/material'
-import type { AtlasLocale } from '@/modules/i18n'
+import type { AppLocale } from '@/modules/i18n'
 import { AppError } from '@/domain/errors'
 import { dataUrl, readJsonResource } from './data-resource'
 
@@ -52,7 +52,7 @@ export function materialIconStyle(icon: MaterialIcon, size = 40) {
   }
 }
 
-export function materialRows(data: MaterialDataset, material: MaterialDefinition, locale: AtlasLocale): ProgressRow[] {
+export function materialRows(data: MaterialDataset, material: MaterialDefinition, locale: AppLocale): ProgressRow[] {
   const byId = locationsById(data)
   const places = new Map(data.places.map(place => [place.id, place.names[locale]]))
   const rows: ProgressRow[] = []

@@ -40,7 +40,7 @@ describe('shared map controls', () => {
         return () => null
       },
     })
-    const Explorer = mode('atlas')
+    const Explorer = mode('map')
     const Route = mode('route')
     const app = renderer.createApp(defineComponent({
       setup() {
@@ -52,7 +52,7 @@ describe('shared map controls', () => {
     try {
       expect(owners.size).toBe(1)
       const routeOwner = [...owners][0]
-      active.value = 'atlas'
+      active.value = 'map'
       await nextTick()
       expect(owners.size).toBe(1)
       expect(owners.has(routeOwner)).toBe(false)
@@ -62,7 +62,7 @@ describe('shared map controls', () => {
       active.value = 'materials'
       await nextTick()
       expect(owners.size).toBe(0)
-      active.value = 'atlas'
+      active.value = 'map'
       await nextTick()
       expect(owners.size).toBe(1)
     }

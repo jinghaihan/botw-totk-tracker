@@ -39,7 +39,7 @@ function base() {
   tiles?.remove()
   backdrop?.remove()
   if (props.game === 'botw')
-    backdrop = L.imageOverlay('https://objmap.zeldamods.org/game_files/maptex/base.png', [[-5000, -6000], [5000, 6000]], { pane: 'atlas-background', interactive: false }).addTo(map)
+    backdrop = L.imageOverlay('https://objmap.zeldamods.org/game_files/maptex/base.png', [[-5000, -6000], [5000, 6000]], { pane: 'map-background', interactive: false }).addTo(map)
   tiles = L.tileLayer(tileUrl(props.game, props.layer), {
     minZoom: 2,
     maxZoom: 9,
@@ -128,7 +128,7 @@ onMounted(() => {
     zoomControl: false,
     maxBoundsViscosity: 0.8,
   })
-  map.createPane('atlas-background').style.zIndex = '150'
+  map.createPane('map-background').style.zIndex = '150'
   map.createPane('route-lines').style.zIndex = '400'
   const pathPane = map.createPane('hero-path')
   pathPane.style.zIndex = '450'

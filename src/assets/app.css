@@ -100,20 +100,20 @@ summary {
 .skip-link:focus {
   top: 10px;
 }
-.atlas-app,
+.app-shell,
 .app-frame {
   position: relative;
   height: 100dvh;
   min-height: 420px;
   overflow: hidden;
 }
-.atlas-main {
+.app-main {
   position: absolute;
   inset: 0 0 0 var(--rail-width);
   min-width: 0;
   outline-offset: -2px;
 }
-.atlas-rail {
+.app-rail {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 45;
@@ -255,7 +255,7 @@ summary {
   color: #e2e5d9;
   font-size: 13px;
 }
-.atlas-header {
+.app-header {
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
   left: 20px;
@@ -300,13 +300,13 @@ summary {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.atlas-navigation {
+.app-navigation {
   display: flex;
   gap: 3px;
   height: var(--control-compact-height);
   flex-shrink: 0;
 }
-.atlas-navigation button {
+.app-navigation button {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -317,14 +317,14 @@ summary {
   font-size: 13px;
   white-space: nowrap;
 }
-.atlas-navigation button > span:first-child {
+.app-navigation button > span:first-child {
   font-size: 16px;
 }
-.atlas-navigation button[data-state='active'] {
+.app-navigation button[data-state='active'] {
   background: #bcc59e17;
   color: #e5d7b1;
 }
-.atlas-navigation button:hover {
+.app-navigation button:hover {
   background: #ffffff0c;
   color: #eee8d4;
 }
@@ -626,7 +626,7 @@ summary {
     font-size: 18px;
   }
 }
-.atlas-search {
+.app-search {
   display: flex;
   flex: none;
   align-items: center;
@@ -639,11 +639,11 @@ summary {
   color: #939ba6;
   border: 1px solid #8e96a23b;
 }
-.atlas-search:focus-within {
+.app-search:focus-within {
   border-color: #c4b080;
   box-shadow: 0 0 0 2px #c4b08015;
 }
-.atlas-search input {
+.app-search input {
   width: 100%;
   min-width: 0;
   color: #dfe1e4;
@@ -652,10 +652,10 @@ summary {
   font-size: 14px;
   outline: none;
 }
-.atlas-search input::placeholder {
+.app-search input::placeholder {
   color: #808a97;
 }
-.atlas-search .icon-button {
+.app-search .icon-button {
   width: 25px;
   min-width: 25px;
   height: 30px;
@@ -974,14 +974,14 @@ summary {
     1px 0 2px #201b12,
     -1px 0 2px #201b12;
 }
-.atlas-marker {
+.map-marker {
   background: transparent;
   border: 0;
 }
-.atlas-marker.complete .atlas-marker-body {
+.map-marker.complete .map-marker-body {
   opacity: 0.55;
 }
-.atlas-marker svg {
+.map-marker svg {
   overflow: visible;
   filter: drop-shadow(0 2px 3px #10261c60);
 }
@@ -1217,7 +1217,7 @@ summary {
   gap: 12px;
   margin-bottom: 16px;
 }
-.collection-list-tools .atlas-search {
+.collection-list-tools .app-search {
   flex: 1 1 180px;
   margin: 0;
 }
@@ -1759,7 +1759,7 @@ summary {
   }
 }
 @media (max-width: 760px) {
-  .atlas-header {
+  .app-header {
     left: 12px;
     right: 12px;
     top: max(12px, env(safe-area-inset-top));
@@ -1790,14 +1790,14 @@ summary {
     min-width: 34px;
     padding: 0 8px;
   }
-  .atlas-navigation {
+  .app-navigation {
     height: 34px;
   }
-  .atlas-navigation button {
+  .app-navigation button {
     padding: 0 8px;
     font-size: 11px;
   }
-  .atlas-navigation button > span:first-child {
+  .app-navigation button > span:first-child {
     display: inline-block;
     font-size: 13px;
   }
@@ -1830,12 +1830,12 @@ summary {
   .exploration-heading .eyebrow {
     font-size: 9px;
   }
-  .atlas-search {
+  .app-search {
     height: 39px;
     margin: 8px 14px;
     padding: 0 9px;
   }
-  .atlas-search input {
+  .app-search input {
     font-size: 11px;
   }
   .discover-content {
@@ -1943,7 +1943,7 @@ summary {
     align-items: stretch;
     gap: 2px;
   }
-  .atlas-navigation {
+  .app-navigation {
     align-self: flex-start;
   }
 }
@@ -1953,12 +1953,12 @@ summary {
     gap: 3px;
     padding-inline: 2px;
   }
-  .atlas-navigation button {
+  .app-navigation button {
     width: 34px;
     justify-content: center;
     padding: 0;
   }
-  .atlas-navigation button > span:last-child {
+  .app-navigation button > span:last-child {
     display: none;
   }
   .exploration-panel {
@@ -2054,7 +2054,7 @@ summary {
   white-space: nowrap;
   pointer-events: none;
 }
-.atlas-cluster {
+.map-cluster {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2069,18 +2069,18 @@ summary {
   font-variant-numeric: tabular-nums;
   font-family: inherit;
 }
-.leaflet-marker-icon.atlas-cluster {
+.leaflet-marker-icon.map-cluster {
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
 }
-.leaflet-marker-icon.atlas-cluster > span {
+.leaflet-marker-icon.map-cluster > span {
   display: block;
   text-align: center;
   line-height: 1;
 }
-.atlas-cluster:hover {
+.map-cluster:hover {
   background: #454136;
   box-shadow: 0 0 0 5px #dfca7f50;
 }
@@ -2148,10 +2148,10 @@ summary {
 @media (min-width: 761px) {
   .exploration-panel,
   .route-panel {
-    container: atlas-panel / inline-size;
+    container: app-panel / inline-size;
   }
 }
-@container atlas-panel (width < 300px) {
+@container app-panel (width < 300px) {
   .category-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2185,7 +2185,7 @@ summary {
     height: 16px;
   }
 }
-@container atlas-panel (width < 240px) {
+@container app-panel (width < 240px) {
   .category-tiles {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2236,7 +2236,7 @@ summary {
   background: #68b9ee18;
   color: #68b9ee;
 }
-.atlas-marker.complete svg[data-shrine-state='complete'] .atlas-marker-body {
+.map-marker.complete svg[data-shrine-state='complete'] .map-marker-body {
   opacity: 1;
 }
 

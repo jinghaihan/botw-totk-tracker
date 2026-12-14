@@ -21,8 +21,8 @@ describe('game-asset exploration icons', () => {
       for (const status of ['complete', 'incomplete'] as const) {
         const marker = mapMarkerSvg('botw', chest, status)
         expect(marker).toContain('fill="#b28cde"')
-        expect(marker).toContain('class="atlas-marker-ex"')
-        expect(marker.includes('atlas-marker-check')).toBe(status === 'complete')
+        expect(marker).toContain('class="map-marker-ex"')
+        expect(marker.includes('map-marker-check')).toBe(status === 'complete')
       }
     }
     expect(pointIconName('botw', { id: 'ordinary', category: 'chest' })).toBe('chest')

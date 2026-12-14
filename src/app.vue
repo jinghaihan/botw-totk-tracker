@@ -9,7 +9,7 @@ import NotesSyncPopover from '@/components/notes-sync-popover.vue'
 import PanelResize from '@/components/panel-resize.vue'
 import SaveContents from '@/components/save-contents.vue'
 import SelectField from '@/components/select-field.vue'
-import { ATLAS_CATALOG_KEY, provideAtlasCatalog } from '@/composables/atlas-catalog'
+import { MAP_CATALOG_KEY, provideMapCatalog } from '@/composables/map-catalog'
 import { createZeldaNotesSync, ZELDA_NOTES_SYNC_KEY } from '@/composables/zelda-notes-sync'
 import { AppError } from '@/domain/errors'
 import { loadMaterials } from '@/games/materials'
@@ -28,12 +28,12 @@ const PanelLoading = defineComponent({
   },
 })
 
-const loadEquipmentAtlas = () => import('@/components/equipment-atlas.vue')
-const loadMaterialAtlas = () => import('@/components/material-atlas.vue')
+const loadEquipmentMap = () => import('@/components/equipment-map.vue')
+const loadMaterialMap = () => import('@/components/material-map.vue')
 const loadCollectionRoute = () => import('@/components/collection-route.vue')
 const ExplorerPanel = defineAsyncComponent(() => import('@/components/explorer-panel.vue'))
-const EquipmentAtlas = defineAsyncComponent({ loader: loadEquipmentAtlas, loadingComponent: PanelLoading, delay: 80 })
-const MaterialAtlas = defineAsyncComponent({ loader: loadMaterialAtlas, loadingComponent: PanelLoading, delay: 80 })
+const EquipmentMap = defineAsyncComponent({ loader: loadEquipmentMap, loadingComponent: PanelLoading, delay: 80 })
+const MaterialMap = defineAsyncComponent({ loader: loadMaterialMap, loadingComponent: PanelLoading, delay: 80 })
 const CollectionRoute = defineAsyncComponent({ loader: loadCollectionRoute, loadingComponent: PanelLoading, delay: 80 })
 const SettingsPage = defineAsyncComponent(() => import('@/components/settings-page.vue'))
 
@@ -42,7 +42,7 @@ let routeWarmed = false
 function warmMaterials(includeData = false) {
   if (!materialsWarmed) {
     materialsWarmed = true
-    void loadMaterialAtlas()
+    void loadMaterialMap()
   }
   if (includeData)
     void loadMaterials()
@@ -55,7 +55,7 @@ function warmRoute() {
 }
 
 const profiles = shallowRef<SaveProfile[]>([])
-const activeId = useLocalStorage('wilds-atlas:active-profile', '')
+const activeId = useLocalStorage('zelda-notes:active-profile', '')
 const current = computed(() => profiles.value.find(p => p.id === activeId.value))
 const progressSubtitle = computed(() => {
   const profile = current.value
@@ -72,7 +72,7 @@ const options = computed(() => profiles.value.map(p => ({ value: p.id, label: p.
 const gameName = computed(() => current.value?.game === 'totk' ? t('game.totk') : current.value?.game === 'botw' ? t('game.botw') : t('game.hyrule-adventure'))
 const error = shallowRef<AppError>()
 const busy = ref(true)
-const browseGame = useLocalStorage('wilds-atlas:browse-game', 'botw')
+const browseGame = useLocalStorage('zelda-notes:browse-game', 'botw')
 const game = computed(() => current.value?.game ?? (browseGame.value === 'totk' ? 'totk' : 'botw'))
 const mode = computed(() => current.value?.mode ?? (browseGame.value === 'botw-master' ? 'master' : 'normal'))
 // Keep the current map mounted when the first manual mark creates a profile.
@@ -83,7 +83,7 @@ function acceptManualProfile(profile: SaveProfile) {
   profiles.value = [profile, ...profiles.value]
   activeId.value = profile.id
 }
-provide(ATLAS_CATALOG_KEY, provideAtlasCatalog(() => ({ game: game.value, mode: mode.value, profile: current.value }), acceptManualProfile))
+provide(MAP_CATALOG_KEY, provideMapCatalog(() => ({ game: game.value, mode: mode.value, profile: current.value }), acceptManualProfile))
 
 const notesSync = createZeldaNotesSync({ onSynced: reload })
 provide(ZELDA_NOTES_SYNC_KEY, notesSync)
@@ -93,7 +93,7 @@ useHead(() => ({ title: t('app.title'), htmlAttrs: { 'data-game': game.value } }
 const panelOpen = ref(true)
 const urlParams = useUrlSearchParams('history')
 const compact = useMediaQuery('(max-width: 760px)')
-const preferredPanelWidth = useLocalStorage('wilds-atlas:panel-width', 336)
+const preferredPanelWidth = useLocalStorage('zelda-notes:panel-width', 336)
 const panelWidths = [224, 280, 336]
 const panelWidth = computed({
   get: () => {
@@ -103,24 +103,24 @@ const panelWidth = computed({
   set: (width: number) => { preferredPanelWidth.value = width },
 })
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
-const validTabs = ['atlas', 'checklist', 'materials', 'equipment', 'route', 'progress', 'settings']
+const validTabs = ['map', 'checklist', 'materials', 'equipment', 'route', 'progress', 'settings']
 const hasRoute = computed(() => game.value === 'botw')
-const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'atlas')
+const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'map')
 const isMapTab = computed(() => tab.value !== 'progress' && tab.value !== 'settings')
 const equipmentVisited = ref(tab.value === 'equipment')
 const materialsVisited = ref(tab.value === 'materials')
 const routeVisited = ref(tab.value === 'route')
 const exploreLayer = ref<MapLayer>('surface')
-const activeMapLayer = computed<MapLayer>(() => (tab.value === 'atlas' || tab.value === 'checklist') && game.value === 'totk' ? exploreLayer.value : 'surface')
+const activeMapLayer = computed<MapLayer>(() => (tab.value === 'map' || tab.value === 'checklist') && game.value === 'totk' ? exploreLayer.value : 'surface')
 const showHeaderSync = computed(() => !compact.value && Boolean(current.value?.game === 'botw' && current.value.zeldaNotesAccountId))
 
 watch([busy, hasRoute], ([loading, available]) => {
   if (!loading && !available && (tab.value === 'route' || tab.value === 'materials' || tab.value === 'equipment'))
-    tab.value = 'atlas'
+    tab.value = 'map'
 })
 watch(compact, (mobile) => {
   if (!mobile && tab.value === 'checklist')
-    tab.value = 'atlas'
+    tab.value = 'map'
 })
 watch(tab, (value) => {
   if (value === 'equipment')
@@ -129,13 +129,13 @@ watch(tab, (value) => {
     materialsVisited.value = true
   else if (value === 'route')
     routeVisited.value = true
-  if (value === 'atlas')
+  if (value === 'map')
     delete urlParams.view
   else urlParams.view = value
 })
 watch(() => urlParams.view, (value) => {
-  const next = validTabs.includes(String(value)) ? String(value) : 'atlas'
-  tab.value = (next === 'route' || next === 'materials' || next === 'equipment') && !busy.value && !hasRoute.value ? 'atlas' : next
+  const next = validTabs.includes(String(value)) ? String(value) : 'map'
+  tab.value = (next === 'route' || next === 'materials' || next === 'equipment') && !busy.value && !hasRoute.value ? 'map' : next
 })
 
 function openSettings(sectionId?: string) {
@@ -155,7 +155,7 @@ async function reload() {
 async function openProfile(profileId: string) {
   await reload()
   activeId.value = profileId
-  tab.value = 'atlas'
+  tab.value = 'map'
 }
 onMounted(async () => {
   try {
@@ -180,12 +180,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="atlas-app" :class="{ 'is-map': isMapTab }" :data-game="game" :style="{ '--panel-width': `${panelWidth}px` }">
-    <a class="skip-link" href="#atlas-main">{{ t('app.skip-to-content') }}</a>
+  <div class="app-shell" :class="{ 'is-map': isMapTab }" :data-game="game" :style="{ '--panel-width': `${panelWidth}px` }">
+    <a class="skip-link" href="#app-main">{{ t('app.skip-to-content') }}</a>
     <TabsRoot v-model="tab" class="app-frame">
-      <aside v-if="!compact" class="atlas-rail" :aria-label="t('profile.contents')">
+      <aside v-if="!compact" class="app-rail" :aria-label="t('profile.contents')">
         <TabsList class="rail-nav" :aria-label="t('profile.contents')">
-          <TabsTrigger value="atlas" :aria-label="t('map.title')" @click="tab === 'atlas' && !panelOpen && (panelOpen = true)">
+          <TabsTrigger value="map" :aria-label="t('map.title')" @click="tab === 'map' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
           </TabsTrigger>
           <TabsTrigger v-if="hasRoute" value="equipment" :aria-label="t('gear.tab')" @click="tab === 'equipment' && !panelOpen && (panelOpen = true)">
@@ -202,7 +202,7 @@ onMounted(async () => {
           </TabsTrigger>
         </TabsList>
         <button
-          v-if="(tab === 'atlas' || tab === 'materials' || tab === 'equipment' || tab === 'route') && !panelOpen"
+          v-if="(tab === 'map' || tab === 'materials' || tab === 'equipment' || tab === 'route') && !panelOpen"
           type="button"
           class="rail-tool rail-expand"
           :aria-label="tab === 'route' ? t('route.expand') : tab === 'equipment' ? t('gear.expand') : tab === 'materials' ? t('material.expand') : t('explore.expand')"
@@ -228,20 +228,20 @@ onMounted(async () => {
           </a>
         </div>
       </aside>
-      <header v-if="compact" class="atlas-header">
+      <header v-if="compact" class="app-header">
         <div class="header-main">
           <SelectField v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
         </div>
         <div class="mobile-header-actions">
-          <button v-if="tab === 'atlas' || tab === 'checklist'" class="mobile-filter-button" @click="explorer?.openFilters()">
+          <button v-if="tab === 'map' || tab === 'checklist'" class="mobile-filter-button" @click="explorer?.openFilters()">
             <span class="i-lucide:sliders-horizontal" aria-hidden="true" />{{ t('mobile.filters') }}
           </button>
-          <button class="icon-button" :aria-label="t('settings.title')" :aria-current="tab === 'settings' ? 'page' : undefined" @click="tab = tab === 'settings' ? 'atlas' : 'settings'">
+          <button class="icon-button" :aria-label="t('settings.title')" :aria-current="tab === 'settings' ? 'page' : undefined" @click="tab = tab === 'settings' ? 'map' : 'settings'">
             <span class="i-lucide:settings" aria-hidden="true" />
           </button>
         </div>
       </header>
-      <main id="atlas-main" class="atlas-main" tabindex="-1">
+      <main id="app-main" class="app-main" tabindex="-1">
         <p v-if="error" class="error-message app-error" role="alert">
           {{ t(error.key, error.values) }}
         </p>
@@ -259,7 +259,7 @@ onMounted(async () => {
               :key="explorerKey"
               v-model:panel-open="panelOpen"
               :mobile-page="tab"
-              :active="tab === 'atlas' || tab === 'checklist'"
+              :active="tab === 'map' || tab === 'checklist'"
               :profile="current"
               :game="game"
               :mode="mode"
@@ -277,7 +277,7 @@ onMounted(async () => {
                 <PanelResize v-model="panelWidth" :steps="panelWidths" />
               </template>
             </ExplorerPanel>
-            <MaterialAtlas
+            <MaterialMap
               v-if="hasRoute && materialsVisited && !busy"
               :key="explorerKey"
               v-model:panel-open="panelOpen"
@@ -294,8 +294,8 @@ onMounted(async () => {
                 </div>
                 <PanelResize v-model="panelWidth" :steps="panelWidths" />
               </template>
-            </MaterialAtlas>
-            <EquipmentAtlas
+            </MaterialMap>
+            <EquipmentMap
               v-if="hasRoute && equipmentVisited && !busy"
               :key="explorerKey"
               v-model:panel-open="panelOpen"
@@ -316,7 +316,7 @@ onMounted(async () => {
                 </div>
                 <PanelResize v-model="panelWidth" :steps="panelWidths" />
               </template>
-            </EquipmentAtlas>
+            </EquipmentMap>
             <CollectionRoute
               v-if="hasRoute && routeVisited && !busy"
               :key="explorerKey"
@@ -379,7 +379,7 @@ onMounted(async () => {
         </div>
       </main>
       <nav v-if="compact" class="mobile-navigation" :class="{ 'has-route': hasRoute }" :aria-label="t('profile.contents')">
-        <button :aria-current="tab === 'atlas' ? 'page' : undefined" @click="tab = 'atlas'">
+        <button :aria-current="tab === 'map' ? 'page' : undefined" @click="tab = 'map'">
           <span class="i-lucide:map" aria-hidden="true" />{{ t('map.title') }}
         </button>
         <button :aria-current="tab === 'checklist' ? 'page' : undefined" @click="tab = 'checklist'">

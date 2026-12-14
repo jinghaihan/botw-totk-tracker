@@ -10,9 +10,9 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
 import PointDetail from '@/components/point-detail.vue'
-import { useAtlasCatalog } from '@/composables/atlas-catalog'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
+import { useMapCatalog } from '@/composables/map-catalog'
 import { useRouteList } from '@/composables/route-list'
 import { worldToMap } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
@@ -32,7 +32,7 @@ import { tr as t } from '@/modules/i18n'
 
 const props = defineProps<{ profile?: SaveProfile, mode?: GameMode, active: boolean }>()
 const mapCanvas = useMapCanvas()
-const { catalog, points: catalogPoints, rows: catalogRows, localize, loading, error: catalogError, saving, creatingProfile, toggleCompletion, setShrineState } = useAtlasCatalog()
+const { catalog, points: catalogPoints, rows: catalogRows, localize, loading, error: catalogError, saving, creatingProfile, toggleCompletion, setShrineState } = useMapCatalog()
 const profile = computed(() => props.profile)
 const panel = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
@@ -41,7 +41,7 @@ const selected = ref(0)
 const detailOpen = ref(false)
 const inspectedId = ref<string>()
 const landmarkMenuOpen = ref(false)
-const landmarkCategories = useLocalStorage<string[]>('wilds-atlas:route-landmarks', [...defaultRouteLandmarkCategories])
+const landmarkCategories = useLocalStorage<string[]>('zelda-notes:route-landmarks', [...defaultRouteLandmarkCategories])
 const compact = useMediaQuery('(max-width: 760px)')
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const panelCollapsed = computed(() => !compact.value && !panelOpen.value)
@@ -150,7 +150,7 @@ function padding() {
   return mapFocusPadding(viewport, {
     left: compact.value || panelCollapsed.value ? undefined : panel.value?.getBoundingClientRect(),
     right: compact.value ? undefined : document.querySelector('.point-detail:not(.point-detail-embedded)')?.getBoundingClientRect(),
-    top: document.querySelector('.atlas-header')?.getBoundingClientRect(),
+    top: document.querySelector('.app-header')?.getBoundingClientRect(),
     bottom: compact.value ? panel.value?.getBoundingClientRect() : undefined,
   })
 }
@@ -550,7 +550,7 @@ onBeforeUnmount(() => {
         <div class="route-progress">
           <i :style="{ width: `${done / Math.max(1, rows.length) * 100}%` }" />
         </div>
-        <label class="atlas-search route-search">
+        <label class="app-search route-search">
           <span class="i-lucide:search" aria-hidden="true" />
           <input v-model="search" name="route-search" autocomplete="off" spellcheck="false" :aria-label="t('route.search')" :placeholder="t('route.search-placeholder')" @keydown="searchKeydown">
           <button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''">

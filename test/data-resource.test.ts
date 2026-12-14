@@ -4,8 +4,8 @@ import { dataUrl, readJsonResource } from '@/games/data-resource'
 afterEach(() => vi.unstubAllGlobals())
 describe('public map data requests', () => {
   it('resolves relative assets beneath a deployed subdirectory', () => {
-    expect(dataUrl('catalogs/botw.json', './', 'https://example.com/atlas/')).toBe('https://example.com/atlas/catalogs/botw.json')
-    expect(dataUrl('catalogs/totk.json', '/__dynamic_base__/', 'https://example.com/atlas/index.html')).toBe('https://example.com/atlas/catalogs/totk.json')
+    expect(dataUrl('catalogs/botw.json', './', 'https://example.com/map/')).toBe('https://example.com/map/catalogs/botw.json')
+    expect(dataUrl('catalogs/totk.json', '/__dynamic_base__/', 'https://example.com/map/index.html')).toBe('https://example.com/map/catalogs/totk.json')
   })
   it('reports a readable loading error when the SPA fallback returns HTML with status 200', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<!doctype html><html></html>', { status: 200 })))

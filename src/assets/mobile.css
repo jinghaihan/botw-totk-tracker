@@ -4,14 +4,14 @@
     --rail-width: 0px;
     --mobile-nav-height: calc(60px + env(safe-area-inset-bottom));
   }
-  .atlas-main {
+  .app-main {
     inset: 0;
   }
-  .atlas-app,
+  .app-shell,
   .app-frame {
     min-height: 0;
   }
-  .atlas-header {
+  .app-header {
     inset: 0 0 auto;
     height: calc(56px + env(safe-area-inset-top));
     padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
@@ -22,8 +22,8 @@
     border-bottom: 1px solid var(--line);
     backdrop-filter: blur(16px);
   }
-  .atlas-header .header-main,
-  html[data-game='botw'] .atlas-header .header-main {
+  .app-header .header-main,
+  html[data-game='botw'] .app-header .header-main {
     min-width: 0;
     flex: 1;
     padding: 0;
@@ -32,7 +32,7 @@
     background: transparent;
     box-shadow: none;
   }
-  .atlas-header .header-profile.filter-trigger {
+  .app-header .header-profile.filter-trigger {
     width: 100%;
     max-width: none;
     min-width: 0;
@@ -178,13 +178,13 @@
     min-height: 0;
     overflow: hidden;
   }
-  .mobile-list .atlas-search {
+  .mobile-list .app-search {
     height: 44px;
     margin: 8px 16px 12px;
     flex: none;
     padding: 0 12px;
   }
-  .mobile-list .atlas-search input {
+  .mobile-list .app-search input {
     font-size: 16px;
   }
   .mobile-list .point-list {

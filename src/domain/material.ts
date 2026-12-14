@@ -1,4 +1,4 @@
-import type { AtlasLocale } from '@/modules/i18n'
+import type { AppLocale } from '@/modules/i18n'
 
 export interface MaterialIcon {
   sheet: string
@@ -9,7 +9,7 @@ export interface MaterialIcon {
 
 export interface MaterialDefinition {
   id: string
-  names: Record<AtlasLocale, string>
+  names: Record<AppLocale, string>
   group: 'plants' | 'fish' | 'insects' | 'ore' | 'other'
   icon: MaterialIcon
   locations: string[]
@@ -36,7 +36,7 @@ export interface MaterialDataset {
   version: number
   materials: MaterialDefinition[]
   locations: MaterialLocation[]
-  places: { id: string, at: [number, number], names: Record<AtlasLocale, string> }[]
+  places: { id: string, at: [number, number], names: Record<AppLocale, string> }[]
   conditions: Record<string, MaterialConditions>
 }
 

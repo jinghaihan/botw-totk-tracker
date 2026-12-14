@@ -1,7 +1,7 @@
 import type { EquipmentDataset, EquipmentDefinition } from '@/domain/equipment'
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameMode } from '@/domain/game'
-import type { AtlasLocale } from '@/modules/i18n'
+import type { AppLocale } from '@/modules/i18n'
 import { equipmentLocations } from '@/domain/equipment'
 import { AppError } from '@/domain/errors'
 import { dataUrl, readJsonResource } from './data-resource'
@@ -33,7 +33,7 @@ export function equipmentIconStyle(icon: EquipmentDefinition['icon'], size = 40)
   }
 }
 
-export function equipmentRows(data: EquipmentDataset, item: EquipmentDefinition, mode: GameMode, locale: AtlasLocale): ProgressRow[] {
+export function equipmentRows(data: EquipmentDataset, item: EquipmentDefinition, mode: GameMode, locale: AppLocale): ProgressRow[] {
   const places = new Map(data.places.map(place => [place.id, place.names[locale]]))
   const items = new Map(data.items.map(item => [item.id, item]))
   return equipmentLocations(data, item, mode).map(location => ({

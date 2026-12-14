@@ -92,7 +92,7 @@ watch(() => props.active, active => active && !data.value && load(), { immediate
 
 <template>
   <div class="material-browser">
-    <label v-if="!material" class="atlas-search">
+    <label v-if="!material" class="app-search">
       <span class="i-lucide:search" aria-hidden="true" />
       <input v-model="search" name="materials" autocomplete="off" :aria-label="t('material.search')" :placeholder="t('material.search-placeholder')">
       <button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''"><span class="i-lucide:x" aria-hidden="true" /></button>

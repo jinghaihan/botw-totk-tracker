@@ -82,7 +82,7 @@ export class PointLayer {
         disableClusteringAtZoom: 7,
         animate: false,
         spiderfyOnMaxZoom: true,
-        iconCreateFunction: cluster => L.divIcon({ className: 'atlas-cluster', html: `<span>${cluster.getChildCount()}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
+        iconCreateFunction: cluster => L.divIcon({ className: 'map-cluster', html: `<span>${cluster.getChildCount()}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
       })
       if (this.attached && this.dirty)
         this.renderMarkers()
@@ -217,7 +217,7 @@ export class PointLayer {
       const marker = L.marker(worldToMap(row.point.at), {
         title,
         icon: L.divIcon({
-          className: material ? `atlas-marker material-map-marker material-kind-${material.location.kind}${selectedResource ? ' selected' : ''}` : `atlas-marker ${row.status}`,
+          className: material ? `map-marker material-map-marker material-kind-${material.location.kind}${selectedResource ? ' selected' : ''}` : `map-marker ${row.status}`,
           html: icon,
           iconSize: spec ? spec.size : [24, 28],
           iconAnchor: spec ? spec.anchor : [12, 14],
