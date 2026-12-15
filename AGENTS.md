@@ -23,6 +23,10 @@
 - Use the shared measured virtual list for scrollable data lists. Do not add manual pagination, show-more buttons, or a separate list-window implementation. Keep search, selection, and return scroll positions working with virtualized rows.
 - Perform local UI checks yourself. Request Gemini or another external UI review only when the user explicitly asks for that review.
 
+## README
+
+- Keep the project introduction, screenshot, Features, Credits, and License. Summarize each feature briefly in the existing list. Put instructions, implementation details, and troubleshooting in `docs/` and link from the relevant feature when useful.
+
 ## Language
 
 - Write documentation, code comments, and developer-facing messages in English.

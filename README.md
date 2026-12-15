@@ -24,16 +24,8 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Search BOTW weapons, bows, shields, and armor by name and category, filter their map locations by acquisition method, and view equipment stats, bonus ranges, and armor upgrade materials.
 - Browse and search BOTW gathering materials in Simplified/Traditional Chinese, Japanese, Korean, or English with original transparent inventory sprites, inspect their locations on the map alongside customizable reference landmarks (Shrines and Sheikah Towers by default), and check verified time, weather, shop stock, and respawn conditions. Dynamic spawn areas are identified separately from fixed placements; gathering never changes collection progress.
 - Find overworld Guardian Stalkers, Skywatchers, Turrets, and Decayed Guardians in BOTW, with separate filters and manual completion marks.
-- Export and restore individual profiles or all profiles as JSON.
+- Export and restore profiles as JSON, or [back them up automatically](docs/backups.md) to a local folder on supported desktop browsers.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interfaces, with official localized game names where available.
-
-## Protecting progress
-
-The site requests persistent browser storage automatically. Browsers can decline this request, and clearing site data still removes local profiles. On supported desktop browsers, choose a folder in **Settings → Import & backup** to keep an independent copy. Other browsers support manual JSON export.
-
-The tracker creates a `Zelda Notes Backups` subfolder. It batches changes for 30 seconds before updating `latest.json` and attempts an earlier save when the page goes into the background. Use **Back up now** before closing if you have pending changes. Daily snapshots cover the last 30 calendar days. Separate `before-*.json` copies made before imports, restores, syncs and deletions stay until you remove them. The operation stops if a configured folder cannot accept the safety copy.
-
-After a browser reset, select the folder again and preview the latest backup, or import any dated JSON file. Restoring as a new profile leaves existing profiles intact. If storage fails while the page is open, export the last readable in-memory copy before refreshing. It may lack the last failed change.
 
 ## Credits
 
