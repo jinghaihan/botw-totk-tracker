@@ -3,8 +3,8 @@ import type { BackupFolder } from '@/storage/file-backups'
 import { mkdtemp, readdir, readFile, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { readBackupFile, restoreBackup } from '@/storage/backup'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { downloadSnapshot, readBackupFile, restoreBackup } from '@/storage/backup'
 import { latestName, readLatest, writeBackup } from '@/storage/file-backups'
 import { db } from '@/storage/profiles'
 
@@ -69,7 +69,37 @@ beforeEach(async () => {
   folder = { id: 'auto', label: 'test', directory: directory as unknown as FileSystemDirectoryHandle }
 })
 afterEach(async () => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
   await rm(root, { recursive: true, force: true })
+})
+
+describe('backup filenames', () => {
+  it('names downloads by the local day of the click, even for an older emergency snapshot', () => {
+    const link = { download: '', click: vi.fn() }
+    vi.stubGlobal('document', { createElement: () => link })
+    vi.useFakeTimers()
+    const backup = snapshot()
+    vi.setSystemTime(new Date(2026, 11, 15, 23, 59))
+    downloadSnapshot(backup)
+    expect(link.download).toBe('zelda-notes-2026-12-15.json')
+    vi.setSystemTime(new Date(2026, 11, 16, 0, 7))
+    downloadSnapshot(backup)
+    expect(link.download).toBe('zelda-notes-2026-12-16.json')
+    expect(backup.exportedAt).toBe(time)
+    vi.runAllTimers()
+  })
+
+  it('uses the same local date for daily backups and checkpoints at New Year', async () => {
+    const midnight = new Date(2027, 0, 1, 0, 0, 1)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(midnight)
+    const backup = snapshot(midnight.toISOString())
+    await writeBackup(folder, backup, 'auto')
+    await writeBackup(folder, backup, 'checkpoint')
+    expect(writes[0]).toBe('daily-2027-01-01.json')
+    expect(writes[2]).toMatch(/^before-2027-01-01T00-00-01/)
+  })
 })
 
 describe('folder backups', () => {

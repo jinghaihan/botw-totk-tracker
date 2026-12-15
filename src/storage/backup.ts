@@ -160,11 +160,15 @@ export async function downloadBackup(profileId?: string) {
   downloadSnapshot(await exportBackup(profileId))
 }
 
+export function localBackupDate(date: Date) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-')
+}
+
 export function downloadSnapshot(backup: ProgressBackup) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = `zelda-notes-${new Date().toISOString().slice(0, 10)}.json`
+  link.download = `zelda-notes-${localBackupDate(new Date())}.json`
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

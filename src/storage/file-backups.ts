@@ -1,6 +1,6 @@
 import type { ProgressBackup } from './backup'
 import { AppError } from '@/domain/errors'
-import { backupSchema, readBackupFile } from './backup'
+import { backupSchema, localBackupDate, readBackupFile } from './backup'
 
 export interface BackupFolder {
   id: 'auto'
@@ -21,10 +21,6 @@ export const latestName = 'latest.json'
 export function directoryPermission(directory: FileSystemDirectoryHandle, request = false) {
   const handle = directory as WritableDirectory
   return request ? handle.requestPermission({ mode: 'readwrite' }) : handle.queryPermission({ mode: 'readwrite' })
-}
-
-function day(date: Date) {
-  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-')
 }
 
 async function getFile(directory: FileSystemDirectoryHandle, name: string) {
@@ -67,22 +63,25 @@ async function writeFile(directory: FileSystemDirectoryHandle, name: string, dat
 }
 
 function checkpointName() {
-  return `before-${new Date().toISOString().replaceAll(':', '-')}-${crypto.randomUUID()}.json`
+  const now = new Date()
+  const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(value => String(value).padStart(2, '0')).join('-')
+  return `before-${localBackupDate(now)}T${time}-${crypto.randomUUID()}.json`
 }
 
 async function prune(directory: FileSystemDirectoryHandle, now: Date) {
   const cutoff = new Date(now)
   cutoff.setDate(now.getDate() - 29)
+  const oldestDay = localBackupDate(cutoff)
   for await (const name of directory.keys()) {
     const date = /^daily-(\d{4}-\d{2}-\d{2})\.json$/.exec(name)?.[1]
-    if (!date || date >= day(cutoff))
+    if (!date || date >= oldestDay)
       continue
     const file = await getFile(directory, name)
     if (!file)
       continue
     // Leave unrelated or unrecognizable files alone, even in the dedicated subfolder.
     const backup = await readBackupFile(file).catch(() => undefined)
-    if (backup?.format === 'zelda-notes' && day(new Date(backup.exportedAt)) === date)
+    if (backup?.format === 'zelda-notes' && localBackupDate(new Date(backup.exportedAt)) === date)
       await directory.removeEntry(name)
   }
 }
@@ -113,7 +112,7 @@ export async function writeBackup(folder: BackupFolder, snapshot: ProgressBackup
     return folder
 
   const now = new Date(snapshot.exportedAt)
-  const daily = `daily-${day(now)}.json`
+  const daily = `daily-${localBackupDate(now)}.json`
   const existing = await getFile(directory, daily)
   if (!existing?.size)
     await writeFile(directory, daily, data)
