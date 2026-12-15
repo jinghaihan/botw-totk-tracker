@@ -1,3 +1,9 @@
+export const importFileAccept = '.sav,.json,application/json'
+
+export function isBackupFile(file: File) {
+  return file.name.toLowerCase().endsWith('.json') || file.type === 'application/json'
+}
+
 async function entryFiles(entry: FileSystemEntry): Promise<File[]> {
   if (entry.isFile) {
     const file = await new Promise<File>((resolve, reject) => (entry as FileSystemFileEntry).file(resolve, reject))

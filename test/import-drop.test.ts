@@ -1,6 +1,6 @@
 import * as CRC32 from 'crc-32'
 import { describe, expect, it } from 'vitest'
-import { readDroppedFiles } from '../src/games/import-drop'
+import { importFileAccept, isBackupFile, readDroppedFiles } from '../src/games/import-drop'
 import { inspectSaveFolder } from '../src/games/import-folder'
 
 function fileEntry(path: string, parts: BlobPart[] = []): FileSystemEntry {
@@ -41,6 +41,13 @@ function caption(hard: number) {
 }
 
 describe('unified import drop', () => {
+  it('accepts JSON backups and game saves in the shared file picker', () => {
+    expect(importFileAccept.split(',')).toEqual(expect.arrayContaining(['.sav', '.json', 'application/json']))
+    expect(isBackupFile(new File([], 'PROGRESS.JSON'))).toBe(true)
+    expect(isBackupFile(new File([], 'latest', { type: 'application/json' }))).toBe(true)
+    expect(isBackupFile(new File([], 'game_data.sav'))).toBe(false)
+  })
+
   it('accepts an individual backup through the file-only browser fallback', async () => {
     const file = new File(['{}'], 'backup.json')
     const input = { items: [], files: [file] } as unknown as Pick<DataTransfer, 'items' | 'files'>

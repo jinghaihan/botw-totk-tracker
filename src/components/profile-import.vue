@@ -7,10 +7,11 @@ import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
 import { readHeroPathFiles } from '@/games/hero-path'
-import { readDroppedFiles } from '@/games/import-drop'
+import { importFileAccept, isBackupFile, readDroppedFiles } from '@/games/import-drop'
 import { inspectSaveFolder, profileCandidates } from '@/games/import-folder'
 import { readSaveFile } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
+import { readProfileBackup, restoreProfileBackup } from '@/storage/backup'
 import { listAnnotations, saveProfile } from '@/storage/profiles'
 import SelectField from './select-field.vue'
 
@@ -26,8 +27,18 @@ const candidate = computed(() => candidates.value[Number(selected.value)])
 const error = shallowRef<AppError>()
 const saving = ref(false)
 const preview = shallowRef<Awaited<ReturnType<typeof prepare>>>()
-const mode = computed(() => preview.value?.mode ?? target.value?.mode)
+const backup = shallowRef<Awaited<ReturnType<typeof readProfileBackup>>>()
+const sourceId = ref('')
+const sourceProfile = computed(() => backup.value?.sources.find(profile => profile.id === sourceId.value))
+const sourceOptions = computed(() => backup.value?.sources.map((profile, index) => ({
+  value: profile.id,
+  label: `${index + 1}. ${profile.name}`,
+})) ?? [])
+const marks = computed(() => backup.value?.backup.annotations.filter(a => a.profileId === sourceId.value && a.status && !a.pointId.startsWith('custom:')).length ?? 0)
+const mode = computed(() => preview.value?.mode ?? (target.value?.mode === 'unknown' ? sourceProfile.value?.mode ?? 'unknown' : target.value?.mode))
 const confirmLabel = computed(() => {
+  if (backup.value)
+    return t('import.backup-replace-action')
   const name = target.value?.name
   return name && name.length <= 12 ? t('import.confirm-update', { name }) : t('import.update-progress')
 })
@@ -65,8 +76,14 @@ async function open(profile: SaveProfile, source: Source | Promise<Source>) {
     const file = files[0]
     if (!file)
       throw new AppError('error.folder-no-save')
-    if (files.every(item => item.name.toLowerCase().endsWith('.json')))
-      throw new AppError('error.profile-backup')
+    if (kind === 'file' && isBackupFile(file)) {
+      const result = await readProfileBackup(file, profile)
+      if (request === revision) {
+        sourceId.value = result.selectedId
+        backup.value = result
+      }
+      return
+    }
     const slots: SaveCandidate[] = kind === 'folder'
       ? profileCandidates(await inspectSaveFolder(files), profile)
       : [{ file, path: file.name, game: profile.game, mode: profile.game === 'botw' ? 'unknown' : 'normal', savedAt: file.lastModified }]
@@ -120,6 +137,8 @@ function close() {
     return
   revision++
   target.value = undefined
+  backup.value = undefined
+  sourceId.value = ''
   candidates.value = []
   error.value = undefined
 }
@@ -127,12 +146,17 @@ function close() {
 async function confirm() {
   const profile = target.value
   const data = preview.value
-  if (!profile || !data || saving.value)
+  const source = sourceProfile.value
+  const json = backup.value?.backup
+  if (!profile || (!data && !(json && source)) || saving.value)
     return
   saving.value = true
   try {
     await protection.checkpoint()
-    await saveProfile(data.snapshot, profile.name, profile.id, data.mode, data.catalog, data.heroPath)
+    if (json && source)
+      await restoreProfileBackup(json, source.id, profile.id)
+    else if (data)
+      await saveProfile(data.snapshot, profile.name, profile.id, data.mode, data.catalog, data.heroPath)
     emit('updated', profile.id)
   }
   catch (e) {
@@ -147,13 +171,13 @@ async function confirm() {
 </script>
 
 <template>
-  <input ref="fileInput" type="file" hidden accept=".sav" @change="onChange">
+  <input ref="fileInput" type="file" hidden :accept="importFileAccept" @change="onChange">
   <input ref="folderInput" type="file" webkitdirectory multiple hidden @change="onChange">
   <DialogRoot :open="!!target" @update:open="value => { if (!value) close() }">
     <DialogPortal v-if="target">
       <DialogOverlay class="dialog-overlay" />
       <DialogContent class="dialog-content profile-preview">
-        <DialogTitle>{{ t('import.save') }}</DialogTitle>
+        <DialogTitle>{{ t(backup ? 'import.restore-backup' : 'import.save') }}</DialogTitle>
         <DialogDescription class="destination">
           <span>{{ t('import.target') }}</span>
           <strong>{{ target.name }}</strong>
@@ -173,7 +197,23 @@ async function confirm() {
             <span class="i-lucide:file-up" aria-hidden="true" />{{ candidate.path }}
           </div>
         </div>
-        <template v-if="preview">
+        <div v-if="backup" class="source">
+          <div class="source-label">
+            <span>{{ t('import.backup-source') }}</span>
+            <time>{{ new Date(backup.backup.exportedAt).toLocaleString(currentLocale, { hour12: false }) }}</time>
+          </div>
+          <div class="single-file">
+            <span class="i-lucide:file-up" aria-hidden="true" />{{ backup.filename }}
+          </div>
+          <SelectField v-if="sourceOptions.length > 1" v-model="sourceId" class="slot-picker backup-picker" :label="t('import.backup-source')" :options="sourceOptions" :disabled="saving" />
+          <div v-if="sourceProfile" class="backup-count">
+            <span v-if="sourceOptions.length === 1">{{ sourceProfile.name }} · </span>{{ t('import.backup-marks', { count: marks }) }}
+          </div>
+          <p v-if="sourceProfile" class="notice">
+            {{ t('import.backup-replace-description', { name: target.name }) }}
+          </p>
+        </div>
+        <template v-else-if="preview">
           <dl class="changes">
             <div>
               <dt>{{ t('import.completed') }}</dt><dd class="completed">
@@ -209,7 +249,7 @@ async function confirm() {
           <button type="button" class="button secondary" :disabled="saving" @click="close">
             {{ t('common.cancel') }}
           </button>
-          <button v-if="preview" type="button" class="button primary" :disabled="saving" @click="confirm">
+          <button v-if="preview || sourceProfile" type="button" class="button primary" :disabled="saving" @click="confirm">
             {{ saving ? t('common.processing') : confirmLabel }}
           </button>
         </div>
@@ -237,6 +277,16 @@ async function confirm() {
 }
 .source {
   margin-top: 16px;
+}
+.backup-count,
+.backup-picker {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.source .notice {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 .source-label,
 .single-file,

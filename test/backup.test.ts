@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { exportBackup, restoreBackup } from '@/storage/backup'
+import { exportBackup, readProfileBackup, restoreBackup, restoreProfileBackup } from '@/storage/backup'
 import { createProfile, db, listAnnotations, listProfiles, putAnnotation, saveProfile } from '@/storage/profiles'
 import { snapshot } from './helpers/snapshot'
 
@@ -8,6 +8,53 @@ beforeEach(async () => {
     for (const table of [db.profiles, db.annotations, db.views, db.table('imports')]) await table.clear()
   })
 })
+describe('profile row backup imports', () => {
+  function file(data: unknown) {
+    return new File([JSON.stringify(data)], 'progress.JSON')
+  }
+
+  it('previews without writing and restores only the selected playthrough into the requested row', async () => {
+    const source = await createProfile('botw', 'Source', 'master')
+    const other = await createProfile('botw', 'Other', 'master')
+    const normal = await createProfile('botw', 'Normal')
+    for (const p of [source, other, normal])
+      await putAnnotation({ profileId: p.id, pointId: p.name, status: 'complete', updatedAt: p.updatedAt })
+    await db.views.put({ profileId: source.id, categories: null, status: 'all', layer: 'surface', search: '', routePointId: 'korok:T37' })
+    const backup = await exportBackup()
+    const target = await createProfile('botw', 'Target', 'master')
+    await db.profiles.update(target.id, { zeldaNotesAccountId: 'linked' })
+    await putAnnotation({ profileId: target.id, pointId: 'old', status: 'complete', updatedAt: target.updatedAt })
+    const preview = await readProfileBackup(file(backup), target)
+    expect(preview.selectedId).toBe('')
+    expect(preview.sources.map(p => p.id).sort()).toEqual([source.id, other.id].sort())
+    expect((await readProfileBackup(file(backup), other)).selectedId).toBe(other.id)
+    expect((await readProfileBackup(file(backup), normal)).selectedId).toBe(normal.id)
+    expect(await listAnnotations(target.id)).toMatchObject([{ pointId: 'old' }])
+    await restoreProfileBackup(preview.backup, source.id, target.id)
+    expect(await db.profiles.count()).toBe(4)
+    expect(await db.profiles.get(target.id)).toMatchObject({ name: 'Target', zeldaNotesAccountId: 'linked' })
+    expect(await db.views.get(target.id)).toMatchObject({ routePointId: 'korok:T37' })
+    expect(await listAnnotations(target.id)).toMatchObject([{ pointId: 'Source', profileId: target.id }])
+    for (const p of [source, other, normal])
+      expect(await listAnnotations(p.id)).toMatchObject([{ pointId: p.name, profileId: p.id }])
+  })
+
+  it('rejects invalid, empty or incompatible backups before confirmation and rechecks the target on write', async () => {
+    const source = await createProfile('botw', 'Source', 'master')
+    const target = await createProfile('botw', 'Target', 'master')
+    const data = await exportBackup(source.id)
+    await expect(readProfileBackup(file({}), target)).rejects.toThrow('error.backup-invalid')
+    await expect(readProfileBackup(file({ ...data, profiles: [], views: [] }), target)).rejects.toThrow('error.backup-empty')
+    await expect(readProfileBackup(file(data), { ...target, mode: 'normal' })).rejects.toThrow('error.import-mode-mismatch')
+    await expect(readProfileBackup(file(data), { ...target, game: 'totk', mode: 'normal' })).rejects.toThrow('error.import-game-mismatch')
+    const preview = await readProfileBackup(file(data), target)
+    expect(preview.selectedId).toBe(source.id)
+    await db.profiles.update(target.id, { mode: 'normal' })
+    await expect(restoreProfileBackup(preview.backup, source.id, target.id)).rejects.toThrow('error.import-mode-mismatch')
+    expect(await db.profiles.get(target.id)).toMatchObject({ name: 'Target', mode: 'normal' })
+  })
+})
+
 describe('portable backups', () => {
   it('creates independent copies with the exact original name, including an 80-character name', async () => {
     const name = 'A'.repeat(80)

@@ -10,7 +10,7 @@ import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
 import { readHeroPathFiles } from '@/games/hero-path'
-import { readDroppedFiles } from '@/games/import-drop'
+import { importFileAccept, isBackupFile, readDroppedFiles } from '@/games/import-drop'
 import { inspectSaveFolder } from '@/games/import-folder'
 import { readSaveFile } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
@@ -188,7 +188,7 @@ async function readFiles(files: File[], from: ImportSource) {
       if (!found.length)
         throw new AppError('error.folder-no-save')
     }
-    else if (file.name.toLowerCase().endsWith('.json')) {
+    else if (isBackupFile(file)) {
       backup.value = await readBackupFile(file)
       if (!backup.value.profiles.length) {
         backup.value = undefined
@@ -286,7 +286,7 @@ async function save() {
     @dragleave.prevent="dragLeave"
     @drop.prevent.stop="drop"
   >
-    <input ref="fileInput" type="file" accept=".sav,.json,application/json" :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
+    <input ref="fileInput" type="file" :accept="importFileAccept" :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
     <input ref="folderInput" type="file" webkitdirectory multiple :disabled="busy" hidden tabindex="-1" aria-hidden="true" @change="choose">
 
     <form v-if="backup || groups.length" class="import-review-form" @submit.prevent="save">

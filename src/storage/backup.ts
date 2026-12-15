@@ -84,8 +84,36 @@ export function isBackupTargetCompatible(source: Pick<SaveProfile, 'game' | 'mod
   return source.game === target.game && (source.mode === 'unknown' || target.mode === 'unknown' || source.mode === target.mode)
 }
 
+export async function readProfileBackup(file: File, target: SaveProfile) {
+  const backup = await readBackupFile(file)
+  if (!backup.profiles.length)
+    throw new AppError('error.backup-empty')
+  const sources = backup.profiles.filter(profile => isBackupTargetCompatible(profile, target))
+  if (!sources.length)
+    throw new AppError(backup.profiles.some(profile => profile.game === target.game) ? 'error.import-mode-mismatch' : 'error.import-game-mismatch')
+  const selected = sources.length === 1 ? sources[0] : sources.find(profile => profile.id === target.id)
+  return { backup, sources, selectedId: selected?.id ?? '', filename: file.name }
+}
+
+export async function restoreProfileBackup(backup: z.infer<typeof backupSchema>, sourceId: string, targetId: string) {
+  const source = backup.profiles.find(profile => profile.id === sourceId)
+  if (!source)
+    throw new AppError('error.backup-invalid')
+  // Never pass unrelated profiles through to the bulk importer, which would create copies.
+  return applyBackup({
+    ...backup,
+    profiles: [source],
+    annotations: backup.annotations.filter(a => a.profileId === sourceId),
+    views: backup.views.filter(v => v.profileId === sourceId),
+    imports: [],
+  }, { [sourceId]: targetId }, true)
+}
+
 export async function restoreBackup(input: unknown, targets: Record<string, string> = {}) {
-  const backup = backupSchema.parse(input)
+  return applyBackup(backupSchema.parse(input), targets)
+}
+
+async function applyBackup(backup: z.infer<typeof backupSchema>, targets: Record<string, string>, keepTargetIdentity = false) {
   const ids = new Map(backup.profiles.map(p => [p.id, targets[p.id] && targets[p.id] !== 'new' ? targets[p.id]! : crypto.randomUUID()]))
   if (new Set(ids.values()).size !== ids.size)
     throw new AppError('error.backup-target-reused')
@@ -110,13 +138,18 @@ export async function restoreBackup(input: unknown, targets: Record<string, stri
       await db.views.delete(targetId)
       await legacyImports.where('profileId').equals(targetId).delete()
     }
-    await db.profiles.bulkPut(backup.profiles.map(p => ({
-      ...p,
-      id: ids.get(p.id)!,
-      mode: p.mode === 'unknown' ? existing.get(ids.get(p.id)!)?.mode ?? p.mode : p.mode,
-      updatedAt: existing.has(ids.get(p.id)!) ? new Date().toISOString() : p.updatedAt,
-      snapshot: p.snapshot && collectionSnapshot(p.snapshot),
-    })))
+    await db.profiles.bulkPut(backup.profiles.map((p) => {
+      const id = ids.get(p.id)!
+      const target = existing.get(id)
+      return {
+        ...p,
+        ...(keepTargetIdentity && target && { name: target.name, zeldaNotesAccountId: target.zeldaNotesAccountId }),
+        id,
+        mode: p.mode === 'unknown' ? target?.mode ?? p.mode : p.mode,
+        updatedAt: target ? new Date().toISOString() : p.updatedAt,
+        snapshot: p.snapshot && collectionSnapshot(p.snapshot),
+      }
+    }))
     await db.annotations.bulkAdd(backup.annotations.filter(a => (a.status || a.discovered !== undefined) && !a.pointId.startsWith('custom:')).map(a => ({ ...a, profileId: ids.get(a.profileId)!, completedAt: a.status === 'complete' ? a.completedAt ?? a.updatedAt : undefined })))
     await db.views.bulkAdd(backup.views.map(v => ({ ...v, categories: backup.version === 1 && v.categories?.length === 0 ? null : v.categories, profileId: ids.get(v.profileId)! })))
   })
