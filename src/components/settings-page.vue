@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { GameId, GameMode } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
+import { DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 import { useMeasuredList } from '@/composables/measured-list'
 import { useZeldaNotesSync } from '@/composables/zelda-notes-sync'
 import { AppError } from '@/domain/errors'
@@ -8,6 +9,7 @@ import { currentLocale, setLocale, tr as t } from '@/modules/i18n'
 import { downloadBackup } from '@/storage/backup'
 import { createProfile, deleteProfile, renameProfile, setProfileMode, setProfileNotesAccount } from '@/storage/profiles'
 import ImportPanel from './import-panel.vue'
+import ProfileImport from './profile-import.vue'
 import SelectField from './select-field.vue'
 
 const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId, mode: GameMode }>()
@@ -36,6 +38,43 @@ const createName = ref('')
 const editing = ref<string>()
 const draft = ref('')
 const deleting = ref<string>()
+
+const profileImport = ref<InstanceType<typeof ProfileImport>>()
+const dragTarget = ref<string>()
+const updatedId = ref<string>()
+const secondaryActions = computed(() => [
+  { label: t('profile.rename'), icon: 'i-lucide:pencil', run: startEdit },
+  { label: t('profile.export-one'), icon: 'i-lucide:download', run: (profile: SaveProfile) => exportOne(profile.id) },
+  { label: t('common.delete'), icon: 'i-lucide:trash-2', danger: true, run: (profile: SaveProfile) => {
+    deleting.value = deleting.value === profile.id ? undefined : profile.id
+  } },
+])
+
+function dragOver(event: DragEvent, profile: SaveProfile) {
+  if (event.dataTransfer?.types.includes('Files') && !profileBusy.value && editing.value !== profile.id) {
+    event.dataTransfer.dropEffect = 'copy'
+    dragTarget.value = profile.id
+  }
+}
+function dragLeave(event: DragEvent) {
+  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null))
+    dragTarget.value = undefined
+}
+function dropSave(event: DragEvent, profile: SaveProfile) {
+  dragTarget.value = undefined
+  if (event.dataTransfer?.types.includes('Files') && !profileBusy.value && editing.value !== profile.id)
+    profileImport.value?.drop(profile, event.dataTransfer)
+}
+function onUpdated(id: string) {
+  // The updated profile moves to the top when the parent reloads the list.
+  watch(() => props.profiles, (profiles) => {
+    profileVirtual.scrollTo(profiles.findIndex(profile => profile.id === id))
+  }, { once: true, flush: 'post' })
+  updatedId.value = id
+  deleting.value = undefined
+  profileError.value = undefined
+  emit('changed')
+}
 
 const localeOptions = [
   { value: 'zh-CN', label: '简体中文' },
@@ -240,9 +279,18 @@ onMounted(() => {
           </div>
         </form>
 
+        <ProfileImport ref="profileImport" @updated="onUpdated" />
         <ul v-if="profiles.length" ref="profileList" class="settings-profile-list">
           <li role="presentation" aria-hidden="true" :style="{ height: `${profileVirtual.window.value.top}px` }" />
-          <li v-for="{ profile, index } in visibleProfiles" :key="profile.id" :data-virtual-index="index" :style="{ marginBottom: index < profiles.length - 1 ? '10px' : 0 }" class="settings-card settings-profile-item" :class="{ 'is-active': profile.id === activeId }">
+          <li
+            v-for="{ profile, index } in visibleProfiles" :key="profile.id" :data-virtual-index="index"
+            :style="{ marginBottom: index < profiles.length - 1 ? '10px' : 0 }"
+            class="settings-card settings-profile-item"
+            :class="{ 'is-active': profile.id === activeId, 'is-dragging': dragTarget === profile.id }"
+            @dragover.prevent="dragOver($event, profile)"
+            @dragleave="dragLeave"
+            @drop.prevent.stop="dropSave($event, profile)"
+          >
             <form v-if="editing === profile.id" class="settings-rename-form" @submit.prevent="saveRename(profile)">
               <input v-model="draft" maxlength="80" :disabled="profileBusy" :aria-label="t('profile.name')">
               <button type="submit" class="button primary" :disabled="profileBusy">
@@ -272,16 +320,52 @@ onMounted(() => {
                     :disabled="profileBusy"
                     @update:model-value="changeMode(profile, $event)"
                   />
-                  <button type="button" class="icon-button" :aria-label="t('profile.rename')" :title="t('profile.rename')" :disabled="profileBusy" @click="startEdit(profile)">
-                    <span class="i-lucide:pencil" aria-hidden="true" />
-                  </button>
-                  <button type="button" class="icon-button" :aria-label="t('profile.export-one')" :title="t('profile.export-one')" :disabled="profileBusy" @click="exportOne(profile.id)">
-                    <span class="i-lucide:download" aria-hidden="true" />
-                  </button>
-                  <button type="button" class="icon-button settings-danger-icon" :aria-label="t('common.delete')" :title="t('common.delete')" :disabled="profileBusy" @click="deleting = deleting === profile.id ? undefined : profile.id">
-                    <span class="i-lucide:trash-2" aria-hidden="true" />
-                  </button>
+                  <DropdownMenuRoot>
+                    <DropdownMenuTrigger class="button secondary profile-import-trigger" :disabled="profileBusy" :aria-label="`${t('import.save')} · ${profile.name}`">
+                      <span class="i-lucide:upload" aria-hidden="true" />
+                      <span>{{ dragTarget === profile.id ? t('import.drop-release') : t(compact ? 'import.open-picker' : 'import.save') }}</span>
+                      <span class="i-lucide:chevron-down" aria-hidden="true" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuPortal>
+                      <DropdownMenuContent class="select-menu profile-menu" align="end" :side-offset="6" :collision-padding="10">
+                        <DropdownMenuItem class="select-item" @select="profileImport?.pick(profile, 'file')">
+                          <span class="i-lucide:file-up" aria-hidden="true" />{{ t('import.choose-file') }}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem class="select-item" @select="profileImport?.pick(profile, 'folder')">
+                          <span class="i-lucide:folder-open" aria-hidden="true" />{{ t('import.choose-folder') }}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenuPortal>
+                  </DropdownMenuRoot>
+                  <DropdownMenuRoot v-if="compact">
+                    <DropdownMenuTrigger class="icon-button profile-more" :aria-label="t('mobile.more')" :disabled="profileBusy">
+                      <span class="i-lucide:ellipsis" aria-hidden="true" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuPortal>
+                      <DropdownMenuContent class="select-menu profile-menu" align="end" :side-offset="6" :collision-padding="10">
+                        <DropdownMenuItem v-for="action in secondaryActions" :key="action.icon" class="select-item" :class="{ 'settings-danger-icon': action.danger }" @select="action.run(profile)">
+                          <span :class="action.icon" aria-hidden="true" />{{ action.label }}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenuPortal>
+                  </DropdownMenuRoot>
+                  <template v-else>
+                    <button v-for="action in secondaryActions" :key="action.icon" type="button" class="icon-button" :class="{ 'settings-danger-icon': action.danger }" :aria-label="action.label" :title="action.label" :disabled="profileBusy" @click="action.run(profile)">
+                      <span :class="action.icon" aria-hidden="true" />
+                    </button>
+                  </template>
                 </div>
+              </div>
+
+              <div v-if="updatedId === profile.id" class="profile-updated" role="status">
+                <span class="i-lucide:circle-check" aria-hidden="true" />
+                <span>{{ t('import.updated') }}</span>
+                <button v-if="profile.id !== activeId" type="button" @click="emit('select', profile.id)">
+                  {{ t('import.activate') }}
+                </button>
+                <button type="button" class="icon-button" :aria-label="t('import.close')" @click="updatedId = undefined">
+                  <span class="i-lucide:x" aria-hidden="true" />
+                </button>
               </div>
 
               <div v-if="showAccountBinding(profile)" class="settings-profile-binding">
@@ -620,6 +704,55 @@ onMounted(() => {
 .settings-profile-item.is-active {
   border-color: #d1bb8666;
 }
+.settings-profile-item.is-dragging {
+  border: 1px dashed var(--gold);
+  background: #d1bb861a;
+}
+.settings-profile-item.is-dragging .settings-profile-copy strong,
+.profile-import-trigger[data-state='open'] {
+  color: var(--gold);
+}
+.settings-profile-tools .profile-import-trigger {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 9px;
+  gap: 6px;
+  margin-left: 4px;
+  font-size: 12px;
+}
+.profile-import-trigger[data-state='open'] {
+  background: #d1bb8614;
+  border-color: #d1bb8670;
+}
+.profile-menu {
+  min-width: 154px;
+}
+.profile-menu .select-item {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+}
+.profile-menu .select-item > span {
+  font-size: 15px;
+}
+.profile-updated {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--complete);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.profile-updated button:not(.icon-button) {
+  color: var(--gold);
+  background: none;
+  padding: 6px;
+}
+.profile-updated .icon-button {
+  margin-left: auto;
+}
 .settings-profile-main {
   display: flex;
   align-items: center;
@@ -955,6 +1088,11 @@ onMounted(() => {
     transform: rotate(360deg);
   }
 }
+@media (min-width: 761px) {
+  .settings-profile-tools .profile-import-trigger {
+    margin-right: 8px;
+  }
+}
 @media (max-width: 760px) {
   .settings-page {
     padding: calc(76px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));
@@ -965,9 +1103,36 @@ onMounted(() => {
   .settings-profile-main {
     flex-wrap: wrap;
   }
+  .settings-profile-tools :deep(.settings-compact-select),
+  .settings-profile-tools .profile-import-trigger,
+  .settings-profile-tools .profile-more {
+    min-height: 44px;
+  }
+  .settings-profile-tools .profile-more {
+    min-width: 44px;
+  }
+  .settings-profile-tools :deep(.settings-compact-select) {
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+  }
   .settings-profile-tools {
+    min-width: 0;
     width: 100%;
     justify-content: flex-end;
+  }
+}
+@media (max-width: 380px) {
+  .settings-profile-tools .profile-import-trigger > span:first-child {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .settings-profile-tools .profile-import-trigger > span:first-child {
+    display: inline-block;
+  }
+  .settings-profile-tools .profile-import-trigger > span:nth-child(2) {
+    display: none;
   }
 }
 </style>

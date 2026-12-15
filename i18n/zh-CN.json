@@ -73,6 +73,7 @@
     "save": "保存"
   },
   "error": {
+    "profile-backup": "这里仅支持游戏存档。请在下方「导入与备份」中恢复 JSON 备份。",
     "annotation-save": "记录保存失败。",
     "backup-empty": "备份里没有存档。",
     "backup-invalid": "备份格式不正确或版本不受支持，现有数据未改变。",
@@ -149,6 +150,15 @@
     "mode": "游戏模式"
   },
   "import": {
+    "completed": "新增完成",
+    "incomplete": "变为未完成",
+    "replaced": "覆盖手动标记",
+    "preserved": "保留手动标记",
+    "unverified-mode": "无法从存档识别模式。请确认存档与目标档案的模式一致。",
+    "clear-path": "这份存档不含足迹，更新后将清除原有足迹。",
+    "confirm-update": "更新「{name}」",
+    "updated": "存档进度已更新",
+    "activate": "切换到此档案",
     "close": "关闭导入窗口",
     "create-profile": "创建新的 Profile",
     "file": "存档文件",

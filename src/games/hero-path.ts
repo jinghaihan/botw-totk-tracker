@@ -1,4 +1,4 @@
-import type { MapLayer } from '@/domain/game'
+import type { GameId, MapLayer } from '@/domain/game'
 import { AppError } from '@/domain/errors'
 
 export interface HeroPathSegment {
@@ -8,6 +8,13 @@ export interface HeroPathSegment {
 }
 export interface HeroPath {
   segments: HeroPathSegment[]
+}
+
+export async function readHeroPathFiles(game: GameId, files: File[] = []) {
+  if (!files.length)
+    return
+  const buffers = await Promise.all(files.map(file => file.arrayBuffer()))
+  return game === 'botw' ? readBotwHeroPath(buffers) : readTotkHeroPath(buffers[0]!)
 }
 
 // Coordinates use the same X/Z convention as catalog points. Event markers split

@@ -73,6 +73,7 @@
     "save": "저장"
   },
   "error": {
+    "profile-backup": "게임 저장 데이터만 지원합니다. 아래 ‘가져오기 및 백업’에서 JSON 백업을 복원하세요.",
     "annotation-save": "기록을 저장하지 못했습니다.",
     "backup-empty": "백업에 저장 파일이 없습니다.",
     "backup-invalid": "지원하지 않는 백업 형식 또는 버전입니다. 기존 데이터는 변경되지 않았습니다.",
@@ -149,6 +150,15 @@
     "mode": "게임 모드"
   },
   "import": {
+    "completed": "새로 완료",
+    "incomplete": "미완료로 변경",
+    "replaced": "덮어쓸 수동 표시",
+    "preserved": "유지할 수동 표시",
+    "unverified-mode": "모드를 확인할 수 없습니다. 저장 데이터와 프로필의 모드가 같은지 확인하세요.",
+    "clear-path": "이 저장 데이터에 발자국이 없어 업데이트하면 기존 발자국이 삭제됩니다.",
+    "confirm-update": "‘{name}’ 업데이트",
+    "updated": "진행 상황 업데이트 완료",
+    "activate": "이 프로필로 전환",
     "close": "가져오기 창 닫기",
     "create-profile": "새 프로필 만들기",
     "file": "저장 파일",

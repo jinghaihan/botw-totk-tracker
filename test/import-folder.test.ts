@@ -1,6 +1,6 @@
 import * as CRC32 from 'crc-32'
 import { describe, expect, it } from 'vitest'
-import { inspectSaveFolder, readBotwCaption } from '@/games/import-folder'
+import { inspectSaveFolder, profileCandidates, readBotwCaption } from '@/games/import-folder'
 
 function caption(hard: number, time = 1700000000) {
   const buffer = new ArrayBuffer(36)
@@ -18,6 +18,28 @@ function file(path: string, bytes: BlobPart[] = []) {
   return f
 }
 describe('folder save detection', () => {
+  it('prioritizes confirmed slots for the target mode across roots, newest first', async () => {
+    const groups = await inspectSaveFolder([
+      file('old/7/game_data.sav'),
+      file('old/7/caption.sav', [caption(1)]),
+      file('recent/6/game_data.sav'),
+      file('recent/6/caption.sav', [caption(1, 1700000010)]),
+      file('recent/0/game_data.sav'),
+      file('recent/0/caption.sav', [caption(0, 1700000020)]),
+      file('other/game_data.sav'),
+      file('totk/progress.sav'),
+    ])
+    expect(profileCandidates(groups, { game: 'botw', mode: 'master' }).map(slot => slot.path)).toEqual([
+      'recent/6/game_data.sav',
+      'old/7/game_data.sav',
+      'other/game_data.sav',
+    ])
+  })
+  it('rejects incompatible folders instead of redirecting the import', async () => {
+    const groups = await inspectSaveFolder([file('0/game_data.sav'), file('0/caption.sav', [caption(0)])])
+    expect(() => profileCandidates(groups, { game: 'totk', mode: 'normal' })).toThrow('error.import-game-mismatch')
+    expect(() => profileCandidates(groups, { game: 'botw', mode: 'master' })).toThrow('error.import-mode-mismatch')
+  })
   it('pairs footprint files with their exact slot and keeps BOTW modes and roots separate', async () => {
     const groups = await inspectSaveFolder([
       file('botw/0/game_data.sav'),

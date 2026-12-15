@@ -1,7 +1,8 @@
 import type { GameId, GameMode } from '@/domain/game'
 import * as CRC32 from 'crc-32'
+import { AppError } from '@/domain/errors'
 
-interface SaveCandidate {
+export interface SaveCandidate {
   file: File
   path: string
   game: GameId
@@ -16,6 +17,20 @@ export interface FolderSaveGroup {
   mode: GameMode
   candidates: SaveCandidate[]
 }
+export function profileCandidates(groups: FolderSaveGroup[], profile: { game: GameId, mode: GameMode }) {
+  if (!groups.length)
+    throw new AppError('error.folder-no-save')
+  const matching = groups.filter(group => group.game === profile.game)
+  if (!matching.length)
+    throw new AppError('error.import-game-mismatch')
+  const candidates = matching
+    .filter(group => profile.mode === 'unknown' || group.mode === 'unknown' || group.mode === profile.mode)
+    .flatMap(group => group.candidates)
+  if (!candidates.length)
+    throw new AppError('error.import-mode-mismatch')
+  return candidates.sort((a, b) => Number(a.mode === 'unknown') - Number(b.mode === 'unknown') || b.savedAt - a.savedAt)
+}
+
 export function readBotwCaption(buffer: ArrayBuffer) {
   const view = new DataView(buffer)
   if (view.byteLength < 12 || view.getUint32(4, true) !== 0xFFFFFFFF)

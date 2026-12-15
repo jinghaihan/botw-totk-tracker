@@ -1,6 +1,12 @@
 import type { GameSnapshot } from '@/domain/game'
 import { AppError } from '@/domain/errors'
 
+export async function readSaveFile(file: File, path: string) {
+  if (file.size > 8_000_000)
+    throw new AppError('error.save-too-large')
+  return readSave(await file.arrayBuffer(), path)
+}
+
 export async function readSave(buffer: ArrayBuffer, filename: string): Promise<GameSnapshot> {
   if (buffer.byteLength > 8_000_000)
     throw new AppError('error.save-too-large')

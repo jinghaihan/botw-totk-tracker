@@ -73,6 +73,7 @@
     "save": "Save"
   },
   "error": {
+    "profile-backup": "Only game saves are supported here. Restore JSON backups under “Import & backup” below.",
     "annotation-save": "Could not save this record.",
     "backup-empty": "This backup contains no profiles.",
     "backup-invalid": "Invalid or unsupported backup. Existing data has not changed.",
@@ -149,6 +150,15 @@
     "mode": "Game mode"
   },
   "import": {
+    "completed": "Newly completed",
+    "incomplete": "Now incomplete",
+    "replaced": "Manual marks replaced",
+    "preserved": "Manual marks kept",
+    "unverified-mode": "The save mode is unknown. Check that it matches this profile.",
+    "clear-path": "This save has no Hero’s Path. Updating will clear the existing path.",
+    "confirm-update": "Update “{name}”",
+    "updated": "Progress updated",
+    "activate": "Switch to this profile",
     "close": "Close import dialog",
     "create-profile": "Create a new profile",
     "file": "Save file",

@@ -7,10 +7,10 @@ import { useMeasuredList } from '@/composables/measured-list'
 import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
-import { readBotwHeroPath, readTotkHeroPath } from '@/games/hero-path'
+import { readHeroPathFiles } from '@/games/hero-path'
 import { readDroppedFiles } from '@/games/import-drop'
 import { inspectSaveFolder } from '@/games/import-folder'
-import { readSave } from '@/games/read-save'
+import { readSaveFile } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import { backupSchema, isBackupTargetCompatible, restoreBackup } from '@/storage/backup'
 import { db, listAnnotations, saveProfile } from '@/storage/profiles'
@@ -121,14 +121,12 @@ async function drop(event: DragEvent) {
 }
 
 async function parseSave(file: File, path: string) {
-  if (file.size > 8_000_000)
-    throw new AppError('error.save-too-large')
   if (!parsedFiles.has(file))
-    parsedFiles.set(file, file.arrayBuffer().then(buffer => readSave(buffer, path)))
+    parsedFiles.set(file, readSaveFile(file, path))
   return parsedFiles.get(file)!
 }
 
-watch(() => [groups.value, { ...selected.value }, { ...targets.value }, { ...enabled.value }, { ...modes.value }], async (_, __, cleanup) => {
+watch(() => [props.profiles, groups.value, { ...selected.value }, { ...targets.value }, { ...enabled.value }, { ...modes.value }], async (_, __, cleanup) => {
   let cancelled = false
   cleanup(() => {
     cancelled = true
@@ -246,8 +244,7 @@ async function save() {
       const imports = await Promise.all(groups.value.filter(group => enabled.value[group.id]).map(async (group) => {
         const candidate = group.candidates.find(item => item.path === selected.value[group.id])!
         const snapshot = singleSave.value ?? await parseSave(candidate.file, candidate.path)
-        const pathBuffers = await Promise.all((candidate.pathFiles ?? []).map(file => file.arrayBuffer()))
-        const heroPath = pathBuffers.length ? snapshot.game === 'botw' ? readBotwHeroPath(pathBuffers) : readTotkHeroPath(pathBuffers[0]!) : undefined
+        const heroPath = await readHeroPathFiles(snapshot.game, candidate.pathFiles)
         const selectedTarget = targets.value[group.id] ?? 'new'
         if (selectedTarget !== 'new') {
           const target = props.profiles.find(profile => profile.id === selectedTarget)
