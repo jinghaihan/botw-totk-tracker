@@ -19,8 +19,7 @@ import { db, listAnnotations, saveProfile } from '@/storage/profiles'
 import SelectField from './select-field.vue'
 
 type ImportSource = 'file' | 'folder'
-const props = defineProps<{ profiles: SaveProfile[], activeId: string }>()
-const emit = defineEmits<{ imported: [profileId: string] }>()
+const props = defineProps<{ profiles: SaveProfile[], activeId: string, finishImport: (id: string) => Promise<void> }>()
 const protection = useStorageProtection()
 
 const fileInput = ref<HTMLInputElement>()
@@ -233,7 +232,7 @@ async function save() {
       const [first] = await restoreBackup(backup.value, backupTargets.value)
       clearSelection()
       if (first)
-        emit('imported', first)
+        await props.finishImport(first)
     }
     else {
       const imports = await Promise.all(groups.value.filter(group => enabled.value[group.id]).map(async (group) => {
@@ -263,7 +262,7 @@ async function save() {
       })
       clearSelection()
       if (id)
-        emit('imported', id)
+        await props.finishImport(id)
     }
   }
   catch (e) {

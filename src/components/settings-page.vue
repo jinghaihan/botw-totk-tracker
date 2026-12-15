@@ -14,7 +14,7 @@ import ProfileImport from './profile-import.vue'
 import SelectField from './select-field.vue'
 import StorageProtection from './storage-protection.vue'
 
-const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId, mode: GameMode }>()
+const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId, mode: GameMode, finishImport: (id: string, activate?: boolean) => Promise<void> }>()
 const emit = defineEmits<{ changed: [], created: [profileId: string], select: [profileId: string] }>()
 
 const compact = useMediaQuery('(max-width: 760px)')
@@ -77,7 +77,7 @@ function onUpdated(id: string) {
   updatedId.value = id
   deleting.value = undefined
   profileError.value = undefined
-  emit('changed')
+  void props.finishImport(id, false)
 }
 
 const localeOptions = [
@@ -538,7 +538,7 @@ onMounted(() => {
         </div>
 
         <StorageProtection :has-profiles="!!profiles.length" @preview="importPanel?.preview($event)" />
-        <ImportPanel ref="importPanel" :profiles="profiles" :active-id="activeId" @imported="emit('created', $event)" />
+        <ImportPanel ref="importPanel" :profiles="profiles" :active-id="activeId" :finish-import="finishImport" />
 
         <div class="settings-card settings-row-card">
           <div>

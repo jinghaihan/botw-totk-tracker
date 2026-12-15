@@ -119,6 +119,7 @@ const isMapTab = computed(() => tab.value !== 'progress' && tab.value !== 'setti
 const equipmentVisited = ref(tab.value === 'equipment')
 const materialsVisited = ref(tab.value === 'materials')
 const routeVisited = ref(tab.value === 'route')
+const routeRevision = ref(0)
 const exploreLayer = ref<MapLayer>('surface')
 const activeMapLayer = computed<MapLayer>(() => (tab.value === 'map' || tab.value === 'checklist') && game.value === 'totk' ? exploreLayer.value : 'surface')
 const showHeaderSync = computed(() => !compact.value && Boolean(current.value?.game === 'botw' && current.value.zeldaNotesAccountId))
@@ -175,7 +176,18 @@ async function openProfile(profileId: string) {
   if (!await reload())
     return
   activeId.value = profileId
-  tab.value = 'map'
+  if (tab.value === 'settings')
+    tab.value = 'map'
+}
+// Imports can finish after the settings page has unmounted.
+async function finishImport(profileId: string, activate = true) {
+  const replacingCurrent = profileId === activeId.value
+  if (activate)
+    await openProfile(profileId)
+  else
+    await reload()
+  if (replacingCurrent)
+    routeRevision.value++
 }
 onMounted(async () => {
   try {
@@ -350,7 +362,7 @@ onMounted(async () => {
             </EquipmentMap>
             <CollectionRoute
               v-if="hasRoute && routeVisited && !busy"
-              :key="explorerKey"
+              :key="`${explorerKey}:${routeRevision}`"
               v-model:panel-open="panelOpen"
               :active="tab === 'route'"
               :profile="current"
@@ -397,6 +409,7 @@ onMounted(async () => {
         </div>
         <SettingsPage
           v-if="tab === 'settings' && !busy"
+          :finish-import="finishImport"
           :profiles="profiles"
           :active-id="activeId"
           :game="game"
