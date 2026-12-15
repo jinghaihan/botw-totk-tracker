@@ -7,6 +7,7 @@ import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useMapCatalog } from '@/composables/map-catalog'
 import { useMeasuredList } from '@/composables/measured-list'
+import { useStorageProtection } from '@/composables/storage-protection'
 import { worldToMap } from '@/domain/coordinates'
 import { AppError } from '@/domain/errors'
 import { categoryProgress as countProgress, filterRows, isExplorationRow, regionRemaining, shrineState, towerScope } from '@/domain/exploration'
@@ -26,6 +27,7 @@ import RegionPicker from './region-picker.vue'
 const props = defineProps<{ profile?: SaveProfile, game: GameId, mode: GameMode, mobilePage: string, active: boolean }>()
 const emit = defineEmits<{ navigate: [page: 'map' | 'checklist'], layer: [layer: MapLayer] }>()
 const mapCanvas = useMapCanvas()
+const protection = useStorageProtection()
 const { catalog, points, rows, loading, error: catalogError, saving, creatingProfile, reload, toggleCompletion, setShrineState } = useMapCatalog()
 const viewError = shallowRef<AppError>()
 const error = computed(() => viewError.value ?? catalogError.value)
@@ -144,8 +146,10 @@ async function loadSavedView() {
     }
   }
   catch (e) {
-    if (revision === viewGeneration)
+    if (revision === viewGeneration) {
+      protection.failed()
       viewError.value = AppError.from(e, 'error.exploration-load')
+    }
   }
 }
 
@@ -171,6 +175,7 @@ watchDebounced(view, async (value) => {
     await updateProfileView(value.profileId, toRaw(value))
   }
   catch {
+    protection.failed()
     viewError.value = new AppError('error.filters-save')
   }
 }, { deep: true, debounce: 250 })

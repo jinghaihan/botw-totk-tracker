@@ -9,6 +9,7 @@ declare global {
   const EffectScope: typeof import('vue').EffectScope
   const MAP_CANVAS_KEY: typeof import('../composables/map-canvas').MAP_CANVAS_KEY
   const MAP_CATALOG_KEY: typeof import('../composables/map-catalog').MAP_CATALOG_KEY
+  const STORAGE_PROTECTION: typeof import('../composables/storage-protection').STORAGE_PROTECTION
   const ZELDA_NOTES_SYNC_KEY: typeof import('../composables/zelda-notes-sync').ZELDA_NOTES_SYNC_KEY
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
@@ -30,6 +31,7 @@ declare global {
   const createRef: typeof import('@vueuse/core').createRef
   const createReusableTemplate: typeof import('@vueuse/core').createReusableTemplate
   const createSharedComposable: typeof import('@vueuse/core').createSharedComposable
+  const createStorageProtection: typeof import('../composables/storage-protection').createStorageProtection
   const createTemplatePromise: typeof import('@vueuse/core').createTemplatePromise
   const createUnrefFn: typeof import('@vueuse/core').createUnrefFn
   const createZeldaNotesSync: typeof import('../composables/zelda-notes-sync').createZeldaNotesSync
@@ -258,6 +260,7 @@ declare global {
   const useStepper: typeof import('@vueuse/core').useStepper
   const useStorage: typeof import('@vueuse/core').useStorage
   const useStorageAsync: typeof import('@vueuse/core').useStorageAsync
+  const useStorageProtection: typeof import('../composables/storage-protection').useStorageProtection
   const useStyleTag: typeof import('@vueuse/core').useStyleTag
   const useSupported: typeof import('@vueuse/core').useSupported
   const useSwipe: typeof import('@vueuse/core').useSwipe
@@ -336,6 +339,7 @@ declare module 'vue' {
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly MAP_CANVAS_KEY: UnwrapRef<typeof import('../composables/map-canvas')['MAP_CANVAS_KEY']>
     readonly MAP_CATALOG_KEY: UnwrapRef<typeof import('../composables/map-catalog')['MAP_CATALOG_KEY']>
+    readonly STORAGE_PROTECTION: UnwrapRef<typeof import('../composables/storage-protection')['STORAGE_PROTECTION']>
     readonly ZELDA_NOTES_SYNC_KEY: UnwrapRef<typeof import('../composables/zelda-notes-sync')['ZELDA_NOTES_SYNC_KEY']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
@@ -357,6 +361,7 @@ declare module 'vue' {
     readonly createRef: UnwrapRef<typeof import('@vueuse/core')['createRef']>
     readonly createReusableTemplate: UnwrapRef<typeof import('@vueuse/core')['createReusableTemplate']>
     readonly createSharedComposable: UnwrapRef<typeof import('@vueuse/core')['createSharedComposable']>
+    readonly createStorageProtection: UnwrapRef<typeof import('../composables/storage-protection')['createStorageProtection']>
     readonly createTemplatePromise: UnwrapRef<typeof import('@vueuse/core')['createTemplatePromise']>
     readonly createUnrefFn: UnwrapRef<typeof import('@vueuse/core')['createUnrefFn']>
     readonly createZeldaNotesSync: UnwrapRef<typeof import('../composables/zelda-notes-sync')['createZeldaNotesSync']>
@@ -585,6 +590,7 @@ declare module 'vue' {
     readonly useStepper: UnwrapRef<typeof import('@vueuse/core')['useStepper']>
     readonly useStorage: UnwrapRef<typeof import('@vueuse/core')['useStorage']>
     readonly useStorageAsync: UnwrapRef<typeof import('@vueuse/core')['useStorageAsync']>
+    readonly useStorageProtection: UnwrapRef<typeof import('../composables/storage-protection')['useStorageProtection']>
     readonly useStyleTag: UnwrapRef<typeof import('@vueuse/core')['useStyleTag']>
     readonly useSupported: UnwrapRef<typeof import('@vueuse/core')['useSupported']>
     readonly useSwipe: UnwrapRef<typeof import('@vueuse/core')['useSwipe']>

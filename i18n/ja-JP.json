@@ -73,6 +73,10 @@
     "save": "保存"
   },
   "error": {
+    "backup-permission": "フォルダの権限がありません",
+    "backup-write": "保存失敗。空き容量を確認してください",
+    "backup-conflict": "バックアップが変更されました。フォルダを再選択してください",
+    "backup-blocked": "バックアップ失敗のため中止しました",
     "profile-backup": "ここではゲームのセーブデータのみ読み込めます。JSON バックアップは下の「インポートとバックアップ」で復元してください。",
     "annotation-save": "記録を保存できませんでした。",
     "backup-empty": "バックアップにセーブがありません。",
@@ -272,6 +276,27 @@
     "heard": "聴取済み",
     "not-heard": "未聴取",
     "close-conflicts": "閉じる"
+  },
+  "protection": {
+    "auto": "自動バックアップ",
+    "best-effort": "ブラウザのデータは削除される場合があります",
+    "description": "日別のコピーを30日間保存",
+    "choose": "フォルダを選択",
+    "change": "フォルダを変更",
+    "no-folder": "手動エクスポートのみ対応",
+    "last": "{time} 保存済み",
+    "waiting": "プロフィール待ち",
+    "pending": "保存待ち",
+    "disconnect": "自動バックアップを停止",
+    "retry": "再試行",
+    "authorize": "再許可",
+    "now": "今すぐ保存",
+    "found": "{time} のバックアップあり",
+    "preview": "復元内容を確認",
+    "resume": "コピーを残して有効化",
+    "missing": "プロフィールがありません。保存先を選ぶか JSON を読み込んでください。",
+    "database-error": "保存エラー。再読み込み前にエクスポートしてください。",
+    "emergency": "メモリ上のコピーを保存"
   },
   "settings": {
     "title": "設定",

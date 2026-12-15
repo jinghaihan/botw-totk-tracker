@@ -3,6 +3,7 @@ import type { GameId, GameMode } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 import { useMeasuredList } from '@/composables/measured-list'
+import { useStorageProtection } from '@/composables/storage-protection'
 import { useZeldaNotesSync } from '@/composables/zelda-notes-sync'
 import { AppError } from '@/domain/errors'
 import { currentLocale, setLocale, tr as t } from '@/modules/i18n'
@@ -11,6 +12,7 @@ import { createProfile, deleteProfile, renameProfile, setProfileMode, setProfile
 import ImportPanel from './import-panel.vue'
 import ProfileImport from './profile-import.vue'
 import SelectField from './select-field.vue'
+import StorageProtection from './storage-protection.vue'
 
 const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId, mode: GameMode }>()
 const emit = defineEmits<{ changed: [], created: [profileId: string], select: [profileId: string] }>()
@@ -20,6 +22,8 @@ const extensionDownload = `${import.meta.env.BASE_URL}downloads/zelda-notes-exte
 const unlinkedAccount = '__none__'
 
 const notes = useZeldaNotesSync()
+const protection = useStorageProtection()
+const importPanel = ref<InstanceType<typeof ImportPanel>>()
 const page = ref<HTMLElement>()
 const profileList = ref<HTMLElement>()
 const accountList = ref<HTMLElement>()
@@ -180,7 +184,10 @@ function changeAccount(profile: SaveProfile, accountId: string) {
 
 function removeProfile(profile: SaveProfile) {
   return runProfileAction(async () => {
+    await protection.checkpoint()
     await deleteProfile(profile.id)
+    if (props.profiles.length === 1)
+      protection.acknowledgeEmpty()
     deleting.value = undefined
     emit('changed')
   })
@@ -530,7 +537,8 @@ onMounted(() => {
           </h2>
         </div>
 
-        <ImportPanel :profiles="profiles" :active-id="activeId" @imported="emit('created', $event)" />
+        <StorageProtection :has-profiles="!!profiles.length" @preview="importPanel?.preview($event)" />
+        <ImportPanel ref="importPanel" :profiles="profiles" :active-id="activeId" @imported="emit('created', $event)" />
 
         <div class="settings-card settings-row-card">
           <div>

@@ -14,6 +14,7 @@ import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useMapCatalog } from '@/composables/map-catalog'
 import { useRouteList } from '@/composables/route-list'
+import { useStorageProtection } from '@/composables/storage-protection'
 import { worldToMap } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
 import { isRollingPuzzle } from '@/domain/game'
@@ -50,6 +51,7 @@ const showControls = ref(false)
 const lineVisible = ref(true)
 const busy = computed(() => creatingProfile.value || saving.size > 0)
 const positionError = ref(false)
+const protection = useStorageProtection()
 const positionReady = ref(!props.profile)
 const error = computed(() => Boolean(catalogError.value) || positionError.value)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
@@ -169,6 +171,7 @@ async function loadPosition(profileId: string) {
   }
   catch {
     positionError.value = true
+    protection.failed()
   }
   finally {
     positionReady.value = true
@@ -188,6 +191,7 @@ async function rememberPosition() {
   }
   catch {
     positionError.value = true
+    protection.failed()
   }
 }
 

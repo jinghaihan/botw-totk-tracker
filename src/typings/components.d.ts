@@ -34,5 +34,6 @@ declare module 'vue' {
     SaveContents: typeof import('./../components/save-contents.vue')['default']
     SelectField: typeof import('./../components/select-field.vue')['default']
     SettingsPage: typeof import('./../components/settings-page.vue')['default']
+    StorageProtection: typeof import('./../components/storage-protection.vue')['default']
   }
 }

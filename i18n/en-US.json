@@ -73,6 +73,10 @@
     "save": "Save"
   },
   "error": {
+    "backup-permission": "Folder permission expired",
+    "backup-write": "Backup failed. Check disk space.",
+    "backup-conflict": "Backup changed. Reselect the folder.",
+    "backup-blocked": "Backup failed. Action cancelled.",
     "profile-backup": "Only game saves are supported here. Restore JSON backups under “Import & backup” below.",
     "annotation-save": "Could not save this record.",
     "backup-empty": "This backup contains no profiles.",
@@ -272,6 +276,27 @@
     "heard": "Heard",
     "not-heard": "Not heard",
     "close-conflicts": "Close"
+  },
+  "protection": {
+    "auto": "Auto backup",
+    "best-effort": "Browser data may be cleared",
+    "description": "Keep daily copies for 30 days",
+    "choose": "Choose folder",
+    "change": "Change folder",
+    "no-folder": "Manual export only in this browser",
+    "last": "Saved {time}",
+    "waiting": "Waiting for a profile",
+    "pending": "Pending",
+    "disconnect": "Stop auto backup",
+    "retry": "Retry",
+    "authorize": "Allow access",
+    "now": "Back up now",
+    "found": "Backup found from {time}",
+    "preview": "Preview restore",
+    "resume": "Keep a copy and enable",
+    "missing": "Profiles missing. Choose a backup folder or import JSON.",
+    "database-error": "Storage error. Export before reloading.",
+    "emergency": "Export last readable copy"
   },
   "settings": {
     "title": "Settings",

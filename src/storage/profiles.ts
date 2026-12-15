@@ -1,4 +1,5 @@
 import type { EntityTable, Table } from 'dexie'
+import type { BackupFolder } from './file-backups'
 import type { CatalogPoint, GameId, GameMode, GameSnapshot, PointAnnotation } from '@/domain/game'
 import type { HeroPath } from '@/games/hero-path'
 import { Dexie } from 'dexie'
@@ -43,9 +44,11 @@ export const db = new Dexie('zelda-notes') as Dexie & {
   profiles: EntityTable<SaveProfile, 'id'>
   annotations: Table<PointAnnotation, [string, string]>
   views: EntityTable<ProfileView, 'profileId'>
+  backupFolders: EntityTable<BackupFolder, 'id'>
 }
 defineProfileSchema(db)
 db.version(8).stores({ migrations: '&id' })
+db.version(9).stores({ backupFolders: '&id' })
 db.on('ready', migrateLegacyDatabase, true)
 
 function defineProfileSchema(db: Dexie) {

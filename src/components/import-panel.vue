@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { GameSnapshot } from '@/domain/game'
 import type { FolderSaveGroup } from '@/games/import-folder'
+import type { backupSchema } from '@/storage/backup'
 import type { SaveProfile } from '@/storage/profiles'
 import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
 import { useMeasuredList } from '@/composables/measured-list'
+import { useStorageProtection } from '@/composables/storage-protection'
 import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
@@ -12,13 +14,14 @@ import { readDroppedFiles } from '@/games/import-drop'
 import { inspectSaveFolder } from '@/games/import-folder'
 import { readSaveFile } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
-import { backupSchema, isBackupTargetCompatible, restoreBackup } from '@/storage/backup'
+import { isBackupTargetCompatible, readBackupFile, restoreBackup } from '@/storage/backup'
 import { db, listAnnotations, saveProfile } from '@/storage/profiles'
 import SelectField from './select-field.vue'
 
 type ImportSource = 'file' | 'folder'
 const props = defineProps<{ profiles: SaveProfile[], activeId: string }>()
 const emit = defineEmits<{ imported: [profileId: string] }>()
+const protection = useStorageProtection()
 
 const fileInput = ref<HTMLInputElement>()
 const folderInput = ref<HTMLInputElement>()
@@ -156,16 +159,7 @@ watch(() => [props.profiles, groups.value, { ...selected.value }, { ...targets.v
   }
 })
 
-async function previewBackup(file: File) {
-  if (file.size > 30_000_000)
-    throw new AppError('error.backup-too-large')
-  try {
-    return backupSchema.parse(JSON.parse(await file.text()))
-  }
-  catch {
-    throw new AppError('error.backup-invalid')
-  }
-}
+defineExpose({ preview: (file: File) => readFiles([file], 'file') })
 
 async function choose(event: Event) {
   const input = event.target as HTMLInputElement
@@ -195,7 +189,7 @@ async function readFiles(files: File[], from: ImportSource) {
         throw new AppError('error.folder-no-save')
     }
     else if (file.name.toLowerCase().endsWith('.json')) {
-      backup.value = await previewBackup(file)
+      backup.value = await readBackupFile(file)
       if (!backup.value.profiles.length) {
         backup.value = undefined
         throw new AppError('error.backup-empty')
@@ -235,6 +229,7 @@ async function save() {
   error.value = undefined
   try {
     if (backup.value) {
+      await protection.checkpoint()
       const [first] = await restoreBackup(backup.value, backupTargets.value)
       clearSelection()
       if (first)
@@ -257,6 +252,7 @@ async function save() {
         const mode = group.mode === 'unknown' ? modes.value[group.id] === 'master' ? 'master' : 'normal' : group.mode
         return { group, mode, snapshot, heroPath, targetId: undefined, name: undefined }
       }))
+      await protection.checkpoint()
       const id = await db.transaction('rw', [db.profiles, db.annotations], async () => {
         let last: SaveProfile | undefined
         for (const { group, mode, snapshot, heroPath, catalog, targetId, name } of imports) {

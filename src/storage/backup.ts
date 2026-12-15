@@ -52,6 +52,19 @@ export const backupSchema = z.object({
   }
 })
 
+export type ProgressBackup = Awaited<ReturnType<typeof exportBackup>>
+
+export async function readBackupFile(file: File) {
+  if (file.size > 30_000_000)
+    throw new AppError('error.backup-too-large')
+  try {
+    return backupSchema.parse(JSON.parse(await file.text()))
+  }
+  catch {
+    throw new AppError('error.backup-invalid')
+  }
+}
+
 export async function exportBackup(profileId?: string) {
   return db.transaction('r', [db.profiles, db.annotations, db.views], async () => {
     const profiles = (profileId ? await db.profiles.where('id').equals(profileId).toArray() : await db.profiles.toArray()).map(({ zeldaNotesAccountId: _account, zeldaNotesSyncedAt: _synced, ...profile }) => ({ ...profile, snapshot: profile.snapshot && collectionSnapshot(profile.snapshot) }))
@@ -111,7 +124,10 @@ export async function restoreBackup(input: unknown, targets: Record<string, stri
 }
 
 export async function downloadBackup(profileId?: string) {
-  const backup = await exportBackup(profileId)
+  downloadSnapshot(await exportBackup(profileId))
+}
+
+export function downloadSnapshot(backup: ProgressBackup) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url

@@ -2,6 +2,7 @@
 import type { SaveCandidate } from '@/games/import-folder'
 import type { SaveProfile } from '@/storage/profiles'
 import { DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
+import { useStorageProtection } from '@/composables/storage-protection'
 import { AppError } from '@/domain/errors'
 import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
@@ -14,6 +15,7 @@ import { listAnnotations, saveProfile } from '@/storage/profiles'
 import SelectField from './select-field.vue'
 
 const emit = defineEmits<{ updated: [id: string] }>()
+const protection = useStorageProtection()
 const fileInput = ref<HTMLInputElement>()
 const folderInput = ref<HTMLInputElement>()
 let pending: SaveProfile | undefined
@@ -129,6 +131,7 @@ async function confirm() {
     return
   saving.value = true
   try {
+    await protection.checkpoint()
     await saveProfile(data.snapshot, profile.name, profile.id, data.mode, data.catalog, data.heroPath)
     emit('updated', profile.id)
   }

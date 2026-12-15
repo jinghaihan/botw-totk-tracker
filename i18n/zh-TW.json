@@ -73,6 +73,10 @@
     "save": "儲存"
   },
   "error": {
+    "backup-permission": "備份目錄權限已失效",
+    "backup-write": "備份寫入失敗，請檢查磁碟空間",
+    "backup-conflict": "備份已變動，請重選目錄",
+    "backup-blocked": "備份失敗，操作已取消",
     "profile-backup": "此處僅支援遊戲存檔。請在下方「匯入與備份」中還原 JSON 備份。",
     "annotation-save": "記錄儲存失敗。",
     "backup-empty": "備份裡沒有存檔。",
@@ -272,6 +276,27 @@
     "heard": "已聽取",
     "not-heard": "未聽取",
     "close-conflicts": "關閉"
+  },
+  "protection": {
+    "auto": "自動備份",
+    "best-effort": "瀏覽器可能清除檔案，建議開啟",
+    "description": "備份到本機，保留 30 天",
+    "choose": "選擇目錄",
+    "change": "更換目錄",
+    "no-folder": "目前瀏覽器僅支援手動匯出",
+    "last": "{time} 已備份",
+    "waiting": "等待檔案",
+    "pending": "待備份",
+    "disconnect": "停止自動備份",
+    "retry": "重試",
+    "authorize": "重新授權",
+    "now": "立即備份",
+    "found": "找到 {time} 的備份",
+    "preview": "預覽還原",
+    "resume": "保留舊副本並啟用",
+    "missing": "找不到原檔案。請選擇備份目錄或匯入 JSON。",
+    "database-error": "儲存異常，請先匯出再重新整理。",
+    "emergency": "匯出記憶體副本"
   },
   "settings": {
     "title": "設定",

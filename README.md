@@ -27,6 +27,14 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Export and restore individual profiles or all profiles as JSON.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interfaces, with official localized game names where available.
 
+## Protecting progress
+
+The site requests persistent browser storage automatically. Browsers can decline this request, and clearing site data still removes local profiles. On supported desktop browsers, choose a folder in **Settings → Import & backup** to keep an independent copy. Other browsers support manual JSON export.
+
+The tracker creates a `Zelda Notes Backups` subfolder. It batches changes for 30 seconds before updating `latest.json` and attempts an earlier save when the page goes into the background. Use **Back up now** before closing if you have pending changes. Daily snapshots cover the last 30 calendar days. Separate `before-*.json` copies made before imports, restores, syncs and deletions stay until you remove them. The operation stops if a configured folder cannot accept the safety copy.
+
+After a browser reset, select the folder again and preview the latest backup, or import any dated JSON file. Restoring as a new profile leaves existing profiles intact. If storage fails while the page is open, export the last readable in-memory copy before refreshing. It may lack the last failed change.
+
 ## Credits
 
 - [taksaru's BOTW spoiler-free walkthrough](https://gamefaqs.gamespot.com/switch/189707-the-legend-of-zelda-breath-of-the-wild/faqs/76921/introduction) — current collection-route order, version 2.05, updated March 26, 2024. Walkthrough text and maps remain on GameFAQs; the tracker stores catalog references and source evidence.

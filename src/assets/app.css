@@ -1610,6 +1610,24 @@ summary {
   max-width: min(600px, 90vw);
   z-index: 100;
 }
+.app-error.protection-alert {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: max-content;
+  gap: 6px 12px;
+  background: #382e28;
+  box-shadow: 0 4px 20px #0005;
+}
+@media (max-width: 760px) {
+  .app-error.protection-alert {
+    left: 50%;
+    top: 64px;
+  }
+  .protection-alert button {
+    min-height: 44px;
+  }
+}
 .exploration-body .error-message {
   margin: 10px 15px;
 }

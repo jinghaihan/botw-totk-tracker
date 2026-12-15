@@ -18,7 +18,7 @@ function resolveErrorCode(error: unknown): NotesErrorCode {
 }
 
 /** Shared account state and explicit, profile-scoped progress synchronization. */
-export function createZeldaNotesSync(options: { onSynced?: (profileId: string) => void | Promise<void> } = {}) {
+export function createZeldaNotesSync(options: { onSynced?: (profileId: string) => void | Promise<unknown>, beforeSync?: () => Promise<void> } = {}) {
   const checking = ref(false)
   let statusRevision = 0
   const busy = ref(false)
@@ -157,6 +157,7 @@ export function createZeldaNotesSync(options: { onSynced?: (profileId: string) =
   }
 
   async function commitSync(input: ZeldaNotesSyncInput, decision?: ZeldaNotesSyncDecision) {
+    await options.beforeSync?.()
     const result = await applyZeldaNotesProgress(input, decision)
     if (result.state === 'conflicts') {
       pendingInput = input

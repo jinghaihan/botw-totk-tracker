@@ -10,6 +10,7 @@ import PanelResize from '@/components/panel-resize.vue'
 import SaveContents from '@/components/save-contents.vue'
 import SelectField from '@/components/select-field.vue'
 import { MAP_CATALOG_KEY, provideMapCatalog } from '@/composables/map-catalog'
+import { createStorageProtection, STORAGE_PROTECTION } from '@/composables/storage-protection'
 import { createZeldaNotesSync, ZELDA_NOTES_SYNC_KEY } from '@/composables/zelda-notes-sync'
 import { AppError } from '@/domain/errors'
 import { loadMaterials } from '@/games/materials'
@@ -83,9 +84,17 @@ function acceptManualProfile(profile: SaveProfile) {
   profiles.value = [profile, ...profiles.value]
   activeId.value = profile.id
 }
-provide(MAP_CATALOG_KEY, provideMapCatalog(() => ({ game: game.value, mode: mode.value, profile: current.value }), acceptManualProfile))
+const protection = createStorageProtection()
+provide(STORAGE_PROTECTION, protection)
+const mapCatalog = provideMapCatalog(() => ({ game: game.value, mode: mode.value, profile: current.value }), acceptManualProfile)
+provide(MAP_CATALOG_KEY, mapCatalog)
+watch(mapCatalog.error, (issue) => {
+  if (issue?.key === 'error.annotation-save' || issue?.key === 'error.profile-missing')
+    protection.failed()
+})
+onBeforeUnmount(protection.stop)
 
-const notesSync = createZeldaNotesSync({ onSynced: reload })
+const notesSync = createZeldaNotesSync({ onSynced: reload, beforeSync: protection.checkpoint })
 provide(ZELDA_NOTES_SYNC_KEY, notesSync)
 
 useHead(() => ({ title: t('app.title'), htmlAttrs: { 'data-game': game.value } }))
@@ -138,30 +147,43 @@ watch(() => urlParams.view, (value) => {
   tab.value = (next === 'route' || next === 'materials' || next === 'equipment') && !busy.value && !hasRoute.value ? 'map' : next
 })
 
+let settingsSection: string | undefined
 function openSettings(sectionId?: string) {
+  settingsSection = sectionId
   tab.value = 'settings'
-  if (sectionId) {
-    nextTick(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
-  }
+}
+function scrollToSettingsSection() {
+  if (settingsSection)
+    document.getElementById(settingsSection)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  settingsSection = undefined
 }
 
 async function reload() {
-  profiles.value = await listProfiles()
+  try {
+    profiles.value = await listProfiles()
+  }
+  catch (e) {
+    protection.failed()
+    error.value = AppError.from(e, 'error.profile-load')
+    return false
+  }
   if (!current.value)
     activeId.value = profiles.value[0]?.id ?? ''
+  return true
 }
 async function openProfile(profileId: string) {
-  await reload()
+  if (!await reload())
+    return
   activeId.value = profileId
   tab.value = 'map'
 }
 onMounted(async () => {
   try {
+    protection.start()
     await reload()
   }
   catch (e) {
+    protection.failed()
     error.value = AppError.from(e, 'error.profile-load')
   }
   finally {
@@ -242,9 +264,18 @@ onMounted(async () => {
         </div>
       </header>
       <main id="app-main" class="app-main" tabindex="-1">
-        <p v-if="error" class="error-message app-error" role="alert">
-          {{ t(error.key, error.values) }}
-        </p>
+        <div v-if="!busy && (protection.databaseError.value || (tab !== 'settings' && (protection.fileError.value || protection.missing.value)))" class="error-message app-error protection-alert" role="alert">
+          <span v-if="error">{{ t(error.key, error.values) }}</span>
+          <span v-else-if="protection.databaseError.value">{{ t('protection.database-error') }}</span>
+          <span v-else-if="protection.missing.value">{{ t('protection.missing') }}</span>
+          <span v-else-if="protection.fileError.value">{{ t(protection.fileError.value.key, protection.fileError.value.values) }}</span>
+          <button v-if="protection.memory.value" type="button" @click="protection.emergency">
+            {{ t('protection.emergency') }}
+          </button>
+          <button v-if="tab !== 'settings'" type="button" @click="openSettings('settings-import')">
+            {{ t('settings.import-section') }}
+          </button>
+        </div>
         <div v-if="!busy || current" class="map-page" :hidden="!isMapTab">
           <MapCanvas
             :game="game"
@@ -370,6 +401,7 @@ onMounted(async () => {
           :active-id="activeId"
           :game="game"
           :mode="mode"
+          @vue:mounted="scrollToSettingsSection"
           @changed="reload"
           @created="openProfile"
           @select="activeId = $event"

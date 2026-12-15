@@ -73,6 +73,10 @@
     "save": "保存"
   },
   "error": {
+    "backup-permission": "备份目录权限已失效",
+    "backup-write": "备份写入失败，请检查磁盘空间",
+    "backup-conflict": "备份已变动，请重选目录",
+    "backup-blocked": "备份失败，操作已取消",
     "profile-backup": "这里仅支持游戏存档。请在下方「导入与备份」中恢复 JSON 备份。",
     "annotation-save": "记录保存失败。",
     "backup-empty": "备份里没有存档。",
@@ -272,6 +276,27 @@
     "heard": "已听取",
     "not-heard": "未听取",
     "close-conflicts": "关闭"
+  },
+  "protection": {
+    "auto": "自动备份",
+    "best-effort": "浏览器可能清理档案，建议开启",
+    "description": "备份到本机，保留 30 天",
+    "choose": "选择目录",
+    "change": "更换目录",
+    "no-folder": "当前浏览器仅支持手动导出",
+    "last": "{time} 已备份",
+    "waiting": "等待档案",
+    "pending": "待备份",
+    "disconnect": "停止自动备份",
+    "retry": "重试",
+    "authorize": "重新授权",
+    "now": "立即备份",
+    "found": "发现 {time} 的备份",
+    "preview": "预览恢复",
+    "resume": "保留旧副本并启用",
+    "missing": "找不到原档案。请选择备份目录或导入 JSON。",
+    "database-error": "存储异常，请先导出再刷新。",
+    "emergency": "导出内存副本"
   },
   "settings": {
     "title": "设置",
