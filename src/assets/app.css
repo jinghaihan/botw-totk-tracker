@@ -1362,13 +1362,6 @@ summary {
   letter-spacing: -0.4px;
   color: #e5e0c7;
 }
-.journal-heading p,
-.journal-heading .eyebrow {
-  color: var(--muted);
-}
-.journal-heading p {
-  font-size: 13px;
-}
 .journal-empty {
   margin: clamp(32px, 11vh, 88px) auto 0;
   width: 100%;
@@ -1909,14 +1902,6 @@ summary {
   }
   .journal-heading h1 {
     font-size: 32px;
-  }
-  .journal-heading .button {
-    font-size: 10px;
-    padding: 10px;
-    min-height: 34px;
-  }
-  .journal-heading p {
-    font-size: 11px;
   }
   .progress-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

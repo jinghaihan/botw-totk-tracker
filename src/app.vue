@@ -18,6 +18,7 @@ import { tr as t } from '@/modules/i18n'
 import { listProfiles } from '@/storage/profiles'
 import './assets/app.css'
 import './assets/mobile.css'
+import './assets/journal.css'
 
 const PanelLoading = defineComponent({
   setup() {
@@ -58,19 +59,7 @@ function warmRoute() {
 const profiles = shallowRef<SaveProfile[]>([])
 const activeId = useLocalStorage('zelda-notes:active-profile', '')
 const current = computed(() => profiles.value.find(p => p.id === activeId.value))
-const progressSubtitle = computed(() => {
-  const profile = current.value
-  if (!profile)
-    return ''
-  if (profile.game !== 'botw' || profile.mode === 'unknown')
-    return profile.name
-  const modeLabel = t(profile.mode === 'master' ? 'game.master-mode' : 'game.normal-mode')
-  return profile.name.toLocaleLowerCase().includes(modeLabel.toLocaleLowerCase())
-    ? profile.name
-    : `${profile.name} · ${modeLabel}`
-})
 const options = computed(() => profiles.value.map(p => ({ value: p.id, label: p.name })))
-const gameName = computed(() => current.value?.game === 'totk' ? t('game.totk') : current.value?.game === 'botw' ? t('game.botw') : t('game.hyrule-adventure'))
 const error = shallowRef<AppError>()
 const busy = ref(true)
 const browseGame = useLocalStorage('zelda-notes:browse-game', 'botw')
@@ -382,15 +371,9 @@ onMounted(async () => {
           </MapCanvas>
         </div>
         <div v-if="tab === 'progress' && !busy" class="journal-page">
-          <header class="journal-heading">
-            <div>
-              <span class="eyebrow">{{ gameName }}</span><h1>{{ t('progress.tab') }}</h1><p v-if="current">
-                {{ progressSubtitle }}
-              </p>
-            </div>
-            <SelectField v-if="!compact && profiles.length" v-model="activeId" class="journal-profile" :label="t('profile.switch')" :options="options" />
-          </header>
-          <SaveContents v-if="current" :key="current.id" :profile="current" />
+          <SaveContents v-if="current" :key="current.id" :profile="current">
+            <SelectField v-if="!compact" v-model="activeId" class="journal-profile" :label="t('profile.switch')" :options="options" />
+          </SaveContents>
           <div v-else class="journal-empty">
             <span class="journal-empty-badge" aria-hidden="true">
               <span class="i-lucide:book-open" />

@@ -7,7 +7,7 @@
   "category": {
     "addison": "看板",
     "adventure": "エピソードチャレンジ",
-    "armor": "防具の入手記録",
+    "armor": "防具",
     "bargainer": "魔人像",
     "blossom": "桜の木",
     "bubbul": "マヨイ",
@@ -335,6 +335,22 @@
     "rename-save": "セーブ名を変更",
     "switch": "プロフィールを切り替える",
     "switch-to": "{name} に切り替える"
+  },
+  "journal": {
+    "all": "すべて",
+    "head": "頭",
+    "upper": "上半身",
+    "lower": "下半身",
+    "creatures": "生き物",
+    "monsters": "魔物",
+    "materials": "素材",
+    "equipment": "武器",
+    "treasure": "お宝",
+    "missing": "未収集のみ",
+    "search": "名前で検索",
+    "book-search": "名前・番号で検索",
+    "base-defense": "基本防御力",
+    "details": "詳細"
   },
   "progress": {
     "all-complete": "すべてクリア済み",

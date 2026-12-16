@@ -1,0 +1,58 @@
+Journal assets
+
+Game artwork, photographs, names and descriptions © Nintendo.
+The project licenses below apply to the respective projects, not to Nintendo's content.
+
+Compendium photographs and numbering (including Master Mode)
+https://github.com/gadhagod/Hyrule-Compendium-API/tree/7d5c566dd1563ef6087335cc4ca0ec47e79bb392/images
+https://api.hyrule-compendium.com/v3/compendium/
+https://zeldawiki.wiki/wiki/Hyrule_Compendium_Items_in_Breath_of_the_Wild
+https://zeldawiki.wiki/wiki/Hyrule_Compendium_Items_in_Tears_of_the_Kingdom
+
+Breath of the Wild armor icons
+https://zeldawiki.wiki/wiki/Armor_in_Breath_of_the_Wild
+
+Tears of the Kingdom armor icons and base defense
+https://github.com/marcrobledo/savegame-editors/tree/ecc3d0335d41dd5c28bb3bb97fbea6e287f3e74d/zelda-totk/assets/item_icons/armors
+https://zeldawiki.wiki/wiki/Armor_in_Tears_of_the_Kingdom
+
+Game text (ActorType, PictureBook and PouchContent)
+https://github.com/sh0wer1ee/BotwText
+https://github.com/sh0wer1ee/TotkText
+https://github.com/zoalasaurusrawr/totk-resources
+
+Hyrule Compendium API
+Copyright 2020 Aarav Borthakur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Savegame Editors
+MIT License
+
+Copyright (c) 2017-2023 Marc Robledo
+
+This project incorporates components from Octicons
+(https://github.com/primer/octicons/) Copyright (c) 2023 GitHub Inc.,
+also released under MIT license.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

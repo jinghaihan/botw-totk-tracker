@@ -7,7 +7,7 @@
   "category": {
     "addison": "广告牌",
     "adventure": "情节挑战",
-    "armor": "服装获取记录",
+    "armor": "防具",
     "bargainer": "魔人像",
     "blossom": "樱花树",
     "bubbul": "魔犹伊",
@@ -335,6 +335,22 @@
     "rename-save": "重命名存档",
     "switch": "切换存档 Profile",
     "switch-to": "切换到 {name}"
+  },
+  "journal": {
+    "all": "全部",
+    "head": "头部",
+    "upper": "上身",
+    "lower": "下身",
+    "creatures": "生物",
+    "monsters": "怪物",
+    "materials": "材料",
+    "equipment": "武器",
+    "treasure": "宝物",
+    "missing": "仅看缺失",
+    "search": "搜索名称",
+    "book-search": "搜索名称或编号",
+    "base-defense": "基础防御力",
+    "details": "详情"
   },
   "progress": {
     "all-complete": "已核对项目全部完成",

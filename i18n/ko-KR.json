@@ -7,7 +7,7 @@
   "category": {
     "addison": "간판",
     "adventure": "에피소드 챌린지",
-    "armor": "방어구 획득 기록",
+    "armor": "방어구",
     "bargainer": "마인상",
     "blossom": "벚나무",
     "bubbul": "마요이",
@@ -335,6 +335,22 @@
     "rename-save": "저장 이름 변경",
     "switch": "저장 프로필 전환",
     "switch-to": "{name} 프로필로 전환"
+  },
+  "journal": {
+    "all": "전체",
+    "head": "머리",
+    "upper": "상의",
+    "lower": "하의",
+    "creatures": "생물",
+    "monsters": "몬스터",
+    "materials": "소재",
+    "equipment": "무기",
+    "treasure": "보물",
+    "missing": "미수집만",
+    "search": "이름 검색",
+    "book-search": "이름 또는 번호 검색",
+    "base-defense": "기본 방어력",
+    "details": "상세 정보"
   },
   "progress": {
     "all-complete": "모든 항목 완료",

@@ -462,15 +462,8 @@
   .journal-heading {
     margin-bottom: 12px;
   }
-  .journal-heading > .button,
-  .journal-heading .eyebrow {
-    display: none;
-  }
   .journal-heading h1 {
     font-size: 26px;
-  }
-  .journal-heading p {
-    font-size: 13px;
   }
   .journal-empty {
     flex: 1;

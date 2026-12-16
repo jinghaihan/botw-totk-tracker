@@ -7,7 +7,7 @@
   "category": {
     "addison": "Addison signs",
     "adventure": "Side adventures",
-    "armor": "Armor acquisition",
+    "armor": "Armor",
     "bargainer": "Bargainer Statues",
     "blossom": "Cherry blossom trees",
     "bubbul": "Bubbulfrogs",
@@ -335,6 +335,22 @@
     "rename-save": "Rename save",
     "switch": "Switch profile",
     "switch-to": "Switch to {name}"
+  },
+  "journal": {
+    "all": "All",
+    "head": "Head",
+    "upper": "Body",
+    "lower": "Legs",
+    "creatures": "Creatures",
+    "monsters": "Monsters",
+    "materials": "Materials",
+    "equipment": "Equipment",
+    "treasure": "Treasure",
+    "missing": "Missing",
+    "search": "Search by name",
+    "book-search": "Name or number",
+    "base-defense": "Base defense",
+    "details": "Details"
   },
   "progress": {
     "all-complete": "All tracked entries complete",
