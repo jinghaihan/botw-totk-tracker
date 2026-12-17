@@ -69,9 +69,12 @@ export function useMeasuredList<T>(element: Ref<HTMLElement | undefined>, items:
           onScroll()
           if (entry.target === root.value && entry.contentRect.width && width !== entry.contentRect.width) {
             width = entry.contentRect.width
-            keepAnchor(() => {
-              measured.value = new Map()
-            })
+            // Resetting an empty cache re-observes the same rows during initial layout.
+            if (measured.value.size) {
+              keepAnchor(() => {
+                measured.value = new Map()
+              })
+            }
           }
         }
         else {
