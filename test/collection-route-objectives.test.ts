@@ -1,6 +1,6 @@
 import type { CatalogPoint, PointStatus } from '@/domain/game'
 import { describe, expect, it } from 'vitest'
-import { firstIncompleteIndex, routeObjectives, routeResumeIndex } from '../src/games/collection-route/objectives'
+import { firstIncompleteIndex, routeDirectory, routeObjectives, routeResumeIndex } from '../src/games/collection-route/objectives'
 
 const catalog: CatalogPoint[] = [
   { id: 'start', category: 'korok', name: 'Start', at: [0, 0] },
@@ -92,5 +92,33 @@ describe('collection-route resume position', () => {
 
   it('handles an empty route', () => {
     expect(routeResumeIndex([])).toBe(0)
+  })
+})
+
+describe('route completion filter', () => {
+  it('keeps original step numbers and moves directly from 11 to 16', () => {
+    const rows = Array.from({ length: 18 }, (_, i) => ({
+      status: (i === 10 || i >= 15 ? 'incomplete' : 'complete') as PointStatus,
+    }))
+    const hidden = routeDirectory(rows, false)
+    expect(hidden.indices.map(i => i + 1)).toEqual([11, 16, 17, 18])
+    expect(hidden.resolve(0)).toBe(10)
+    expect(hidden.positions.get(15)).toBe(1)
+    expect(hidden.positions.has(14)).toBe(false)
+    expect(hidden.indices[hidden.positions.get(15)! - 1]).toBe(10)
+    rows[10].status = 'complete'
+    expect(routeDirectory(rows, false).resolve(10)).toBe(15)
+    const full = routeDirectory(rows, true)
+    expect(full.indices).toHaveLength(18)
+    expect(full.resolve(10)).toBe(10)
+  })
+
+  it('handles earlier omissions and an empty filtered list', () => {
+    const rows = [{ status: 'complete' }, { status: 'incomplete' }, { status: 'complete' }] as const
+    expect(routeDirectory([...rows], false).resolve(2)).toBe(1)
+    const empty = routeDirectory([rows[0]], false)
+    expect(empty.indices).toEqual([])
+    expect(empty.resolve(0)).toBe(-1)
+    expect(routeDirectory([], false).resolve(0)).toBe(-1)
   })
 })

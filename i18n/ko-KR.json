@@ -431,6 +431,7 @@
     "spear": "창"
   },
   "route": {
+    "cluster": "확대하여 {count}단계 보기",
     "landmarks": "지도 주요 지점",
     "tab": "경로",
     "title": "수집 경로",
@@ -450,7 +451,7 @@
     "final-trial-chest": "최후의 시련 내부 보물상자",
     "return": "경로로 돌아가기",
     "search": "경로 목록 검색",
-    "search-placeholder": "이름 또는 단계 번호 검색…",
+    "search-placeholder": "이름 또는 단계 번호",
     "search-no-results": "일치하는 단계 없음"
   },
   "race": {

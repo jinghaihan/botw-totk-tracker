@@ -431,6 +431,7 @@
     "spear": "長槍"
   },
   "route": {
+    "cluster": "放大查看 {count} 個步驟",
     "landmarks": "地圖地標",
     "tab": "路線",
     "title": "收集路線",
@@ -450,7 +451,7 @@
     "final-trial-chest": "最終考驗內寶箱",
     "return": "返回路線",
     "search": "搜尋路線目錄",
-    "search-placeholder": "搜尋名稱或步驟編號…",
+    "search-placeholder": "名稱或步驟編號",
     "search-no-results": "找不到相符步驟"
   },
   "race": {

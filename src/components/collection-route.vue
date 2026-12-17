@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
 import type { CatalogPoint, GameMode } from '@/domain/game'
-import type { RouteLeg } from '@/games/collection-route/geometry'
-import type { RouteBounds } from '@/games/collection-route/viewport'
 import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
 import * as L from 'leaflet'
+import { SwitchRoot, SwitchThumb } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
@@ -21,10 +20,11 @@ import { isRollingPuzzle } from '@/domain/game'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
-import { firstIncompleteIndex, routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
+import { RouteLineLayer } from '@/games/collection-route/line-layer'
+import { firstIncompleteIndex, routeDirectory, routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import { routeSearchIndex, searchRoute } from '@/games/collection-route/search'
 import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
-import { intersectsRouteBounds, routeBounds } from '@/games/collection-route/viewport'
+import { routeMarkerGroups } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
 import { LandmarkLayer } from '@/games/landmark-layer'
@@ -49,6 +49,9 @@ const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const panelCollapsed = computed(() => !compact.value && !panelOpen.value)
 const showControls = ref(false)
 const lineVisible = ref(true)
+const showCompleted = useLocalStorage('zelda-notes:route-show-completed', false)
+// Playback follows the full walkthrough without changing the saved filter.
+const includeCompleted = computed(() => showControls.value || showCompleted.value)
 const busy = computed(() => creatingProfile.value || saving.size > 0)
 const positionError = ref(false)
 const protection = useStorageProtection()
@@ -69,63 +72,37 @@ const points = computed(() => objectives.value.map(({ point }) => {
 const routePointIds = computed(() => new Set(points.value.map(point => point.id)))
 const searchIndex = computed(() => routeSearchIndex(points.value))
 const searching = computed(() => !!search.value.trim())
-const searchMatches = computed(() => searching.value ? searchRoute(searchIndex.value, search.value) : [])
-const matchPosition = computed(() => searchMatches.value.indexOf(selected.value))
-const routeList = useRouteList(stops, () => points.value, () => compact.value)
 const rows = computed(() => taksaruRows(points.value, catalogRows.value))
+const directory = computed(() => routeDirectory(rows.value, includeCompleted.value))
+const listPoints = computed(() => directory.value.indices.map(i => points.value[i]))
+const listPosition = computed(() => directory.value.positions.get(selected.value) ?? -1)
+const searchMatches = computed(() => searching.value ? searchRoute(searchIndex.value, search.value).filter(i => directory.value.positions.has(i)) : [])
+const matchPosition = computed(() => searchMatches.value.indexOf(selected.value))
+const routeList = useRouteList(stops, () => listPoints.value, () => compact.value)
 const firstIncomplete = computed(() => firstIncompleteIndex(rows.value))
-const visibleRows = computed(() => routeList.indices.value.map(index => ({ row: rows.value[index], index })))
-const current = computed(() => rows.value[selected.value])
+const visibleRows = computed(() => routeList.indices.value.map((position) => {
+  const index = directory.value.indices[position]
+  return { row: rows.value[index], position, index }
+}))
+const current = computed(() => listPosition.value < 0 ? undefined : rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
 const videoGuide = computed(() => undefined)
 const availableLandmarkCategories = computed(() => routeLandmarkCategories(catalogRows.value, routePointIds.value))
 const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value, routePointIds.value))
-const lastStep = computed(() => selected.value >= rows.value.length - 1)
+const lastStep = computed(() => listPosition.value === listPoints.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
-const children = computed(() => catalogRows.value.filter(row => row.point.parentId === detailRow.value?.point.id))
-const done = computed(() => rows.value.filter(row => row.status === 'complete').length)
-const name = (point: CatalogPoint) => point.name
-const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
-const anchors = computed(() => objectives.value.map(({ point }) => point.korokPath?.points.at(-1) ?? position(point)))
+const children = computed(() => detailRow.value ? catalogRows.value.filter(row => row.point.parentId === detailRow.value?.point.id) : [])
+const completed = computed(() => directory.value.completed)
+const pointPosition = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
+const anchors = computed(() => objectives.value.map(({ point }) => point.korokPath?.points.at(-1) ?? pointPosition(point)))
 const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => {
   const via = taksaruApproach(point.id, byId.value)
   const path = [...via, ...point.korokPath?.points.slice(0, -1) ?? []]
   return path.length ? [[index, path] as const] : []
 })))
-const markerGroups = computed(() => {
-  const cellSize = 35
-  const groups: { id: number, at: [number, number], indices: number[] }[] = []
-  const cells = new Map<string, { id: number, at: [number, number], indices: number[] }[]>()
-  anchors.value.forEach((at, index) => {
-    const cx = Math.floor(at[0] / cellSize)
-    const cy = Math.floor(at[1] / cellSize)
-    let match: { id: number, at: [number, number], indices: number[] } | undefined
-    for (let dx = -1; dx <= 1; dx++) {
-      for (let dy = -1; dy <= 1; dy++) {
-        const bucket = cells.get(`${cx + dx},${cy + dy}`)
-        if (!bucket)
-          continue
-        for (const candidate of bucket) {
-          if ((!match || candidate.id < match.id) && Math.hypot(candidate.at[0] - at[0], candidate.at[1] - at[1]) < 35)
-            match = candidate
-        }
-      }
-    }
-    if (match) {
-      match.indices.push(index)
-    }
-    else {
-      const group = { id: groups.length, at, indices: [index] }
-      groups.push(group)
-      const key = `${cx},${cy}`
-      const bucket = cells.get(key)
-      if (bucket)
-        bucket.push(group)
-      else cells.set(key, [group])
-    }
-  })
-  return groups
-})
+const pixelsPerUnit = ref(1)
+const markerGroups = computed(() => routeMarkerGroups(anchors.value, directory.value.indices, pixelsPerUnit.value < 1 ? selected.value : -1, pixelsPerUnit.value))
+const puzzleRows = computed(() => directory.value.indices.filter(i => points.value[i].korokPath).map(i => rows.value[i]))
 const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
 const geometryData = computed(() => routeApproachGeometry(anchors.value, jumps.value, approaches.value))
 const geometry = computed(() => geometryData.value.legs)
@@ -136,15 +113,7 @@ const playback = useHeroPathPlayback(() => path.value, () => props.active && sho
 const { progress, playing, direction, speed } = playback
 let trail: HeroPathLayer | undefined
 let korokPathLayer: KorokPathLayer | undefined
-const outline = L.layerGroup()
-interface RouteLegLayer {
-  leg: RouteLeg
-  bounds: RouteBounds
-  line?: L.Polyline
-  completed?: boolean
-}
-const routeLegs: RouteLegLayer[] = []
-let routeRenderer: L.SVG | undefined
+const outline = new RouteLineLayer()
 const markers = L.layerGroup()
 const markerCache = new Map<number, { marker: L.Marker, content: string }>()
 let landmarkLayer: LandmarkLayer | undefined
@@ -163,6 +132,7 @@ function padding() {
 
 let savedPointId: string | undefined
 let pendingScroll = false
+let beforePlayback = 0
 
 // The panel is keyed by profile, except when the first manual mark creates one.
 async function loadPosition(profileId: string) {
@@ -198,14 +168,16 @@ async function rememberPosition() {
 function scrollToSelection() {
   pendingScroll = !stops.value?.clientHeight
   if (!pendingScroll)
-    routeList.scrollTo(selected.value, 'start')
+    routeList.scrollTo(listPosition.value, 'start')
 }
 
 function choose(index: number, source: 'navigation' | 'list' | 'map' = 'navigation') {
-  if (!rows.value[index])
+  if (!directory.value.positions.has(index))
     return
   inspectedId.value = undefined
   selected.value = index
+  if (showControls.value)
+    beforePlayback = index
   void rememberPosition()
   if (source !== 'navigation')
     detailOpen.value = true
@@ -219,6 +191,10 @@ function choose(index: number, source: 'navigation' | 'list' | 'map' = 'navigati
     if (source !== 'list')
       scrollToSelection()
   })
+}
+
+function moveStep(delta: number) {
+  choose(directory.value.indices[listPosition.value + delta])
 }
 
 function locateMatch(direction: number) {
@@ -243,9 +219,9 @@ function searchKeydown(event: KeyboardEvent) {
   }
 }
 
-watch(search, () => {
+watch([search, showCompleted], () => {
   const matches = searchMatches.value
-  if (matches.length)
+  if (matches.length && props.active)
     choose(matches[0])
 })
 
@@ -271,8 +247,9 @@ async function completeAndNext() {
   const profileId = row.status !== 'complete' ? await toggle(row) : profile.value?.id
   if (!profileId)
     return
-  if (selected.value === index && profile.value?.id === profileId && !lastStep.value)
-    choose(index + 1)
+  // In filtered mode the saved progress itself moves the selection.
+  if (includeCompleted.value && selected.value === index && profile.value?.id === profileId && !lastStep.value)
+    moveStep(1)
 }
 
 function drawMarkers() {
@@ -280,47 +257,62 @@ function drawMarkers() {
   if (!map || !props.active)
     return
   const bounds = map.getBounds().pad(0.15)
-  markerGroups.value.forEach((group, groupId) => {
-    const active = group.indices.includes(selected.value)
-    const at = worldToMap(active ? anchors.value[selected.value] : group.at)
-    const cached = markerCache.get(groupId)
-    if (!active && !bounds.contains(at)) {
-      if (cached && markers.hasLayer(cached.marker))
-        markers.removeLayer(cached.marker)
-      return
-    }
-    const index = active ? selected.value : group.indices.find(index => rows.value[index].status !== 'complete') ?? group.indices[0]
-    const point = points.value[index]
-    const completed = active ? rows.value[index].status === 'complete' : group.indices.every(index => rows.value[index].status === 'complete')
-    const digits = group.indices.map(index => index + 1)
-    const contiguous = digits.every((digit, index) => index === 0 || digit === digits[index - 1] + 1)
-    const compactLabel = digits.length > 2 && contiguous ? `${digits[0]}–${digits.at(-1)}` : digits.join('/')
-    const body = explorationIcons.icons[pointIconName('botw', point)].body
-    const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order">${active ? index + 1 : compactLabel}${completed ? ' ✓' : ''}</b>`
-    const className = `ordered-marker ${active ? 'active' : ''}  ${completed ? 'complete' : ''}`
-    const title = group.indices.map(index => name(points.value[index])).join(' · ')
-    const content = index + className + html + title
+  pixelsPerUnit.value = map.getZoomScale(map.getZoom(), 6)
+  const visible = new Set<number>()
+  for (const { at, indices, cluster } of markerGroups.value) {
+    const active = indices.includes(selected.value)
+    const position = worldToMap(active ? anchors.value[selected.value] : at)
+    if (!active && !bounds.contains(position))
+      continue
+    const id = indices[0]
+    visible.add(id)
+    const cached = markerCache.get(id)
+    const index = active ? selected.value : indices.find(i => !completed.value.has(i)) ?? id
+    const complete = completed.value.has(index)
+    const title = cluster ? t('route.cluster', { count: indices.length }) : indices.map(i => points.value[i].name).join(' · ')
+    const content = [indices.join(','), index, title, active, complete, shrineState(rows.value[index])].join('|')
     if (cached?.content === content) {
-      cached.marker.setLatLng(at)
-      if (!markers.hasLayer(cached.marker))
-        cached.marker.addTo(markers)
-      return
+      if (!cached.marker.getLatLng().equals(position))
+        cached.marker.setLatLng(position)
+      continue
     }
-    const icon = L.divIcon({ className, html, iconSize: [30, 34], iconAnchor: [15, 17] })
-    const marker = cached?.marker ?? L.marker(at)
-    marker.setLatLng(at).setIcon(icon)
+    const icon = cluster
+      ? L.divIcon({ className: 'map-cluster route-cluster', html: `<span>${indices.length}</span>`, iconSize: [30, 30] })
+      : stepIcon(indices, index, active, complete)
+    const marker = cached?.marker ?? L.marker(position)
     marker.options.title = title
-    const element = marker.getElement()
-    if (element)
-      element.title = title
+    marker.setLatLng(position).setIcon(icon).setZIndexOffset(active ? 2000 : 0)
     marker.off('click').on('click', (event) => {
       L.DomEvent.stopPropagation(event)
-      choose(index, 'map')
+      if (cluster) {
+        const locations = indices.map(i => worldToMap(anchors.value[i]))
+        map.fitBounds(locations, { ...padding(), maxZoom: Math.max(6, map.getZoom() + 2), animate: false })
+      }
+      else {
+        choose(index, 'map')
+      }
     })
-    markerCache.set(groupId, { marker, content })
-    if (!markers.hasLayer(marker))
+    markerCache.set(id, { marker, content })
+    if (!cached)
       marker.addTo(markers)
-  })
+  }
+  for (const [id, { marker }] of markerCache) {
+    if (!visible.has(id)) {
+      markers.removeLayer(marker)
+      markerCache.delete(id)
+    }
+  }
+}
+
+function stepIcon(indices: number[], index: number, active: boolean, complete: boolean) {
+  const point = points.value[index]
+  const digits = indices.map(i => i + 1)
+  const contiguous = digits.at(-1)! - digits[0] === digits.length - 1
+  const compactLabel = digits.length > 2 && contiguous ? `${digits[0]}–${digits.at(-1)}` : digits.join('/')
+  const body = explorationIcons.icons[pointIconName('botw', point)].body
+  const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order">${active ? index + 1 : compactLabel}${complete ? ' ✓' : ''}</b>`
+  const className = `ordered-marker ${active ? 'active' : ''}  ${complete ? 'complete' : ''}`
+  return L.divIcon({ className, html, iconSize: [30, 34], iconAnchor: [15, 17] })
 }
 
 function drawLandmarks() {
@@ -334,87 +326,28 @@ function drawPoints() {
     return
   drawMarkers()
   drawLandmarks()
-  korokPathLayer?.draw(rows.value, inspectedId.value ? undefined : current.value?.point.id)
+  korokPathLayer?.draw(puzzleRows.value, inspectedId.value ? undefined : current.value?.point.id)
 }
 
-function isLegCompleted(leg: RouteLeg) {
-  return rows.value[leg.from]?.status === 'complete' && rows.value[leg.to]?.status === 'complete'
-}
-
-function ensureLegLine(entry: RouteLegLayer) {
-  if (!entry.line && routeRenderer) {
-    const completed = isLegCompleted(entry.leg)
-    entry.completed = completed
-    entry.line = L.polyline(entry.leg.points.map(worldToMap), {
-      renderer: routeRenderer,
-      className: 'ordered-route-leg',
-      color: completed ? '#a3b39a' : '#94e8b0',
-      weight: 3,
-      opacity: completed ? 0.2 : 0.65,
-      dashArray: '7 8',
-      lineCap: 'round',
-      lineJoin: 'round',
-      smoothFactor: 0.2,
-      interactive: false,
-    })
-  }
-  return entry.line
-}
-
-function drawVisibleRoute() {
-  const map = mapCanvas.map.value
-  if (!map || !props.active || !lineVisible.value)
-    return
-  const bounds = map.getBounds().pad(0.3)
-  const viewport: RouteBounds = [bounds.getWest(), -bounds.getNorth(), bounds.getEast(), -bounds.getSouth()]
-  for (const entry of routeLegs) {
-    if (intersectsRouteBounds(viewport, entry.bounds)) {
-      const line = ensureLegLine(entry)
-      if (line && !outline.hasLayer(line))
-        outline.addLayer(line)
-    }
-    else if (entry.line && outline.hasLayer(entry.line)) {
-      outline.removeLayer(entry.line)
-    }
-  }
-}
-
-function drawCompletion() {
-  if (!props.active)
-    return
-  for (const entry of routeLegs) {
-    if (!entry.line)
-      continue
-    const completed = isLegCompleted(entry.leg)
-    if (entry.completed === completed)
-      continue
-    entry.completed = completed
-    entry.line.setStyle({ opacity: completed ? 0.2 : 0.65, color: completed ? '#a3b39a' : '#94e8b0' })
-  }
-}
-
-function drawRoute(render = true) {
-  const map = mapCanvas.map.value
-  if (!map || !routeRenderer)
-    return
+function resetRoute() {
   trail?.remove()
   trail = undefined
   markers.clearLayers()
   markerCache.clear()
-  outline.clearLayers()
-  routeLegs.length = 0
-  for (const leg of geometry.value)
-    routeLegs.push({ leg, bounds: routeBounds(leg.points) })
-  selected.value = Math.min(selected.value, Math.max(0, points.value.length - 1))
-  if (render && props.active && initializedCamera) {
-    drawPoints()
-    drawVisibleRoute()
-  }
+  outline.setRoute(geometry.value)
 }
 
-function onMapMove() {
-  drawVisibleRoute()
-  drawPoints()
+function syncSelection() {
+  if (!initializedCamera || loading.value || !props.active)
+    return
+  const index = directory.value.resolve(selected.value)
+  if (index < 0) {
+    if (!inspectedId.value)
+      detailOpen.value = false
+    return
+  }
+  if (index !== selected.value)
+    choose(index)
 }
 
 function drawPlayback() {
@@ -430,7 +363,18 @@ function drawPlayback() {
   trail.setPosition(playback.position.value)
 }
 
+function closePlayback() {
+  playback.pause()
+  showControls.value = false
+  lineVisible.value = true
+  selected.value = beforePlayback
+  drawPoints()
+  nextTick(scrollToSelection)
+}
+
 async function playRoute() {
+  if (!showControls.value)
+    beforePlayback = selected.value
   detailOpen.value = false
   showControls.value = true
   await nextTick()
@@ -443,7 +387,9 @@ function initializeCameraIfNeeded() {
   if (initializedCamera || loading.value || !positionReady.value || !props.active || !map || !rows.value.length)
     return false
   initializedCamera = true
-  selected.value = routeResumeIndex(rows.value, savedPointId)
+  const resume = routeResumeIndex(rows.value, savedPointId)
+  const index = directory.value.resolve(resume)
+  selected.value = index < 0 ? resume : index
   const anchor = anchors.value[selected.value]
   if (anchor)
     map.setView(worldToMap(anchor), 6, { animate: false })
@@ -463,20 +409,20 @@ function syncActiveLayers() {
     return
   if (props.active) {
     const justInitialized = initializeCameraIfNeeded()
-    map.on('moveend zoomend', onMapMove)
+    syncSelection()
+    map.on('moveend', drawPoints)
+    outline.setProgress(completed.value, includeCompleted.value)
     if (lineVisible.value)
       outline.addTo(map)
     markers.addTo(map)
     landmarkLayer?.attach()
-    drawCompletion()
-    drawVisibleRoute()
     drawPoints()
     drawPlayback()
     if (!justInitialized)
       nextTick(scrollToSelection)
   }
   else {
-    map.off('moveend zoomend', onMapMove)
+    map.off('moveend', drawPoints)
     outline.remove()
     markers.remove()
     landmarkLayer?.detach()
@@ -490,26 +436,23 @@ function syncActiveLayers() {
 }
 
 watch(mapCanvas.map, (map, previous) => {
-  previous?.off('moveend zoomend', onMapMove)
+  previous?.off('moveend', drawPoints)
   outline.remove()
   markers.remove()
   trail?.remove()
   landmarkLayer?.destroy()
   korokPathLayer?.destroy()
-  routeRenderer?.remove()
   landmarkLayer = undefined
   korokPathLayer = undefined
-  routeRenderer = undefined
   if (!map)
     return
-  routeRenderer = L.svg({ pane: 'route-lines', padding: 0.3 }).addTo(map)
   landmarkLayer = new LandmarkLayer(map, { game: 'botw', pane: 'map-landmarks', zIndex: 480, onSelect: inspectLandmark })
   korokPathLayer = new KorokPathLayer(map, (id) => {
     const index = points.value.findIndex(point => point.id === id)
     if (index >= 0)
       choose(index, 'map')
   })
-  drawRoute(false)
+  resetRoute()
   syncActiveLayers()
 }, { immediate: true })
 
@@ -518,7 +461,7 @@ watch(() => props.profile?.id, (id, previous) => {
   if (id && !previous && props.active)
     void rememberPosition()
 })
-watch(geometry, () => drawRoute())
+watch(geometry, resetRoute)
 watch(landmarkCategories, drawPoints, { deep: true })
 watch(panelOpen, (open) => {
   if (open && props.active && !compact.value)
@@ -533,22 +476,19 @@ watch(detailOpen, (open) => {
     inspectedId.value = undefined
   drawLandmarks()
 })
-watch([rows, loading, positionReady], () => {
-  const justInitialized = initializeCameraIfNeeded()
-  if (justInitialized)
-    drawVisibleRoute()
+watch([rows, loading, positionReady, includeCompleted], () => {
+  initializeCameraIfNeeded()
+  syncSelection()
+  outline.setProgress(completed.value, includeCompleted.value)
   drawPoints()
-  drawCompletion()
 })
+watch(includeCompleted, () => nextTick(scrollToSelection))
 watch(lineVisible, (value) => {
   const map = mapCanvas.map.value
-  if (map && props.active && value) {
-    drawVisibleRoute()
+  if (map && props.active && value)
     outline.addTo(map)
-  }
-  else {
+  else
     outline.remove()
-  }
 })
 watch(showControls, () => {
   drawPlayback()
@@ -569,12 +509,11 @@ watch(playback.position, () => {
 watch(playback.warp, value => trail?.setWarp(value))
 
 onBeforeUnmount(() => {
-  mapCanvas.map.value?.off('moveend zoomend', onMapMove)
+  mapCanvas.map.value?.off('moveend', drawPoints)
   outline.remove()
   markers.remove()
   trail?.remove()
   korokPathLayer?.destroy()
-  routeRenderer?.remove()
   landmarkLayer?.destroy()
   mapCanvas.setHasPathControls(false)
 })
@@ -607,19 +546,25 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="route-summary" role="status">
-          <span><b>{{ done }} / {{ rows.length }}</b> {{ t('route.done') }}</span>
-          <span>{{ t('route.step', { current: selected + 1, total: rows.length }) }}</span>
+          <span><b>{{ completed.size }} / {{ rows.length }}</b> {{ t('route.done') }}</span>
+          <span v-if="current">{{ t('route.step', { current: selected + 1, total: rows.length }) }}</span>
         </div>
         <div class="route-progress">
-          <i :style="{ width: `${done / Math.max(1, rows.length) * 100}%` }" />
+          <i :style="{ width: `${completed.size / Math.max(1, rows.length) * 100}%` }" />
         </div>
-        <label class="app-search route-search">
-          <span class="i-lucide:search" aria-hidden="true" />
-          <input v-model="search" name="route-search" autocomplete="off" spellcheck="false" :aria-label="t('route.search')" :placeholder="t('route.search-placeholder')" @keydown="searchKeydown">
-          <button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''">
-            <span class="i-lucide:x" aria-hidden="true" />
-          </button>
-        </label>
+        <div class="route-filters">
+          <label class="app-search route-search">
+            <span class="i-lucide:search" aria-hidden="true" />
+            <input v-model="search" name="route-search" autocomplete="off" spellcheck="false" :aria-label="t('route.search')" :placeholder="t('route.search-placeholder')" @keydown="searchKeydown">
+            <button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''">
+              <span class="i-lucide:x" aria-hidden="true" />
+            </button>
+          </label>
+          <label v-if="!showControls" class="filter-completed">
+            <span>{{ t('explore.show-completed') }}</span>
+            <SwitchRoot v-model="showCompleted" class="filter-completed-switch"><SwitchThumb class="filter-completed-thumb" /></SwitchRoot>
+          </label>
+        </div>
         <p v-if="searching && !searchMatches.length" class="route-search-empty" role="status">
           {{ t('route.search-no-results') }}
         </p>
@@ -629,14 +574,17 @@ onBeforeUnmount(() => {
       </p>
       <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" @set-shrine-state="setShrineState" />
       <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops">
+        <li v-if="!listPoints.length && rows.length" class="empty-results">
+          {{ t('progress.all-complete') }}
+        </li>
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
-        <li v-for="{ row, index } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="index" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="index + 1" :aria-setsize="rows.length" :aria-current="selected === index ? 'step' : undefined">
+        <li v-for="{ row, index, position } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="position" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="position + 1" :aria-setsize="listPoints.length" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, 'list')">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" :data-shrine-state="shrineState(row)" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
-            <span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>
+            <span class="step-copy"><strong>{{ row.point.name }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>
           </button>
-          <button class="icon-button ordered-toggle completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${name(row.point)}`" @click="toggle(row)">
+          <button class="icon-button ordered-toggle completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${row.point.name}`" @click="toggle(row)">
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
           </button>
         </li>
@@ -650,7 +598,7 @@ onBeforeUnmount(() => {
           </button>
         </template>
         <template v-else>
-          <button class="button secondary" :disabled="busy || selected === 0 || !rows.length" @click="choose(selected - 1)">
+          <button class="button secondary" :disabled="busy || listPosition <= 0" @click="moveStep(-1)">
             <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.previous') }}
           </button>
           <div class="route-step-actions">
@@ -665,7 +613,7 @@ onBeforeUnmount(() => {
       </footer>
     </aside>
     <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
-    <HeroPathPlayer v-if="showControls && active" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="showControls = false" />
+    <HeroPathPlayer v-if="showControls && active" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="closePlayback" />
   </section>
 </template>
 
@@ -720,8 +668,20 @@ onBeforeUnmount(() => {
   flex: none;
   gap: 4px;
 }
+.route-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.route-filters .filter-completed {
+  flex: none;
+  max-width: 44%;
+}
 .route-search {
-  margin: 12px 0 0;
+  min-width: 0;
+  flex: 1;
+  margin: 0;
 }
 .route-search-empty {
   margin: 6px 0 0;
@@ -922,7 +882,7 @@ onBeforeUnmount(() => {
   .route-searching .route-progress {
     display: none;
   }
-  .route-searching .route-search {
+  .route-searching .route-filters {
     margin-top: 8px;
   }
   .route-search {

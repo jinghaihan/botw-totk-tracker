@@ -431,6 +431,7 @@
     "spear": "Spear"
   },
   "route": {
+    "cluster": "Zoom in to see {count} steps",
     "landmarks": "Map landmarks",
     "tab": "Route",
     "title": "Collection route",
@@ -450,7 +451,7 @@
     "final-trial-chest": "Final Trial chest",
     "return": "Return to route",
     "search": "Search route directory",
-    "search-placeholder": "Search names or step numbers…",
+    "search-placeholder": "Name or step #",
     "search-no-results": "No matching steps"
   },
   "race": {

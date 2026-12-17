@@ -43,3 +43,26 @@ export function routeResumeIndex(rows: RouteRow[], savedPointId?: string) {
   // Once required objectives are complete, optional chests must not rewind the route.
   return Math.max(0, rows.findLastIndex(required))
 }
+
+// Keep walkthrough indices for map labels, bookmarks and numeric searches.
+export function routeDirectory(rows: readonly Pick<RouteRow, 'status'>[], showCompleted: boolean) {
+  const indices: number[] = []
+  const positions = new Map<number, number>()
+  const completed = new Set<number>()
+  rows.forEach(({ status }, index) => {
+    if (status === 'complete') {
+      completed.add(index)
+      if (!showCompleted)
+        return
+    }
+    positions.set(index, indices.length)
+    indices.push(index)
+  })
+  return {
+    completed,
+    indices,
+    positions,
+    // If the last visible step was just completed, return to earlier omissions.
+    resolve: (index: number) => indices.find(i => i >= index) ?? indices[0] ?? -1,
+  }
+}

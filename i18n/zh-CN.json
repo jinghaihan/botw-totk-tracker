@@ -431,6 +431,7 @@
     "spear": "长枪"
   },
   "route": {
+    "cluster": "放大查看 {count} 个步骤",
     "landmarks": "地图地标",
     "tab": "路线",
     "title": "收集路线",
@@ -450,7 +451,7 @@
     "final-trial-chest": "最终试练内宝箱",
     "return": "返回路线",
     "search": "搜索路线目录",
-    "search-placeholder": "搜索名称或步骤编号…",
+    "search-placeholder": "名称或步骤编号",
     "search-no-results": "未找到匹配步骤"
   },
   "race": {

@@ -431,6 +431,7 @@
     "spear": "槍"
   },
   "route": {
+    "cluster": "拡大して {count} ステップを表示",
     "landmarks": "地図の目印",
     "tab": "ルート",
     "title": "収集ルート",
@@ -450,7 +451,7 @@
     "final-trial-chest": "最終試練内の宝箱",
     "return": "ルートに戻る",
     "search": "ルート一覧を検索",
-    "search-placeholder": "名前または手順番号で検索…",
+    "search-placeholder": "名前・手順番号",
     "search-no-results": "一致する手順がありません"
   },
   "race": {
