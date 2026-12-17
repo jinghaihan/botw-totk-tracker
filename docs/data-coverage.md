@@ -18,6 +18,8 @@ Readers reject invalid headers, missing required records and unsafe pointer rang
 
 Base catalog: [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker), MIT. Source hashes, counts and transformations are recorded in `public/catalogs/sources.json` and `scripts/build-catalogs.mjs`.
 
+The BOTW overworld catalog covers 1,194 shared chests and 118 Master Mode additions. The Master Mode supplement uses every `TBox` marked `IsHardModeActor` in [AocMainField](https://github.com/leoetlino/botw/tree/f50b984f5e645dcf71b1c6340a8834bb1dee0153/Map/AocMainField) and the Guardian builder's tower map. It is independent of the recorded route. Three repeatable Lurelin gambling chests are excluded. Opening flags report recorded state only. Some conditional or respawning chests, including the arrow chest east of Eventide Island, can appear again.
+
 Important corrections include BOTW boss defeat prefixes, TOTK interior chest flags, shrine/chest parent relationships, armor aliases, unused location fields and post-ending quest rollback. The BOTW map includes 125 Switch 2 voice memories with manual completion. TOTK recipes use 228 obtainable entries rather than unused cooking variants. Fabrics and pristine weapon qualifications have supplemental factual flag mappings.
 
 A raw field existing in the save does not prove it is a valid completion criterion. Noncanonical TOTK locations, shop visits, unsupported tasks and respawning enemies remain manual/unknown where evidence is insufficient. Ancient tablets are marked complete together only when their quest is complete; partial individual tablet progress is unknown.

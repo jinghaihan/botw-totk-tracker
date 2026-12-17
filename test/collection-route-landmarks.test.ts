@@ -51,6 +51,6 @@ describe('collection route landmarks', () => {
     const normal = extras('normal')
     const master = extras('master')
     expect(normal.some(row => row.point.mode === 'master')).toBe(false)
-    expect(master.filter(row => row.point.category === 'chest').length - normal.filter(row => row.point.category === 'chest').length).toBe(46)
+    expect(master.filter(row => row.point.category === 'chest').length - normal.filter(row => row.point.category === 'chest').length).toBe(118)
   })
 })

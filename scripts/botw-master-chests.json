@@ -1,7 +1,11 @@
 {
-  "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5ETBox&withMapNames=true&limit=-1",
-  "sha256": "685983182f7262848c95b066710500788fb9882eb69cb157700d6b649d18ec9e",
-  "selection": "Master Mode chests independently matched to filmed visits in BV1pPpJ6QEUb. This is not the complete Master Mode chest catalog.",
+  "source": "https://github.com/leoetlino/botw/tree/f50b984f5e645dcf71b1c6340a8834bb1dee0153/Map/AocMainField",
+  "revision": "f50b984f5e645dcf71b1c6340a8834bb1dee0153",
+  "towerMap": {
+    "source": "https://github.com/zeldamods/radar/blob/68d8be79cdb703ad54e378e96e7d940f6eb2d6bd/content/ecosystem/MapTower.beco",
+    "sha256": "3b31d07a8c026e3fe94fd71b074e795fb58b0a9d9111abe2030935267008ba86"
+  },
+  "selection": "All TBox actors marked IsHardModeActor in the 81 AocMainField maps. Excludes the three TBox_Field_Gamble actors. Route membership is tracked separately.",
   "points": [
     {
       "id": "chest:2056288946",
@@ -15,7 +19,8 @@
       "key": "MainField_TBox_Field_Wood_2056288946",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Great Plateau Tower"
     },
     {
       "id": "chest:1272405920",
@@ -29,7 +34,8 @@
       "key": "MainField_TBox_Field_Wood_1272405920",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Great Plateau Tower"
     },
     {
       "id": "chest:1116013200",
@@ -43,7 +49,8 @@
       "key": "MainField_TBox_Field_Iron_1116013200",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Great Plateau Tower"
     },
     {
       "id": "chest:1633197501",
@@ -57,7 +64,8 @@
       "key": "MainField_TBox_Field_Iron_1633197501",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Great Plateau Tower"
     },
     {
       "id": "chest:3908874605",
@@ -71,7 +79,8 @@
       "key": "MainField_TBox_Field_Iron_3908874605",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Central Tower"
     },
     {
       "id": "chest:2215561456",
@@ -85,7 +94,8 @@
       "key": "MainField_TBox_Field_Iron_2215561456",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
     },
     {
       "id": "chest:2719018821",
@@ -99,7 +109,8 @@
       "key": "MainField_TBox_Field_Iron_2719018821",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
     },
     {
       "id": "chest:974581977",
@@ -113,7 +124,8 @@
       "key": "MainField_TBox_Field_Wood_974581977",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
     },
     {
       "id": "chest:652873662",
@@ -127,7 +139,8 @@
       "key": "MainField_TBox_Field_Wood_652873662",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
     },
     {
       "id": "chest:520058780",
@@ -141,7 +154,8 @@
       "key": "MainField_TBox_Field_Iron_520058780",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
     },
     {
       "id": "chest:4039997011",
@@ -155,7 +169,8 @@
       "key": "MainField_TBox_Field_Iron_4039997011",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
     },
     {
       "id": "chest:2243965962",
@@ -169,7 +184,8 @@
       "key": "MainField_TBox_Field_Iron_2243965962",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Hateno Tower"
     },
     {
       "id": "chest:2353666242",
@@ -183,7 +199,8 @@
       "key": "MainField_TBox_Field_Wood_2353666242",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Hateno Tower"
     },
     {
       "id": "chest:266157088",
@@ -197,7 +214,8 @@
       "key": "MainField_TBox_Field_Wood_266157088",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:1979810948",
@@ -211,7 +229,8 @@
       "key": "MainField_TBox_Field_Iron_1979810948",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:3790552559",
@@ -225,7 +244,8 @@
       "key": "MainField_TBox_Field_Iron_3790552559",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:2139859020",
@@ -239,7 +259,8 @@
       "key": "MainField_TBox_Field_Iron_2139859020",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:2674008497",
@@ -253,7 +274,8 @@
       "key": "MainField_TBox_Field_Iron_2674008497",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:2973433180",
@@ -267,7 +289,8 @@
       "key": "MainField_TBox_Field_Iron_2973433180",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:2534059605",
@@ -281,7 +304,8 @@
       "key": "MainField_TBox_Field_Iron_2534059605",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:20632817",
@@ -295,7 +319,8 @@
       "key": "MainField_TBox_Field_Iron_20632817",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:2560994464",
@@ -309,7 +334,8 @@
       "key": "MainField_TBox_Field_Iron_2560994464",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:3603745493",
@@ -323,7 +349,8 @@
       "key": "MainField_TBox_Field_Wood_3603745493",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:2714499651",
@@ -337,7 +364,8 @@
       "key": "MainField_TBox_Field_Iron_2714499651",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:695521123",
@@ -351,7 +379,8 @@
       "key": "MainField_TBox_Field_Iron_695521123",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Central Tower"
     },
     {
       "id": "chest:2276860653",
@@ -365,7 +394,8 @@
       "key": "MainField_TBox_Field_Iron_2276860653",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Central Tower"
     },
     {
       "id": "chest:2973292086",
@@ -379,7 +409,8 @@
       "key": "MainField_TBox_Field_Iron_2973292086",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
     },
     {
       "id": "chest:2772519871",
@@ -393,7 +424,8 @@
       "key": "MainField_TBox_Field_Iron_2772519871",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Central Tower"
     },
     {
       "id": "chest:1370307555",
@@ -407,7 +439,8 @@
       "key": "MainField_TBox_Field_Wood_1370307555",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
     },
     {
       "id": "chest:3054835428",
@@ -421,7 +454,8 @@
       "key": "MainField_TBox_Field_Wood_3054835428",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
     },
     {
       "id": "chest:2961022681",
@@ -435,7 +469,8 @@
       "key": "MainField_TBox_Field_Wood_2961022681",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
     },
     {
       "id": "chest:2123040883",
@@ -449,7 +484,8 @@
       "key": "MainField_TBox_Field_Iron_2123040883",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
     },
     {
       "id": "chest:3884079561",
@@ -463,7 +499,8 @@
       "key": "MainField_TBox_Field_Iron_3884079561",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
     },
     {
       "id": "chest:1347548770",
@@ -477,7 +514,8 @@
       "key": "MainField_TBox_Field_Iron_1347548770",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Eldin Tower"
     },
     {
       "id": "chest:1099152663",
@@ -491,7 +529,8 @@
       "key": "MainField_TBox_Field_Iron_1099152663",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Akkala Tower"
     },
     {
       "id": "chest:558118130",
@@ -505,7 +544,8 @@
       "key": "MainField_TBox_Field_Iron_558118130",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Akkala Tower"
     },
     {
       "id": "chest:2945309755",
@@ -519,7 +559,8 @@
       "key": "MainField_TBox_Field_Wood_2945309755",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Akkala Tower"
     },
     {
       "id": "chest:914656641",
@@ -533,7 +574,8 @@
       "key": "MainField_TBox_Field_Iron_914656641",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Akkala Tower"
     },
     {
       "id": "chest:1378458810",
@@ -547,7 +589,8 @@
       "key": "MainField_TBox_Field_Iron_1378458810",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Lanayru Tower"
     },
     {
       "id": "chest:3632983213",
@@ -561,7 +604,8 @@
       "key": "MainField_TBox_Field_Iron_3632983213",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Akkala Tower"
     },
     {
       "id": "chest:1167469674",
@@ -575,7 +619,8 @@
       "key": "MainField_TBox_Field_Iron_1167469674",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Faron Tower"
     },
     {
       "id": "chest:1794283002",
@@ -589,7 +634,8 @@
       "key": "MainField_TBox_Field_Iron_1794283002",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Gerudo Tower"
     },
     {
       "id": "chest:873002914",
@@ -603,7 +649,8 @@
       "key": "MainField_TBox_Field_Iron_873002914",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Hebra Tower"
     },
     {
       "id": "chest:422501104",
@@ -617,7 +664,8 @@
       "key": "MainField_TBox_Field_Iron_422501104",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Tabantha Tower"
     },
     {
       "id": "chest:1125107508",
@@ -631,7 +679,8 @@
       "key": "MainField_TBox_Field_Wood_1125107508",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Hebra Tower"
     },
     {
       "id": "chest:848370940",
@@ -645,7 +694,1088 @@
       "key": "MainField_TBox_Field_Wood_848370940",
       "detail": "Treasure Chest",
       "mode": "master",
-      "rule": "boolean"
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:10976894",
+      "category": "chest",
+      "name": "Thunderblade",
+      "at": [
+        1843.5,
+        3609
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_10976894",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:158219254",
+      "category": "chest",
+      "name": "Soldier’s Bow",
+      "at": [
+        3577,
+        -567
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_158219254",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:232214255",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "at": [
+        1307.5,
+        -685.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_232214255",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Woodland Tower"
+    },
+    {
+      "id": "chest:278435547",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        -2238.6,
+        -2175.4
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_278435547",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Hebra Tower"
+    },
+    {
+      "id": "chest:328352811",
+      "category": "chest",
+      "name": "Royal Guard's Bow",
+      "at": [
+        366.44,
+        -1165.96
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_328352811",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:382308894",
+      "category": "chest",
+      "name": "Flameblade",
+      "at": [
+        3775.5,
+        -1231
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_382308894",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:392677133",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        1315.5,
+        3180.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_392677133",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:562547623",
+      "category": "chest",
+      "name": "Iron Sledgehammer",
+      "at": [
+        122,
+        1586.3
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_562547623",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
+    },
+    {
+      "id": "chest:574842933",
+      "category": "chest",
+      "name": "Silver Shield",
+      "at": [
+        3545.5,
+        -966.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_574842933",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:674475238",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        3382,
+        -750.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_674475238",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:725308796",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        -2132.5,
+        2460
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_725308796",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Wasteland Tower"
+    },
+    {
+      "id": "chest:773393274",
+      "category": "chest",
+      "name": "Diamond",
+      "at": [
+        -1701.8,
+        1579.7
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_773393274",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:837372312",
+      "category": "chest",
+      "name": "Topaz",
+      "at": [
+        3653,
+        -1243.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_837372312",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:1123805299",
+      "category": "chest",
+      "name": "Topaz",
+      "at": [
+        1700,
+        3494
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1123805299",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:1190033678",
+      "category": "chest",
+      "name": "Diamond",
+      "at": [
+        3263.1,
+        -1801.4
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1190033678",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:1326734489",
+      "category": "chest",
+      "name": "Edge of Duality",
+      "at": [
+        -2672.4,
+        -895.6
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1326734489",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
+    },
+    {
+      "id": "chest:1338350447",
+      "category": "chest",
+      "name": "Topaz",
+      "at": [
+        4088,
+        -490
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1338350447",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:1382540366",
+      "category": "chest",
+      "name": "Forest Dweller's Sword",
+      "at": [
+        1039.23,
+        -1398.27
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1382540366",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Woodland Tower"
+    },
+    {
+      "id": "chest:1478906314",
+      "category": "chest",
+      "name": "Great Thunderblade",
+      "at": [
+        1777,
+        3027
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1478906314",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:1495153644",
+      "category": "chest",
+      "name": "Diamond",
+      "at": [
+        -1646.8,
+        1549.7
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1495153644",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:1498602253",
+      "category": "chest",
+      "name": "Topaz",
+      "at": [
+        127.5,
+        3005
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1498602253",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lake Tower"
+    },
+    {
+      "id": "chest:1584660469",
+      "category": "chest",
+      "name": "Knight's Shield",
+      "at": [
+        -1147,
+        1047.1
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1584660469",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:1594546169",
+      "category": "chest",
+      "name": "Knight's Halberd",
+      "at": [
+        61.3,
+        2067
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1594546169",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
+    },
+    {
+      "id": "chest:1597283440",
+      "category": "chest",
+      "name": "Opal",
+      "at": [
+        3597,
+        -553.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1597283440",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:1613917961",
+      "category": "chest",
+      "name": "Royal Guard's Sword",
+      "at": [
+        -615.5,
+        -650
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1613917961",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:1616967579",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        1830,
+        3611
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1616967579",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:1680416200",
+      "category": "chest",
+      "name": "Moonlight Scimitar",
+      "at": [
+        -3667.6,
+        1896.2
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1680416200",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Gerudo Tower"
+    },
+    {
+      "id": "chest:1701427516",
+      "category": "chest",
+      "name": "Demon Carver",
+      "at": [
+        4111,
+        -502
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1701427516",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:1752755875",
+      "category": "chest",
+      "name": "Flamespear",
+      "at": [
+        3672.5,
+        -1230
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1752755875",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:1766076031",
+      "category": "chest",
+      "name": "Kite Shield",
+      "at": [
+        -2803.8,
+        -2375.2
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_1766076031",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Hebra Tower"
+    },
+    {
+      "id": "chest:1777878794",
+      "category": "chest",
+      "name": "Soldier's Spear",
+      "at": [
+        1650,
+        2027
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1777878794",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
+    },
+    {
+      "id": "chest:1894318025",
+      "category": "chest",
+      "name": "Fire Rod",
+      "at": [
+        123.3,
+        3023.06
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1894318025",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lake Tower"
+    },
+    {
+      "id": "chest:1930580661",
+      "category": "chest",
+      "name": "Gerudo Scimitar",
+      "at": [
+        -1318.1,
+        773.6
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_1930580661",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:2059226658",
+      "category": "chest",
+      "name": "Giant Boomerang",
+      "at": [
+        1631,
+        3301
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2059226658",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:2110818875",
+      "category": "chest",
+      "name": "Forest Dweller's Spear",
+      "at": [
+        1665,
+        3150.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2110818875",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:2160727846",
+      "category": "chest",
+      "name": "Silver Bow",
+      "at": [
+        3714,
+        -599.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2160727846",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:2170253242",
+      "category": "chest",
+      "name": "Knight's Halberd",
+      "at": [
+        -76.64,
+        2383.04
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2170253242",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lake Tower"
+    },
+    {
+      "id": "chest:2194167583",
+      "category": "chest",
+      "name": "Royal Guard's Claymore",
+      "at": [
+        -1062.8,
+        -497.7
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2194167583",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:2279135900",
+      "category": "chest",
+      "name": "Royal Shield",
+      "at": [
+        1040.5,
+        3226
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2279135900",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:2299645687",
+      "category": "chest",
+      "name": "Soldier's Broadsword",
+      "at": [
+        1649.56,
+        1895.55
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2299645687",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
+    },
+    {
+      "id": "chest:2411774884",
+      "category": "chest",
+      "name": "Meteor Rod",
+      "at": [
+        3706,
+        -1232.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2411774884",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:2711765565",
+      "category": "chest",
+      "name": "Vicious Sickle",
+      "at": [
+        1298,
+        3179
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2711765565",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:2793753996",
+      "category": "chest",
+      "name": "Thunderspear",
+      "at": [
+        1795,
+        3289
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2793753996",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:2833258530",
+      "category": "chest",
+      "name": "Ruby",
+      "at": [
+        3734,
+        -1229
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_2833258530",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:2989622470",
+      "category": "chest",
+      "name": "Gerudo Spear",
+      "at": [
+        -2148.5,
+        2443.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_2989622470",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Wasteland Tower"
+    },
+    {
+      "id": "chest:3071302336",
+      "category": "chest",
+      "name": "Gerudo Shield",
+      "at": [
+        -1691,
+        1544.2
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3071302336",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:3090346856",
+      "category": "chest",
+      "name": "Swallow Bow",
+      "at": [
+        -3509.7,
+        -1121.2
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3090346856",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Tabantha Tower"
+    },
+    {
+      "id": "chest:3096228215",
+      "category": "chest",
+      "name": "Zora Spear",
+      "at": [
+        3372.5,
+        -692.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3096228215",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:3102932533",
+      "category": "chest",
+      "name": "Royal Bow",
+      "at": [
+        -1685.8,
+        106.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3102932533",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
+    },
+    {
+      "id": "chest:3102980308",
+      "category": "chest",
+      "name": "Forest Dweller's Shield",
+      "at": [
+        1790.5,
+        3180.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3102980308",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:3107083095",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        2073.99,
+        -1394.11
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3107083095",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Eldin Tower"
+    },
+    {
+      "id": "chest:3137618299",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        1020.5,
+        -1397.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3137618299",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Woodland Tower"
+    },
+    {
+      "id": "chest:3222760022",
+      "category": "chest",
+      "name": "Sapphire",
+      "at": [
+        -1109.7,
+        984.8
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3222760022",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:3239192178",
+      "category": "chest",
+      "name": "Diamond",
+      "at": [
+        -1111.6,
+        -456.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3239192178",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
+    },
+    {
+      "id": "chest:3325939146",
+      "category": "chest",
+      "name": "Diamond",
+      "at": [
+        3402,
+        -767.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3325939146",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:3338410485",
+      "category": "chest",
+      "name": "Royal Broadsword",
+      "at": [
+        3257.8,
+        -1878.8
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3338410485",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Akkala Tower"
+    },
+    {
+      "id": "chest:3382781565",
+      "category": "chest",
+      "name": "Gerudo Shield",
+      "at": [
+        -1654.6,
+        1958.2
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3382781565",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:3402792126",
+      "category": "chest",
+      "name": "Knight's Shield",
+      "at": [
+        3177,
+        1756
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3402792126",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Hateno Tower"
+    },
+    {
+      "id": "chest:3488992931",
+      "category": "chest",
+      "name": "Topaz",
+      "at": [
+        -1693.5,
+        158.7
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3488992931",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
+    },
+    {
+      "id": "chest:3497027845",
+      "category": "chest",
+      "name": "Royal Halberd",
+      "at": [
+        3378.5,
+        -776.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3497027845",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:3527834409",
+      "category": "chest",
+      "name": "Royal Guard's Shield",
+      "at": [
+        249.87,
+        -709.32
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3527834409",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Central Tower"
+    },
+    {
+      "id": "chest:3575111635",
+      "category": "chest",
+      "name": "Double Axe",
+      "at": [
+        810.48,
+        -18.63
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3575111635",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:3763855960",
+      "category": "chest",
+      "name": "Demon Carver",
+      "at": [
+        587,
+        3738.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3763855960",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lake Tower"
+    },
+    {
+      "id": "chest:3820232600",
+      "category": "chest",
+      "name": "Lightning Rod",
+      "at": [
+        1640.5,
+        3366.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3820232600",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:3841257233",
+      "category": "chest",
+      "name": "Knight's Broadsword",
+      "at": [
+        -383.5,
+        1758.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_3841257233",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
+    },
+    {
+      "id": "chest:3921992523",
+      "category": "chest",
+      "name": "Thunderstorm Rod",
+      "at": [
+        1941,
+        3282.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_3921992523",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:4041206282",
+      "category": "chest",
+      "name": "Duplex Bow",
+      "at": [
+        1786.5,
+        3466
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_4041206282",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Faron Tower"
+    },
+    {
+      "id": "chest:4058480684",
+      "category": "chest",
+      "name": "Soldier’s Bow",
+      "at": [
+        -1348,
+        1870.3
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_4058480684",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Great Plateau Tower"
+    },
+    {
+      "id": "chest:4166110215",
+      "category": "chest",
+      "name": "Golden Bow",
+      "at": [
+        -1783,
+        1493
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_4166110215",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Ridgeland Tower"
+    },
+    {
+      "id": "chest:4230016077",
+      "category": "chest",
+      "name": "Phrenic Bow",
+      "at": [
+        2257.5,
+        1375.5
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_4230016077",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Dueling Peaks Tower"
+    },
+    {
+      "id": "chest:4269501339",
+      "category": "chest",
+      "name": "Windcleaver",
+      "at": [
+        3640.5,
+        -577
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Iron_4269501339",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Lanayru Tower"
+    },
+    {
+      "id": "chest:4272592660",
+      "category": "chest",
+      "name": "Blizzard Rod",
+      "at": [
+        -2735.3,
+        -1964.9
+      ],
+      "layer": "surface",
+      "key": "MainField_TBox_Field_Wood_4272592660",
+      "detail": "Treasure Chest",
+      "mode": "master",
+      "rule": "boolean",
+      "region": "Hebra Tower"
     }
   ]
 }

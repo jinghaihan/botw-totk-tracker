@@ -1,5 +1,6 @@
 import type { CatalogPoint } from '@/domain/game'
 import { readFileSync } from 'node:fs'
+import * as CRC32 from 'crc-32'
 import { describe, expect, it, vi } from 'vitest'
 import { createProgressReader } from '@/domain/completion'
 import { loadCatalog } from '@/games/catalog'
@@ -162,12 +163,42 @@ describe('bundled catalogs', () => {
     expect(lynels.find(point => point.id === 'lynel:4200912374')?.alternateIds).toEqual(['lynel:237760997', 'lynel:1544805954', 'lynel:1578404536'])
     expect(lynels.find(point => point.id === 'lynel:1396251553')?.alternateIds).toEqual(['lynel:2291678401'])
   })
-  it('loads the Great Plateau Lynel only for Master Mode', async () => {
+  it('keeps the full Master Mode chest supplement independent of route visits', () => {
+    const catalog = read('botw')
+    const towers = new Set(catalog.filter(point => point.category === 'tower').map(point => point.region))
+    const world = catalog.filter(p => p.category === 'chest' && !p.interior)
+    const extra = world.filter(p => p.mode === 'master')
+    expect(extra).toHaveLength(118)
+    expect(world.some(p => String(p.key).includes('TBox_Field_Gamble'))).toBe(false)
+    expect(world.some(p => p.id === 'chest:320668688')).toBe(true)
+    expect(new Set(world.map(p => p.key)).size).toBe(world.length)
+    expect(extra).toEqual(JSON.parse(readFileSync('scripts/botw-master-chests.json', 'utf8')).points)
+    for (const point of extra) {
+      expect(point.at).toHaveLength(2)
+      expect(point.layer).toBe('surface')
+      expect(point.region && towers.has(point.region)).toBe(true)
+      expect(point.rule).toBe('boolean')
+      expect(point.key).toMatch(/^MainField_TBox_.*_\d+$/)
+      expect(point.id).toBe(`chest:${String(point.key).split('_').at(-1)}`)
+    }
+    const chest = extra.find(point => point.id === 'chest:3090346856')!
+    expect(chest).toMatchObject({ region: 'Tabantha Tower', name: 'Swallow Bow', at: [-3509.7, -1121.2] })
+    const key = CRC32.str('MainField_TBox_Field_Iron_3090346856') >>> 0
+    expect(createProgressReader(snapshot({ scalars: { [key]: 1 } })).status(chest)).toBe('complete')
+    expect(createProgressReader(snapshot({ scalars: { [key]: 0 } })).status(chest)).toBe('incomplete')
+    expect(createProgressReader(snapshot()).status(chest)).toBeUndefined()
+  })
+  it('loads exclusive chests and the Great Plateau Lynel only for Master Mode', async () => {
     const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(read('botw'))))
     try {
       const normal = await loadCatalog('botw', 'normal')
       const master = await loadCatalog('botw', 'master')
       const unspecified = await loadCatalog('botw')
+      const worldChests = (points: CatalogPoint[]) => points.filter(point => point.category === 'chest' && !point.interior)
+      expect(worldChests(normal)).toHaveLength(1194)
+      expect(worldChests(master)).toHaveLength(1312)
+      expect(worldChests(unspecified)).toEqual(worldChests(normal))
+      expect(normal.some(point => point.mode === 'master')).toBe(false)
       expect(normal.filter(point => point.category === 'lynel')).toHaveLength(22)
       expect(master.filter(point => point.category === 'lynel')).toHaveLength(23)
       expect(unspecified.filter(point => point.category === 'lynel')).toHaveLength(22)
