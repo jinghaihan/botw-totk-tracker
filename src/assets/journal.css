@@ -429,26 +429,192 @@
 }
 
 @media (max-width: 1080px) {
-  .gallery-book:lang(en) .gallery-tools {
+  :is(.gallery-book, [data-kind='recipe']):lang(en) .gallery-tools {
     flex-wrap: wrap;
     gap: 8px;
   }
-  .gallery-book:lang(en) .gallery-tools .app-search {
+  :is(.gallery-book, [data-kind='recipe']):lang(en) .gallery-tools .app-search {
     flex: 1;
     min-width: 0;
     margin: 0;
   }
-  .gallery-book:lang(en) .gallery-groups {
+  :is(.gallery-book, [data-kind='recipe']):lang(en) .gallery-groups {
     width: 100%;
     order: 1;
   }
 }
 @media (max-width: 455px) {
-  .gallery-book:lang(en) .gallery-groups {
+  :is(.gallery-book, [data-kind='recipe']):lang(en) .gallery-groups {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
-  .gallery-book:lang(en) .gallery-groups button {
+  :is(.gallery-book, [data-kind='recipe']):lang(en) .gallery-groups button {
     padding-block: 7px;
+  }
+}
+
+.journal-shelves button[data-gallery='recipe'] {
+  background: linear-gradient(110deg, #3a2b22, #282524);
+  border-color: #6c4f3c;
+}
+.journal-shelves button[data-gallery='fabric'] {
+  background: linear-gradient(110deg, #203832, #202d2b);
+  border-color: #42645c;
+}
+.journal-shelves button[data-gallery='weapon-unlock'] {
+  background: linear-gradient(110deg, #2e2b40, #262631);
+  border-color: #514f67;
+}
+.journal-shelves button[data-gallery]:hover {
+  border-color: var(--gold);
+}
+.gallery[data-kind='recipe'] {
+  --tint: #ffcb88;
+  --edge: #dfaf7765;
+  --glow: #bc6a2440;
+}
+.gallery[data-kind='fabric'] {
+  --tint: #a0efd9;
+  --edge: #7ccfba65;
+  --glow: #35987945;
+}
+.gallery[data-kind='weapon-unlock'] {
+  --tint: #d4c6ff;
+  --edge: #bea7fd60;
+  --glow: #7c62c845;
+}
+.gallery[data-kind='recipe'] .gallery-tile {
+  background-image: radial-gradient(#48352a, #211c19);
+}
+.gallery[data-kind='fabric'] .gallery-tile {
+  background-image: radial-gradient(#283e3a, #141f1d);
+}
+.gallery[data-kind='weapon-unlock'] .gallery-tile {
+  background-image: radial-gradient(#383549, #1c1b22);
+}
+.gallery[data-kind='recipe'] .tile-value {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.recipe-ingredients {
+  color: var(--ink);
+  margin-top: 16px;
+  font-size: 13px;
+}
+.recipe-ingredients strong {
+  color: var(--tint);
+  font-size: 12px;
+  font-weight: 500;
+}
+.recipe-ingredients ul {
+  display: flex;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.recipe-ingredients li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.recipe-ingredients li span {
+  width: 32px;
+  aspect-ratio: 1;
+  flex: none;
+}
+.weapon-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  margin: 12px 0 28px;
+  font-size: 13px;
+  color: var(--tint);
+  text-align: center;
+}
+.weapon-pair div:first-child {
+  color: #c2bfc9;
+}
+.weapon-pair div span {
+  display: block;
+  margin: 0 auto 8px;
+  width: 100%;
+  max-width: 128px;
+  aspect-ratio: 1;
+  background-color: #1112167a;
+  border: 1px solid var(--edge);
+}
+.gallery-inspector .weapon-unlock-note {
+  color: var(--tint);
+  margin-bottom: 0;
+}
+@media (min-width: 761px) {
+  .gallery-portrait.weapon-thumbnail {
+    display: none;
+  }
+  .gallery[data-kind='recipe'] .gallery-portrait {
+    width: min(16vh, 136px);
+    margin-block: 10px 24px;
+  }
+  .gallery[data-kind='fabric'] .gallery-portrait {
+    width: min(100%, 30vh, 240px);
+  }
+  .journal-shelves:has([data-gallery='recipe']) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .journal-shelves:has([data-gallery='recipe']) button {
+    grid-column: span 2;
+    gap: 8px;
+    padding: 16px;
+  }
+  .journal-shelves:has([data-gallery='recipe']) button:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .journal-shelves:has([data-gallery='recipe']) button:nth-child(n + 3) .shelf-preview span {
+    width: clamp(36px, 3.5vw, 50px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .journal-shelves:has([data-gallery='recipe']) button:nth-child(n + 3) .shelf-preview span:not(:first-child) {
+    display: none;
+  }
+  .journal-shelves strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .gallery-inspector:not(.expanded) :is(.recipe-ingredients, .weapon-pair),
+  .gallery-inspector.expanded .weapon-thumbnail {
+    display: none;
+  }
+  .gallery-inspector.expanded :is(.recipe-ingredients, .weapon-pair) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .gallery-inspector.expanded .weapon-pair {
+    grid-row: 2;
+  }
+  .weapon-pair div span {
+    max-width: 86px;
+  }
+  .gallery-inspector.expanded .weapon-unlock-note {
+    margin: 0;
+  }
+  .gallery[data-kind='recipe'] .gallery-inspector.expanded .gallery-portrait {
+    width: min(22vw, 96px);
+  }
+  .recipe-ingredients li span {
+    width: 26px;
+  }
+  .gallery-tools .app-search input {
+    font-size: 13px;
+  }
+}
+@media (max-width: 400px) {
+  .journal-shelves button[data-gallery='weapon-unlock'] .shelf-preview span:last-child {
+    display: none;
   }
 }

@@ -9,7 +9,7 @@ import { AppError } from '@/domain/errors'
 import { categoryProgress, resolveRows, trackableRows } from '@/domain/exploration'
 import { masterCycleName } from '@/domain/game'
 import { categoryDisplayOrder, categoryLabel, loadCatalog } from '@/games/catalog'
-import { inJournal, journalPreviews } from '@/games/journal'
+import { inJournal, isGalleryKind, journalPreviews } from '@/games/journal'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import { listAnnotations, putAnnotation } from '@/storage/profiles'
 import CollectionChecklist from './collection-checklist.vue'
@@ -23,7 +23,7 @@ const points = computed(() => catalog.value.map(labels.localize))
 const rows = computed(() => resolveRows(props.profile.snapshot, points.value, annotations.value))
 const error = shallowRef<AppError>()
 const collection = ref('')
-const gallery = computed(() => collection.value === 'armor' || collection.value === 'compendium' ? collection.value : undefined)
+const gallery = computed(() => isGalleryKind(collection.value) ? collection.value : undefined)
 const previews = computed(() => journalPreviews(props.profile.game))
 const heading = ref<HTMLElement>()
 let overviewTop = 0

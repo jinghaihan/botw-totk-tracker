@@ -6,8 +6,27 @@ import { loadEquipment } from './equipment'
 
 export const bookGroups = ['creatures', 'monsters', 'materials', 'equipment', 'treasure'] as const
 export const armorGroups = ['head', 'upper', 'lower'] as const
-export type GalleryKind = 'armor' | 'compendium'
-type Group = typeof bookGroups[number] | typeof armorGroups[number]
+export const galleryGroups = {
+  'armor': armorGroups,
+  'compendium': bookGroups,
+  'recipe': ['meal', 'roasted', 'boiled', 'frozen', 'elixir'],
+  'fabric': ['adventure', 'amiibo'],
+  'weapon-unlock': ['one-hand', 'two-hand', 'spear'],
+} as const
+export type GalleryKind = keyof typeof galleryGroups
+type Group = typeof galleryGroups[GalleryKind][number]
+type ExtraKind = Exclude<GalleryKind, 'armor' | 'compendium'>
+interface CollectionIndex {
+  'recipe': { id: string, group: Group, ingredients: string[] }[]
+  'fabric': { id: string, group: Group }[]
+  'weapon-unlock': { id: string, group: Group, pristine: string }[]
+  'materials': string[]
+}
+
+export function isGalleryKind(category: string): category is GalleryKind {
+  return Object.hasOwn(galleryGroups, category)
+}
+
 type Labels = Record<string, [string, string]>
 
 const masterOnly = new Set([
@@ -38,6 +57,8 @@ export interface JournalItem {
   name: string
   description: string
   defense?: number
+  ingredients?: { name: string, image: ReturnType<typeof journalSprite> }[]
+  decayed?: ReturnType<typeof journalSprite>
   image: ReturnType<typeof journalSprite>
 }
 
@@ -51,7 +72,35 @@ function armorGroup(id: string) {
   return id.split('_')[2].toLowerCase() as typeof armorGroups[number]
 }
 
+async function loadTotkCollection(kind: ExtraKind, locale: AppLocale): Promise<JournalItem[]> {
+  const [index, labels] = await Promise.all([
+    readJsonResource('journal/totk-collections.json', 'error.catalog-load') as Promise<CollectionIndex>,
+    readJsonResource(`journal/totk-collections-${locale}.json`, 'error.catalog-load') as Promise<Record<string, [string, string?]>>,
+  ])
+  const ingredients = new Map(index.materials.map((id, i) => [id, {
+    name: labels[id][0],
+    image: journalSprite('totk-ingredients', i),
+  }]))
+  return index[kind].map((entry, i) => {
+    // Each weapon pair shares the break flag of the decayed weapon.
+    const pair = 'pristine' in entry
+    const [name, description] = labels[pair ? entry.pristine : entry.id]
+    return {
+      id: `${kind}:${entry.id}`,
+      group: entry.group,
+      name,
+      description: description ?? '',
+      image: journalSprite(`totk-${kind}`, pair ? i * 2 + 1 : i),
+      decayed: pair ? journalSprite('totk-weapon-unlock', i * 2) : undefined,
+      ingredients: 'ingredients' in entry ? entry.ingredients.map(id => ingredients.get(id)!) : undefined,
+    }
+  })
+}
+
 export async function loadJournal(game: GameId, kind: GalleryKind, locale: AppLocale): Promise<JournalItem[]> {
+  if (kind !== 'armor' && kind !== 'compendium')
+    return loadTotkCollection(kind, locale)
+
   if (kind === 'armor' && game === 'botw') {
     const { items } = await loadEquipment()
     return items.filter(item => item.kind === 'armor').map(({ id, names, descriptions, defense }, index) => ({
@@ -98,16 +147,21 @@ export function journalEntries(items: JournalItem[], rows: ProgressRow[]) {
     const row = byId.get(item.id)
     if (!row)
       return []
-    const code = item.defense == null ? String(++number).padStart(3, '0') : ''
-    const search = [item.name, row.point.name, ...row.point.aliases ?? []].join(' ').normalize('NFKC').toLocaleLowerCase()
+    const code = row.point.category === 'compendium' || row.point.category === 'recipe' ? String(++number).padStart(3, '0') : ''
+    const search = [item.name, row.point.name, ...row.point.aliases ?? [], ...item.ingredients?.map(part => part.name) ?? []].join(' ').normalize('NFKC').toLocaleLowerCase()
     return [{ ...item, row, code, search }]
   })
 }
 
-// Hylian set and three photographs from the first sheet of each game.
+// Only load the first sheet of each collection for the overview.
 export function journalPreviews(game: GameId): Record<string, JournalItem['image'][]> {
   return {
     armor: [3, 4, 5].map(i => journalSprite(`${game}-armor`, i)),
     compendium: [0, 3, 11].map(i => journalSprite(`${game}-book`, i)),
+    ...game === 'totk' && {
+      'recipe': [2, 7, 9].map(i => journalSprite('totk-recipe', i)),
+      'fabric': [1, 2, 5].map(i => journalSprite('totk-fabric', i)),
+      'weapon-unlock': [1, 5, 13].map(i => journalSprite('totk-weapon-unlock', i)),
+    },
   }
 }

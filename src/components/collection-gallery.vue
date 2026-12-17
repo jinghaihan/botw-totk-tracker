@@ -5,13 +5,14 @@ import type { GalleryKind, JournalItem } from '@/games/journal'
 import { useElementSize } from '@vueuse/core'
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
 import { useMeasuredList } from '@/composables/measured-list'
-import { armorGroups, bookGroups, journalEntries, loadJournal } from '@/games/journal'
+import { galleryGroups, journalEntries, loadJournal } from '@/games/journal'
 import { currentLocale, tr as t } from '@/modules/i18n'
 
 const props = defineProps<{ game: GameId, kind: GalleryKind, rows: ProgressRow[], busy: boolean }>()
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow] }>()
 const book = computed(() => props.kind === 'compendium')
-const groups = computed(() => ['all', ...(book.value ? bookGroups : armorGroups)] as const)
+const groups = computed(() => ['all', ...galleryGroups[props.kind]] as const)
+const placeholder = computed(() => t(book.value ? 'journal.book-search' : props.kind === 'recipe' ? 'journal.ingredient-search' : 'journal.search'))
 const group = ref<'all' | JournalItem['group']>('all')
 const search = ref('')
 const missing = ref(false)
@@ -50,7 +51,7 @@ const list = ref<HTMLElement>()
 const { width } = useElementSize(list)
 const gap = 8
 const columns = computed(() => {
-  const size = book.value ? 112 : 94
+  const size = book.value || props.kind === 'fabric' ? 112 : 94
   return Math.max(2, Math.round((width.value + gap) / size))
 })
 const grid = computed(() => {
@@ -91,7 +92,7 @@ function move(event: KeyboardEvent) {
   <p v-else-if="!items" role="status">
     {{ t('common.loading') }}
   </p>
-  <div v-else class="gallery" :class="{ 'gallery-book': book }">
+  <div v-else class="gallery" :data-kind="kind" :class="{ 'gallery-book': book }">
     <div class="gallery-tools">
       <div class="gallery-groups">
         <button v-for="key in groups" :key="key" :aria-pressed="group === key" @click="group = key">
@@ -100,7 +101,7 @@ function move(event: KeyboardEvent) {
       </div>
       <label class="app-search">
         <span class="i-lucide:search" aria-hidden="true" />
-        <input v-model="search" autocomplete="off" :aria-label="t(book ? 'journal.book-search' : 'journal.search')" :placeholder="t(book ? 'journal.book-search' : 'journal.search')">
+        <input v-model="search" autocomplete="off" :aria-label="placeholder" :placeholder="placeholder">
         <button v-if="search" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''"><span class="i-lucide:x" aria-hidden="true" /></button>
       </label>
       <label class="filter-completed">
@@ -122,26 +123,42 @@ function move(event: KeyboardEvent) {
             :title="item.name" @click="selectedId = item.id"
           >
             <span class="gallery-sprite" :style="item.image" />
-            <span class="tile-value">{{ item.code || item.defense }}</span>
+            <span v-if="item.code || item.defense != null" class="tile-value">{{ item.code || item.defense }}</span>
           </button>
         </div>
         <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
       </div>
       <aside v-if="selected" :key="selected.id" class="gallery-inspector" :class="{ expanded }">
-        <div class="gallery-portrait">
+        <div v-if="selected.decayed" class="weapon-pair">
+          <div><span :style="selected.decayed" />{{ t('journal.decayed') }}</div>
+          <span class="i-lucide:chevron-right" aria-hidden="true" />
+          <div><span :style="selected.image" />{{ t('journal.pristine') }}</div>
+        </div>
+        <div class="gallery-portrait" :class="{ 'weapon-thumbnail': selected.decayed }">
           <div class="gallery-sprite" :style="selected.image" />
         </div>
         <div class="gallery-info">
           <div class="gallery-meta">
-            <span v-if="book">{{ selected.code }}</span>
+            <span v-if="selected.code">{{ selected.code }}</span>
             <span>{{ t(`journal.${selected.group}`) }}</span>
-            <span v-if="!book">{{ t('journal.base-defense') }} <b>{{ selected.defense }}</b></span>
+            <span v-if="selected.defense != null">{{ t('journal.base-defense') }} <b>{{ selected.defense }}</b></span>
           </div>
           <h2>{{ selected.name }}</h2>
         </div>
         <button class="icon-button gallery-expand" :aria-label="t('journal.details')" :aria-expanded="expanded" @click="expanded = !expanded">
           <span :class="expanded ? 'i-lucide:chevron-down' : 'i-lucide:chevron-up'" aria-hidden="true" />
         </button>
+        <div v-if="selected.ingredients" class="recipe-ingredients">
+          <strong>{{ t('journal.ingredients') }}</strong>
+          <ul>
+            <li v-for="ingredient in selected.ingredients" :key="ingredient.name">
+              <span :style="ingredient.image" />{{ ingredient.name }}
+            </li>
+          </ul>
+        </div>
+        <p v-if="selected.decayed" class="weapon-unlock-note">
+          {{ t('journal.unlock-note') }}
+        </p>
         <p>{{ selected.description }}</p>
         <button class="button gallery-action" :class="selected.row.status === 'complete' ? 'secondary' : 'primary'" :disabled="busy" @click="emit('toggleComplete', selected.row)">
           <span :class="selected.row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />

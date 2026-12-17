@@ -16,7 +16,18 @@ Tears of the Kingdom armor icons and base defense
 https://github.com/marcrobledo/savegame-editors/tree/ecc3d0335d41dd5c28bb3bb97fbea6e287f3e74d/zelda-totk/assets/item_icons/armors
 https://zeldawiki.wiki/wiki/Armor_in_Tears_of_the_Kingdom
 
-Game text (ActorType, PictureBook and PouchContent)
+Tears of the Kingdom dishes, ingredients and weapon icons
+https://github.com/marcrobledo/savegame-editors/tree/ecc3d0335d41dd5c28bb3bb97fbea6e287f3e74d/zelda-totk/assets/item_icons
+
+Recipe numbering and ingredient rules (one example per dish)
+https://questfern.com/totk/recipes/all-recipes/
+https://zeldacentral.com/games/tears-of-the-kingdom/recipes/
+
+Paraglider icons and fabric references
+https://zeldawiki.wiki/wiki/Paraglider
+https://zeldawiki.wiki/wiki/Fabric
+
+Game text (ActorType, PictureBook, PouchContent and CookEffect)
 https://github.com/sh0wer1ee/BotwText
 https://github.com/sh0wer1ee/TotkText
 https://github.com/zoalasaurusrawr/totk-resources
