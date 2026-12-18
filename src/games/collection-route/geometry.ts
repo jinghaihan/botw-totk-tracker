@@ -94,6 +94,29 @@ export function routeLegs(anchors: At[], jumps = new Set<number>()) {
   return legs
 }
 
+// Within each uninterrupted walk, trim only the completed ends. Keep all original
+// bends between pending stops, including approach legs owned by a single stop.
+export function remainingRouteLegs<T extends Pick<RouteLeg, 'from' | 'to'>>(legs: readonly T[], completed: ReadonlySet<number>) {
+  const remaining: T[] = []
+  let start = 0
+  while (start < legs.length) {
+    let end = start + 1
+    while (end < legs.length && legs[end - 1].to === legs[end].from)
+      end++
+
+    let first = start
+    let last = end - 1
+    while (first <= last && completed.has(legs[first].from))
+      first++
+    while (last >= first && completed.has(legs[last].to))
+      last--
+    for (let i = first; i <= last; i++)
+      remaining.push(legs[i])
+    start = end
+  }
+  return remaining
+}
+
 export function routePlayback(anchors: At[], jumps: Set<number>, legs: RouteLeg[]) {
   const playback: At[] = anchors.length ? [anchors[0]] : []
   const offsets = anchors.length ? [0] : []

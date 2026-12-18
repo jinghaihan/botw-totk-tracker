@@ -1,12 +1,14 @@
 import type { RouteLeg } from './geometry'
 import type { RouteBounds } from './viewport'
 import * as L from 'leaflet'
+import { remainingRouteLegs } from './geometry'
 import { intersectsRouteBounds, routeBounds } from './viewport'
 
 // Keep the original curves and warp breaks. No shortcut across filtered steps.
 export class RouteLineLayer extends L.Layer {
   private canvas = L.DomUtil.create('canvas', 'route-line-canvas')
   private segments: ReturnType<typeof projectLeg>[] = []
+  private visible = this.segments
   private completed = new Set<number>()
   private showCompleted = false
   private origin = L.point(0, 0)
@@ -32,13 +34,19 @@ export class RouteLineLayer extends L.Layer {
 
   setRoute(legs: RouteLeg[]) {
     this.segments = legs.map(projectLeg)
+    this.updateVisible()
   }
 
   setProgress(completed: Set<number>, showCompleted: boolean) {
     this.completed = completed
     this.showCompleted = showCompleted
+    this.updateVisible()
     if (this.canvas.isConnected)
       this.draw()
+  }
+
+  private updateVisible() {
+    this.visible = this.showCompleted ? this.segments : remainingRouteLegs(this.segments, this.completed)
   }
 
   // During a wheel gesture, scale the last frame and redraw once at rest.
@@ -61,12 +69,13 @@ export class RouteLineLayer extends L.Layer {
     const viewport: RouteBounds = [bounds.getWest(), -bounds.getNorth(), bounds.getEast(), -bounds.getSouth()]
     const pending = new Path2D()
     const done = new Path2D()
-    for (const { from, to, path, box } of this.segments) {
-      const complete = this.completed.has(from) && this.completed.has(to)
-      if (complete && !this.showCompleted)
+    for (const { from, to, path, box } of this.visible) {
+      if (!intersectsRouteBounds(viewport, box))
         continue
-      if (intersectsRouteBounds(viewport, box))
-        (complete ? done : pending).addPath(path)
+      if (this.showCompleted && this.completed.has(from) && this.completed.has(to))
+        done.addPath(path)
+      else
+        pending.addPath(path)
     }
     const canvas = this.canvas
     L.DomUtil.setPosition(canvas, map.containerPointToLayerPoint(pad.multiplyBy(-1)))

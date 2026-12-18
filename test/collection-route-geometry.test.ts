@@ -2,7 +2,7 @@ import type { CatalogPoint } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { indexHeroPath } from '../src/domain/hero-path-playback'
-import { routeGeometry, routeLegs, routePlayback } from '../src/games/collection-route/geometry'
+import { remainingRouteLegs, routeApproachGeometry, routeGeometry, routeLegs, routePlayback } from '../src/games/collection-route/geometry'
 import route from '../src/games/collection-route/ordered.json'
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalogs/botw.json', import.meta.url), 'utf8')) as CatalogPoint[]
@@ -87,5 +87,32 @@ describe('collection-route geometry', () => {
       expect(at?.length, item.pointId).toBe(2)
       expect(at?.every(Number.isFinite), item.pointId).toBe(true)
     }
+  })
+})
+
+describe('filtered route lines', () => {
+  it('keeps every original bend between steps 640 and 646 without the completed ends', () => {
+    const legs = Array.from({ length: 8 }, (_, i) => ({ from: 639 + i, to: 640 + i }))
+    const completed = new Set([639, 641, 642, 643, 644, 645, 647])
+    const remaining = remainingRouteLegs(legs, completed)
+    expect(remaining).toHaveLength(6)
+    remaining.forEach((leg, i) => expect(leg).toBe(legs[i + 1]))
+    completed.add(640)
+    expect(remainingRouteLegs(legs, completed)).toEqual([])
+    expect(remainingRouteLegs(legs, new Set())).toEqual(legs)
+  })
+
+  it('trims each side of a warp independently and never joins separate walks', () => {
+    const legs = routeLegs([[0, 0], [10, 0], [20, 0], [300, 0], [310, 0], [320, 0]], new Set([3]))
+    expect(remainingRouteLegs(legs, new Set([2, 3]))).toEqual([legs[0], legs[3]])
+    expect(remainingRouteLegs(legs, new Set([1, 2, 3, 4]))).toEqual([])
+    expect(remainingRouteLegs([], new Set())).toEqual([])
+  })
+
+  it('retains an unfinished puzzle approach even when it is the only remaining stop', () => {
+    const { legs } = routeApproachGeometry([[0, 0], [20, 0], [50, 0]], new Set(), new Map([[1, [[10, 5]]]]))
+    expect(remainingRouteLegs(legs, new Set([0, 2]))).toEqual([legs[1]])
+    expect(remainingRouteLegs(legs, new Set([1]))).toEqual(legs)
+    expect(remainingRouteLegs(legs, new Set([0, 1, 2]))).toEqual([])
   })
 })
