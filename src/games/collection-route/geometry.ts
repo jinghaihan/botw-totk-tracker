@@ -1,5 +1,5 @@
 export type At = [number, number]
-export interface RouteLeg { from: number, to: number, points: At[] }
+export interface RouteLeg { from: number, to: number, points: At[], warpOrigins?: number[] }
 
 const distance = (a: At, b: At) => Math.hypot(b[0] - a[0], b[1] - a[1])
 function unit(a: At, b: At): At {
@@ -96,7 +96,7 @@ export function routeLegs(anchors: At[], jumps = new Set<number>()) {
 
 // Within each uninterrupted walk, trim only the completed ends. Keep all original
 // bends between pending stops, including approach legs owned by a single stop.
-export function remainingRouteLegs<T extends Pick<RouteLeg, 'from' | 'to'>>(legs: readonly T[], completed: ReadonlySet<number>) {
+export function remainingRouteLegs<T extends Pick<RouteLeg, 'from' | 'to' | 'warpOrigins'>>(legs: readonly T[], completed: ReadonlySet<number>) {
   const remaining: T[] = []
   let start = 0
   while (start < legs.length) {
@@ -110,6 +110,10 @@ export function remainingRouteLegs<T extends Pick<RouteLeg, 'from' | 'to'>>(legs
       first++
     while (last >= first && completed.has(legs[last].to))
       last--
+    // A warp starts a new walk. Suppress its initial approach only if
+    // the source pin is hidden. Keep any following puzzle path intact.
+    if (first <= last && legs[first].warpOrigins?.every(index => completed.has(index)))
+      first++
     for (let i = first; i <= last; i++)
       remaining.push(legs[i])
     start = end
@@ -148,14 +152,29 @@ export function routeGeometry(anchors: At[], jumps = new Set<number>()) {
 }
 
 // Approach points belong to the same objective and never create checklist stops.
-export function routeApproachGeometry(anchors: At[], jumps: Set<number>, approaches: Map<number, At[]>) {
+export function routeApproachGeometry(anchors: At[], jumps: Set<number>, approaches: Map<number, At[]>, warps = new Map<number, At>()) {
   const expanded: At[] = []
   const owners: number[] = []
   const ends: number[] = []
   const expandedJumps = new Set<number>()
+  const origins = new Map<number, number[]>()
+  const pins = new Map<string, number[]>()
+  for (const [index, at] of anchors.entries()) {
+    const key = at.join(',')
+    const group = pins.get(key)
+    if (group)
+      group.push(index)
+    else pins.set(key, [index])
+  }
   anchors.forEach((at, index) => {
     if (jumps.has(index))
       expandedJumps.add(expanded.length)
+    const warp = warps.get(index)
+    if (warp) {
+      origins.set(expanded.length, pins.get(warp.join(',')) ?? [])
+      expanded.push(warp)
+      owners.push(index)
+    }
     const approach = approaches.get(index)
     for (const waypoint of approach ?? []) {
       expanded.push(waypoint)
@@ -167,7 +186,7 @@ export function routeApproachGeometry(anchors: At[], jumps: Set<number>, approac
   })
   const legs = routeLegs(expanded, expandedJumps)
   return {
-    legs: legs.map(leg => ({ ...leg, from: owners[leg.from], to: owners[leg.to] })),
+    legs: legs.map(leg => ({ ...leg, from: owners[leg.from], to: owners[leg.to], warpOrigins: origins.get(leg.from) })),
     playback: () => {
       const data = routePlayback(expanded, expandedJumps, legs)
       return { ...data, offsets: ends.map(index => data.offsets[index]) }

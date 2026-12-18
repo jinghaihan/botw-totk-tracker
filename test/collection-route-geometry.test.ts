@@ -115,4 +115,18 @@ describe('filtered route lines', () => {
     expect(remainingRouteLegs(legs, new Set([1]))).toEqual(legs)
     expect(remainingRouteLegs(legs, new Set([0, 1, 2]))).toEqual([])
   })
+
+  it('drops a hidden warp approach without dropping the race, next leg or playback', () => {
+    const geometry = routeApproachGeometry(
+      [[0, 0], [0, 0], [20, 0], [30, 0]],
+      new Set([2]),
+      new Map([[2, [[10, 5]]]]),
+      new Map([[2, [0, 0]]]),
+    )
+    const [, warp, puzzle, next] = geometry.legs
+    expect(remainingRouteLegs(geometry.legs, new Set([0]))).toEqual([warp, puzzle, next])
+    expect(remainingRouteLegs(geometry.legs, new Set([0, 1]))).toEqual([puzzle, next])
+    expect(remainingRouteLegs(geometry.legs, new Set([0, 1, 2]))).toEqual([])
+    expect(geometry.playback().segments[1].points[0]).toEqual([0, 0])
+  })
 })

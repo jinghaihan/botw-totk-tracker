@@ -103,10 +103,10 @@ export class RouteLineLayer extends L.Layer {
   }
 }
 
-function projectLeg({ from, to, points }: RouteLeg) {
+function projectLeg({ from, to, points, warpOrigins }: RouteLeg) {
   const path = new Path2D()
   path.moveTo(...points[0])
   for (let i = 1; i < points.length; i++)
     path.lineTo(...points[i])
-  return { from, to, path, box: routeBounds(points) }
+  return { from, to, warpOrigins, path, box: routeBounds(points) }
 }

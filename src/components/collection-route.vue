@@ -16,7 +16,6 @@ import { useRouteList } from '@/composables/route-list'
 import { useStorageProtection } from '@/composables/storage-protection'
 import { worldToMap } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
-import { isRollingPuzzle } from '@/domain/game'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
@@ -24,7 +23,7 @@ import { RouteLineLayer } from '@/games/collection-route/line-layer'
 import { firstIncompleteIndex, routeDirectory, routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import { routeSearchIndex, searchRoute } from '@/games/collection-route/search'
 import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
-import { routeMarkerGroups } from '@/games/collection-route/viewport'
+import { routeBadgeLayout, routeMarkerGroups } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
 import { LandmarkLayer } from '@/games/landmark-layer'
@@ -96,15 +95,18 @@ const completed = computed(() => directory.value.completed)
 const pointPosition = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
 const anchors = computed(() => objectives.value.map(({ point }) => point.korokPath?.points.at(-1) ?? pointPosition(point)))
 const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, index) => {
-  const via = taksaruApproach(point.id, byId.value)
-  const path = [...via, ...point.korokPath?.points.slice(0, -1) ?? []]
+  const path = point.korokPath?.points.slice(0, -1) ?? []
   return path.length ? [[index, path] as const] : []
+})))
+const warps = computed(() => new Map(objectives.value.flatMap(({ point }, index) => {
+  const [origin] = taksaruApproach(point.id, byId.value)
+  return origin ? [[index, origin] as const] : []
 })))
 const pixelsPerUnit = ref(1)
 const markerGroups = computed(() => routeMarkerGroups(anchors.value, directory.value.indices, pixelsPerUnit.value < 1 ? selected.value : -1, pixelsPerUnit.value))
 const puzzleRows = computed(() => directory.value.indices.filter(i => points.value[i].korokPath).map(i => rows.value[i]))
 const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
-const geometryData = computed(() => routeApproachGeometry(anchors.value, jumps.value, approaches.value))
+const geometryData = computed(() => routeApproachGeometry(anchors.value, jumps.value, approaches.value, warps.value))
 const geometry = computed(() => geometryData.value.legs)
 const playbackData = computed(() => geometryData.value.playback())
 const path = computed(() => showControls.value ? { segments: playbackData.value.segments } : undefined)
@@ -186,7 +188,7 @@ function choose(index: number, source: 'navigation' | 'list' | 'map' = 'navigati
   nextTick(() => {
     const point = points.value[index]
     const map = mapCanvas.map.value
-    if (props.active && point && map && mapCanvas.host.value && (source !== 'map' || isRollingPuzzle(point.korokPath)))
+    if (props.active && point && map && mapCanvas.host.value && (source !== 'map' || point.korokPath))
       centerMapPoint(map, anchors.value[index], padding(), point.korokPath)
     if (source !== 'list')
       scrollToSelection()
@@ -259,18 +261,26 @@ function drawMarkers() {
   const bounds = map.getBounds().pad(0.15)
   pixelsPerUnit.value = map.getZoomScale(map.getZoom(), 6)
   const visible = new Set<number>()
-  for (const { at, indices, cluster } of markerGroups.value) {
+  const pins = markerGroups.value.flatMap(({ at, indices, cluster }) => {
     const active = indices.includes(selected.value)
-    const position = worldToMap(active ? anchors.value[selected.value] : at)
+    const position = worldToMap(at)
     if (!active && !bounds.contains(position))
-      continue
+      return []
+    const { x, y } = map.latLngToContainerPoint(position)
+    return [{ indices, cluster, active, position, center: [x, y] as [number, number] }]
+  })
+  pins.sort((a, b) => Number(b.active) - Number(a.active))
+  const place = routeBadgeLayout(pins.map(pin => pin.center))
+  for (const [pinIndex, { indices, cluster, active, position }] of pins.entries()) {
     const id = indices[0]
     visible.add(id)
     const cached = markerCache.get(id)
     const index = active ? selected.value : indices.find(i => !completed.value.has(i)) ?? id
     const complete = completed.value.has(index)
     const title = cluster ? t('route.cluster', { count: indices.length }) : indices.map(i => points.value[i].name).join(' · ')
-    const content = [indices.join(','), index, title, active, complete, shrineState(rows.value[index])].join('|')
+    const label = cluster ? '' : stepLabel(indices, index, active, complete)
+    const offset = cluster ? [0, 0] : place(pinIndex, 13 + label.length * 7)
+    const content = [indices.join(','), index, title, active, complete, offset, shrineState(rows.value[index])].join('|')
     if (cached?.content === content) {
       if (!cached.marker.getLatLng().equals(position))
         cached.marker.setLatLng(position)
@@ -278,7 +288,7 @@ function drawMarkers() {
     }
     const icon = cluster
       ? L.divIcon({ className: 'map-cluster route-cluster', html: `<span>${indices.length}</span>`, iconSize: [30, 30] })
-      : stepIcon(indices, index, active, complete)
+      : stepIcon(index, active, complete, label, offset)
     const marker = cached?.marker ?? L.marker(position)
     marker.options.title = title
     marker.setLatLng(position).setIcon(icon).setZIndexOffset(active ? 2000 : 0)
@@ -304,13 +314,17 @@ function drawMarkers() {
   }
 }
 
-function stepIcon(indices: number[], index: number, active: boolean, complete: boolean) {
-  const point = points.value[index]
+function stepLabel(indices: number[], index: number, active: boolean, complete: boolean) {
   const digits = indices.map(i => i + 1)
   const contiguous = digits.at(-1)! - digits[0] === digits.length - 1
   const compactLabel = digits.length > 2 && contiguous ? `${digits[0]}–${digits.at(-1)}` : digits.join('/')
+  return `${active ? index + 1 : compactLabel}${complete ? ' ✓' : ''}`
+}
+
+function stepIcon(index: number, active: boolean, complete: boolean, label: string, offset: number[]) {
+  const point = points.value[index]
   const body = explorationIcons.icons[pointIconName('botw', point)].body
-  const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order">${active ? index + 1 : compactLabel}${complete ? ' ✓' : ''}</b>`
+  const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order" style="transform:translate(${offset[0]}px,${offset[1]}px)">${label}</b>`
   const className = `ordered-marker ${active ? 'active' : ''}  ${complete ? 'complete' : ''}`
   return L.divIcon({ className, html, iconSize: [30, 34], iconAnchor: [15, 17] })
 }

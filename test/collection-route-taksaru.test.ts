@@ -2,8 +2,10 @@ import type { CatalogPoint, PointAnnotation } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { resolveRows } from '@/domain/exploration'
+import { remainingRouteLegs, routeApproachGeometry } from '@/games/collection-route/geometry'
 import { routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import { taksaru, taksaruApproach, taksaruArticleGuide, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
+import { routeMarkerGroups } from '@/games/collection-route/viewport'
 
 const catalog: CatalogPoint[] = JSON.parse(readFileSync('public/catalogs/botw.json', 'utf8'))
 const byId = new Map(catalog.map(point => [point.id, point]))
@@ -95,6 +97,34 @@ describe('taksaru 2.05 collection route', () => {
       byId.get('shrine:Dungeon041')!.at,
       byId.get('shrine:Dungeon044')!.at,
     ])
+  })
+
+  it('preserves every visible stop and its exact anchor throughout the route', () => {
+    const anchors = objectives.map(({ point }) => point.korokPath?.points.at(-1) ?? point.at ?? byId.get(point.parentId!)!.at!)
+    const indices = objectives.map((_, i) => i)
+    expect(indices).toHaveLength(1654)
+    for (const visible of [indices, indices.filter(i => i >= 682 && i % 3 !== 0), []]) {
+      for (const scale of [0.125, 0.5, 1, 2, 4]) {
+        const groups = routeMarkerGroups(anchors, visible, 682, scale)
+        expect(groups.flatMap(g => g.indices).sort((a, b) => a - b)).toEqual(visible)
+        if (scale >= 1) {
+          expect(groups.every(g => !g.cluster && g.indices.every(i => anchors[i][0] === g.at[0] && anchors[i][1] === g.at[1]))).toBe(true)
+          expect(groups).toHaveLength(new Set(visible.map(i => anchors[i].join(','))).size)
+        }
+      }
+    }
+    const jumps = new Set(indices.filter(i => objectives[i].jumpBefore))
+    const warps = new Map(objectives.flatMap(({ point }, i) => taksaruApproach(point.id, byId).map(at => [i, at] as const)))
+    const puzzles = new Map(objectives.flatMap(({ point }, i) => point.korokPath ? [[i, point.korokPath.points.slice(0, -1)] as const] : []))
+    const { legs } = routeApproachGeometry(anchors, jumps, puzzles, warps)
+    expect(warps.size).toBe(60)
+    expect(puzzles.size).toBe(128)
+    const approach = legs.find(leg => leg.from === 836 && leg.warpOrigins)
+    expect(approach?.points[0]).toEqual(byId.get('temple:Electric_Relic')!.at)
+    expect(approach?.warpOrigins?.length).toBeGreaterThan(0)
+    const filtered = remainingRouteLegs(legs, new Set(approach!.warpOrigins))
+    expect(filtered).not.toContain(approach)
+    expect(filtered.some(leg => leg.from === 836 && leg.to === 837)).toBe(true)
   })
 
   it('keeps authored place reminders without adding coverage-only bridge stops', () => {

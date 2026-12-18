@@ -1,6 +1,6 @@
 import type { At } from '../src/games/collection-route/geometry'
 import { describe, expect, it } from 'vitest'
-import { intersectsRouteBounds, routeBounds, routeMarkerGroups } from '../src/games/collection-route/viewport'
+import { intersectsRouteBounds, routeBadgeLayout, routeBounds, routeMarkerGroups } from '../src/games/collection-route/viewport'
 
 describe('route viewport culling', () => {
   it('keeps a route crossing the viewport when both endpoints are outside', () => {
@@ -29,7 +29,31 @@ describe('route markers at different map scales', () => {
   it('keeps co-located shrine objectives numbered and separates nearby stops on zoom', () => {
     const anchors: At[] = [[-10, -2], [-10, -2], [10, 3]]
     const groups = routeMarkerGroups(anchors, [0, 1, 2], 1, 1)
-    expect(groups).toEqual([{ at: anchors[0], indices: [0, 1, 2], cluster: false }])
+    expect(groups).toEqual([
+      { at: anchors[0], indices: [0, 1], cluster: false },
+      { at: anchors[2], indices: [2], cluster: false },
+    ])
     expect(routeMarkerGroups(anchors, [0, 1, 2], 1, 4).map(g => g.indices)).toEqual([[0, 1], [2]])
+  })
+
+  it('keeps W24 and the W23 finish separately selectable at the default zoom', () => {
+    const anchors: At[] = [[-2059.9, 2420.1], [-2066.7, 2397]]
+    for (const selected of [0, 1]) {
+      const groups = routeMarkerGroups(anchors, [0, 1], selected, 1)
+      expect(groups.map(g => g.indices)).toEqual([[0], [1]])
+      expect(groups.map(g => g.at)).toEqual(anchors)
+    }
+  })
+
+  it('keeps the normal badge position when clear and separates even sub-icon distances', () => {
+    expect(routeBadgeLayout([[0, 0]])(0, 34)).toEqual([0, 0])
+    const centers: At[] = [[0, 0], [-7, -23], [1, 0], [0, 1], [0, 0]]
+    const place = routeBadgeLayout(centers)
+    const boxes = centers.map(([x, y], i) => {
+      const [dx, dy] = place(i, 34)
+      return [x + 6 + dx, y - 25 + dy, x + 40 + dx, y - 5 + dy] as [number, number, number, number]
+    })
+    for (const [i, box] of boxes.entries())
+      expect(boxes.slice(i + 1).some(other => intersectsRouteBounds(box, other))).toBe(false)
   })
 })

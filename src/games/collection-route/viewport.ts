@@ -27,15 +27,26 @@ export interface RouteMarkerGroup {
 }
 
 // Anchor buckets in world space so panning never changes their membership.
-// At close range, retain the numbered labels for overlapping stops (e.g. shrine chests).
+// At exploration zoom, only objectives at the very same coordinate share a pin.
 export function routeMarkerGroups(anchors: At[], indices: number[], selected: number, pixelsPerUnit: number) {
-  const overview = pixelsPerUnit < 1
-  const radius = (overview ? 56 : 35) / pixelsPerUnit
+  if (pixelsPerUnit >= 1) {
+    const positions = new Map<string, RouteMarkerGroup>()
+    for (const index of indices) {
+      const at = anchors[index]
+      const key = at.join(',')
+      const existing = positions.get(key)
+      if (existing)
+        existing.indices.push(index)
+      else positions.set(key, { at, indices: [index], cluster: false })
+    }
+    return [...positions.values()]
+  }
+  const radius = 56 / pixelsPerUnit
   const groups: RouteMarkerGroup[] = []
   const cells = new Map<string, RouteMarkerGroup[]>()
   for (const index of indices) {
     const at = anchors[index]
-    if (overview && index === selected) {
+    if (index === selected) {
       groups.push({ at, indices: [index], cluster: false })
       continue
     }
@@ -59,7 +70,7 @@ export function routeMarkerGroups(anchors: At[], indices: number[], selected: nu
     }
     if (match) {
       match.indices.push(index)
-      match.cluster = overview
+      match.cluster = true
     }
     else {
       const group = { at, indices: [index], cluster: false }
@@ -72,4 +83,26 @@ export function routeMarkerGroups(anchors: At[], indices: number[], selected: nu
     }
   }
   return groups
+}
+
+// Keep every icon at its true coordinate. Only move the existing number badge,
+// preferring its usual top-right corner and reserving the selected step first.
+export function routeBadgeLayout(centers: At[]) {
+  const icons: RouteBounds[] = centers.map(([x, y]) => [x - 14, y - 16, x + 14, y + 16])
+  const badges: RouteBounds[] = []
+  return (index: number, width: number): At => {
+    const [x, y] = centers[index]
+    for (let gap = 0; ; gap += 22) {
+      for (const top of [y - 25 - gap, y + 5 + gap]) {
+        for (const left of [x + 6, x - 6 - width]) {
+          const box: RouteBounds = [left - 1, top - 1, left + width + 1, top + 21]
+          // The badge overlaps its own hexagon by design.
+          if (badges.some(rect => intersectsRouteBounds(box, rect)) || icons.some((rect, i) => i !== index && intersectsRouteBounds(box, rect)))
+            continue
+          badges.push(box)
+          return [left - x - 6, top - y + 25]
+        }
+      }
+    }
+  }
 }
