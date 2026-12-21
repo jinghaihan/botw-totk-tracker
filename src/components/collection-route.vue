@@ -28,6 +28,7 @@ import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
 import { LandmarkLayer } from '@/games/landmark-layer'
 import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
+import { mapMarkerSvg } from '@/games/map-marker'
 import { tr as t } from '@/modules/i18n'
 import { db, updateProfileView } from '@/storage/profiles'
 
@@ -323,8 +324,8 @@ function stepLabel(indices: number[], index: number, active: boolean, complete: 
 
 function stepIcon(index: number, active: boolean, complete: boolean, label: string, offset: number[]) {
   const point = points.value[index]
-  const body = explorationIcons.icons[pointIconName('botw', point)].body
-  const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}"><svg viewBox="0 0 30 34"><path d="M15 1 28 8v16l-13 8L2 24V8Z" fill="#24282b" stroke="currentColor" stroke-width="1.5"/><g transform="translate(4.44 5.44) scale(.88)">${body}</g></svg></span><b class="ordered-marker-order" style="transform:translate(${offset[0]}px,${offset[1]}px)">${label}</b>`
+  const symbol = mapMarkerSvg('botw', point, rows.value[index].status, rows.value[index].annotation?.discovered)
+  const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}">${symbol}</span><b class="ordered-marker-order" style="transform:translate(${offset[0]}px,${offset[1]}px)">${label}</b>`
   const className = `ordered-marker ${active ? 'active' : ''}  ${complete ? 'complete' : ''}`
   return L.divIcon({ className, html, iconSize: [30, 34], iconAnchor: [15, 17] })
 }

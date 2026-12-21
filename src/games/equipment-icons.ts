@@ -17,6 +17,7 @@ export const equipmentSourceIconClasses = [
   categoryIcon('botw', 'shop'),
   categoryIcon('botw', 'chest'),
   'i-hyrule:ex-chest',
+  'i-hyrule:collaboration-chest',
   ...enemyCategories.map(({ category }) => categoryIcon('botw', category)),
   'i-lucide:swords',
   'i-lucide:map-pin',

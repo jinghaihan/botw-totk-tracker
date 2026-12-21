@@ -6,3 +6,8 @@ export function isExChest(game: GameId, point: Pick<CatalogPoint, 'category' | '
   return game === 'botw' && point.category === 'chest' && typeof point.key === 'string'
     && /^MainField_TBox_Field_Iron_NoReaction_Aoc_(?:long_)?\d+$/.test(point.key)
 }
+
+export function isCollaborationChest(game: GameId, point: Pick<CatalogPoint, 'category' | 'key'>) {
+  return game === 'botw' && point.category === 'chest' && typeof point.key === 'string'
+    && /^MainField_TBox_Field_Iron_NoReaction_Collabo_\d+$/.test(point.key)
+}

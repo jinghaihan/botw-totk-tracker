@@ -197,6 +197,9 @@
     },
     "ex-chest": {
       "body": "<g class=\"map-marker-ex\"><path fill=\"#b28cde\" fill-rule=\"evenodd\" d=\"M5 3h14a3 3 0 0 1 3 3v4h-8V8h-4v2H2V6a3 3 0 0 1 3-3ZM2 12h8v4h4v-4h8v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-7ZM5 5v3h2V5H5Zm12 0v3h2V5h-2Z\"/></g>"
+    },
+    "collaboration-chest": {
+      "body": "<path fill=\"#e58b82\" fill-rule=\"evenodd\" d=\"M5 3h14a3 3 0 0 1 3 3v4h-8V8h-4v2H2V6a3 3 0 0 1 3-3ZM2 12h8v4h4v-4h8v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-7ZM5 5v3h2V5H5Zm12 0v3h2V5h-2Z\"/>"
     }
   }
 }

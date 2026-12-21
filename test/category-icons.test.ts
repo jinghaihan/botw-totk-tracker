@@ -2,7 +2,7 @@ import type { CatalogPoint, GameId } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
-import { isExChest } from '@/games/chests'
+import { isCollaborationChest, isExChest } from '@/games/chests'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { materialKindIcon, materialMarkerSpec } from '@/games/material-marker'
 
@@ -28,6 +28,19 @@ describe('game-asset exploration icons', () => {
     expect(pointIconName('botw', { id: 'ordinary', category: 'chest' })).toBe('chest')
     expect(pointIconName('totk', chests[0]!)).toBe('chest')
     expect(categoryIcon('botw', 'chest')).toBe('i-hyrule:chest')
+  })
+  it('uses the existing chest silhouette in red only for the three collaboration chests', () => {
+    const red = catalog('botw').filter(point => isCollaborationChest('botw', point))
+    expect(red).toHaveLength(3)
+    expect(explorationIcons.icons['collaboration-chest'].body.replace('#e58b82', 'currentColor')).toBe(explorationIcons.icons.chest.body)
+    for (const point of red) {
+      expect(pointIconName('botw', point)).toBe('collaboration-chest')
+      expect(pointIconName('totk', point)).toBe('chest')
+      expect(isExChest('botw', point)).toBe(false)
+      for (const status of ['complete', 'incomplete'] as const)
+        expect(mapMarkerSvg('botw', point, status)).toContain('fill="#e58b82"')
+    }
+    expect(catalog('botw').filter(point => point.category === 'chest' && !isCollaborationChest('botw', point)).every(point => pointIconName('botw', point) !== 'collaboration-chest')).toBe(true)
   })
   it('distinguishes each Guardian variant in category filters and map markers', () => {
     for (const variant of ['stalker', 'skywatcher', 'turret', 'decayed']) {

@@ -1,6 +1,6 @@
 import type { CatalogPoint, GameId } from '../domain/game'
 import explorationIcons from '../assets/icons/hyrule.json'
-import { isExChest } from './chests'
+import { isCollaborationChest, isExChest } from './chests'
 
 type ExplorationIcon = keyof typeof explorationIcons.icons
 
@@ -90,6 +90,8 @@ export function categoryIcon(game: GameId, category: string) {
 }
 
 export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key'>): ExplorationIcon {
+  if (isCollaborationChest(game, point))
+    return 'collaboration-chest'
   if (isExChest(game, point))
     return 'ex-chest'
   if (game === 'totk' && point.category === 'korok' && point.rule === 'enum' && point.values?.includes('Clear'))
