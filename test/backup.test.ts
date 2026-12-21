@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { exportBackup, readProfileBackup, restoreBackup, restoreProfileBackup } from '@/storage/backup'
+import { backupSchema, exportBackup, readProfileBackup, restoreBackup, restoreProfileBackup } from '@/storage/backup'
 import { createProfile, db, listAnnotations, listProfiles, putAnnotation, saveProfile } from '@/storage/profiles'
 import { snapshot } from './helpers/snapshot'
 
@@ -12,6 +12,18 @@ describe('profile row backup imports', () => {
   function file(data: unknown) {
     return new File([JSON.stringify(data)], 'progress.JSON')
   }
+
+  it('round trips chest subtype selections while accepting older views without them', async () => {
+    const source = await createProfile('botw', 'Chests', 'master')
+    for (const chestTypes of [undefined, [], ['skull', 'ex'] as const]) {
+      await db.views.put({ profileId: source.id, categories: ['chest'], status: 'all', layer: 'surface', search: '', chestTypes: chestTypes ? [...chestTypes] : undefined })
+      const backup = backupSchema.parse(await exportBackup())
+      expect(backup.views[0]?.chestTypes).toEqual(chestTypes)
+    }
+    const backup = await exportBackup()
+    backup.views[0]!.chestTypes = ['invalid'] as never
+    expect(backupSchema.safeParse(backup).success).toBe(false)
+  })
 
   it('previews without writing and restores only the selected playthrough into the requested row', async () => {
     const source = await createProfile('botw', 'Source', 'master')

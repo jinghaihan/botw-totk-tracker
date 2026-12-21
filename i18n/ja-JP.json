@@ -595,5 +595,15 @@
     "weapons-title": "幼き武器マニア",
     "cottla-title": "プリコと遊ぼ！",
     "cuccos-title": "消えた コッコちゃん"
+  },
+  "chest": {
+    "types": "宝箱の種類",
+    "ordinary": "通常",
+    "skull": "ドクロ",
+    "ex": "EX",
+    "collaboration": "コラボ",
+    "all": "すべて",
+    "none": "宝箱を非表示",
+    "advanced": "宝箱の詳細設定"
   }
 }

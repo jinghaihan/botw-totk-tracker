@@ -743,12 +743,20 @@ summary {
 .category-toolbar-action:disabled {
   opacity: 0.4;
 }
+.category-tile {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.category-toggle {
+  width: 100%;
+}
 .category-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
 }
-.category-tiles button {
+.category-tiles .category-toggle {
   min-width: 0;
   min-height: 80px;
   padding: 10px 2px 8px;
@@ -762,20 +770,20 @@ summary {
   gap: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .category-tiles button:hover {
+  .category-tiles .category-toggle:hover {
     background: #9da4ae0d;
     border-color: #88919d29;
   }
 }
-.category-tiles button[aria-pressed='true'] {
+.category-tiles .category-toggle[aria-pressed='true'] {
   background: #d1bb8616;
   border-color: #d1bb865c;
   color: #f0e8d2;
 }
-.category-tiles button[data-empty]:not([aria-pressed='true']):not(:hover) {
+.category-tiles .category-toggle[data-empty]:not([aria-pressed='true']):not(:hover) {
   color: var(--muted);
 }
-.category-tiles button[data-empty]:not([aria-pressed='true']) .category-symbol {
+.category-tiles .category-toggle[data-empty]:not([aria-pressed='true']) .category-symbol {
   opacity: 0.55;
 }
 .category-symbol {
@@ -783,7 +791,7 @@ summary {
   color: #8b939f;
   margin-bottom: 1px;
 }
-.category-tiles button[aria-pressed='true'] .category-symbol {
+.category-tiles .category-toggle[aria-pressed='true'] .category-symbol {
   color: #d4bf89;
 }
 .category-tiles strong {
@@ -797,10 +805,10 @@ summary {
   color: #9098a4;
   font-variant-numeric: tabular-nums;
 }
-.category-tiles button[aria-pressed='true'] small {
+.category-tiles .category-toggle[aria-pressed='true'] small {
   color: #b7b19b;
 }
-.category-tiles button[data-complete='true'] .category-progress {
+.category-tiles .category-toggle[data-complete='true'] .category-progress {
   color: var(--complete);
 }
 .category-tiles .category-progress {
@@ -1861,7 +1869,7 @@ summary {
   .category-tiles {
     gap: 5px;
   }
-  .category-tiles button {
+  .category-tiles .category-toggle {
     min-height: 73px;
     padding: 9px 3px 7px;
     gap: 4px;
@@ -1983,7 +1991,7 @@ summary {
   .exploration-heading h1 {
     font-size: 21px;
   }
-  .category-tiles button {
+  .category-tiles .category-toggle {
     min-height: 70px;
   }
   .category-tiles small {
@@ -2198,7 +2206,7 @@ summary {
   .category-tiles {
     grid-template-columns: minmax(0, 1fr);
   }
-  .category-tiles button {
+  .category-tiles .category-toggle {
     flex-direction: row;
     justify-content: flex-start;
     min-height: 48px;

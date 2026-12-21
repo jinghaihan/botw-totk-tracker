@@ -595,5 +595,15 @@
     "weapons-title": "The Weapon Connoisseur",
     "cottla-title": "Playtime with Cottla",
     "cuccos-title": "Flown the Coop"
+  },
+  "chest": {
+    "types": "Chest types",
+    "ordinary": "Regular",
+    "skull": "Skull",
+    "ex": "EX",
+    "collaboration": "Collab",
+    "all": "All types",
+    "none": "Hide chests",
+    "advanced": "Advanced chest settings"
   }
 }

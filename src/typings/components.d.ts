@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     CategoryPicker: typeof import('./../components/category-picker.vue')['default']
+    ChestTypePicker: typeof import('./../components/chest-type-picker.vue')['default']
     CollectionChecklist: typeof import('./../components/collection-checklist.vue')['default']
     CollectionGallery: typeof import('./../components/collection-gallery.vue')['default']
     CollectionRoute: typeof import('./../components/collection-route.vue')['default']

@@ -13,13 +13,14 @@ import { AppError } from '@/domain/errors'
 import { categoryProgress as countProgress, filterRows, isExplorationRow, regionRemaining, shrineState, towerScope } from '@/domain/exploration'
 import { categoryDisplayOrder, categoryLabel } from '@/games/catalog'
 import { categoryIcon, pointIcon } from '@/games/category-icons'
-import { isExChest } from '@/games/chests'
+import { isExChest, matchesChestTypes } from '@/games/chests'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { mapFocusPadding } from '@/games/map-focus'
 import { PointLayer } from '@/games/point-layer'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import { db, defaultView, updateProfileView } from '@/storage/profiles'
 import CategoryPicker from './category-picker.vue'
+import ChestTypePicker from './chest-type-picker.vue'
 import HeroPathPlayer from './hero-path-player.vue'
 import PointDetail from './point-detail.vue'
 import RegionPicker from './region-picker.vue'
@@ -79,7 +80,8 @@ const scopedRows = computed(() => towerScope(explorationRows.value, tower.value)
 const regionPicker = computed(() => {
   const categories = view.value.categories
   const single = categories?.length === 1 && categories[0] !== 'landmark' ? categories[0] : undefined
-  const counts = single ? regionRemaining(explorationRows.value, view.value.layer, single) : undefined
+  const eligible = explorationRows.value.filter(row => matchesChestTypes(props.game, row.point, view.value.chestTypes))
+  const counts = single ? regionRemaining(eligible, view.value.layer, single) : undefined
   const remaining = (key: string) => counts ? counts.get(key) ?? 0 : undefined
   return {
     game: props.game,
@@ -99,10 +101,10 @@ const categories = computed(() => {
   ]
 })
 const activeView = computed(() => ({ ...view.value, search: panelTab.value === 'results' ? view.value.search : '' }))
-const filtered = computed(() => filterRows(scopedRows.value, activeView.value, selected.value))
+const filtered = computed(() => filterRows(scopedRows.value, activeView.value, selected.value, props.game))
 const mapRows = computed(() => {
   const hiddenVillages = scopedRows.value.filter(row => row.point.category === 'village' && row.status === 'complete' && row.point.id !== selected.value)
-  return view.value.status === 'all' ? filtered.value : [...filtered.value, ...filterRows(hiddenVillages, { ...activeView.value, status: 'all' })]
+  return view.value.status === 'all' ? filtered.value : [...filtered.value, ...filterRows(hiddenVillages, { ...activeView.value, status: 'all' }, undefined, props.game)]
 })
 const regionRows = computed(() => scopedRows.value.filter(row => (row.point.layer ?? 'surface') === view.value.layer))
 const localCategories = computed(() => new Set(regionRows.value.map(row => row.point.category)))
@@ -138,8 +140,8 @@ async function loadSavedView() {
     if (revision !== viewGeneration)
       return
     if (savedView) {
-      const { profileId, categories, layer, search, status, heroPathVisible, towerId } = savedView
-      view.value = { profileId, categories, layer, search, heroPathVisible, towerId, status: status === 'all' ? 'all' : 'incomplete' }
+      const { profileId, categories, layer, search, status, heroPathVisible, towerId, chestTypes } = savedView
+      view.value = { profileId, categories, layer, search, heroPathVisible, towerId, chestTypes, status: status === 'all' ? 'all' : 'incomplete' }
     }
     else {
       view.value = defaultView(profileId ?? `browse:${props.game}`, !profileId)
@@ -164,8 +166,15 @@ watch(categories, (availableList) => {
   else if (selectedCategories.length !== view.value.categories.length)
     view.value.categories = selectedCategories
 })
+watch(() => view.value.chestTypes?.join(), () => {
+  if (current.value && !matchesChestTypes(props.game, current.value.point, view.value.chestTypes)) {
+    selected.value = ''
+    detailOpen.value = false
+    focus.value = undefined
+  }
+})
 watch(() => view.value.layer, layer => emit('layer', layer), { immediate: true })
-watch(() => [view.value.towerId, view.value.search, view.value.categories?.join(), view.value.layer, view.value.status], () => {
+watch(() => [view.value.towerId, view.value.search, view.value.categories?.join(), view.value.chestTypes?.join(), view.value.layer, view.value.status], () => {
   pointList.value?.scrollTo({ top: 0 })
 })
 watchDebounced(view, async (value) => {
@@ -446,7 +455,11 @@ onBeforeUnmount(() => {
               </label>
             </div>
             <TabsContent value="discover" class="discover-content">
-              <CategoryPicker v-model="view.categories" :items="categoryItems" />
+              <CategoryPicker v-model="view.categories" :items="categoryItems">
+                <template #actions="{ item }">
+                  <ChestTypePicker v-if="game === 'botw' && item.id === 'chest'" v-model="view.chestTypes" />
+                </template>
+              </CategoryPicker>
             </TabsContent>
             <TabsContent value="results" class="checklist-content">
               <label class="app-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="view.search" name="places" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="view.search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="view.search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
@@ -527,7 +540,11 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="mobile-sheet-body">
-            <CategoryPicker v-model="view.categories" :items="categoryItems" />
+            <CategoryPicker v-model="view.categories" :items="categoryItems">
+              <template #actions="{ item }">
+                <ChestTypePicker v-if="game === 'botw' && item.id === 'chest'" v-model="view.chestTypes" />
+              </template>
+            </CategoryPicker>
           </div>
           <footer class="mobile-sheet-footer">
             <DialogClose class="button primary">

@@ -2,7 +2,7 @@ import type { CatalogPoint, GameId } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-icons'
-import { isCollaborationChest, isExChest } from '@/games/chests'
+import { chestType, isCollaborationChest, isExChest, isSkullChest } from '@/games/chests'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { materialKindIcon, materialMarkerSpec } from '@/games/material-marker'
 
@@ -41,6 +41,19 @@ describe('game-asset exploration icons', () => {
         expect(mapMarkerSvg('botw', point, status)).toContain('fill="#e58b82"')
     }
     expect(catalog('botw').filter(point => point.category === 'chest' && !isCollaborationChest('botw', point)).every(point => pointIconName('botw', point) !== 'collaboration-chest')).toBe(true)
+  })
+  it('gives all 54 skull chests the cyan skull symbol without changing other chest types', () => {
+    const skulls = catalog('botw').filter(point => isSkullChest('botw', point))
+    expect(skulls).toHaveLength(54)
+    for (const point of skulls) {
+      expect(chestType('botw', point)).toBe('skull')
+      expect(pointIconName('botw', point)).toBe('skull-chest')
+      expect(pointIconName('totk', point)).toBe('chest')
+      for (const status of ['complete', 'incomplete'] as const)
+        expect(mapMarkerSvg('botw', point, status)).toContain('fill="#87c4c8"')
+    }
+    for (const point of catalog('botw').filter(point => point.category === 'chest' && !isSkullChest('botw', point)))
+      expect(pointIconName('botw', point)).not.toBe('skull-chest')
   })
   it('distinguishes each Guardian variant in category filters and map markers', () => {
     for (const variant of ['stalker', 'skywatcher', 'turret', 'decayed']) {

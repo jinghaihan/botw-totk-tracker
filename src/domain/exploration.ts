@@ -1,5 +1,6 @@
-import type { CatalogPoint, GameSnapshot, MapLayer, PointAnnotation, PointStatus } from './game'
+import type { CatalogPoint, GameId, GameSnapshot, MapLayer, PointAnnotation, PointStatus } from './game'
 import type { ProfileView } from '@/storage/profiles'
+import { matchesChestTypes } from '@/games/chests'
 import { createProgressReader } from './completion'
 
 export interface ProgressRow {
@@ -91,11 +92,13 @@ export function resolveRows(snapshot: GameSnapshot | undefined, points: CatalogP
   return rows
 }
 
-export function filterRows(rows: ProgressRow[], view: Omit<ProfileView, 'profileId'>, activeId?: string) {
+export function filterRows(rows: ProgressRow[], view: Omit<ProfileView, 'profileId'>, activeId?: string, game: GameId = 'botw') {
   const query = view.search.trim().toLocaleLowerCase()
   return rows.filter((row) => {
     const p = row.point
     if (view.categories !== null && !view.categories.includes(p.category))
+      return false
+    if (!matchesChestTypes(game, p, view.chestTypes))
       return false
     if (p.interior || (p.at && (p.layer ?? 'surface') !== view.layer))
       return false

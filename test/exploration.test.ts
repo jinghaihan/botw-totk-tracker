@@ -1,12 +1,41 @@
 import type { CatalogPoint } from '@/domain/game'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { createProgressReader } from '@/domain/completion'
 import { mapToWorld, worldToMap } from '@/domain/coordinates'
 import { categoryProgress, filterRows, regionRemaining, resolveRows, shrineState, towerScope, trackableRows } from '@/domain/exploration'
+import { chestTypes } from '@/domain/game'
+import { chestType } from '@/games/chests'
 import { snapshot } from './helpers/snapshot'
 
 const view = { categories: null, status: 'all' as const, layer: 'surface' as const, search: '' }
 describe('exploration filters', () => {
+  it('combines every chest subtype selection with category, region, text and completion filters', () => {
+    const catalog = JSON.parse(readFileSync('public/catalogs/botw.json', 'utf8')) as CatalogPoint[]
+    const rows = resolveRows(undefined, catalog, [])
+    const surface = rows.filter(r => r.point.category === 'chest' && !r.point.interior && r.point.layer === 'surface')
+    for (let bits = 0; bits < 16; bits++) {
+      const types = chestTypes.filter((_, i) => bits & (1 << i))
+      const filters = { ...view, categories: ['chest'], chestTypes: types }
+      const expected = surface.filter(r => types.includes(chestType('botw', r.point)))
+      expect(filterRows(rows, filters)).toEqual(expected)
+      expect(filterRows(rows, { ...filters, chestTypes: undefined })).toEqual(surface)
+      expect(filterRows(rows, filters, undefined, 'totk')).toEqual(surface)
+    }
+    const filters = { ...view, categories: ['chest'], chestTypes: ['skull', 'collaboration'] as const }
+    const tower = catalog.find(p => p.category === 'tower' && p.region === 'Hebra Tower')!
+    const scoped = towerScope(rows, tower)
+    const selected = filterRows(scoped, { ...filters, chestTypes: [...filters.chestTypes] })
+    expect(selected.length).toBeGreaterThan(0)
+    expect(selected.every(r => r.point.region === tower.region && ['skull', 'collaboration'].includes(chestType('botw', r.point)))).toBe(true)
+    const complete = selected.map(r => ({ ...r, status: 'complete' as const }))
+    expect(filterRows(complete, { ...view, chestTypes: ['skull', 'collaboration'], status: 'incomplete' })).toEqual([])
+    expect(filterRows(selected, { ...view, chestTypes: ['collaboration'], search: 'Salvager' })).toHaveLength(1)
+    const mixed = filterRows(rows, { ...view, categories: ['shrine', 'chest'], chestTypes: [] })
+    expect(mixed.length).toBeGreaterThan(0)
+    expect(mixed.every(r => r.point.category === 'shrine')).toBe(true)
+  })
+
   it('uses the tower region across translations and layers while keeping unassigned points in all regions', () => {
     const tower: CatalogPoint = { id: 'tower:a', category: 'tower', name: '初始之塔', region: 'Great Plateau Tower', at: [0, 0] }
     const points: CatalogPoint[] = [

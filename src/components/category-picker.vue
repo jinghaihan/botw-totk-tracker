@@ -22,10 +22,13 @@ const noneSelected = computed(() => selectedIds.value.length === 0)
     </div>
   </div>
   <ToggleGroupRoot type="multiple" class="category-tiles" :aria-label="t('explore.filter-categories')" :model-value="selectedIds" @update:model-value="values => model = Array.isArray(values) ? values.filter((value): value is string => typeof value === 'string') : []">
-    <ToggleGroupItem v-for="item in items" :key="item.id" :value="item.id" :data-complete="item.complete || undefined" :data-empty="item.empty || undefined">
-      <span class="category-symbol" :class="item.icon" aria-hidden="true" />
-      <strong>{{ item.label }}</strong>
-      <small v-if="item.progress" class="category-progress"><span class="sr-only">{{ t('status.complete') }} </span>{{ item.progress }}</small>
-    </ToggleGroupItem>
+    <div v-for="item in items" :key="item.id" class="category-tile" :data-category="item.id">
+      <ToggleGroupItem class="category-toggle" :value="item.id" :data-complete="item.complete || undefined" :data-empty="item.empty || undefined">
+        <span class="category-symbol" :class="item.icon" aria-hidden="true" />
+        <strong>{{ item.label }}</strong>
+        <small v-if="item.progress" class="category-progress"><span class="sr-only">{{ t('status.complete') }} </span>{{ item.progress }}</small>
+      </ToggleGroupItem>
+      <slot name="actions" :item="item" />
+    </div>
   </ToggleGroupRoot>
 </template>

@@ -1,6 +1,9 @@
 import type { EquipmentPointDetails } from './equipment'
 import type { MaterialPointDetails } from './material'
 
+export const chestTypes = ['ordinary', 'skull', 'ex', 'collaboration'] as const
+export type ChestType = typeof chestTypes[number]
+
 export type GameId = 'botw' | 'totk'
 export type GameMode = 'normal' | 'master' | 'unknown'
 export type PointStatus = 'complete' | 'incomplete'

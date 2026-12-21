@@ -595,5 +595,15 @@
     "weapons-title": "어린 무기 마니아",
     "cottla-title": "푸리코와 놀자！",
     "cuccos-title": "사라진 꼬꼬"
+  },
+  "chest": {
+    "types": "보물 상자 종류",
+    "ordinary": "일반",
+    "skull": "해골",
+    "ex": "EX",
+    "collaboration": "콜라보",
+    "all": "모든 종류",
+    "none": "보물 상자 숨기기",
+    "advanced": "보물 상자 고급 설정"
   }
 }

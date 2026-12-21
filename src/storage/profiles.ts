@@ -1,6 +1,6 @@
 import type { EntityTable, Table } from 'dexie'
 import type { BackupFolder } from './file-backups'
-import type { CatalogPoint, GameId, GameMode, GameSnapshot, PointAnnotation } from '@/domain/game'
+import type { CatalogPoint, ChestType, GameId, GameMode, GameSnapshot, PointAnnotation } from '@/domain/game'
 import type { HeroPath } from '@/games/hero-path'
 import { Dexie } from 'dexie'
 import { AppError } from '@/domain/errors'
@@ -26,6 +26,7 @@ export interface ProfileView {
   layer: 'surface' | 'sky' | 'depths'
   search: string
   heroPathVisible?: boolean
+  chestTypes?: ChestType[]
   towerId?: string
   routePointId?: string
 }

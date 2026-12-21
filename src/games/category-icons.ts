@@ -1,8 +1,15 @@
-import type { CatalogPoint, GameId } from '../domain/game'
+import type { CatalogPoint, ChestType, GameId } from '../domain/game'
 import explorationIcons from '../assets/icons/hyrule.json'
-import { isCollaborationChest, isExChest } from './chests'
+import { chestType } from './chests'
 
 type ExplorationIcon = keyof typeof explorationIcons.icons
+
+export const chestTypeIcons = {
+  ordinary: 'chest',
+  skull: 'skull-chest',
+  ex: 'ex-chest',
+  collaboration: 'collaboration-chest',
+} satisfies Record<ChestType, ExplorationIcon>
 
 const categoryIcons: Partial<Record<string, ExplorationIcon>> = {
   'lightroot': 'lightroot',
@@ -90,10 +97,8 @@ export function categoryIcon(game: GameId, category: string) {
 }
 
 export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key'>): ExplorationIcon {
-  if (isCollaborationChest(game, point))
-    return 'collaboration-chest'
-  if (isExChest(game, point))
-    return 'ex-chest'
+  if (point.category === 'chest')
+    return chestTypeIcons[chestType(game, point)]
   if (game === 'totk' && point.category === 'korok' && point.rule === 'enum' && point.values?.includes('Clear'))
     return 'korok-carry'
   const icon = Object.hasOwn(pointIcons, point.id) ? pointIcons[point.id] : undefined

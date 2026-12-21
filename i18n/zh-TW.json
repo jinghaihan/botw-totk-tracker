@@ -595,5 +595,15 @@
     "weapons-title": "年輕的武器迷",
     "cottla-title": "和普莉珂玩吧！",
     "cuccos-title": "消失的咕咕雞"
+  },
+  "chest": {
+    "types": "寶箱類型",
+    "ordinary": "普通",
+    "skull": "骷髏",
+    "ex": "EX",
+    "collaboration": "聯動",
+    "all": "全部類型",
+    "none": "不顯示寶箱",
+    "advanced": "寶箱進階設定"
   }
 }
