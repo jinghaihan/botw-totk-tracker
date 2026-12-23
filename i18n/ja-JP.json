@@ -196,7 +196,9 @@
     "choose-folder": "フォルダーを選択",
     "drop-files": "ファイルやフォルダーをドロップ",
     "drop-release": "ドロップして読み込む",
-    "supported-files": "セーブデータ・バックアップ"
+    "supported-files": "セーブデータ・バックアップ",
+    "backup-restore-action": "上書きして復元",
+    "backup-restore-confirm": "このバックアップで「{name}」の進行状況を上書きしますか？"
   },
   "map": {
     "accessible-name": "ハイラルの地図。隣のリストからも場所を選べます",
@@ -334,7 +336,9 @@
     "rename": "名前を変更",
     "rename-save": "セーブ名を変更",
     "switch": "プロフィールを切り替える",
-    "switch-to": "{name} に切り替える"
+    "switch-to": "{name} に切り替える",
+    "quick-import": "セーブ・バックアップをインポート",
+    "quick-export": "現在のプロフィールをエクスポート"
   },
   "journal": {
     "meal": "料理",

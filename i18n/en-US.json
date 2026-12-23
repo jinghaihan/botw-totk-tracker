@@ -196,7 +196,9 @@
     "choose-folder": "Choose folder",
     "drop-files": "Drop a file or folder here",
     "drop-release": "Release to import",
-    "supported-files": "Game saves · Progress backups"
+    "supported-files": "Game saves · Progress backups",
+    "backup-restore-action": "Replace and restore",
+    "backup-restore-confirm": "Replace progress in “{name}” with this backup?"
   },
   "map": {
     "accessible-name": "Interactive Hyrule map; points can also be selected in the adjacent list",
@@ -334,7 +336,9 @@
     "rename": "Rename",
     "rename-save": "Rename save",
     "switch": "Switch profile",
-    "switch-to": "Switch to {name}"
+    "switch-to": "Switch to {name}",
+    "quick-import": "Import save or backup",
+    "quick-export": "Export current profile"
   },
   "journal": {
     "meal": "Meals",

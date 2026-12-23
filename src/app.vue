@@ -7,6 +7,8 @@ import MapCanvas from '@/components/map-canvas.vue'
 import NotesSyncConflicts from '@/components/notes-sync-conflicts.vue'
 import NotesSyncPopover from '@/components/notes-sync-popover.vue'
 import PanelResize from '@/components/panel-resize.vue'
+import ProfileImport from '@/components/profile-import.vue'
+import ProfileSwitcher from '@/components/profile-switcher.vue'
 import SaveContents from '@/components/save-contents.vue'
 import SelectField from '@/components/select-field.vue'
 import { MAP_CATALOG_KEY, provideMapCatalog } from '@/composables/map-catalog'
@@ -15,6 +17,7 @@ import { createZeldaNotesSync, ZELDA_NOTES_SYNC_KEY } from '@/composables/zelda-
 import { AppError } from '@/domain/errors'
 import { loadMaterials } from '@/games/materials'
 import { tr as t } from '@/modules/i18n'
+import { downloadBackup } from '@/storage/backup'
 import { listProfiles } from '@/storage/profiles'
 import './assets/app.css'
 import './assets/mobile.css'
@@ -61,6 +64,29 @@ const activeId = useLocalStorage('zelda-notes:active-profile', '')
 const current = computed(() => profiles.value.find(p => p.id === activeId.value))
 const options = computed(() => profiles.value.map(p => ({ value: p.id, label: p.name })))
 const error = shallowRef<AppError>()
+const quickImport = ref<InstanceType<typeof ProfileImport>>()
+const quickExporting = ref(false)
+const quickError = shallowRef<AppError>()
+function importCurrentProfile() {
+  if (current.value)
+    quickImport.value?.pick(current.value, 'file')
+}
+async function exportCurrentProfile() {
+  const profile = current.value
+  if (!profile || quickExporting.value)
+    return
+  quickExporting.value = true
+  quickError.value = undefined
+  try {
+    await downloadBackup(profile.id)
+  }
+  catch (issue) {
+    quickError.value = AppError.from(issue, 'error.operation-failed')
+  }
+  finally {
+    quickExporting.value = false
+  }
+}
 const busy = ref(true)
 const browseGame = useLocalStorage('zelda-notes:browse-game', 'botw')
 const game = computed(() => current.value?.game ?? (browseGame.value === 'totk' ? 'totk' : 'botw'))
@@ -253,7 +279,7 @@ onMounted(async () => {
       </aside>
       <header v-if="compact" class="app-header">
         <div class="header-main">
-          <SelectField v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+          <ProfileSwitcher v-if="profiles.length" v-model="activeId" compact :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
         </div>
         <div class="mobile-header-actions">
           <button v-if="tab === 'map' || tab === 'checklist'" class="mobile-filter-button" @click="explorer?.openFilters()">
@@ -265,6 +291,12 @@ onMounted(async () => {
         </div>
       </header>
       <main id="app-main" class="app-main" tabindex="-1">
+        <div v-if="quickError" class="error-message app-error" role="alert">
+          {{ t(quickError.key, quickError.values) }}
+          <button type="button" class="icon-button" :aria-label="t('point.close')" @click="quickError = undefined">
+            <span class="i-lucide:x" aria-hidden="true" />
+          </button>
+        </div>
         <div v-if="!busy && (protection.databaseError.value || (tab !== 'settings' && (protection.fileError.value || protection.missing.value)))" class="error-message app-error protection-alert" role="alert">
           <span v-if="error">{{ t(error.key, error.values) }}</span>
           <span v-else-if="protection.databaseError.value">{{ t('protection.database-error') }}</span>
@@ -300,7 +332,7 @@ onMounted(async () => {
             >
               <template v-if="!compact" #drawer-top>
                 <div class="drawer-top">
-                  <SelectField v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
                   <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
                   <button type="button" class="icon-button panel-collapse" :aria-label="t('explore.collapse')" :title="t('explore.collapse')" @click="panelOpen = false">
                     <span class="i-lucide:panel-left-close" aria-hidden="true" />
@@ -318,7 +350,7 @@ onMounted(async () => {
             >
               <template v-if="!compact" #drawer-top>
                 <div class="drawer-top">
-                  <SelectField v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
                   <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
                   <button type="button" class="icon-button panel-collapse" :aria-label="t('material.collapse')" :title="t('material.collapse')" @click="panelOpen = false">
                     <span class="i-lucide:panel-left-close" aria-hidden="true" />
@@ -337,7 +369,7 @@ onMounted(async () => {
             >
               <template v-if="!compact" #drawer-top>
                 <div class="drawer-top">
-                  <SelectField v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
                   <NotesSyncPopover
                     v-if="showHeaderSync && current" :profile="current"
                     :mode="mode" @manage="openSettings('settings-notes')"
@@ -359,7 +391,7 @@ onMounted(async () => {
             >
               <template v-if="!compact" #drawer-top>
                 <div class="drawer-top">
-                  <SelectField v-if="profiles.length" v-model="activeId" class="drawer-profile" :label="t('profile.switch')" :options="options" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
                   <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
                   <button type="button" class="icon-button panel-collapse" :aria-label="t('route.collapse')" :title="t('route.collapse')" @click="panelOpen = false">
                     <span class="i-lucide:panel-left-close" aria-hidden="true" />
@@ -427,6 +459,7 @@ onMounted(async () => {
         </button>
       </nav>
     </TabsRoot>
+    <ProfileImport ref="quickImport" @updated="id => finishImport(id, false)" />
     <NotesSyncConflicts />
   </div>
 </template>

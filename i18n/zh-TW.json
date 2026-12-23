@@ -196,7 +196,9 @@
     "choose-folder": "選擇資料夾",
     "drop-files": "拖入檔案或資料夾",
     "drop-release": "放開即可匯入",
-    "supported-files": "遊戲存檔 · 進度備份"
+    "supported-files": "遊戲存檔 · 進度備份",
+    "backup-restore-action": "覆蓋並恢復",
+    "backup-restore-confirm": "以此備份覆蓋「{name}」的進度？"
   },
   "map": {
     "accessible-name": "海拉魯互動地圖；也可在旁邊的列表選擇點位",
@@ -334,7 +336,9 @@
     "rename": "重新命名",
     "rename-save": "重新命名存檔",
     "switch": "切換存檔 Profile",
-    "switch-to": "切換到 {name}"
+    "switch-to": "切換到 {name}",
+    "quick-import": "匯入存檔或備份",
+    "quick-export": "匯出目前檔案"
   },
   "journal": {
     "meal": "料理",

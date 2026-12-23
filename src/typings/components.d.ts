@@ -32,6 +32,7 @@ declare module 'vue' {
     PanelResize: typeof import('./../components/panel-resize.vue')['default']
     PointDetail: typeof import('./../components/point-detail.vue')['default']
     ProfileImport: typeof import('./../components/profile-import.vue')['default']
+    ProfileSwitcher: typeof import('./../components/profile-switcher.vue')['default']
     RegionPicker: typeof import('./../components/region-picker.vue')['default']
     SaveContents: typeof import('./../components/save-contents.vue')['default']
     SelectField: typeof import('./../components/select-field.vue')['default']

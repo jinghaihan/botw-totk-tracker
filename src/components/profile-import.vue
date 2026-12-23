@@ -34,11 +34,19 @@ const sourceOptions = computed(() => backup.value?.sources.map((profile, index) 
   value: profile.id,
   label: `${index + 1}. ${profile.name}`,
 })) ?? [])
-const marks = computed(() => backup.value?.backup.annotations.filter(a => a.profileId === sourceId.value && a.status && !a.pointId.startsWith('custom:')).length ?? 0)
 const mode = computed(() => preview.value?.mode ?? (target.value?.mode === 'unknown' ? sourceProfile.value?.mode ?? 'unknown' : target.value?.mode))
+const targetContext = computed(() => {
+  const profile = target.value
+  if (!profile)
+    return ''
+  const parts = [t(profile.game === 'botw' ? 'game.botw' : 'game.totk')]
+  if (profile.game === 'botw' && mode.value !== 'unknown')
+    parts.push(t(mode.value === 'master' ? 'game.master-mode' : 'game.normal-mode'))
+  return parts.filter(part => !profile.name.includes(part)).join(' · ')
+})
 const confirmLabel = computed(() => {
   if (backup.value)
-    return t('import.backup-replace-action')
+    return t('import.backup-restore-action')
   const name = target.value?.name
   return name && name.length <= 12 ? t('import.confirm-update', { name }) : t('import.update-progress')
 })
@@ -178,10 +186,16 @@ async function confirm() {
       <DialogOverlay class="dialog-overlay" />
       <DialogContent class="dialog-content profile-preview">
         <DialogTitle>{{ t(backup ? 'import.restore-backup' : 'import.save') }}</DialogTitle>
-        <DialogDescription class="destination">
+        <DialogDescription v-if="backup" class="backup-question">
+          {{ t('import.backup-restore-confirm', { name: target.name }) }}
+        </DialogDescription>
+        <div v-if="!backup" class="destination">
           <span>{{ t('import.target') }}</span>
           <strong>{{ target.name }}</strong>
-          <span>{{ t(target.game === 'botw' ? 'game.botw' : 'game.totk') }}<template v-if="target.game === 'botw' && mode !== 'unknown'"> · {{ t(mode === 'master' ? 'game.master-mode' : 'game.normal-mode') }}</template></span>
+          <span v-if="targetContext">{{ targetContext }}</span>
+        </div>
+        <DialogDescription v-if="!backup" class="sr-only">
+          {{ t('import.target') }} · {{ target.name }}
         </DialogDescription>
         <div v-if="candidate" class="source">
           <div class="source-label">
@@ -197,22 +211,11 @@ async function confirm() {
             <span class="i-lucide:file-up" aria-hidden="true" />{{ candidate.path }}
           </div>
         </div>
-        <div v-if="backup" class="source">
-          <div class="source-label">
-            <span>{{ t('import.backup-source') }}</span>
-            <time>{{ new Date(backup.backup.exportedAt).toLocaleString(currentLocale, { hour12: false }) }}</time>
+        <template v-if="backup">
+          <div v-if="sourceOptions.length > 1" class="source backup-source">
+            <SelectField v-model="sourceId" class="slot-picker" :label="t('import.backup-source')" :options="sourceOptions" :disabled="saving" />
           </div>
-          <div class="single-file">
-            <span class="i-lucide:file-up" aria-hidden="true" />{{ backup.filename }}
-          </div>
-          <SelectField v-if="sourceOptions.length > 1" v-model="sourceId" class="slot-picker backup-picker" :label="t('import.backup-source')" :options="sourceOptions" :disabled="saving" />
-          <div v-if="sourceProfile" class="backup-count">
-            <span v-if="sourceOptions.length === 1">{{ sourceProfile.name }} · </span>{{ t('import.backup-marks', { count: marks }) }}
-          </div>
-          <p v-if="sourceProfile" class="notice">
-            {{ t('import.backup-replace-description', { name: target.name }) }}
-          </p>
-        </div>
+        </template>
         <template v-else-if="preview">
           <dl class="changes">
             <div>
@@ -271,17 +274,21 @@ async function confirm() {
 }
 .destination strong {
   font-size: 17px;
-  color: var(--gold);
+  color: var(--ink);
   font-weight: 600;
   margin: 3px 0;
 }
 .source {
   margin-top: 16px;
 }
-.backup-count,
-.backup-picker {
-  margin-top: 8px;
-  font-size: 13px;
+.profile-preview .backup-source {
+  margin-top: 12px;
+}
+.profile-preview .backup-question {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
 }
 .source .notice {
   margin-top: 12px;
