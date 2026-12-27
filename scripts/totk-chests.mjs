@@ -19,7 +19,7 @@ export function linkTotkChests(rows) {
       chest(id).parentId = parent
   }
 
-  // Use the original BOTW amiibo gear pool, independent of translated reward names.
+  // Use amiibo gear from both games, including the Awakening set, independent of translated reward names.
   for (const id of Object.keys(placements.amiiboRewards))
     chest(id).amiiboChest = true
 }

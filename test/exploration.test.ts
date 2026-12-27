@@ -13,7 +13,7 @@ describe('exploration filters', () => {
   it('filters TOTK legacy amiibo gear without hiding other categories', () => {
     const catalog = JSON.parse(readFileSync('public/catalogs/totk.json', 'utf8')) as CatalogPoint[]
     const rows = resolveRows(undefined, catalog, [])
-    const layers = { surface: 9, sky: 0, depths: 20 }
+    const layers = { surface: 12, sky: 0, depths: 20 }
     for (const layer of ['surface', 'sky', 'depths'] as const) {
       const filters = { ...view, layer, categories: ['chest'] }
       const all = filterRows(rows, filters, undefined, 'totk')

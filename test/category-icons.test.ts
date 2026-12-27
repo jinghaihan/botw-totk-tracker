@@ -29,13 +29,28 @@ describe('game-asset exploration icons', () => {
     expect(pointIconName('totk', chests[0]!)).toBe('chest')
     expect(categoryIcon('botw', 'chest')).toBe('i-hyrule:chest')
   })
-  it('uses the purple chest icon without the EX label for legacy amiibo rewards in TOTK', () => {
-    const ex = catalog('totk').filter(point => chestType('totk', point) === 'amiibo')
-    expect(ex).toHaveLength(29)
-    expect(ex.map(point => point.name)).toEqual(expect.arrayContaining(['Sea-Breeze Shield', 'Fierce Deity Mask', 'Fierce Deity Sword', 'Tunic of Time']))
-    for (const name of ['Archaic Tunic', 'Well-Worn Hair Band', 'Hylian Shield', 'Royal Guard Cap', 'Mask of Awakening'])
-      expect(ex.map(point => point.name)).not.toContain(name)
-    for (const point of ex) {
+  it('uses the purple icon without an EX label for exactly the TOTK legendary gear chests', () => {
+    const gear = catalog('totk').filter(point => chestType('totk', point) === 'amiibo')
+    const sets = ['the Hero', 'Time', 'the Wind', 'Twilight', 'the Sky']
+    const expected = [
+      ...sets.flatMap(set => [`Cap of ${set}`, `Tunic of ${set}`, `Trousers of ${set}`]),
+      'Mask of Awakening',
+      'Tunic of Awakening',
+      'Trousers of Awakening',
+      'Fierce Deity Mask',
+      'Fierce Deity Armor',
+      'Fierce Deity Boots',
+      ...['Ruta', 'Medoh', 'Rudania', 'Naboris'].map(beast => `Vah ${beast} Divine Helm`),
+      'Sheik\'s Mask',
+      'Sword of the Hero',
+      'Biggoron\'s Sword',
+      'Fierce Deity Sword',
+      'Dusk Claymore',
+      'Sea-Breeze Boomerang',
+      'Sea-Breeze Shield',
+    ]
+    expect(gear.map(point => point.name).sort()).toEqual(expected.sort())
+    for (const point of gear) {
       expect(isExChest('totk', point)).toBe(false)
       expect(pointIconName('totk', point)).toBe('ex-chest')
       expect(mapMarkerSvg('totk', { ...point, name: 'Translated' }, 'complete')).toContain(explorationIcons.icons['ex-chest'].body)
