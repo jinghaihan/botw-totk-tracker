@@ -1,7 +1,8 @@
 import type { EquipmentPointDetails } from './equipment'
 import type { MaterialPointDetails } from './material'
 
-export const chestTypes = ['ordinary', 'skull', 'ex', 'collaboration'] as const
+export const botwChestTypes = ['ordinary', 'skull', 'ex', 'collaboration'] as const
+export const chestTypes = [...botwChestTypes, 'amiibo'] as const
 export type ChestType = typeof chestTypes[number]
 
 export type GameId = 'botw' | 'totk'
@@ -42,6 +43,7 @@ export interface CatalogPoint {
   equipmentLabel?: { weapon: string, arrow: string }
   material?: MaterialPointDetails
   equipmentSource?: EquipmentPointDetails
+  amiiboChest?: boolean
   interior?: boolean
   parentId?: string
   rule?: 'positive' | 'boolean' | 'guid' | 'enum' | 'manual'

@@ -317,6 +317,7 @@
     "guide": "查看攻略",
     "video-guide": "查看视频",
     "video-shrine-guide": "查看神庙视频",
+    "temple-chests": "神殿宝箱",
     "divine-beast-chests": "神兽宝箱",
     "final-trial-chests": "最终试练宝箱",
     "change-shrine-state": "调整神庙状态"
@@ -605,6 +606,7 @@
     "ordinary": "普通",
     "skull": "骷髅",
     "ex": "EX",
+    "amiibo": "传奇装备",
     "collaboration": "联动",
     "all": "全部类型",
     "none": "不显示宝箱",

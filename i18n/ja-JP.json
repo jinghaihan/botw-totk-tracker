@@ -317,6 +317,7 @@
     "guide": "攻略を見る",
     "video-guide": "動画を見る",
     "video-shrine-guide": "祠の攻略動画",
+    "temple-chests": "神殿の宝箱",
     "divine-beast-chests": "神獣の宝箱",
     "final-trial-chests": "最終試練の宝箱",
     "change-shrine-state": "祠の状態を変更"
@@ -605,6 +606,7 @@
     "ordinary": "通常",
     "skull": "ドクロ",
     "ex": "EX",
+    "amiibo": "伝説の装備",
     "collaboration": "コラボ",
     "all": "すべて",
     "none": "宝箱を非表示",

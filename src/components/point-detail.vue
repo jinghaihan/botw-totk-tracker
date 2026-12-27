@@ -8,7 +8,7 @@ import { coordinateLabel } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
 import { isRollingPuzzle } from '@/domain/game'
 import { categoryLabel, pointCategoryLabel, statusLabels } from '@/games/catalog'
-import { categoryIcon } from '@/games/category-icons'
+import { categoryIcon, pointIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
 import { materialIconStyle } from '@/games/materials'
 import { questDetails } from '@/games/quest-details'
@@ -50,7 +50,13 @@ const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.r
 const quest = computed(() => props.row && questDetails(props.game, props.row.point.id))
 const guideUrl = computed(() => pointGuideUrl(quest.value?.guide ?? props.row?.point.guide))
 const openedChests = computed(() => props.children.filter(child => child.status === 'complete').length)
-const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' ? 'point.final-trial-chests' : props.row?.point.category === 'temple' && props.game === 'botw' ? 'point.divine-beast-chests' : 'point.shrine-chests'))
+const chestLabel = computed(() => {
+  if (props.row?.point.id === 'temple:FinalTrial')
+    return t('point.final-trial-chests')
+  if (props.row?.point.category === 'temple')
+    return t(props.game === 'botw' ? 'point.divine-beast-chests' : 'point.temple-chests')
+  return t('point.shrine-chests')
+})
 </script>
 
 <template>
@@ -159,7 +165,7 @@ const chestLabel = computed(() => t(props.row?.point.id === 'temple:FinalTrial' 
             <div ref="chestList">
               <div aria-hidden="true" :style="{ height: `${chestVirtual.window.value.top}px` }" />
               <div v-for="{ child, index } in visibleChests" :key="child.point.id" :data-virtual-index="index" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
-                <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
+                <span class="shrine-chest-icon" :class="pointIcon(game, child.point)" aria-hidden="true" />
                 <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
                 <button type="button" class="icon-button completion-toggle" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
                   <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />

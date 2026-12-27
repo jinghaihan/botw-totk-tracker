@@ -317,6 +317,7 @@
     "guide": "공략 보기",
     "video-guide": "영상 보기",
     "video-shrine-guide": "사당 공략 영상",
+    "temple-chests": "신전 보물상자",
     "divine-beast-chests": "신수 보물상자",
     "final-trial-chests": "최후의 시련 보물상자",
     "change-shrine-state": "사당 상태 변경"
@@ -605,6 +606,7 @@
     "ordinary": "일반",
     "skull": "해골",
     "ex": "EX",
+    "amiibo": "전설 장비",
     "collaboration": "콜라보",
     "all": "모든 종류",
     "none": "보물 상자 숨기기",

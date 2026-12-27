@@ -29,6 +29,19 @@ describe('game-asset exploration icons', () => {
     expect(pointIconName('totk', chests[0]!)).toBe('chest')
     expect(categoryIcon('botw', 'chest')).toBe('i-hyrule:chest')
   })
+  it('uses the purple chest icon without the EX label for legacy amiibo rewards in TOTK', () => {
+    const ex = catalog('totk').filter(point => chestType('totk', point) === 'amiibo')
+    expect(ex).toHaveLength(29)
+    expect(ex.map(point => point.name)).toEqual(expect.arrayContaining(['Sea-Breeze Shield', 'Fierce Deity Mask', 'Fierce Deity Sword', 'Tunic of Time']))
+    for (const name of ['Archaic Tunic', 'Well-Worn Hair Band', 'Hylian Shield', 'Royal Guard Cap', 'Mask of Awakening'])
+      expect(ex.map(point => point.name)).not.toContain(name)
+    for (const point of ex) {
+      expect(isExChest('totk', point)).toBe(false)
+      expect(pointIconName('totk', point)).toBe('ex-chest')
+      expect(mapMarkerSvg('totk', { ...point, name: 'Translated' }, 'complete')).toContain(explorationIcons.icons['ex-chest'].body)
+      expect(isExChest('botw', point)).toBe(false)
+    }
+  })
   it('uses the existing chest silhouette in red only for the three collaboration chests', () => {
     const red = catalog('botw').filter(point => isCollaborationChest('botw', point))
     expect(red).toHaveLength(3)

@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import type { ChestType } from '@/domain/game'
+import type { ChestType, GameId } from '@/domain/game'
 import { DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItemIndicator, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
-import { chestTypes } from '@/domain/game'
+import { botwChestTypes } from '@/domain/game'
 import { chestTypeIcons } from '@/games/category-icons'
 import { tr as t } from '@/modules/i18n'
 
+const props = defineProps<{ game: GameId }>()
+const chestTypes = computed<readonly ChestType[]>(() => props.game === 'botw' ? botwChestTypes : ['ordinary', 'amiibo'])
 const model = defineModel<ChestType[] | undefined>({ required: true })
-const selected = computed(() => model.value ?? [...chestTypes])
-const summary = computed(() => selected.value.length === chestTypes.length
+const selected = computed(() => model.value ?? [...chestTypes.value])
+const summary = computed(() => selected.value.length === chestTypes.value.length
   ? t('chest.all')
   : selected.value.length ? selected.value.map(id => t(`chest.${id}`)).join(' / ') : t('chest.none'))
 function toggle(id: ChestType, checked: boolean | 'indeterminate') {
-  model.value = chestTypes.filter(type => type === id ? checked === true : selected.value.includes(type))
+  model.value = chestTypes.value.filter(type => type === id ? checked === true : selected.value.includes(type))
 }
 </script>
 

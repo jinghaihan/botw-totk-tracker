@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import process from 'node:process'
 import murmur from 'murmurhash3js'
+import { linkTotkChests } from './totk-chests.mjs'
 
 const totkGroups = JSON.parse(await readFile('src/games/totk/completion-flags.json', 'utf8'))
 const mapLocations = new Set(totkGroups.LOCATIONS_VISITED)
@@ -215,8 +216,10 @@ for (const game of ['botw', 'totk']) {
       Object.assign(p, botwDiscoveries.corrections[p.id])
     rows.push(p)
   }
-  if (game === 'totk')
+  if (game === 'totk') {
     rows.push(...JSON.parse(await readFile(new URL('./totk-supplements.json', import.meta.url), 'utf8')))
+    linkTotkChests(rows)
+  }
   if (game === 'botw')
     rows.push(...JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8')).points)
   if (game === 'botw')

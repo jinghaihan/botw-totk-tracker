@@ -10,6 +10,38 @@ import { snapshot } from './helpers/snapshot'
 
 const view = { categories: null, status: 'all' as const, layer: 'surface' as const, search: '' }
 describe('exploration filters', () => {
+  it('filters TOTK legacy amiibo gear without hiding other categories', () => {
+    const catalog = JSON.parse(readFileSync('public/catalogs/totk.json', 'utf8')) as CatalogPoint[]
+    const rows = resolveRows(undefined, catalog, [])
+    const layers = { surface: 9, sky: 0, depths: 20 }
+    for (const layer of ['surface', 'sky', 'depths'] as const) {
+      const filters = { ...view, layer, categories: ['chest'] }
+      const all = filterRows(rows, filters, undefined, 'totk')
+      const ex = filterRows(rows, { ...filters, chestTypes: ['amiibo'] }, undefined, 'totk')
+      const ordinary = filterRows(rows, { ...filters, chestTypes: ['ordinary'] }, undefined, 'totk')
+      expect(ex).toHaveLength(layers[layer])
+      expect(ex.length + ordinary.length).toBe(all.length)
+      expect(ex.every(r => !r.point.interior && r.point.amiiboChest)).toBe(true)
+    }
+    const mixed = filterRows(rows, { ...view, categories: ['chest', 'tower'], chestTypes: [] }, undefined, 'totk')
+    expect(mixed.map(r => r.point.category)).toEqual(Array.from({ length: 15 }).fill('tower'))
+  })
+
+  it('counts the same field chests in TOTK temple details and the map', () => {
+    const catalog = JSON.parse(readFileSync('public/catalogs/totk.json', 'utf8')) as CatalogPoint[]
+    for (const [sage, total] of [['Wind', 10], ['Zora', 6], ['Fire', 13], ['Gerudo', 9]] as const) {
+      const parent = `temple:SageOf${sage}`
+      const children = catalog.filter(point => point.parentId === parent)
+      expect(children).toHaveLength(total)
+      expect(children.every(p => !p.interior && p.at && p.rule === 'guid')).toBe(true)
+      const chest = children[0]!
+      const rows = resolveRows(snapshot({ game: 'totk', guids: [chest.id.slice('chest:'.length)] }), catalog, [])
+      expect(rows.find(row => row.point.id === parent)?.chests).toEqual({ opened: 1, total, complete: false })
+      const visible = filterRows(rows, { ...view, layer: chest.layer!, categories: ['chest'] }, undefined, 'totk')
+      expect(visible.find(row => row.point.id === chest.id)?.status).toBe('complete')
+    }
+  })
+
   it('combines every chest subtype selection with category, region, text and completion filters', () => {
     const catalog = JSON.parse(readFileSync('public/catalogs/botw.json', 'utf8')) as CatalogPoint[]
     const rows = resolveRows(undefined, catalog, [])
@@ -20,7 +52,6 @@ describe('exploration filters', () => {
       const expected = surface.filter(r => types.includes(chestType('botw', r.point)))
       expect(filterRows(rows, filters)).toEqual(expected)
       expect(filterRows(rows, { ...filters, chestTypes: undefined })).toEqual(surface)
-      expect(filterRows(rows, filters, undefined, 'totk')).toEqual(surface)
     }
     const filters = { ...view, categories: ['chest'], chestTypes: ['skull', 'collaboration'] as const }
     const tower = catalog.find(p => p.category === 'tower' && p.region === 'Hebra Tower')!

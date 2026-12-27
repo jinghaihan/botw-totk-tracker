@@ -294,7 +294,7 @@ function select(id: string, fromChecklist = false) {
   detailFromChecklist.value = fromChecklist
   detailOpen.value = true
   const point = points.value.find(p => p.id === id)
-  const parent = point?.parentId ? points.value.find(p => p.id === point.parentId) : undefined
+  const parent = point?.interior && point.parentId ? points.value.find(p => p.id === point.parentId) : undefined
   const target = parent ?? point
   if (target?.at) {
     if (compact.value)
@@ -457,7 +457,7 @@ onBeforeUnmount(() => {
             <TabsContent value="discover" class="discover-content">
               <CategoryPicker v-model="view.categories" :items="categoryItems">
                 <template #actions="{ item }">
-                  <ChestTypePicker v-if="game === 'botw' && item.id === 'chest'" v-model="view.chestTypes" />
+                  <ChestTypePicker v-if="item.id === 'chest'" v-model="view.chestTypes" :game="game" />
                 </template>
               </CategoryPicker>
             </TabsContent>
@@ -542,7 +542,7 @@ onBeforeUnmount(() => {
           <div class="mobile-sheet-body">
             <CategoryPicker v-model="view.categories" :items="categoryItems">
               <template #actions="{ item }">
-                <ChestTypePicker v-if="game === 'botw' && item.id === 'chest'" v-model="view.chestTypes" />
+                <ChestTypePicker v-if="item.id === 'chest'" v-model="view.chestTypes" :game="game" />
               </template>
             </CategoryPicker>
           </div>

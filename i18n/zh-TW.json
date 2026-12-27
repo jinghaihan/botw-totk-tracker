@@ -317,6 +317,7 @@
     "guide": "查看攻略",
     "video-guide": "查看影片",
     "video-shrine-guide": "查看神廟影片",
+    "temple-chests": "神殿寶箱",
     "divine-beast-chests": "神獸寶箱",
     "final-trial-chests": "最終考驗寶箱",
     "change-shrine-state": "調整神廟狀態"
@@ -605,6 +606,7 @@
     "ordinary": "普通",
     "skull": "骷髏",
     "ex": "EX",
+    "amiibo": "傳說裝備",
     "collaboration": "聯動",
     "all": "全部類型",
     "none": "不顯示寶箱",
