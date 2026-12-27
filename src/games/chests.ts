@@ -1,6 +1,6 @@
 import type { CatalogPoint, ChestType, GameId } from '@/domain/game'
 
-type ChestPoint = Pick<CatalogPoint, 'category' | 'key' | 'amiiboChest'>
+type ChestPoint = Pick<CatalogPoint, 'category' | 'key' | 'legendaryChest'>
 
 export function isExChest(game: GameId, point: ChestPoint) {
   // The DLC uses these EX chest actors, including the Travel Medallion's long chest.
@@ -21,7 +21,7 @@ export function isSkullChest(game: GameId, point: ChestPoint) {
 
 export function chestType(game: GameId, point: ChestPoint): ChestType {
   if (game === 'totk')
-    return point.category === 'chest' && point.amiiboChest ? 'amiibo' : 'ordinary'
+    return point.category === 'chest' && point.legendaryChest ? 'amiibo' : 'ordinary'
   return isSkullChest(game, point) ? 'skull' : isExChest(game, point) ? 'ex' : isCollaborationChest(game, point) ? 'collaboration' : 'ordinary'
 }
 

@@ -97,7 +97,7 @@ export function categoryIcon(game: GameId, category: string) {
   return `i-hyrule:${categoryIconName(game, category)}`
 }
 
-export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key' | 'amiiboChest'>): ExplorationIcon {
+export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key' | 'legendaryChest'>): ExplorationIcon {
   if (point.category === 'chest')
     return chestTypeIcons[chestType(game, point)]
   if (game === 'totk' && point.category === 'korok' && point.rule === 'enum' && point.values?.includes('Clear'))
@@ -106,6 +106,6 @@ export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'ca
   return icon ?? categoryIconName(game, point.category)
 }
 
-export function pointIcon(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key' | 'amiiboChest'>) {
+export function pointIcon(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key' | 'legendaryChest'>) {
   return `i-hyrule:${pointIconName(game, point)}`
 }

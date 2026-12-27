@@ -19,7 +19,9 @@ export function linkTotkChests(rows) {
       chest(id).parentId = parent
   }
 
-  // Use amiibo gear from both games, including the Awakening set, independent of translated reward names.
-  for (const id of Object.keys(placements.amiiboRewards))
-    chest(id).amiiboChest = true
+  // Both reward pools share one marker, independent of translated item names.
+  for (const rewards of [placements.amiiboRewards, placements.botwDlcRewards]) {
+    for (const id of Object.keys(rewards))
+      chest(id).legendaryChest = true
+  }
 }

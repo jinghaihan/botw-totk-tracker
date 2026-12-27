@@ -10,10 +10,10 @@ import { snapshot } from './helpers/snapshot'
 
 const view = { categories: null, status: 'all' as const, layer: 'surface' as const, search: '' }
 describe('exploration filters', () => {
-  it('filters TOTK legacy amiibo gear without hiding other categories', () => {
+  it('filters TOTK legendary gear without hiding other categories', () => {
     const catalog = JSON.parse(readFileSync('public/catalogs/totk.json', 'utf8')) as CatalogPoint[]
     const rows = resolveRows(undefined, catalog, [])
-    const layers = { surface: 12, sky: 0, depths: 20 }
+    const layers = { surface: 22, sky: 0, depths: 28 }
     for (const layer of ['surface', 'sky', 'depths'] as const) {
       const filters = { ...view, layer, categories: ['chest'] }
       const all = filterRows(rows, filters, undefined, 'totk')
@@ -21,7 +21,7 @@ describe('exploration filters', () => {
       const ordinary = filterRows(rows, { ...filters, chestTypes: ['ordinary'] }, undefined, 'totk')
       expect(ex).toHaveLength(layers[layer])
       expect(ex.length + ordinary.length).toBe(all.length)
-      expect(ex.every(r => !r.point.interior && r.point.amiiboChest)).toBe(true)
+      expect(ex.every(r => !r.point.interior && r.point.legendaryChest)).toBe(true)
     }
     const mixed = filterRows(rows, { ...view, categories: ['chest', 'tower'], chestTypes: [] }, undefined, 'totk')
     expect(mixed.map(r => r.point.category)).toEqual(Array.from({ length: 15 }).fill('tower'))

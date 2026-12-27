@@ -2,6 +2,7 @@ import type { EquipmentPointDetails } from './equipment'
 import type { MaterialPointDetails } from './material'
 
 export const botwChestTypes = ['ordinary', 'skull', 'ex', 'collaboration'] as const
+// Keep the original TOTK filter key for saved views and exported backups.
 export const chestTypes = [...botwChestTypes, 'amiibo'] as const
 export type ChestType = typeof chestTypes[number]
 
@@ -43,7 +44,7 @@ export interface CatalogPoint {
   equipmentLabel?: { weapon: string, arrow: string }
   material?: MaterialPointDetails
   equipmentSource?: EquipmentPointDetails
-  amiiboChest?: boolean
+  legendaryChest?: boolean
   interior?: boolean
   parentId?: string
   rule?: 'positive' | 'boolean' | 'guid' | 'enum' | 'manual'

@@ -81,5 +81,25 @@
     "chest:15622496415701528934": "Armor_1096_Lower",
     "chest:11570166479957729423": "Armor_1096_Head",
     "chest:14038015771155802050": "Armor_1096_Upper"
+  },
+  "botwDlcRewards": {
+    "chest:9535335972037134599": "Armor_179_Upper",
+    "chest:14542650494959010530": "Armor_175_Upper",
+    "chest:5495107042726629995": "Armor_171_Head",
+    "chest:10478592228706680335": "Armor_171_Lower",
+    "chest:10511515528676081454": "Armor_174_Head",
+    "chest:8119708274520198789": "Armor_174_Upper",
+    "chest:16185662721312603776": "Armor_171_Upper",
+    "chest:18006384683146989418": "Armor_174_Lower",
+    "chest:7837923794869725676": "Armor_179_Lower",
+    "chest:15769874940422541177": "Armor_179_Head",
+    "chest:12672976803066824441": "Armor_172_Head",
+    "chest:15916272138311125767": "Armor_180_Head",
+    "chest:12537729036166178933": "Armor_180_Lower",
+    "chest:8171244500826954530": "Armor_176_Head",
+    "chest:4955059399291122995": "Armor_178_Head",
+    "chest:3925174201382062970": "Armor_177_Head",
+    "chest:7369354365359346845": "Armor_180_Upper",
+    "chest:3538044605345659608": "Armor_173_Head"
   }
 }
