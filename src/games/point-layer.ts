@@ -3,6 +3,7 @@ import type { GameId } from '@/domain/game'
 import type { FocusPadding } from '@/games/map-focus'
 import * as L from 'leaflet'
 import { worldToMap } from '@/domain/coordinates'
+import { shrineState } from '@/domain/exploration'
 import { isRollingPuzzle } from '@/domain/game'
 import { materialTimeRanges } from '@/domain/material'
 import { pointCategoryLabel } from '@/games/catalog'
@@ -205,7 +206,7 @@ export class PointLayer {
         icon.append(glyph)
       }
       else {
-        icon.innerHTML = mapMarkerSvg(this.game, row.point, row.status, row.annotation?.discovered)
+        icon.innerHTML = mapMarkerSvg(this.game, row.point, row.status, shrineState(row) === 'discovered')
       }
       const label = document.createElement('span')
       label.textContent = title

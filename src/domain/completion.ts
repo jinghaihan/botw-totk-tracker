@@ -11,6 +11,13 @@ export function createProgressReader(snapshot: GameSnapshot) {
     return cache.get(name)!
   }
   const value = (key: string | number) => snapshot.scalars?.[String(typeof key === 'number' ? key : hash(key))]
+  function shrineDiscovered(point: CatalogPoint) {
+    if (snapshot.game !== 'totk' || point.category !== 'shrine' || point.rule === 'manual' || typeof point.key !== 'string')
+      return undefined
+    const dungeon = /^DungeonState\.(Dungeon\d+)$/.exec(point.key)?.[1]
+    const visited = dungeon && value(`IsVisitLocation.${dungeon}`)
+    return visited === undefined ? undefined : visited === 1
+  }
   function status(point: CatalogPoint): PointStatus | undefined {
     if (point.rule === 'manual' || point.key === undefined)
       return undefined
@@ -19,11 +26,26 @@ export function createProgressReader(snapshot: GameSnapshot) {
     if (point.rule === 'guid') {
       if (!snapshot.guids)
         return undefined
-      return [String(point.key), ...point.alternateKeys ?? []].some(key => guids.has(key.replace('guid:', ''))) ? 'complete' : 'incomplete'
+      // Some field placements (notably temple chests) use a dedicated flag
+      // instead of the GUID list. Each actor variant has its own storage.
+      const opened = [String(point.key), ...point.alternateKeys ?? []].some((key) => {
+        const id = key.replace(/^guid:/, '')
+        if (snapshot.game === 'totk' && point.category === 'chest') {
+          const flag = value(`IsTreasureBoxOpen.${id}`)
+          if (flag !== undefined)
+            return flag === 1
+        }
+        return guids.has(id)
+      })
+      return opened ? 'complete' : 'incomplete'
     }
     const actual = value(point.key)
-    if (actual === undefined)
-      return undefined
+    if (actual === undefined) {
+      if (snapshot.game !== 'totk' || point.category !== 'chest')
+        return undefined
+      const id = /^IsTreasureBoxOpen\.(\d+)$/.exec(String(point.key))?.[1]
+      return id && guids.has(id) ? 'complete' : undefined
+    }
     if (snapshot.game === 'totk' && point.category === 'tablet' && actual !== hash('Complete'))
       return undefined
     if (point.values?.length)
@@ -44,5 +66,5 @@ export function createProgressReader(snapshot: GameSnapshot) {
     const states = children.map(status)
     return { total: children.length, opened: states.filter(s => s === 'complete').length, complete: states.includes(undefined) ? undefined : states.every(s => s === 'complete') }
   }
-  return { hash, status, shrineChests }
+  return { hash, status, shrineChests, shrineDiscovered }
 }

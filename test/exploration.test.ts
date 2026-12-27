@@ -172,6 +172,23 @@ it('shows points as unfinished when browsing without a save', () => {
   expect(resolveRows(undefined, points, [])).toEqual([{ point: points[0], status: 'incomplete' }])
 })
 
+it('reads TOTK shrine visits independently of clears and respects manual discovery overrides', () => {
+  const save = snapshot({ game: 'totk' })
+  const { hash } = createProgressReader(save)
+  const points: CatalogPoint[] = ['Appear', 'Open', 'Enter', 'Clear'].map((state, index) => {
+    const dungeon = `Dungeon00${index}`
+    const key = `DungeonState.${dungeon}`
+    save.scalars[hash(key)] = hash(state)
+    save.scalars[hash(`IsVisitLocation.${dungeon}`)] = Number(state !== 'Appear')
+    return { id: `shrine:${dungeon}`, category: 'shrine', name: dungeon, key, values: ['Clear'], rule: 'enum' }
+  })
+  const rows = resolveRows(save, points, [])
+  expect(rows.map(shrineState)).toEqual(['undiscovered', 'discovered', 'discovered', 'complete'])
+  expect(categoryProgress(rows).get('shrine')).toEqual({ done: 1, total: 4 })
+  const overridden = resolveRows(save, points, [{ profileId: 'p', pointId: points[1]!.id, discovered: false, updatedAt: '' }])
+  expect(shrineState(overridden[1]!)).toBe('undiscovered')
+})
+
 it('keeps shrine discovery separate from completion counts and chest records', () => {
   const points: CatalogPoint[] = ['a', 'b', 'c'].map(id => ({ id, name: id, category: 'shrine' }))
   const rows = resolveRows(undefined, points, [

@@ -6,6 +6,7 @@ import { createProgressReader } from './completion'
 export interface ProgressRow {
   point: CatalogPoint
   automatic?: PointStatus
+  automaticDiscovery?: boolean
   status: PointStatus
   annotation?: PointAnnotation
   chests?: { total: number | null, opened: number | null, complete: boolean | undefined }
@@ -13,10 +14,11 @@ export interface ProgressRow {
 
 export type ShrineState = 'undiscovered' | 'discovered' | 'complete'
 
-export function shrineState(row: Pick<ProgressRow, 'point' | 'status' | 'annotation'>): ShrineState | undefined {
+export function shrineState(row: Pick<ProgressRow, 'point' | 'status' | 'annotation' | 'automaticDiscovery'>): ShrineState | undefined {
   if (row.point.category !== 'shrine')
     return undefined
-  return row.status === 'complete' ? 'complete' : row.annotation?.discovered ? 'discovered' : 'undiscovered'
+  const discovered = row.annotation?.discovered ?? row.automaticDiscovery
+  return row.status === 'complete' ? 'complete' : discovered ? 'discovered' : 'undiscovered'
 }
 
 export function trackableRows(rows: ProgressRow[]) {
@@ -69,7 +71,9 @@ export function resolveRows(snapshot: GameSnapshot | undefined, points: CatalogP
         annotation = alternate
     }
     const status = annotation?.status ?? automatic ?? 'incomplete'
-    const row = { point, automatic, status, annotation }
+    const row: ProgressRow = { point, automatic, status, annotation }
+    if (point.category === 'shrine')
+      row.automaticDiscovery = reader?.shrineDiscovered(point)
     if (point.parentId) {
       const siblings = children.get(point.parentId) ?? []
       siblings.push(row)

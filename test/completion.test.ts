@@ -13,6 +13,28 @@ describe('completion evidence', () => {
     const reader = createProgressReader(snapshot({ game: 'totk', guids: ['17027564096477698406'] }))
     expect(reader.status({ id: 'a', name: 'a', category: 'chest', key: 'guid:17027564096477698406', rule: 'guid' })).toBe('complete')
   })
+  it('prefers TOTK chest opening flags for field actors and falls back to GUIDs per variant', () => {
+    const id = '15483674811188868433'
+    const chest: CatalogPoint = { id: `chest:${id}`, name: 'Arrows', category: 'chest', key: `guid:${id}`, rule: 'guid' }
+    const save = snapshot({ game: 'totk' })
+    const reader = createProgressReader(save)
+    const flag = reader.hash(`IsTreasureBoxOpen.${id}`)
+    save.scalars[flag] = 1
+    expect(reader.status(chest)).toBe('complete')
+    expect(reader.status({ ...chest, rule: 'manual' })).toBeUndefined()
+    save.scalars[flag] = 0
+    const withGuids = createProgressReader({ ...save, guids: [id, '99'] })
+    expect(withGuids.status(chest)).toBe('incomplete')
+    expect(withGuids.status({ ...chest, alternateKeys: ['guid:99'] })).toBe('complete')
+    save.scalars[reader.hash('IsTreasureBoxOpen.98')] = 1
+    expect(reader.status({ ...chest, alternateKeys: ['guid:98'] })).toBe('complete')
+  })
+  it('recognizes a TOTK interior chest GUID without inferring an opening from a missing flag', () => {
+    const chest: CatalogPoint = { id: 'chest:123', name: 'Chest', category: 'chest', key: 'IsTreasureBoxOpen.123', rule: 'boolean' }
+    const save = snapshot({ game: 'totk' })
+    expect(createProgressReader(save).status(chest)).toBeUndefined()
+    expect(createProgressReader({ ...save, guids: ['123'] }).status(chest)).toBe('complete')
+  })
   it('keeps BOTW shrine completion separate from its all-chests flag', () => {
     const state = snapshot()
     const reader = createProgressReader(state)

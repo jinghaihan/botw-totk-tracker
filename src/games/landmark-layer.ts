@@ -2,6 +2,7 @@ import type { ProgressRow } from '@/domain/exploration'
 import type { GameId } from '@/domain/game'
 import * as L from 'leaflet'
 import { worldToMap } from '@/domain/coordinates'
+import { shrineState } from '@/domain/exploration'
 import { mapMarkerSvg } from '@/games/map-marker'
 
 export interface LandmarkLayerOptions {
@@ -40,7 +41,7 @@ export class LandmarkLayer {
     for (const row of visible) {
       const { point, status } = row
       const selected = selectedId === point.id
-      const html = mapMarkerSvg(this.game, point, status, row.annotation?.discovered)
+      const html = mapMarkerSvg(this.game, point, status, shrineState(row) === 'discovered')
       const className = `map-marker map-landmark-marker ${status}${selected ? ' selected' : ''}`
       const content = className + html + point.name
       const cached = this.cache.get(point.id)

@@ -1,6 +1,6 @@
 import type { CatalogPoint, GameSnapshot, PointAnnotation } from './game'
 import type { ZeldaNotesMappedProgress } from './zelda-notes'
-import { resolveRows } from './exploration'
+import { resolveRows, shrineState } from './exploration'
 
 export interface ZeldaNotesConflict {
   point: CatalogPoint
@@ -29,7 +29,7 @@ export function planZeldaNotesSync(progress: ZeldaNotesMappedProgress, catalog: 
   const conflicts: ZeldaNotesConflict[] = []
   for (const row of resolveRows(options.snapshot, catalog, records)) {
     if (row.point.category === 'shrine') {
-      if (discovery.get(row.point.id) === false && (row.status === 'complete' || row.annotation?.discovered))
+      if (discovery.get(row.point.id) === false && shrineState(row) !== 'undiscovered')
         conflicts.push({ point: row.point, local: row.status === 'complete' ? 'complete' : 'discovered', official: 'undiscovered' })
     }
     else if (row.status === 'complete' && progress.completion[row.point.id] === 'incomplete') {
