@@ -5,6 +5,7 @@ import { inject, onScopeDispose } from 'vue'
 export interface MapCanvasContext {
   map: ShallowRef<L.Map | undefined>
   host: Ref<HTMLElement | undefined>
+  layerHost: Ref<HTMLElement | undefined>
   invalidate: () => void
   updatePanBounds: () => void
   setHasPathControls: (owner: symbol, open: boolean) => void

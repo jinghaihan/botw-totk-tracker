@@ -24,6 +24,7 @@ describe('shared map controls', () => {
     const context = {
       map: shallowRef(),
       host: ref<HTMLElement>(),
+      layerHost: ref<HTMLElement>(),
       invalidate() {},
       updatePanBounds() {},
       setHasPathControls(owner: symbol, open: boolean) {

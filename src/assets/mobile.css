@@ -211,27 +211,57 @@
     height: 44px;
     min-width: 44px;
   }
-  .mobile-map-layers {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 20;
-    gap: 0;
-    padding: 4px;
-    background: #1e2125f5;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-  }
-  .mobile-map-layers button {
-    min-height: 40px;
-    padding: 0 14px;
-    border: 0;
-    font-size: 13px;
-  }
   .map-controls {
     right: 16px;
     bottom: 32px;
     --map-button-size: 44px;
+  }
+  .map-layer-switch button {
+    font-size: 19px;
+  }
+  body:has(.point-detail) .map-controls:has(.map-layer-switch) {
+    top: 14px;
+    bottom: auto;
+    flex-direction: row;
+  }
+  body:has(.point-detail) .map-shell:has(.map-layer-switch) .region-floating {
+    max-width: calc(100% - 144px);
+  }
+  @media (max-height: 690px) {
+    .mobile-bottom-drawer .map-controls {
+      flex-direction: row;
+    }
+  }
+  @media (min-height: 500px) and (max-height: 620px) {
+    body:has(.map-layer-switch) .point-detail {
+      max-height: calc(100dvh - var(--mobile-nav-height) - 216px);
+    }
+  }
+  @media (max-height: 499px) {
+    .map-controls:has(.map-layer-switch) {
+      flex-direction: row;
+    }
+    .map-controls:has(.map-layer-switch) :is(.map-control-stack, .leaflet-bar) {
+      display: flex;
+    }
+    .map-controls:has(.map-layer-switch)
+      :is(.map-reset, .map-layer-switch button:not(:last-child), .leaflet-bar a:first-child) {
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+    .map-layer-switch button:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+    .map-layer-switch button:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+    body:has(.point-detail) .map-controls:has(.map-layer-switch) {
+      top: 5px;
+    }
+    body:has(.point-detail) .map-shell:has(.map-layer-switch) .region-floating {
+      top: 5px;
+      max-width: calc(100% - 320px);
+    }
   }
   .map-coordinates {
     display: none;

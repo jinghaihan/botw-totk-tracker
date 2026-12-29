@@ -19,6 +19,7 @@ const props = defineProps<{
 }>()
 
 const host = ref<HTMLElement>()
+const layerHost = ref<HTMLElement>()
 const zoomHost = ref<HTMLElement>()
 const mapRef = shallowRef<L.Map>()
 const tileError = ref(false)
@@ -94,6 +95,7 @@ function invalidate() {
 provide(MAP_CANVAS_KEY, {
   map: mapRef,
   host,
+  layerHost,
   invalidate,
   updatePanBounds,
   setHasPathControls(owner: symbol, open: boolean) {
@@ -178,6 +180,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <div class="map-controls" role="group" :aria-label="t('map.title')">
+      <div ref="layerHost" class="map-layer-host" />
       <div class="map-control-stack">
         <button class="map-reset icon-button" :aria-label="t('map.reset-view')" :title="t('map.reset-view')" @click="resetView">
           <span class="i-lucide:scan" aria-hidden="true" />

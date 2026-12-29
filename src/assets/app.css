@@ -463,7 +463,6 @@ summary {
   pointer-events: none;
 }
 .exploration-panel,
-.mobile-map-layers,
 .explorer .hero-path-player {
   pointer-events: auto;
 }
@@ -530,25 +529,6 @@ summary {
 .exploration-body[data-state='open'] {
   display: flex;
   flex-direction: column;
-}
-.filter-layers {
-  display: flex;
-  flex: none;
-  gap: 6px;
-  padding: 10px 16px 4px;
-}
-.filter-layers button {
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  color: var(--ink);
-  background: transparent;
-  font-size: 11px;
-  min-height: 32px;
-  flex: 1;
-}
-.filter-layers button:hover,
-.filter-layers button[data-state='on'] {
-  background: #d1bb861a;
 }
 .filter-completed {
   display: flex;
@@ -2009,10 +1989,16 @@ summary {
 }
 .map-controls {
   --map-button-size: var(--control-compact-height);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   position: absolute;
   right: 22px;
   bottom: max(56px, calc(env(safe-area-inset-bottom) + 34px));
   z-index: 15;
+}
+.map-layer-host:empty {
+  display: none;
 }
 .map-control-stack {
   overflow: hidden;
@@ -2026,6 +2012,7 @@ summary {
   float: none;
   box-shadow: none;
 }
+.map-layer-switch button,
 .map-control-stack .map-reset,
 .map-zoom .leaflet-bar a {
   display: flex;
@@ -2042,16 +2029,70 @@ summary {
   font-size: 20px;
   line-height: 1;
 }
+.map-layer-switch button:not(:last-child),
 .map-control-stack .map-reset,
 .map-zoom .leaflet-bar a:first-child {
   border-bottom: 1px solid var(--line);
 }
+.map-layer-switch button:enabled:hover,
 .map-control-stack .map-reset:hover,
 .map-zoom .leaflet-bar a:not(.leaflet-disabled):hover {
   background: #ffffff12;
 }
+.map-layer-switch button:disabled,
 .map-zoom .leaflet-bar .leaflet-disabled {
   opacity: 0.4;
+}
+.map-layer-switch {
+  overflow: visible;
+}
+.map-layer-switch button {
+  position: relative;
+  font-size: 16px;
+  color: #bec4cc;
+}
+.map-layer-switch button:first-child {
+  border-radius: 6px 6px 0 0;
+}
+.map-layer-switch button:last-child {
+  border-radius: 0 0 6px 6px;
+}
+.map-layer-switch button[data-state='on'],
+.map-layer-switch button[data-state='on']:hover {
+  color: var(--accent);
+  background: #d1bb8624;
+}
+.map-layer-switch button::before {
+  content: attr(aria-label);
+  display: none;
+  position: absolute;
+  right: calc(100% + 8px);
+  border-radius: var(--radius-control);
+  padding: 6px 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.map-layer-switch button:focus-visible::before {
+  display: block;
+}
+@media (hover: hover) {
+  .map-layer-switch button:hover::before {
+    display: block;
+  }
+}
+@media (min-width: 761px) and (max-height: 560px) {
+  body:has(.point-detail) .map-controls {
+    flex-direction: row;
+  }
+}
+@media (min-width: 761px) and (min-height: 561px) {
+  body:has(.map-layer-switch) .point-detail {
+    max-height: calc(100dvh - 292px);
+  }
 }
 .map-controls :focus-visible {
   outline-offset: -3px;

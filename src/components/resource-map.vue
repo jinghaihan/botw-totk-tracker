@@ -3,9 +3,9 @@ import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
-import { ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import EquipmentBrowser from '@/components/equipment-browser.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
+import MapLayerSwitch from '@/components/map-layer-switch.vue'
 import MaterialBrowser from '@/components/material-browser.vue'
 import PointDetail from '@/components/point-detail.vue'
 import { useMapCanvas } from '@/composables/map-canvas'
@@ -27,8 +27,7 @@ const mapCanvas = useMapCanvas()
 const { points, rows: catalogRows, saving, creatingProfile, toggleCompletion, setShrineState } = useMapCatalog()
 const allRows = shallowRef<ProgressRow[]>([])
 const rows = shallowRef<ProgressRow[]>([])
-const layers = ['sky', 'surface', 'depths'] as const
-const availableLayers = computed(() => new Set(allRows.value.map(row => row.point.layer)))
+const availableLayers = computed(() => new Set(allRows.value.map(row => row.point.layer ?? 'surface')))
 const landmarkCategories = useLocalStorage<string[]>(`zelda-notes:${props.kind}-landmarks${props.game === 'totk' ? '-totk' : ''}`, props.game === 'totk' ? [...defaultMaterialLandmarkCategories, 'lightroot'] : [...defaultMaterialLandmarkCategories])
 const landmarkMenuOpen = ref(false)
 const selected = ref('')
@@ -166,15 +165,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-show="active" class="explorer material-map" :class="{ 'equipment-map': kind === 'equipment' }">
+    <MapLayerSwitch v-if="active && game === 'totk'" v-model="layer" :available="availableLayers" />
     <aside v-show="compact ? !detailOpen : panelOpen" ref="sidebar" class="exploration-panel material-panel" :class="{ 'equipment-panel': kind === 'equipment' }" :aria-label="title">
       <slot v-if="!compact" name="drawer-top" />
       <header class="material-panel-heading">
         <h2>{{ title }}</h2>
-        <ToggleGroupRoot v-if="game === 'totk' && allRows.length" :model-value="activeLayer" type="single" class="filter-layers" :aria-label="t('map.layers')" @update:model-value="value => { if (value === 'sky' || value === 'surface' || value === 'depths') layer = value }">
-          <ToggleGroupItem v-for="value in layers" :key="value" :value="value" :disabled="!availableLayers.has(value)">
-            {{ t(`map.${value}`) }}
-          </ToggleGroupItem>
-        </ToggleGroupRoot>
         <MapLandmarkMenu
           v-model="landmarkCategories" v-model:open="landmarkMenuOpen" :game="game"
           :categories="availableLandmarkCategories" :compact="compact"

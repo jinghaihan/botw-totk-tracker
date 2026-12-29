@@ -23,6 +23,7 @@ declare module 'vue' {
     ImportPanel: typeof import('./../components/import-panel.vue')['default']
     MapCanvas: typeof import('./../components/map-canvas.vue')['default']
     MapLandmarkMenu: typeof import('./../components/map-landmark-menu.vue')['default']
+    MapLayerSwitch: typeof import('./../components/map-layer-switch.vue')['default']
     MaterialBrowser: typeof import('./../components/material-browser.vue')['default']
     MaterialDetails: typeof import('./../components/material-details.vue')['default']
     NotesSyncConflicts: typeof import('./../components/notes-sync-conflicts.vue')['default']

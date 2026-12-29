@@ -172,9 +172,6 @@ const label = computed(() => props.options.find(o => o.id === props.selected)?.n
   background-color: #1e2125f5;
   box-shadow: 0 3px 12px #07090b40;
 }
-.mobile-map-layers + .region-floating {
-  top: 74px;
-}
 .mobile-sheet .region-picker {
   margin-top: 0;
 }

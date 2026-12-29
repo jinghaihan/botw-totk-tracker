@@ -2,7 +2,7 @@
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
-import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
+import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useMapCatalog } from '@/composables/map-catalog'
@@ -22,6 +22,7 @@ import { db, defaultView, updateProfileView } from '@/storage/profiles'
 import CategoryPicker from './category-picker.vue'
 import ChestTypePicker from './chest-type-picker.vue'
 import HeroPathPlayer from './hero-path-player.vue'
+import MapLayerSwitch from './map-layer-switch.vue'
 import PointDetail from './point-detail.vue'
 import RegionPicker from './region-picker.vue'
 
@@ -201,6 +202,13 @@ function focusPadding() {
     top: document.querySelector('.app-header')?.getBoundingClientRect(),
     bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
   })
+}
+
+function changeLayer(layer: MapLayer) {
+  detailOpen.value = false
+  selected.value = ''
+  focus.value = undefined
+  view.value.layer = layer
 }
 
 function changeRegion(id?: string) {
@@ -390,6 +398,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-show="active" class="explorer" :class="{ 'mobile-list': compact && mobilePage === 'checklist' }">
+    <MapLayerSwitch v-if="active && game === 'totk'" :model-value="view.layer" @update:model-value="changeLayer" />
     <CollapsibleRoot v-show="compact ? mobilePage === 'checklist' : panelOpen" v-model:open="listOpen" class="exploration-panel explorer-drawer">
       <slot v-if="!compact" name="drawer-top">
         <header class="exploration-heading">
@@ -426,17 +435,6 @@ onBeforeUnmount(() => {
               </SwitchRoot>
             </div>
           </div>
-          <ToggleGroupRoot v-if="!compact && game === 'totk'" :model-value="view.layer" type="single" class="filter-layers" :aria-label="t('map.layers')" @update:model-value="value => { if (value === 'sky' || value === 'surface' || value === 'depths') view.layer = value }">
-            <ToggleGroupItem value="sky">
-              {{ t('map.sky') }}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="surface">
-              {{ t('map.surface') }}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="depths">
-              {{ t('map.depths') }}
-            </ToggleGroupItem>
-          </ToggleGroupRoot>
           <TabsRoot v-model="panelTab" class="exploration-tabs">
             <div v-if="!compact" class="exploration-tab-bar">
               <TabsList class="panel-tabs" :aria-label="t('explore.views')">
@@ -499,17 +497,6 @@ onBeforeUnmount(() => {
         </template>
       </CollapsibleContent>
     </CollapsibleRoot>
-    <ToggleGroupRoot v-if="compact && mobilePage === 'map' && game === 'totk'" :model-value="view.layer" type="single" class="mobile-map-layers filter-layers" :aria-label="t('map.layers')" @update:model-value="value => { if (value === 'sky' || value === 'surface' || value === 'depths') view.layer = value }">
-      <ToggleGroupItem value="sky">
-        {{ t('map.sky') }}
-      </ToggleGroupItem>
-      <ToggleGroupItem value="surface">
-        {{ t('map.surface') }}
-      </ToggleGroupItem>
-      <ToggleGroupItem value="depths">
-        {{ t('map.depths') }}
-      </ToggleGroupItem>
-    </ToggleGroupRoot>
     <RegionPicker v-if="tower && (compact ? mobilePage === 'map' : !panelOpen)" class="region-floating" v-bind="regionPicker" @change="changeRegion" />
     <DialogRoot v-if="compact" v-model:open="filtersOpen">
       <DialogPortal>
