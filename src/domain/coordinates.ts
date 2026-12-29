@@ -13,3 +13,9 @@ export function tileUrl(game: 'botw' | 'totk', layer: 'surface' | 'sky' | 'depth
     ? 'https://objmap.zeldamods.org/game_files/maptex/{z}/{x}/{y}.png'
     : `https://objmap-totk.zeldamods.org/game_files/map/${{ surface: 'Ground', sky: 'Sky', depths: 'Depths' }[layer]}/maptex/{z}/{x}/{y}.webp`
 }
+
+export function totkResourceUrl(at: [number, number], id: string) {
+  if (id.startsWith('shop:') || id.startsWith('bargainer:'))
+    return 'https://docs.google.com/spreadsheets/d/1fBvQ17WHP3ASgtO8ode_rf1g4DfEHErMrHwwLppNTJM'
+  return `https://objmap-totk.zeldamods.org/#/map/z7,${at[0]},${at[1]}?q=${encodeURIComponent(id)}`
+}

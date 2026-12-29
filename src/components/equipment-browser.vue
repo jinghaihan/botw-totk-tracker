@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import type { EquipmentDataset, EquipmentDefinition, EquipmentKind } from '@/domain/equipment'
 import type { ProgressRow } from '@/domain/exploration'
-import type { GameMode } from '@/domain/game'
+import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import { useMeasuredList } from '@/composables/measured-list'
+import { coordinateLabel } from '@/domain/coordinates'
 import { equipmentModifierKey, searchEquipment } from '@/domain/equipment'
 import { equipmentIconStyle, equipmentRows, equipmentSourceIcon, loadEquipment } from '@/games/equipment'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import '@/assets/equipment.css'
 
-const props = defineProps<{ active: boolean, selected: string, mode: GameMode }>()
-const emit = defineEmits<{ rows: [rows: ProgressRow[]], select: [id: string] }>()
+const props = defineProps<{ game: GameId, layer: MapLayer, active: boolean, selected: string, mode: GameMode }>()
+const emit = defineEmits<{ rows: [visible: ProgressRow[], all: ProgressRow[]], select: [id: string] }>()
 const data = shallowRef<EquipmentDataset>()
 const loading = ref(false)
 const failed = ref(false)
@@ -24,14 +25,18 @@ const kinds: EquipmentKind[] = ['weapon', 'bow', 'shield', 'armor']
 const item = computed(() => data.value?.items.find(item => item.id === chosen.value))
 const items = computed(() => searchEquipment(data.value?.items ?? [], query.value, kind.value || undefined))
 const allRows = computed(() => data.value && item.value ? equipmentRows(data.value, item.value, props.mode, currentLocale.value) : [])
-const sourceKinds = computed(() => [...new Set(allRows.value.map(row => row.point.equipmentSource!.location.kind))])
-const rows = computed(() => sourceKind.value ? allRows.value.filter(row => row.point.equipmentSource!.location.kind === sourceKind.value) : allRows.value)
+const layerRows = computed(() => allRows.value.filter(row => row.point.layer === props.layer))
+const sourceKinds = computed(() => [...new Set(layerRows.value.map(row => row.point.equipmentSource!.location.kind))])
+const rows = computed(() => sourceKind.value ? layerRows.value.filter(row => row.point.equipmentSource!.location.kind === sourceKind.value) : layerRows.value)
 const virtual = useMeasuredList<ProgressRow | EquipmentDefinition>(list, () => item.value ? rows.value : items.value, () => item.value ? 72 : 64, { scrollElement: () => item.value ? browser.value : list.value })
 const visibleItems = computed(() => virtual.indices.value.map(index => ({ entry: items.value[index], index })))
 const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: rows.value[index], index })))
 const upgrades = computed(() => item.value?.upgrades?.filter(upgrade => upgrade.stars > 0) ?? [])
-watch(rows, rows => emit('rows', rows), { immediate: true })
-watch([query, kind, sourceKind], () => {
+watch(() => props.layer, () => {
+  sourceKind.value = ''
+})
+watch([rows, allRows], ([visible, all]) => emit('rows', visible, all), { immediate: true })
+watch([query, kind, sourceKind, () => props.layer], () => {
   const target = chosen.value ? browser.value : list.value
   target?.scrollTo({ top: 0 })
 })
@@ -60,7 +65,7 @@ async function load() {
   loading.value = true
   failed.value = false
   try {
-    data.value = await loadEquipment()
+    data.value = await loadEquipment(props.game)
   }
   catch { failed.value = true }
   finally { loading.value = false }
@@ -91,7 +96,7 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
       </button>
       <span class="material-icon" :style="equipmentIconStyle(item.icon, 42)" aria-hidden="true" />
       <div class="material-selected-copy">
-        <strong>{{ item.names[currentLocale] }}</strong><small>{{ t(`gear.${item.kind}`) }} · {{ t('material.locations', { count: allRows.length }) }}</small>
+        <strong>{{ item.names[currentLocale] }}</strong><small>{{ t(`gear.${item.kind}`) }}<template v-if="item.variant"> · {{ t(`journal.${item.variant}`) }}</template> · {{ t('material.locations', { count: game === 'totk' ? rows.length : allRows.length }) }}</small>
       </div>
     </div>
     <div v-if="item" class="equipment-info">
@@ -137,7 +142,7 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
         </div>
         <button v-for="{ entry, index } in visibleItems" :key="entry.id" :data-virtual-index="index" :data-item-id="entry.id" type="button" class="material-choice equipment-choice" @click="choose(entry.id)">
           <span class="material-icon" :style="equipmentIconStyle(entry.icon)" aria-hidden="true" />
-          <span class="point-copy"><strong>{{ entry.names[currentLocale] }}</strong><small>{{ t(`gear.${entry.kind}`) }}<template v-if="entry.kind === 'armor'"> · {{ t('gear.defense') }} {{ entry.defense }}</template><template v-else> · {{ entry.guard ?? entry.attack }}<template v-if="entry.arrows && entry.arrows > 1"> × {{ entry.arrows }}</template> · {{ t('gear.durability') }} {{ entry.durability }}</template></small></span>
+          <span class="point-copy"><strong>{{ entry.names[currentLocale] }}</strong><small>{{ t(`gear.${entry.kind}`) }}<template v-if="entry.variant"> · {{ t(`journal.${entry.variant}`) }}</template><template v-if="entry.kind === 'armor'"> · {{ t('gear.defense') }} {{ entry.defense }}</template><template v-else> · {{ entry.guard ?? entry.attack }}<template v-if="entry.arrows && entry.arrows > 1"> × {{ entry.arrows }}</template> · {{ t('gear.durability') }} {{ entry.durability }}</template></small></span>
           <span class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
         </button>
         <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
@@ -145,9 +150,9 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
       <template v-else>
         <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row material-location equipment-location" :class="{ selected: selected === row.point.id }">
           <button type="button" class="point-row-details" @click="emit('select', row.point.id)">
-            <span class="equipment-source-icon" aria-hidden="true"><span :class="equipmentSourceIcon(row.point.equipmentSource!.location.kind, row.point)" /></span>
-            <span class="point-copy"><strong>{{ row.point.equipmentSource!.location.kind === 'interior' ? row.point.regionLabel : t('material.nearby', { name: row.point.regionLabel ?? '' }) }}</strong>
-              <small>{{ t(`gear.${row.point.equipmentSource!.location.kind}`) }}<template v-if="item.kind !== 'armor' && modifierLabel(row)"> · <span :data-modifier="modifier(row)">{{ modifierLabel(row) }}</span></template></small>
+            <span class="equipment-source-icon" aria-hidden="true"><span :class="equipmentSourceIcon(row.point.equipmentSource!.location.kind, row.point, game)" /></span>
+            <span class="point-copy"><strong>{{ row.point.equipmentSource!.location.parentNames ? row.point.regionLabel : t('material.nearby', { name: row.point.regionLabel ?? '' }) }}</strong>
+              <small>{{ t(`gear.${row.point.equipmentSource!.location.kind}`) }}<template v-if="game === 'totk'"> · <span translate="no">{{ coordinateLabel(row.point.at!) }}</span></template><template v-if="item.kind !== 'armor' && modifierLabel(row)"> · <span :data-modifier="modifier(row)">{{ modifierLabel(row) }}</span></template></small>
               <small v-if="row.point.equipmentSource!.location.baseItem !== item.id">{{ t('gear.initial', { name: row.point.equipmentSource!.baseName }) }}</small>
             </span>
           </button>
@@ -157,7 +162,7 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
           {{ t('gear.obtain') }} · {{ t('gear.amiibo') }}
         </p>
         <p v-if="!rows.length && !item.amiiboSources?.length" class="equipment-empty">
-          {{ t('gear.no-sources') }}
+          {{ game === 'totk' && item.descriptions[currentLocale] ? item.descriptions[currentLocale] : t('gear.no-sources') }}
         </p>
         <section v-if="upgrades.length" class="equipment-upgrades">
           <h3 class="equipment-section-heading">

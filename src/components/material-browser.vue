@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
+import type { GameId, MapLayer } from '@/domain/game'
 import type { MaterialDataset, MaterialDefinition, MaterialLocation } from '@/domain/material'
 import { useMeasuredList } from '@/composables/measured-list'
 import { coordinateLabel } from '@/domain/coordinates'
@@ -9,8 +10,8 @@ import { loadMaterials, materialIconStyle, materialRows } from '@/games/material
 import { currentLocale, tr as t } from '@/modules/i18n'
 import '@/assets/materials.css'
 
-const props = defineProps<{ active: boolean, selected: string }>()
-const emit = defineEmits<{ rows: [rows: ProgressRow[]], select: [id: string] }>()
+const props = defineProps<{ game: GameId, layer: MapLayer, active: boolean, selected: string }>()
+const emit = defineEmits<{ rows: [visible: ProgressRow[], all: ProgressRow[]], select: [id: string] }>()
 const data = shallowRef<MaterialDataset>()
 const failed = ref(false)
 const loading = ref(false)
@@ -29,15 +30,16 @@ const allRows = computed(() => {
   const items = materialRows(data.value, material.value, currentLocale.value)
   return [...items.filter(row => row.point.material?.location.kind === 'shop'), ...items.filter(row => row.point.material?.location.kind !== 'shop')]
 })
+const layerRows = computed(() => allRows.value.filter(row => row.point.layer === props.layer))
 const kindCounts = computed(() => {
   const counts = new Map<MaterialLocation['kind'], number>()
-  for (const row of allRows.value) {
+  for (const row of layerRows.value) {
     const kind = row.point.material!.location.kind
     counts.set(kind, (counts.get(kind) ?? 0) + 1)
   }
   return kindOrder.filter(kind => counts.has(kind)).map(kind => ({ kind, count: counts.get(kind)! }))
 })
-const rows = computed(() => kindFilter.value === 'all' ? allRows.value : allRows.value.filter(row => row.point.material?.location.kind === kindFilter.value))
+const rows = computed(() => kindFilter.value === 'all' ? layerRows.value : layerRows.value.filter(row => row.point.material?.location.kind === kindFilter.value))
 const virtual = useMeasuredList<ProgressRow | MaterialDefinition>(list, () => material.value ? rows.value : materials.value, () => 64)
 const visibleMaterials = computed(() => virtual.indices.value.map(index => ({ item: materials.value[index], index })))
 const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: rows.value[index], index })))
@@ -49,8 +51,11 @@ const selectedMeta = computed(() => {
   return count
 })
 
-watch(rows, rows => emit('rows', rows), { immediate: true })
-watch([search, kindFilter], () => {
+watch(() => props.layer, () => {
+  kindFilter.value = 'all'
+})
+watch([rows, allRows], ([visible, all]) => emit('rows', visible, all), { immediate: true })
+watch([search, kindFilter, () => props.layer], () => {
   list.value?.scrollTo({ top: 0 })
 })
 
@@ -82,7 +87,7 @@ async function load() {
   failed.value = false
   loading.value = true
   try {
-    data.value = await loadMaterials()
+    data.value = await loadMaterials(props.game)
   }
   catch { failed.value = true }
   finally { loading.value = false }
@@ -119,7 +124,7 @@ watch(() => props.active, active => active && !data.value && load(), { immediate
       <div v-if="material && kindCounts.length > 1" class="material-kind-filters" role="group" :aria-label="t('material.location-list')">
         <button type="button" class="material-kind-chip" :aria-pressed="kindFilter === 'all'" @click="kindFilter = 'all'">
           <span>{{ t('material.all') }}</span>
-          <small>{{ allRows.length }}</small>
+          <small>{{ layerRows.length }}</small>
         </button>
         <button v-for="item in kindCounts" :key="item.kind" type="button" class="material-kind-chip" :aria-pressed="kindFilter === item.kind" @click="kindFilter = item.kind">
           <span :class="materialKindIcon(item.kind, material.group)" aria-hidden="true" />

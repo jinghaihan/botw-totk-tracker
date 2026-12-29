@@ -192,8 +192,8 @@ export class PointLayer {
             : row.point.name
       const village = row.point.category === 'village'
       const icon = document.createElement('span')
-      const equipmentPickup = equipment && (equipment.location.kind === 'ground' || (equipment.location.kind === 'enemy' && row.point.category === 'location'))
-      const spec = material ? materialMarkerSpec(material.location.kind) : undefined
+      const equipmentPickup = equipment && (equipment.location.kind === 'ground' || equipment.location.kind === 'ghost' || (equipment.location.kind === 'enemy' && row.point.category === 'location'))
+      const spec = material ? materialMarkerSpec(material.location.kind, this.game) : undefined
       if (spec) {
         icon.innerHTML = spec.html
       }
@@ -201,7 +201,7 @@ export class PointLayer {
         icon.className = 'equipment-map-symbol'
         icon.innerHTML = mapMarkerSvg(this.game, row.point, row.status, undefined, '')
         const glyph = document.createElement('span')
-        glyph.className = `equipment-map-glyph ${equipmentSourceIcon(equipment.location.kind, row.point)}`
+        glyph.className = `equipment-map-glyph ${equipmentSourceIcon(equipment.location.kind, row.point, this.game)}`
         glyph.setAttribute('aria-hidden', 'true')
         icon.append(glyph)
       }

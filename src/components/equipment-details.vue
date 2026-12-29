@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { EquipmentPointDetails } from '@/domain/equipment'
+import { totkResourceUrl } from '@/domain/coordinates'
 import { equipmentBonusTiers, equipmentModifierKey } from '@/domain/equipment'
 import { currentLocale, tr as t } from '@/modules/i18n'
 
@@ -20,7 +21,7 @@ const bonuses = computed(() => {
     }),
   })).filter(row => row.values.length)
 })
-const url = computed(() => `https://objmap.zeldamods.org/#/map/z7,${location.value.at[0]},${location.value.at[1]}?q=hashid:${location.value.hash}`)
+const url = computed(() => typeof location.value.hash === 'string' ? totkResourceUrl(location.value.at, location.value.hash) : `https://objmap.zeldamods.org/#/map/z7,${location.value.at[0]},${location.value.at[1]}?q=hashid:${location.value.hash}`)
 </script>
 
 <template>
@@ -52,12 +53,15 @@ const url = computed(() => `https://objmap.zeldamods.org/#/map/z7,${location.val
     <p v-if="location.baseItem !== equipment.item.id" class="detail-copy">
       {{ t('gear.variant-hint', { name: equipment.baseName }) }}
     </p>
+    <p v-if="location.kind === 'ghost' && equipment.item.requiresBreak" class="detail-copy material-hint">
+      {{ t('journal.unlock-note') }}
+    </p>
     <p v-if="location.scaling" class="detail-copy material-hint">
       {{ t('gear.scaling-hint') }}
     </p>
     <p v-if="location.kind === 'interior'" class="detail-copy material-hint">
       {{ t('gear.interior-hint') }}
     </p>
-    <a :href="url" target="_blank" rel="noopener noreferrer" class="detail-guide material-source">{{ t('material.source') }} · ZeldaMods<span class="i-lucide:external-link" aria-hidden="true" /></a>
+    <a v-if="location.kind !== 'reward'" :href="url" target="_blank" rel="noopener noreferrer" class="detail-guide material-source">{{ t('material.source') }} · {{ location.layer && (location.kind === 'shop' || location.kind === 'bargainer') ? 'TOTK Data Sheet' : 'ZeldaMods' }}<span class="i-lucide:external-link" aria-hidden="true" /></a>
   </section>
 </template>

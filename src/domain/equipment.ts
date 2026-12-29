@@ -1,9 +1,9 @@
-import type { GameMode } from './game'
+import type { GameMode, MapLayer } from './game'
 import type { MaterialIcon } from './material'
 import type { AppLocale } from '@/modules/i18n'
 
 export type EquipmentKind = 'weapon' | 'bow' | 'shield' | 'armor'
-export type EquipmentSourceKind = 'ground' | 'chest' | 'enemy' | 'shop' | 'interior'
+export type EquipmentSourceKind = 'ground' | 'chest' | 'enemy' | 'shop' | 'interior' | 'ghost' | 'bargainer' | 'reward'
 export type EquipmentModifier = 'none' | 'blue' | 'yellow' | 'scaling' | 'unknown'
 export type EquipmentBonusTier = 'blue' | 'yellow'
 export type EquipmentModifierOutcome = 'none' | EquipmentBonusTier
@@ -17,7 +17,9 @@ export interface EquipmentDefinition {
   icon: MaterialIcon
   locations: string[]
   amiiboSources?: string[]
-  attack?: number
+  requiresBreak?: boolean
+  variant?: 'decayed' | 'pristine'
+  attack?: number | string
   durability?: number
   guard?: number
   arrows?: number
@@ -45,7 +47,11 @@ export interface EquipmentLocation {
   parent?: string
   parentNames?: Names
   map: string
-  hash: number
+  hash: number | string
+  layer?: MapLayer
+  legendaryChest?: boolean
+  category?: string
+  guide?: string
 }
 export interface EquipmentDataset {
   version: number

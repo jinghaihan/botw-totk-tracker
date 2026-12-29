@@ -1,3 +1,4 @@
+import type { GameId } from '@/domain/game'
 import type { MaterialDefinition, MaterialLocation } from '@/domain/material'
 import { categoryIcon } from './category-icons'
 import { mapMarkerSvg } from './map-marker'
@@ -30,10 +31,10 @@ export function materialKindIcon(kind: MaterialLocation['kind'], group?: Materia
   return 'i-lucide:sprout'
 }
 
-export function materialMarkerSpec(kind: MaterialLocation['kind']): MaterialMarkerSpec {
+export function materialMarkerSpec(kind: MaterialLocation['kind'], game: GameId = 'botw'): MaterialMarkerSpec {
   if (kind === 'shop') {
     return {
-      html: mapMarkerSvg('botw', { id: 'material-shop', category: 'shop', name: '', layer: 'surface' }, 'incomplete'),
+      html: mapMarkerSvg(game, { id: 'material-shop', category: 'shop', name: '', layer: 'surface' }, 'incomplete'),
       size: [24, 28],
       anchor: [12, 14],
       tooltipOffset: -18,

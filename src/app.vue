@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MapLayer } from '@/domain/game'
+import type { GameId, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { h } from 'vue'
@@ -33,24 +33,22 @@ const PanelLoading = defineComponent({
   },
 })
 
-const loadEquipmentMap = () => import('@/components/equipment-map.vue')
-const loadMaterialMap = () => import('@/components/material-map.vue')
+const loadResourceMap = () => import('@/components/resource-map.vue')
 const loadCollectionRoute = () => import('@/components/collection-route.vue')
 const ExplorerPanel = defineAsyncComponent(() => import('@/components/explorer-panel.vue'))
-const EquipmentMap = defineAsyncComponent({ loader: loadEquipmentMap, loadingComponent: PanelLoading, delay: 80 })
-const MaterialMap = defineAsyncComponent({ loader: loadMaterialMap, loadingComponent: PanelLoading, delay: 80 })
+const ResourceMap = defineAsyncComponent({ loader: loadResourceMap, loadingComponent: PanelLoading, delay: 80 })
 const CollectionRoute = defineAsyncComponent({ loader: loadCollectionRoute, loadingComponent: PanelLoading, delay: 80 })
 const SettingsPage = defineAsyncComponent(() => import('@/components/settings-page.vue'))
 
 let materialsWarmed = false
 let routeWarmed = false
-function warmMaterials(includeData = false) {
+function warmMaterials(game?: GameId) {
   if (!materialsWarmed) {
     materialsWarmed = true
-    void loadMaterialMap()
+    void loadResourceMap()
   }
-  if (includeData)
-    void loadMaterials()
+  if (game)
+    void loadMaterials(game).catch(() => {})
 }
 function warmRoute() {
   if (!routeWarmed) {
@@ -136,11 +134,21 @@ const materialsVisited = ref(tab.value === 'materials')
 const routeVisited = ref(tab.value === 'route')
 const routeRevision = ref(0)
 const exploreLayer = ref<MapLayer>('surface')
-const activeMapLayer = computed<MapLayer>(() => (tab.value === 'map' || tab.value === 'checklist') && game.value === 'totk' ? exploreLayer.value : 'surface')
+const materialLayer = ref<MapLayer>('surface')
+const equipmentLayer = ref<MapLayer>('surface')
+const activeMapLayer = computed<MapLayer>(() => {
+  if (game.value === 'botw')
+    return 'surface'
+  if (tab.value === 'equipment')
+    return equipmentLayer.value
+  if (tab.value === 'materials')
+    return materialLayer.value
+  return exploreLayer.value
+})
 const showHeaderSync = computed(() => !compact.value && Boolean(current.value?.game === 'botw' && current.value.zeldaNotesAccountId))
 
 watch([busy, hasRoute], ([loading, available]) => {
-  if (!loading && !available && (tab.value === 'route' || tab.value === 'materials' || tab.value === 'equipment'))
+  if (!loading && !available && tab.value === 'route')
     tab.value = 'map'
 })
 watch(compact, (mobile) => {
@@ -160,7 +168,7 @@ watch(tab, (value) => {
 })
 watch(() => urlParams.view, (value) => {
   const next = validTabs.includes(String(value)) ? String(value) : 'map'
-  tab.value = (next === 'route' || next === 'materials' || next === 'equipment') && !busy.value && !hasRoute.value ? 'map' : next
+  tab.value = next === 'route' && !busy.value && !hasRoute.value ? 'map' : next
 })
 
 let settingsSection: string | undefined
@@ -217,11 +225,12 @@ onMounted(async () => {
     busy.value = false
     if (!compact.value && profiles.value.some(profile => profile.zeldaNotesAccountId))
       void notesSync.refreshStatus('silent')
-    if (hasRoute.value && !compact.value) {
+    if (!compact.value) {
       const schedule = globalThis.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200))
       schedule(() => {
         warmMaterials()
-        warmRoute()
+        if (hasRoute.value)
+          warmRoute()
       })
     }
   }
@@ -237,10 +246,10 @@ onMounted(async () => {
           <TabsTrigger value="map" :aria-label="t('map.title')" @click="tab === 'map' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
           </TabsTrigger>
-          <TabsTrigger v-if="hasRoute" value="equipment" :aria-label="t('gear.tab')" @click="tab === 'equipment' && !panelOpen && (panelOpen = true)">
+          <TabsTrigger value="equipment" :aria-label="t('gear.tab')" @click="tab === 'equipment' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:swords" aria-hidden="true" /><span>{{ t('gear.tab') }}</span>
           </TabsTrigger>
-          <TabsTrigger v-if="hasRoute" value="materials" :aria-label="t('material.tab')" @pointerenter="warmMaterials(true)" @focus="warmMaterials(true)" @click="tab === 'materials' && !panelOpen && (panelOpen = true)">
+          <TabsTrigger value="materials" :aria-label="t('material.tab')" @pointerenter="warmMaterials(game)" @focus="warmMaterials(game)" @click="tab === 'materials' && !panelOpen && (panelOpen = true)">
             <span class="i-lucide:sprout" aria-hidden="true" /><span>{{ t('material.tab') }}</span>
           </TabsTrigger>
           <TabsTrigger v-if="hasRoute" value="route" :aria-label="t('route.tab')" @pointerenter="warmRoute()" @focus="warmRoute()" @click="tab === 'route' && !panelOpen && (panelOpen = true)">
@@ -341,10 +350,13 @@ onMounted(async () => {
                 <PanelResize v-model="panelWidth" :steps="panelWidths" />
               </template>
             </ExplorerPanel>
-            <MaterialMap
-              v-if="hasRoute && materialsVisited && !busy"
-              :key="explorerKey"
+            <ResourceMap
+              v-if="materialsVisited && !busy"
+              :key="`material:${explorerKey}`"
+              v-model:layer="materialLayer"
               v-model:panel-open="panelOpen"
+              kind="material"
+              :game="game"
               :active="tab === 'materials'"
               :profile="current"
             >
@@ -358,11 +370,14 @@ onMounted(async () => {
                 </div>
                 <PanelResize v-model="panelWidth" :steps="panelWidths" />
               </template>
-            </MaterialMap>
-            <EquipmentMap
-              v-if="hasRoute && equipmentVisited && !busy"
-              :key="explorerKey"
+            </ResourceMap>
+            <ResourceMap
+              v-if="equipmentVisited && !busy"
+              :key="`equipment:${explorerKey}`"
+              v-model:layer="equipmentLayer"
               v-model:panel-open="panelOpen"
+              kind="equipment"
+              :game="game"
               :active="tab === 'equipment'"
               :profile="current"
               :mode="mode"
@@ -380,7 +395,7 @@ onMounted(async () => {
                 </div>
                 <PanelResize v-model="panelWidth" :steps="panelWidths" />
               </template>
-            </EquipmentMap>
+            </ResourceMap>
             <CollectionRoute
               v-if="hasRoute && routeVisited && !busy"
               :key="`${explorerKey}:${routeRevision}`"
@@ -445,10 +460,10 @@ onMounted(async () => {
         <button :aria-current="tab === 'checklist' ? 'page' : undefined" @click="tab = 'checklist'">
           <span class="i-lucide:list-checks" aria-hidden="true" />{{ t('explore.checklist') }}
         </button>
-        <button v-if="hasRoute" :aria-current="tab === 'equipment' ? 'page' : undefined" @click="tab = 'equipment'">
+        <button :aria-current="tab === 'equipment' ? 'page' : undefined" @click="tab = 'equipment'">
           <span class="i-lucide:swords" aria-hidden="true" />{{ t('gear.tab') }}
         </button>
-        <button v-if="hasRoute" :aria-current="tab === 'materials' ? 'page' : undefined" @click="tab = 'materials'">
+        <button :aria-current="tab === 'materials' ? 'page' : undefined" @click="tab = 'materials'">
           <span class="i-lucide:sprout" aria-hidden="true" />{{ t('material.tab') }}
         </button>
         <button v-if="hasRoute" :aria-current="tab === 'route' ? 'page' : undefined" @click="tab = 'route'">

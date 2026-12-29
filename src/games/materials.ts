@@ -1,4 +1,5 @@
 import type { ProgressRow } from '@/domain/exploration'
+import type { GameId } from '@/domain/game'
 import type { MaterialDataset, MaterialDefinition, MaterialIcon, MaterialLocation } from '@/domain/material'
 import type { AppLocale } from '@/modules/i18n'
 import { AppError } from '@/domain/errors'
@@ -22,7 +23,7 @@ function parseMaterialDataset(raw: unknown): MaterialDataset {
   return data as MaterialDataset
 }
 
-let pending: Promise<MaterialDataset> | undefined
+const pending: Partial<Record<GameId, Promise<MaterialDataset>>> = {}
 const locationCache = new WeakMap<MaterialDataset, Map<string, MaterialLocation>>()
 
 function locationsById(data: MaterialDataset) {
@@ -34,12 +35,12 @@ function locationsById(data: MaterialDataset) {
   return index
 }
 
-export function loadMaterials() {
-  pending ??= readJsonResource('materials/botw.json', 'error.material-load').then(parseMaterialDataset).catch((error) => {
-    pending = undefined
+export function loadMaterials(game: GameId = 'botw') {
+  pending[game] ??= readJsonResource(`materials/${game}.json`, 'error.material-load').then(parseMaterialDataset).catch((error) => {
+    delete pending[game]
     throw error
   })
-  return pending
+  return pending[game]
 }
 
 export function materialIconStyle(icon: MaterialIcon, size = 40) {
@@ -48,7 +49,7 @@ export function materialIconStyle(icon: MaterialIcon, size = 40) {
     height: `${size}px`,
     backgroundImage: `url(${dataUrl(`materials/icons/${icon.sheet}.png`)})`,
     backgroundSize: `${icon.columns * size}px ${icon.rows * size}px`,
-    backgroundPosition: `${-(icon.index % 16) * size}px ${-Math.floor(icon.index / 16) * size}px`,
+    backgroundPosition: `${-(icon.index % icon.columns) * size}px ${-Math.floor(icon.index / icon.columns) * size}px`,
   }
 }
 
@@ -68,7 +69,7 @@ export function materialRows(data: MaterialDataset, material: MaterialDefinition
         name: material.names[locale],
         aliases: Object.values(material.names),
         at: location.at,
-        layer: 'surface',
+        layer: location.layer ?? 'surface',
         regionLabel: places.get(location.place),
         material: { materialId: material.id, icon: material.icon, group: material.group, location, conditions: data.conditions[location.actor] },
       },

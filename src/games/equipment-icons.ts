@@ -1,5 +1,5 @@
 import type { EquipmentSourceKind } from '@/domain/equipment'
-import type { CatalogPoint } from '@/domain/game'
+import type { CatalogPoint, GameId } from '@/domain/game'
 import { categoryIcon, pointIcon } from './category-icons'
 
 const enemyCategories = [
@@ -24,12 +24,14 @@ export const equipmentSourceIconClasses = [
   'i-lucide:map-pin',
 ]
 
-export function equipmentSourceIcon(kind: EquipmentSourceKind, point?: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key'>) {
+export function equipmentSourceIcon(kind: EquipmentSourceKind, point?: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values' | 'key' | 'legendaryChest'>, game: GameId = 'botw') {
+  if (point && (kind === 'reward' || kind === 'bargainer'))
+    return pointIcon(game, point)
   if (kind === 'shop')
-    return categoryIcon('botw', 'shop')
+    return categoryIcon(game, 'shop')
   if (kind === 'chest' || kind === 'interior')
-    return point ? pointIcon('botw', point) : categoryIcon('botw', 'chest')
+    return point ? pointIcon(game, point) : categoryIcon(game, 'chest')
   if (kind === 'enemy')
-    return point && point.category !== 'location' ? pointIcon('botw', point) : 'i-lucide:swords'
+    return point && point.category !== 'location' ? pointIcon(game, point) : 'i-lucide:swords'
   return 'i-lucide:map-pin'
 }

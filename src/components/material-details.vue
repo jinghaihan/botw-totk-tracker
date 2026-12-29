@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MaterialPointDetails } from '@/domain/material'
+import { totkResourceUrl } from '@/domain/coordinates'
 import { materialTimeRanges } from '@/domain/material'
 import { tr as t } from '@/modules/i18n'
 
@@ -20,7 +21,7 @@ const weathers = computed(() => (props.material.conditions?.invalidWeathers ?? [
   const key = weatherKeys[name as keyof typeof weatherKeys]
   return key ? t(`material.${key}`) : undefined
 }).filter(Boolean).join(' · '))
-const url = computed(() => props.material.location.source ?? `https://objmap.zeldamods.org/#/map/z7,${props.material.location.at[0]},${props.material.location.at[1]}?q=hashid:${props.material.location.id.split(':')[1]}`)
+const url = computed(() => props.material.location.layer ? totkResourceUrl(props.material.location.at, props.material.location.id) : props.material.location.source ?? `https://objmap.zeldamods.org/#/map/z7,${props.material.location.at[0]},${props.material.location.at[1]}?q=hashid:${props.material.location.id.split(':')[1]}`)
 </script>
 
 <template>
@@ -50,6 +51,6 @@ const url = computed(() => props.material.location.source ?? `https://objmap.zel
     <p v-if="material.location.note" class="detail-copy material-hint">
       {{ t(`material.hint-${material.location.note}`) }}
     </p>
-    <a :href="url" target="_blank" rel="noopener noreferrer" class="detail-guide material-source">{{ t('material.source') }} · {{ material.location.source ? 'Zelda Dungeon' : 'ZeldaMods' }}<span class="i-lucide:external-link" aria-hidden="true" /></a>
+    <a :href="url" target="_blank" rel="noopener noreferrer" class="detail-guide material-source">{{ t('material.source') }} · {{ material.location.source ? 'Zelda Dungeon' : material.location.layer && material.location.kind === 'shop' ? 'TOTK Data Sheet' : 'ZeldaMods' }}<span class="i-lucide:external-link" aria-hidden="true" /></a>
   </section>
 </template>

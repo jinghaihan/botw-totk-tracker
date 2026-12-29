@@ -1,3 +1,4 @@
+import type { MapLayer } from './game'
 import type { AppLocale } from '@/modules/i18n'
 
 export interface MaterialIcon {
@@ -19,6 +20,7 @@ export interface MaterialLocation {
   id: string
   at: [number, number]
   actor: string
+  layer?: MapLayer
   kind: 'gather' | 'animal' | 'ore' | 'shop' | 'area'
   place: string
   stock?: Record<string, { stock: number }>

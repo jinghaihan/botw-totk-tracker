@@ -7,6 +7,25 @@
   padding: 12px 16px;
   border-bottom: 1px solid var(--line);
 }
+.material-panel-heading .filter-layers {
+  flex: 1;
+  padding: 0;
+  max-width: 200px;
+  gap: 4px;
+}
+.material-panel-heading .filter-layers button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.material-panel-heading .filter-layers button[data-state='on'] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+@container app-panel (width < 300px) {
+  .material-panel-heading:has(.filter-layers) h2 {
+    display: none;
+  }
+}
 .material-panel-heading h2 {
   margin: 0;
   font-size: 16px;
