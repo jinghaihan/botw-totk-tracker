@@ -33,7 +33,7 @@ export interface CatalogPoint {
   aliases?: string[]
   layer?: MapLayer
   at?: [number, number]
-  korokPath?: { kind: 'race' | 'flowers' | 'boulder' | 'snowball' | 'ironball', points: [number, number][], otherStarts?: [number, number][] }
+  korokPath?: { kind: 'race' | 'flowers' | 'landing' | 'carry' | 'boulder' | 'snowball' | 'ironball', points: [number, number][], otherStarts?: [number, number][] }
   key?: string | number
   values?: string[]
   detail?: string

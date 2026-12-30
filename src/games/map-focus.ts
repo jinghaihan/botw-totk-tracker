@@ -37,8 +37,8 @@ export function mapFocusBounds(at: At, context: At[]): [At, At] {
 
 export function centerMapPoint(map: LeafletMap, at: At, padding: FocusPadding, puzzle?: CatalogPoint['korokPath']) {
   map.stop()
-  if (puzzle && isRollingPuzzle(puzzle)) {
-    // Fit the whole slope, leaving space for both labels above the mobile sheet.
+  if (puzzle && (isRollingPuzzle(puzzle) || puzzle.points[0].every((n, i) => n === at[i]))) {
+    // Fit the whole path, leaving space for both labels above the mobile sheet.
     const positions = [at, ...puzzle.points, ...puzzle.otherStarts ?? []]
     const host = map.getContainer()
     const controls = host.parentElement?.querySelector('.map-control-stack')?.getBoundingClientRect()

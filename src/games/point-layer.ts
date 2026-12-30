@@ -154,7 +154,7 @@ export class PointLayer {
       return
     }
     const row = options?.row ?? this.rows.find(item => this.selectedId ? item.point.id === this.selectedId : item.point.at?.every((value, index) => value === focus[index]))
-    if (options?.padding && (options.fromList || isRollingPuzzle(row?.point.korokPath))) {
+    if (options?.padding && (options.fromList || isRollingPuzzle(row?.point.korokPath) || (this.game === 'totk' && row?.point.korokPath))) {
       if ((row?.point.material || row?.point.equipmentSource) && this.map.getZoom() < 7)
         this.map.setZoom(7, { animate: false })
       centerMapPoint(this.map, focus, options.padding, row?.point.korokPath)

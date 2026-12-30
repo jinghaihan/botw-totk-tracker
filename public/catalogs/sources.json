@@ -675,6 +675,29 @@
       "flagSha256": "83af9e5fc5429c32324f5a2ba853155d52658d210b3f3cd52a206691f7178580",
       "points": 43,
       "note": "Four Divine Beast interiors and the Final Trial, chest contents, verified individual opening flags and parent IDs."
+    },
+    {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MainField/?q=Korok",
+      "sha256": "60d583adcf08548ad0021421634c3f839b0e60fcd79faeb4ff9292248036ec15",
+      "note": "Korok puzzle types, passenger, camp and flower positions."
+    },
+    {
+      "game": "totk",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/1b7423d6ddd74958dc832ecdaad1c50e917c347b/public/totk/markers/surface/koroks.json",
+      "sha256": "c4b0d40c911381c09671c2cbfc0ec449e8d3ecd1497e53ff42f74b4f7d48ec18",
+      "note": "Single-marker guide IDs and paired puzzle endpoints."
+    },
+    {
+      "game": "totk",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/1b7423d6ddd74958dc832ecdaad1c50e917c347b/public/totk/markers/sky/koroks.json",
+      "sha256": "4e30103e50833641f688b5390253f9ee263f5dd262c5b8714243599b5f1a8781",
+      "note": "Single-marker guide IDs and paired puzzle endpoints."
+    },
+    {
+      "game": "totk",
+      "source": "https://github.com/zeldamods/objmap-totk/blob/271ecbd3a95fdf4c75a20df26b8562b6027e0bb7/src/components/AppMapDetailsObj.ts#L734-L764",
+      "note": "TrackingFlower module order. Per-puzzle AI group references are resolved by actor hash."
     }
   ]
 }

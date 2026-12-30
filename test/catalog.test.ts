@@ -73,6 +73,10 @@ describe('bundled catalogs', () => {
       for (const point of read(game).filter(point => point.guide)) {
         expect(pointGuideUrl(point.guide), `${game}/${point.id}`).toBe(point.guide)
         const url = new URL(point.guide!)
+        if (game === 'totk' && point.category === 'korok') {
+          expect(point.guide).toMatch(/^https:\/\/www\.zeldadungeon\.net\/tears-of-the-kingdom-interactive-map\/\?m=Korok0[0-8]\d{2}$/)
+          continue
+        }
         if (point.parentId === 'temple:FinalTrial' || point.id === 'temple:FinalTrial') {
           expect(url.origin).toBe('https://zeldawiki.wiki')
           expect(url.pathname).toBe('/wiki/Final_Trial')
@@ -85,7 +89,7 @@ describe('bundled catalogs', () => {
       }
     }
     const totk = read('totk')
-    expect(totk.filter(point => point.guide)).toHaveLength(434)
+    expect(totk.filter(point => point.guide)).toHaveLength(1334)
     expect(totk.find(point => point.id === 'quest:GetSensorPlus')?.guide).toBe('https://www.zeldadungeon.net/wiki/Presenting%3A_Sensor_%2B!')
     expect(totk.find(point => point.id === 'quest:DefeatHugeEnemy_1')?.guide).toBe('https://www.zeldadungeon.net/wiki/WANTED%3A_Stone_Talus')
     expect(totk.find(point => point.id === 'temple:SageOfWind')?.guide).toBe('https://www.zeldadungeon.net/wiki/Walkthrough%3AWind_Temple_(Tears_of_the_Kingdom)')

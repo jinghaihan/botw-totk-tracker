@@ -459,6 +459,14 @@
     "search-placeholder": "名前・手順番号",
     "search-no-results": "一致する手順がありません"
   },
+  "carry": {
+    "start": "大荷物のコログ",
+    "goal": "友達のテント"
+  },
+  "landing": {
+    "start": "出発の切り株",
+    "goal": "着地の的"
+  },
   "race": {
     "start": "スタート（切り株）",
     "goal": "ゴール（輪）"

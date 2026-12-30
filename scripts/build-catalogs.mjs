@@ -11,6 +11,8 @@ const botwNames = JSON.parse(await readFile('public/labels/botw-en-US.json', 'ut
 const lynelEquipment = JSON.parse(await readFile(new URL('./lynel-equipment.json', import.meta.url), 'utf8'))
 const korokGuides = JSON.parse(await readFile(new URL('./botw-korok-guides.json', import.meta.url), 'utf8'))
 const korokPaths = JSON.parse(await readFile(new URL('./botw-korok-paths.json', import.meta.url), 'utf8'))
+const totkKoroks = JSON.parse(await readFile(new URL('./totk-koroks.json', import.meta.url), 'utf8'))
+const pathKinds = new Map([['Goal Ring (Race)', 'race'], ['Flower Trail', 'flowers'], ['Land on Target', 'landing'], ['Korok Friends', 'carry']])
 const guideOverrides = JSON.parse(await readFile(new URL('./guide-overrides.json', import.meta.url), 'utf8'))
 const guardians = JSON.parse(await readFile(new URL('./botw-guardians.json', import.meta.url), 'utf8'))
 const botwDiscoveries = JSON.parse(await readFile(new URL('./botw-discoveries.json', import.meta.url), 'utf8'))
@@ -170,6 +172,19 @@ for (const game of ['botw', 'totk']) {
         p.rule = 'manual'
     }
     else {
+      if (p.category === 'korok') {
+        const puzzle = totkKoroks.points[p.id]
+        if (!puzzle || p.name !== `Korok ${puzzle.code}` || (p.seeds === 2) !== (puzzle.detail === 'Korok Friends'))
+          throw new Error(`Mismatched TOTK Korok: ${p.id}`)
+        p.detail = puzzle.detail
+        p.guide = `https://www.zeldadungeon.net/tears-of-the-kingdom-interactive-map/?m=${puzzle.marker}`
+        const kind = pathKinds.get(p.detail)
+        if (kind) {
+          // The marker follows the puzzle start, including the passenger rather than the save actor.
+          p.korokPath = { kind, points: puzzle.path }
+          p.at = puzzle.path[0]
+        }
+      }
       if (p.category === 'bubbul') {
         const placement = bubbulByFlag.get(p.key)
         if (!placement)
@@ -251,4 +266,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source: botwDivineBeastChests.source, sha256: botwDivineBeastChests.sha256, flagSource: botwDivineBeastChests.flagSource, flagSha256: botwDivineBeastChests.flagSha256, points: botwDivineBeastChests.points.length + botwDivineBeastChests.parents.length, note: 'Four Divine Beast interiors and the Final Trial, chest contents, verified individual opening flags and parent IDs.' }, { game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery', points: 1, note: 'Monster Gallery location marker.' }, { game: 'botw', source: guardians.source, revision: guardians.revision, points: guardians.points.length, note: 'MainField Guardian actors, grouped by variant; excludes scenery and shrine interiors. Manual completion only.' }, { game: 'botw', source: botwDiscoveries.source, points: botwDiscoveries.coverage.length, note: 'Discovery flag mapping and collection-route coverage; this count is not the map percentage denominator.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...korokPaths.sources, ...guideOverrides.sources, { game: 'botw', source: botwMasterChests.source, revision: botwMasterChests.revision, towerMap: botwMasterChests.towerMap, points: botwMasterChests.points.length, note: botwMasterChests.selection }] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source: botwDivineBeastChests.source, sha256: botwDivineBeastChests.sha256, flagSource: botwDivineBeastChests.flagSource, flagSha256: botwDivineBeastChests.flagSha256, points: botwDivineBeastChests.points.length + botwDivineBeastChests.parents.length, note: 'Four Divine Beast interiors and the Final Trial, chest contents, verified individual opening flags and parent IDs.' }, { game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery', points: 1, note: 'Monster Gallery location marker.' }, { game: 'botw', source: guardians.source, revision: guardians.revision, points: guardians.points.length, note: 'MainField Guardian actors, grouped by variant; excludes scenery and shrine interiors. Manual completion only.' }, { game: 'botw', source: botwDiscoveries.source, points: botwDiscoveries.coverage.length, note: 'Discovery flag mapping and collection-route coverage; this count is not the map percentage denominator.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...korokPaths.sources, ...totkKoroks.sources, ...guideOverrides.sources, { game: 'botw', source: botwMasterChests.source, revision: botwMasterChests.revision, towerMap: botwMasterChests.towerMap, points: botwMasterChests.points.length, note: botwMasterChests.selection }] }, null, 2)}\n`)

@@ -1,0 +1,7339 @@
+{
+  "sources": [
+    {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MainField/?q=Korok",
+      "sha256": "60d583adcf08548ad0021421634c3f839b0e60fcd79faeb4ff9292248036ec15",
+      "note": "Korok puzzle types, passenger, camp and flower positions."
+    },
+    {
+      "game": "totk",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/1b7423d6ddd74958dc832ecdaad1c50e917c347b/public/totk/markers/surface/koroks.json",
+      "sha256": "c4b0d40c911381c09671c2cbfc0ec449e8d3ecd1497e53ff42f74b4f7d48ec18",
+      "note": "Single-marker guide IDs and paired puzzle endpoints."
+    },
+    {
+      "game": "totk",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/1b7423d6ddd74958dc832ecdaad1c50e917c347b/public/totk/markers/sky/koroks.json",
+      "sha256": "4e30103e50833641f688b5390253f9ee263f5dd262c5b8714243599b5f1a8781",
+      "note": "Single-marker guide IDs and paired puzzle endpoints."
+    },
+    {
+      "game": "totk",
+      "source": "https://github.com/zeldamods/objmap-totk/blob/271ecbd3a95fdf4c75a20df26b8562b6027e0bb7/src/components/AppMapDetailsObj.ts#L734-L764",
+      "note": "TrackingFlower module order. Per-puzzle AI group references are resolved by actor hash."
+    }
+  ],
+  "points": {
+    "korok:865134f7": {
+      "code": "GH16",
+      "marker": "Korok0100",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3721.92,
+          803.17
+        ],
+        [
+          -3674.24,
+          798.67
+        ]
+      ]
+    },
+    "korok:43a84d09": {
+      "code": "LL37",
+      "marker": "Korok0101",
+      "detail": "Rock Lift"
+    },
+    "korok:89830c69": {
+      "code": "SS42",
+      "marker": "Korok0102",
+      "detail": "Moving Lights"
+    },
+    "korok:fddd4242": {
+      "code": "LL60",
+      "marker": "Korok0103",
+      "detail": "Rock Lift"
+    },
+    "korok:2facd2d0": {
+      "code": "ML28",
+      "marker": "Korok0104",
+      "detail": "Rock Lift"
+    },
+    "korok:6873103b": {
+      "code": "LB46",
+      "marker": "Korok0105",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -3649.74,
+          -511.11
+        ],
+        [
+          -3635.74,
+          -502.86
+        ],
+        [
+          -3602.73,
+          -471.35
+        ],
+        [
+          -3595.02,
+          -460.86
+        ],
+        [
+          -3551.68,
+          -423.83
+        ],
+        [
+          -3556.48,
+          -399.8
+        ],
+        [
+          -3582.36,
+          -380.26
+        ],
+        [
+          -3578.42,
+          -369.31
+        ],
+        [
+          -3592.05,
+          -364.65
+        ],
+        [
+          -3607.35,
+          -357.95
+        ]
+      ]
+    },
+    "korok:f4d0002": {
+      "code": "SS14",
+      "marker": "Korok0106",
+      "detail": "Catch the Seed"
+    },
+    "korok:fb1c0822": {
+      "code": "EC14",
+      "marker": "Korok0107",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:43aedac0": {
+      "code": "LL41",
+      "marker": "Korok0108",
+      "detail": "Rock Lift"
+    },
+    "korok:68ad27ba": {
+      "code": "GC31",
+      "marker": "Korok0109",
+      "detail": "Stationary Lights"
+    },
+    "korok:9243b590": {
+      "code": "HF33",
+      "marker": "Korok0110",
+      "detail": "Rock Lift"
+    },
+    "korok:673a6172": {
+      "code": "EC38",
+      "marker": "Korok0111",
+      "detail": "Rock Pattern"
+    },
+    "korok:786f1961": {
+      "code": "UZ68",
+      "marker": "Korok0112",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:76bbb480": {
+      "code": "TR18",
+      "marker": "Korok0113",
+      "detail": "Hanging Acorn"
+    },
+    "korok:b3d6c02d": {
+      "code": "UM23",
+      "marker": "Korok0114",
+      "detail": "Stationary Lights"
+    },
+    "korok:c53706ef": {
+      "code": "LL10",
+      "marker": "Korok0115",
+      "detail": "Stationary Lights"
+    },
+    "korok:d18258a4": {
+      "code": "LB37",
+      "marker": "Korok0116",
+      "detail": "Rock Lift"
+    },
+    "korok:5f38f557": {
+      "code": "GC46",
+      "marker": "Korok0117",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:a3a973fb": {
+      "code": "PF58",
+      "marker": "Korok0118",
+      "detail": "Rock Lift"
+    },
+    "korok:c4d4d7b8": {
+      "code": "SS22",
+      "marker": "Korok0119",
+      "detail": "Hanging Acorn"
+    },
+    "korok:e9b1c895": {
+      "code": "LL26",
+      "marker": "Korok0120",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:9ef83928": {
+      "code": "PF06",
+      "marker": "Korok0121",
+      "detail": "Rock Lift"
+    },
+    "korok:ea27eab9": {
+      "code": "RW19",
+      "marker": "Korok0122",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:fd2d1303": {
+      "code": "UZ41",
+      "marker": "Korok0123",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          2751.8,
+          -251.41
+        ],
+        [
+          2750.6,
+          -238.38
+        ],
+        [
+          2736.22,
+          -231.9
+        ],
+        [
+          2739.45,
+          -224.94
+        ],
+        [
+          2744.55,
+          -222.12
+        ],
+        [
+          2736.54,
+          -208.07
+        ],
+        [
+          2733.37,
+          -187.95
+        ],
+        [
+          2740.71,
+          -186.93
+        ],
+        [
+          2740.7,
+          -191.58
+        ],
+        [
+          2744.01,
+          -199.66
+        ]
+      ]
+    },
+    "korok:99316c9d": {
+      "code": "HF60",
+      "marker": "Korok0124",
+      "detail": "Rock Lift"
+    },
+    "korok:928687ec": {
+      "code": "GH24",
+      "marker": "Korok0125",
+      "detail": "Rock Pattern"
+    },
+    "korok:7b8dc6ca": {
+      "code": "ML03",
+      "marker": "Korok0126",
+      "detail": "Moving Lights"
+    },
+    "korok:b953b77c": {
+      "code": "LL43",
+      "marker": "Korok0127",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -526.67,
+          -188.48
+        ],
+        [
+          -519.66,
+          -206.84
+        ],
+        [
+          -514.3,
+          -207.16
+        ],
+        [
+          -501.96,
+          -220.03
+        ],
+        [
+          -485.27,
+          -230.03
+        ],
+        [
+          -476.15,
+          -231.65
+        ],
+        [
+          -462.62,
+          -237.64
+        ],
+        [
+          -451.84,
+          -241.26
+        ],
+        [
+          -442.26,
+          -244.39
+        ],
+        [
+          -430.25,
+          -248.33
+        ]
+      ]
+    },
+    "korok:5c5d22cf": {
+      "code": "PF88",
+      "marker": "Korok0128",
+      "detail": "Stationary Lights"
+    },
+    "korok:e428ec4b": {
+      "code": "TR06",
+      "marker": "Korok0129",
+      "detail": "Land on Target",
+      "path": [
+        [
+          60.64,
+          -3113.63
+        ],
+        [
+          52.11,
+          -3147.03
+        ]
+      ]
+    },
+    "korok:835b7e1c": {
+      "code": "UM13",
+      "marker": "Korok0130",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:afb76fe6": {
+      "code": "GSI02",
+      "marker": "Korok0131",
+      "detail": "Through the Roof"
+    },
+    "korok:2d186ae9": {
+      "code": "UM20",
+      "marker": "Korok0132",
+      "detail": "Moving Lights"
+    },
+    "korok:c992f65a": {
+      "code": "PF17",
+      "marker": "Korok0133",
+      "detail": "Boulder Stand"
+    },
+    "korok:d4e574af": {
+      "code": "RP50",
+      "marker": "Korok0134",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -4124.04,
+          -1935.25
+        ],
+        [
+          -4123.89,
+          -1928.66
+        ],
+        [
+          -4123.65,
+          -1942.26
+        ],
+        [
+          -4118.23,
+          -1931.42
+        ],
+        [
+          -4129.37,
+          -1939.21
+        ]
+      ]
+    },
+    "korok:4aab361e": {
+      "code": "UZ30",
+      "marker": "Korok0135",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          3663.64,
+          -449.53
+        ],
+        [
+          3663.09,
+          -444.39
+        ],
+        [
+          3667.01,
+          -447.53
+        ],
+        [
+          3671.55,
+          -450.44
+        ],
+        [
+          3675.88,
+          -452.62
+        ]
+      ]
+    },
+    "korok:684bdb5c": {
+      "code": "GH33",
+      "marker": "Korok0136",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3845.88,
+          1465.43
+        ],
+        [
+          -3806.28,
+          1474.82
+        ]
+      ]
+    },
+    "korok:29d2e607": {
+      "code": "GH51",
+      "marker": "Korok0137",
+      "detail": "Pull the Plug"
+    },
+    "korok:6c7aa137": {
+      "code": "RP59",
+      "marker": "Korok0138",
+      "detail": "Rock Lift"
+    },
+    "korok:361af384": {
+      "code": "ML20",
+      "marker": "Korok0139",
+      "detail": "Rock Pattern"
+    },
+    "korok:cb71a63b": {
+      "code": "LL25",
+      "marker": "Korok0140",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:4a50d6c6": {
+      "code": "LL19",
+      "marker": "Korok0141",
+      "detail": "Moving Lights"
+    },
+    "korok:3a83e677": {
+      "code": "SS29",
+      "marker": "Korok0142",
+      "detail": "Rock Lift"
+    },
+    "korok:b4d2111f": {
+      "code": "RW10",
+      "marker": "Korok0143",
+      "detail": "Dive"
+    },
+    "korok:d30ece2c": {
+      "code": "GC28",
+      "marker": "Korok0144",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -2731.97,
+          2820.41
+        ],
+        [
+          -2820.52,
+          2831.7
+        ]
+      ]
+    },
+    "korok:7e89c6c4": {
+      "code": "LL53",
+      "marker": "Korok0145",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:72b672ef": {
+      "code": "LBS01",
+      "marker": "Korok0146",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3612.4,
+          -1030.28
+        ],
+        [
+          -3645.03,
+          -1048.27
+        ]
+      ]
+    },
+    "korok:d43eaa43": {
+      "code": "PF48",
+      "marker": "Korok0147",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -40,
+          2961.41
+        ],
+        [
+          -53.52,
+          2953.8
+        ],
+        [
+          -35.61,
+          2944.21
+        ],
+        [
+          -22.44,
+          2959.49
+        ],
+        [
+          -16.93,
+          2975.96
+        ]
+      ]
+    },
+    "korok:6e83b011": {
+      "code": "LL32",
+      "marker": "Korok0148",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:8a69f9e7": {
+      "code": "ML41",
+      "marker": "Korok0149",
+      "detail": "Stationary Lights"
+    },
+    "korok:3b3f52d": {
+      "code": "SS67",
+      "marker": "Korok0150",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:d1d920bd": {
+      "code": "RP56",
+      "marker": "Korok0151",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:2664e817": {
+      "code": "PF81",
+      "marker": "Korok0152",
+      "detail": "Moving Lights"
+    },
+    "korok:8dc6b079": {
+      "code": "UM32",
+      "marker": "Korok0153",
+      "detail": "Rock Lift"
+    },
+    "korok:9ec01992": {
+      "code": "RW43",
+      "marker": "Korok0154",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          1972.99,
+          3922.25
+        ],
+        [
+          2011.18,
+          3957.02
+        ]
+      ]
+    },
+    "korok:5d5701fd": {
+      "code": "RW03",
+      "marker": "Korok0155",
+      "detail": "Offering Plate"
+    },
+    "korok:4393e95f": {
+      "code": "TR12",
+      "marker": "Korok0156",
+      "detail": "Rock Lift"
+    },
+    "korok:e8af22fb": {
+      "code": "UZ46",
+      "marker": "Korok0157",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:a530d5a6": {
+      "code": "LB49",
+      "marker": "Korok0158",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -2918.77,
+          -285.46
+        ],
+        [
+          -2913.73,
+          -240.41
+        ]
+      ]
+    },
+    "korok:16b40482": {
+      "code": "PF28",
+      "marker": "Korok0159",
+      "detail": "Rock Lift"
+    },
+    "korok:4107fb43": {
+      "code": "UZ35",
+      "marker": "Korok0160",
+      "detail": "Rock Lift"
+    },
+    "korok:66b78bca": {
+      "code": "GC07",
+      "marker": "Korok0161",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -4482.4,
+          2133.92
+        ],
+        [
+          -4438.02,
+          2113.6
+        ]
+      ]
+    },
+    "korok:5f8b2c8c": {
+      "code": "GC06",
+      "marker": "Korok0162",
+      "detail": "Rock Lift"
+    },
+    "korok:66fae1aa": {
+      "code": "PF05",
+      "marker": "Korok0163",
+      "detail": "Catch the Seed"
+    },
+    "korok:7f6c973": {
+      "code": "EC47",
+      "marker": "Korok0164",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          2678.45,
+          -1351.02
+        ],
+        [
+          2751.78,
+          -1373.53
+        ]
+      ]
+    },
+    "korok:5aca2d3f": {
+      "code": "GH39",
+      "marker": "Korok0165",
+      "detail": "Provide Shelter"
+    },
+    "korok:985a07f9": {
+      "code": "RP09",
+      "marker": "Korok0166",
+      "detail": "Stationary Lights"
+    },
+    "korok:d454c203": {
+      "code": "HF72",
+      "marker": "Korok0167",
+      "detail": "Rock Lift"
+    },
+    "korok:7fa6e25d": {
+      "code": "RP54",
+      "marker": "Korok0168",
+      "detail": "Through the Roof"
+    },
+    "korok:9814eedb": {
+      "code": "EC31",
+      "marker": "Korok0169",
+      "detail": "Rock Lift"
+    },
+    "korok:6665a057": {
+      "code": "UZ36",
+      "marker": "Korok0170",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:482fcd1d": {
+      "code": "PF55",
+      "marker": "Korok0171",
+      "detail": "Stationary Balloon"
+    },
+    "korok:ee391d28": {
+      "code": "HF66",
+      "marker": "Korok0172",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:e055d5ad": {
+      "code": "UM02",
+      "marker": "Korok0173",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:66ef92ab": {
+      "code": "GC47",
+      "marker": "Korok0174",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:c0623171": {
+      "code": "RP28",
+      "marker": "Korok0175",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:5ef13209": {
+      "code": "UM05",
+      "marker": "Korok0176",
+      "detail": "Boulder Stand"
+    },
+    "korok:c38249fc": {
+      "code": "SS11",
+      "marker": "Korok0177",
+      "detail": "Rock Lift"
+    },
+    "korok:565282ed": {
+      "code": "LL34",
+      "marker": "Korok0178",
+      "detail": "Moving Lights"
+    },
+    "korok:4cf7c862": {
+      "code": "SS69",
+      "marker": "Korok0179",
+      "detail": "Pull the Plug"
+    },
+    "korok:deb9b841": {
+      "code": "RP16",
+      "marker": "Korok0180",
+      "detail": "Rock Lift"
+    },
+    "korok:be759820": {
+      "code": "HF19",
+      "marker": "Korok0181",
+      "detail": "Moving Lights"
+    },
+    "korok:b16ed570": {
+      "code": "RP29",
+      "marker": "Korok0182",
+      "detail": "Rock Lift"
+    },
+    "korok:b39d863": {
+      "code": "UZ45",
+      "marker": "Korok0183",
+      "detail": "Rock Lift"
+    },
+    "korok:ddfa346c": {
+      "code": "EC05",
+      "marker": "Korok0184",
+      "detail": "Through the Roof"
+    },
+    "korok:13476999": {
+      "code": "HF17",
+      "marker": "Korok0185",
+      "detail": "Boulder Stand"
+    },
+    "korok:4869ed13": {
+      "code": "GC34",
+      "marker": "Korok0186",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -3592.1,
+          3006.34
+        ],
+        [
+          -3579.84,
+          3005.44
+        ],
+        [
+          -3574.95,
+          3015.71
+        ],
+        [
+          -3582.24,
+          3022.04
+        ],
+        [
+          -3585.43,
+          3034.49
+        ],
+        [
+          -3601.19,
+          3032.65
+        ],
+        [
+          -3601.43,
+          3029.31
+        ],
+        [
+          -3598.05,
+          3018.13
+        ],
+        [
+          -3595.57,
+          3020.07
+        ],
+        [
+          -3586.61,
+          3027.01
+        ]
+      ]
+    },
+    "korok:38111006": {
+      "code": "GC39",
+      "marker": "Korok0187",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -966.96,
+          3231.61
+        ],
+        [
+          -978.65,
+          3201.23
+        ],
+        [
+          -935.05,
+          3236.81
+        ],
+        [
+          -1002.73,
+          3232.35
+        ],
+        [
+          -985.76,
+          3248.13
+        ]
+      ]
+    },
+    "korok:6f88b8ec": {
+      "code": "UZ34",
+      "marker": "Korok0188",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:5caf6ae1": {
+      "code": "SS32",
+      "marker": "Korok0189",
+      "detail": "Hanging Acorn"
+    },
+    "korok:202f442e": {
+      "code": "EC12",
+      "marker": "Korok0190",
+      "detail": "Rock Pattern"
+    },
+    "korok:a3d01f32": {
+      "code": "PS24",
+      "marker": "Korok0191",
+      "detail": "Rock Lift"
+    },
+    "korok:7860de3a": {
+      "code": "UZ52",
+      "marker": "Korok0192",
+      "detail": "Dive"
+    },
+    "korok:61f6493a": {
+      "code": "LL24",
+      "marker": "Korok0193",
+      "detail": "Rock Lift"
+    },
+    "korok:a26a20ed": {
+      "code": "PS29",
+      "marker": "Korok0194",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:281c1434": {
+      "code": "ML46",
+      "marker": "Korok0195",
+      "detail": "Pull the Plug"
+    },
+    "korok:7667a2af": {
+      "code": "EC39",
+      "marker": "Korok0196",
+      "detail": "Boulder Stand"
+    },
+    "korok:95bfab1d": {
+      "code": "GSI07",
+      "marker": "Korok0197",
+      "detail": "Dive"
+    },
+    "korok:9fd2a5b0": {
+      "code": "ML11",
+      "marker": "Korok0198",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          4526.15,
+          1514.83
+        ],
+        [
+          4530.17,
+          1518.48
+        ],
+        [
+          4527.13,
+          1533.55
+        ],
+        [
+          4518.36,
+          1530.82
+        ],
+        [
+          4508.2,
+          1519.86
+        ]
+      ]
+    },
+    "korok:b6b5c1c2": {
+      "code": "HF31",
+      "marker": "Korok0199",
+      "detail": "Rock Pattern"
+    },
+    "korok:58b405e7": {
+      "code": "EC25",
+      "marker": "Korok0200",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:eb9f88af": {
+      "code": "LB44",
+      "marker": "Korok0201",
+      "detail": "Rock Lift"
+    },
+    "korok:5afd2d6b": {
+      "code": "UZS03",
+      "marker": "Korok0202",
+      "detail": "Catch the Light"
+    },
+    "korok:7aa69b76": {
+      "code": "LB07",
+      "marker": "Korok0203",
+      "detail": "Rock Lift"
+    },
+    "korok:f98d2468": {
+      "code": "ML14",
+      "marker": "Korok0204",
+      "detail": "Stationary Lights"
+    },
+    "korok:aeebbf2b": {
+      "code": "UZ39",
+      "marker": "Korok0205",
+      "detail": "Stationary Lights"
+    },
+    "korok:ebdbfb8f": {
+      "code": "PSS01",
+      "marker": "Korok0206",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -1716.86,
+          -3561.22
+        ],
+        [
+          -1713.11,
+          -3557.54
+        ],
+        [
+          -1696.6,
+          -3552.35
+        ],
+        [
+          -1682.23,
+          -3564.65
+        ],
+        [
+          -1683.55,
+          -3571.14
+        ]
+      ]
+    },
+    "korok:f48ed32c": {
+      "code": "RW22",
+      "marker": "Korok0207",
+      "detail": "Stationary Lights"
+    },
+    "korok:eb65c526": {
+      "code": "GC41",
+      "marker": "Korok0208",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:e64370ee": {
+      "code": "LL55",
+      "marker": "Korok0209",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -1109.67,
+          420.47
+        ],
+        [
+          -1146.03,
+          381.29
+        ]
+      ]
+    },
+    "korok:4f9e4bd5": {
+      "code": "ML30",
+      "marker": "Korok0210",
+      "detail": "Pull the Plug"
+    },
+    "korok:d5490716": {
+      "code": "UM12",
+      "marker": "Korok0211",
+      "detail": "Offering Plate"
+    },
+    "korok:3519de68": {
+      "code": "SS10",
+      "marker": "Korok0212",
+      "detail": "Through the Roof"
+    },
+    "korok:8f7624a9": {
+      "code": "ML13",
+      "marker": "Korok0213",
+      "detail": "Stationary Lights"
+    },
+    "korok:2ee56865": {
+      "code": "GH41",
+      "marker": "Korok0214",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:49826d11": {
+      "code": "LB48",
+      "marker": "Korok0215",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3206.92,
+          -333.76
+        ],
+        [
+          -3200.54,
+          -343.28
+        ]
+      ]
+    },
+    "korok:6d8ac334": {
+      "code": "SS56",
+      "marker": "Korok0216",
+      "detail": "Boulder Stand"
+    },
+    "korok:9127a52f": {
+      "code": "LB27",
+      "marker": "Korok0217",
+      "detail": "Boulder Stand"
+    },
+    "korok:48f6a390": {
+      "code": "SS65",
+      "marker": "Korok0218",
+      "detail": "Stationary Lights"
+    },
+    "korok:a95e2967": {
+      "code": "PF75",
+      "marker": "Korok0219",
+      "detail": "Stationary Lights"
+    },
+    "korok:ddd3dc54": {
+      "code": "UM06",
+      "marker": "Korok0220",
+      "detail": "Hanging Acorn"
+    },
+    "korok:c83433d5": {
+      "code": "PF39",
+      "marker": "Korok0221",
+      "detail": "Dive"
+    },
+    "korok:94d7ed40": {
+      "code": "PF76",
+      "marker": "Korok0222",
+      "detail": "Boulder Stand"
+    },
+    "korok:93ec745e": {
+      "code": "LB24",
+      "marker": "Korok0223",
+      "detail": "Stationary Lights"
+    },
+    "korok:ff4d3b63": {
+      "code": "LB04",
+      "marker": "Korok0224",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:7f3ba575": {
+      "code": "EC37",
+      "marker": "Korok0225",
+      "detail": "Boulder Stand"
+    },
+    "korok:2f82f5b4": {
+      "code": "EC34",
+      "marker": "Korok0226",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          2267.78,
+          -1827.44
+        ],
+        [
+          2274.02,
+          -1823.03
+        ],
+        [
+          2280.44,
+          -1826.03
+        ],
+        [
+          2274.96,
+          -1833.39
+        ],
+        [
+          2264.82,
+          -1836.83
+        ]
+      ]
+    },
+    "korok:ffc94fc9": {
+      "code": "RP33",
+      "marker": "Korok0227",
+      "detail": "Pull the Plug"
+    },
+    "korok:6798cbbe": {
+      "code": "HF73",
+      "marker": "Korok0228",
+      "detail": "Offering Plate"
+    },
+    "korok:96573023": {
+      "code": "SSS02",
+      "marker": "Korok0229",
+      "detail": "Rock Pattern"
+    },
+    "korok:b8e02767": {
+      "code": "ML01",
+      "marker": "Korok0230",
+      "detail": "Dive"
+    },
+    "korok:6014c97a": {
+      "code": "LL17",
+      "marker": "Korok0231",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:49b0a2b2": {
+      "code": "UM03",
+      "marker": "Korok0232",
+      "detail": "Land on Target",
+      "path": [
+        [
+          3152.96,
+          -3430.86
+        ],
+        [
+          3186.2,
+          -3458.82
+        ]
+      ]
+    },
+    "korok:9ae4a2bc": {
+      "code": "HF18",
+      "marker": "Korok0233",
+      "detail": "Rock Lift"
+    },
+    "korok:d15486b2": {
+      "code": "TR07",
+      "marker": "Korok0234",
+      "detail": "Rock Pattern"
+    },
+    "korok:96c2aa5": {
+      "code": "HF16",
+      "marker": "Korok0235",
+      "detail": "Through the Roof"
+    },
+    "korok:5f422674": {
+      "code": "ML18",
+      "marker": "Korok0236",
+      "detail": "Pull the Plug"
+    },
+    "korok:31295d7e": {
+      "code": "SS20",
+      "marker": "Korok0237",
+      "detail": "Stationary Lights"
+    },
+    "korok:f9c8425a": {
+      "code": "UM36",
+      "marker": "Korok0238",
+      "detail": "Repair Roof"
+    },
+    "korok:b5cc197c": {
+      "code": "PS15",
+      "marker": "Korok0239",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:98441d5f": {
+      "code": "PF23",
+      "marker": "Korok0240",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          282.4,
+          2240.99
+        ],
+        [
+          291.21,
+          2256.11
+        ],
+        [
+          278.12,
+          2219.83
+        ],
+        [
+          273.06,
+          2236.57
+        ],
+        [
+          265.75,
+          2216.22
+        ]
+      ]
+    },
+    "korok:91b8ad87": {
+      "code": "ML23",
+      "marker": "Korok0241",
+      "detail": "Land on Target",
+      "path": [
+        [
+          3017.92,
+          2033.4
+        ],
+        [
+          2975.55,
+          2025.2
+        ]
+      ]
+    },
+    "korok:d2846a74": {
+      "code": "PF29",
+      "marker": "Korok0242",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          885.46,
+          2424.92
+        ],
+        [
+          889.11,
+          2394.23
+        ]
+      ]
+    },
+    "korok:afa82118": {
+      "code": "SS39",
+      "marker": "Korok0243",
+      "detail": "Pull the Plug"
+    },
+    "korok:73d241ea": {
+      "code": "HF53",
+      "marker": "Korok0244",
+      "detail": "Boulder Stand"
+    },
+    "korok:9eb2b140": {
+      "code": "TR08",
+      "marker": "Korok0245",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:13588b22": {
+      "code": "PS28",
+      "marker": "Korok0246",
+      "detail": "Hanging Acorn"
+    },
+    "korok:32b358e2": {
+      "code": "LL42",
+      "marker": "Korok0247",
+      "detail": "Rock Lift"
+    },
+    "korok:4ff28b2a": {
+      "code": "UZ61",
+      "marker": "Korok0248",
+      "detail": "Rock Lift"
+    },
+    "korok:35b46f76": {
+      "code": "PF57",
+      "marker": "Korok0249",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          1539.24,
+          3238.76
+        ],
+        [
+          1538.76,
+          3246.13
+        ],
+        [
+          1535.88,
+          3252.61
+        ],
+        [
+          1531.78,
+          3262.01
+        ],
+        [
+          1531.83,
+          3263.82
+        ]
+      ]
+    },
+    "korok:448424f8": {
+      "code": "RP02",
+      "marker": "Korok0250",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3428.24,
+          -3799.82
+        ],
+        [
+          -3507.85,
+          -3836.26
+        ]
+      ]
+    },
+    "korok:99da3209": {
+      "code": "HF47",
+      "marker": "Korok0251",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:2a21a": {
+      "code": "HF32",
+      "marker": "Korok0252",
+      "detail": "Rock Lift"
+    },
+    "korok:b546dbc0": {
+      "code": "LB45",
+      "marker": "Korok0253",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:fe65eb3c": {
+      "code": "SS46",
+      "marker": "Korok0254",
+      "detail": "Hanging Acorn"
+    },
+    "korok:aa728fd7": {
+      "code": "HF65",
+      "marker": "Korok0255",
+      "detail": "Stationary Lights"
+    },
+    "korok:e802667f": {
+      "code": "GC29",
+      "marker": "Korok0256",
+      "detail": "Catch the Seed"
+    },
+    "korok:296abb68": {
+      "code": "HF07",
+      "marker": "Korok0257",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:f6160031": {
+      "code": "HF54",
+      "marker": "Korok0258",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -683.04,
+          1842.77
+        ],
+        [
+          -668.02,
+          1779.63
+        ]
+      ]
+    },
+    "korok:d42c6086": {
+      "code": "UZ24",
+      "marker": "Korok0259",
+      "detail": "Stationary Lights"
+    },
+    "korok:f189d5eb": {
+      "code": "HF71",
+      "marker": "Korok0260",
+      "detail": "Through the Roof"
+    },
+    "korok:92c9490c": {
+      "code": "HF11",
+      "marker": "Korok0261",
+      "detail": "Rock Lift"
+    },
+    "korok:5f78e273": {
+      "code": "SS01",
+      "marker": "Korok0262",
+      "detail": "Rock Lift"
+    },
+    "korok:a3b90f41": {
+      "code": "HF29",
+      "marker": "Korok0263",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -1967.74,
+          1090.34
+        ],
+        [
+          -1970.42,
+          1089.18
+        ],
+        [
+          -1970.39,
+          1086.58
+        ],
+        [
+          -1972.79,
+          1090.74
+        ],
+        [
+          -1967.74,
+          1090.34
+        ]
+      ]
+    },
+    "korok:1b4767b6": {
+      "code": "ML40",
+      "marker": "Korok0264",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:5c630682": {
+      "code": "UZ07",
+      "marker": "Korok0265",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          4477.15,
+          -937.46
+        ],
+        [
+          4561.24,
+          -940.81
+        ]
+      ]
+    },
+    "korok:61acedbf": {
+      "code": "HF26",
+      "marker": "Korok0266",
+      "detail": "Hanging Acorn"
+    },
+    "korok:58ccb384": {
+      "code": "PS25",
+      "marker": "Korok0267",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:ba6d8714": {
+      "code": "EC59",
+      "marker": "Korok0268",
+      "detail": "Rock Lift"
+    },
+    "korok:f4e49766": {
+      "code": "LB28",
+      "marker": "Korok0269",
+      "detail": "Offering Plate"
+    },
+    "korok:8a78b233": {
+      "code": "HF49",
+      "marker": "Korok0270",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -1173.44,
+          1655.07
+        ],
+        [
+          -1166.72,
+          1648.13
+        ],
+        [
+          -1173.04,
+          1640.79
+        ],
+        [
+          -1188.09,
+          1648.43
+        ],
+        [
+          -1197.3,
+          1648.26
+        ],
+        [
+          -1203.02,
+          1655.97
+        ],
+        [
+          -1207.4,
+          1662.77
+        ],
+        [
+          -1208.3,
+          1669.02
+        ],
+        [
+          -1206.24,
+          1683.2
+        ],
+        [
+          -1210.81,
+          1689.23
+        ]
+      ]
+    },
+    "korok:e1c2580": {
+      "code": "GC02",
+      "marker": "Korok0271",
+      "detail": "Rock Lift"
+    },
+    "korok:1582746c": {
+      "code": "ML17",
+      "marker": "Korok0272",
+      "detail": "Dive"
+    },
+    "korok:68741cf4": {
+      "code": "ML25",
+      "marker": "Korok0273",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:1dbb0290": {
+      "code": "SS23",
+      "marker": "Korok0274",
+      "detail": "Stationary Balloon"
+    },
+    "korok:e20a4a44": {
+      "code": "PF32",
+      "marker": "Korok0275",
+      "detail": "Stationary Lights"
+    },
+    "korok:707e371a": {
+      "code": "UM04",
+      "marker": "Korok0276",
+      "detail": "Rock Lift"
+    },
+    "korok:9d66a11b": {
+      "code": "RP34",
+      "marker": "Korok0277",
+      "detail": "Rock Pattern"
+    },
+    "korok:8996c9e": {
+      "code": "EC22",
+      "marker": "Korok0278",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          2223.67,
+          -2368.83
+        ],
+        [
+          2223.54,
+          -2376.67
+        ],
+        [
+          2222.15,
+          -2379.82
+        ],
+        [
+          2229.31,
+          -2376.54
+        ],
+        [
+          2235.57,
+          -2367.22
+        ]
+      ]
+    },
+    "korok:5ebf5d11": {
+      "code": "PS06",
+      "marker": "Korok0279",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:21e47dd2": {
+      "code": "GCS02",
+      "marker": "Korok0280",
+      "detail": "Catch the Light"
+    },
+    "korok:f91afea2": {
+      "code": "UZ33",
+      "marker": "Korok0281",
+      "detail": "Rock Lift"
+    },
+    "korok:ccda573e": {
+      "code": "RW29",
+      "marker": "Korok0282",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          3081.93,
+          3385.91
+        ],
+        [
+          3064.48,
+          3395.47
+        ]
+      ]
+    },
+    "korok:cb474084": {
+      "code": "HF45",
+      "marker": "Korok0283",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:c1864771": {
+      "code": "PF38",
+      "marker": "Korok0284",
+      "detail": "Through the Roof"
+    },
+    "korok:465aba38": {
+      "code": "UM18",
+      "marker": "Korok0285",
+      "detail": "Rock Lift"
+    },
+    "korok:821dac63": {
+      "code": "HF34",
+      "marker": "Korok0286",
+      "detail": "Offering Plate"
+    },
+    "korok:8defd074": {
+      "code": "GC18",
+      "marker": "Korok0287",
+      "detail": "Hanging Acorn"
+    },
+    "korok:83c2755a": {
+      "code": "EC02",
+      "marker": "Korok0288",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:8210f87a": {
+      "code": "SSS03",
+      "marker": "Korok0289",
+      "detail": "Rock Lift"
+    },
+    "korok:cc577306": {
+      "code": "SSS04",
+      "marker": "Korok0290",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          2409.12,
+          1821.48
+        ],
+        [
+          2430.36,
+          1783.23
+        ]
+      ]
+    },
+    "korok:38fbccd8": {
+      "code": "UM14",
+      "marker": "Korok0291",
+      "detail": "Offering Plate"
+    },
+    "korok:d7374ad1": {
+      "code": "HF06",
+      "marker": "Korok0292",
+      "detail": "Rock Pattern"
+    },
+    "korok:bb7a3971": {
+      "code": "SS04",
+      "marker": "Korok0293",
+      "detail": "Moving Lights"
+    },
+    "korok:51810eb1": {
+      "code": "PF79",
+      "marker": "Korok0294",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          812.76,
+          3717.78
+        ],
+        [
+          821.74,
+          3732.09
+        ],
+        [
+          804.12,
+          3727.86
+        ],
+        [
+          800.84,
+          3708.9
+        ],
+        [
+          817.5,
+          3700.65
+        ]
+      ]
+    },
+    "korok:e36ea7c1": {
+      "code": "RW14",
+      "marker": "Korok0295",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:dade1556": {
+      "code": "ML33",
+      "marker": "Korok0296",
+      "detail": "Rock Lift"
+    },
+    "korok:e58cf90f": {
+      "code": "RP36",
+      "marker": "Korok0297",
+      "detail": "Rock Pattern"
+    },
+    "korok:f120d78a": {
+      "code": "RP23",
+      "marker": "Korok0298",
+      "detail": "Stationary Lights"
+    },
+    "korok:56c4413c": {
+      "code": "RW18",
+      "marker": "Korok0299",
+      "detail": "Stationary Lights"
+    },
+    "korok:9dbcfd33": {
+      "code": "PF33",
+      "marker": "Korok0300",
+      "detail": "Stationary Lights"
+    },
+    "korok:ab67c51b": {
+      "code": "RP21",
+      "marker": "Korok0301",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -4422.63,
+          -3216.01
+        ],
+        [
+          -4418.91,
+          -3181.17
+        ]
+      ]
+    },
+    "korok:5d82ede3": {
+      "code": "RP60",
+      "marker": "Korok0302",
+      "detail": "Rock Lift"
+    },
+    "korok:efa97212": {
+      "code": "RP07",
+      "marker": "Korok0303",
+      "detail": "Rock Lift"
+    },
+    "korok:f4b5b1d3": {
+      "code": "GSI15",
+      "marker": "Korok0304",
+      "detail": "Stationary Lights"
+    },
+    "korok:95ecfe71": {
+      "code": "GSI08",
+      "marker": "Korok0305",
+      "detail": "Rock Pattern"
+    },
+    "korok:94a30fae": {
+      "code": "UZ59",
+      "marker": "Korok0306",
+      "detail": "Catch the Seed"
+    },
+    "korok:70bcd777": {
+      "code": "SS58",
+      "marker": "Korok0307",
+      "detail": "Through the Roof"
+    },
+    "korok:7fb030fa": {
+      "code": "PF10",
+      "marker": "Korok0308",
+      "detail": "Repair Roof"
+    },
+    "korok:77d59230": {
+      "code": "PF36",
+      "marker": "Korok0309",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:55acf4aa": {
+      "code": "LB08",
+      "marker": "Korok0310",
+      "detail": "Stationary Lights"
+    },
+    "korok:9f8ad829": {
+      "code": "GC49",
+      "marker": "Korok0311",
+      "detail": "Rock Lift"
+    },
+    "korok:9dcd3382": {
+      "code": "SS50",
+      "marker": "Korok0312",
+      "detail": "Rock Lift"
+    },
+    "korok:b33c6725": {
+      "code": "GSI03",
+      "marker": "Korok0313",
+      "detail": "Rock Lift"
+    },
+    "korok:c9e2f53a": {
+      "code": "UZ43",
+      "marker": "Korok0314",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:b73a941e": {
+      "code": "UM31",
+      "marker": "Korok0315",
+      "detail": "Rock Lift"
+    },
+    "korok:9d217cab": {
+      "code": "UM37",
+      "marker": "Korok0316",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          3670.08,
+          -1467.89
+        ],
+        [
+          3676.33,
+          -1455.31
+        ],
+        [
+          3675.21,
+          -1440.25
+        ],
+        [
+          3656.17,
+          -1448.57
+        ],
+        [
+          3644.92,
+          -1458.49
+        ]
+      ]
+    },
+    "korok:b8bd765": {
+      "code": "RW11",
+      "marker": "Korok0317",
+      "detail": "Pull the Plug"
+    },
+    "korok:7aed11b6": {
+      "code": "GC17",
+      "marker": "Korok0318",
+      "detail": "Through the Roof"
+    },
+    "korok:99aaad36": {
+      "code": "TR15",
+      "marker": "Korok0319",
+      "detail": "Stationary Lights"
+    },
+    "korok:918fc03": {
+      "code": "UM42",
+      "marker": "Korok0320",
+      "detail": "Stationary Lights"
+    },
+    "korok:c2229aba": {
+      "code": "LB11",
+      "marker": "Korok0321",
+      "detail": "Rock Lift"
+    },
+    "korok:3dcfc5b1": {
+      "code": "UM24",
+      "marker": "Korok0322",
+      "detail": "Rock Lift"
+    },
+    "korok:c473ae8f": {
+      "code": "PF87",
+      "marker": "Korok0323",
+      "detail": "Hanging Acorn"
+    },
+    "korok:6f3642f9": {
+      "code": "PS16",
+      "marker": "Korok0324",
+      "detail": "Rock Pattern"
+    },
+    "korok:fa20c4a7": {
+      "code": "SS66",
+      "marker": "Korok0325",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:35751ffe": {
+      "code": "RPS03",
+      "marker": "Korok0326",
+      "detail": "Touch the Target"
+    },
+    "korok:8db05cf8": {
+      "code": "RW25",
+      "marker": "Korok0327",
+      "detail": "Rock Lift"
+    },
+    "korok:de431b1c": {
+      "code": "PF47",
+      "marker": "Korok0328",
+      "detail": "Boulder Stand"
+    },
+    "korok:a7014096": {
+      "code": "ML37",
+      "marker": "Korok0329",
+      "detail": "Catch the Seed"
+    },
+    "korok:ce758546": {
+      "code": "LB01",
+      "marker": "Korok0330",
+      "detail": "Rock Lift"
+    },
+    "korok:abd5a31a": {
+      "code": "PF15",
+      "marker": "Korok0331",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          514.35,
+          1790.94
+        ],
+        [
+          491.81,
+          1780.27
+        ],
+        [
+          479.24,
+          1759.45
+        ],
+        [
+          473.37,
+          1735.03
+        ],
+        [
+          465.61,
+          1697.51
+        ]
+      ]
+    },
+    "korok:94bd0ad6": {
+      "code": "TR04",
+      "marker": "Korok0332",
+      "detail": "Rock Lift"
+    },
+    "korok:53cbacef": {
+      "code": "RP22",
+      "marker": "Korok0333",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:61fa40e4": {
+      "code": "PF63",
+      "marker": "Korok0334",
+      "detail": "Rock Lift"
+    },
+    "korok:fdadeb4e": {
+      "code": "GH42",
+      "marker": "Korok0335",
+      "detail": "Pull the Plug"
+    },
+    "korok:533f4bdf": {
+      "code": "TR20",
+      "marker": "Korok0336",
+      "detail": "Hanging Acorn"
+    },
+    "korok:303ea124": {
+      "code": "MLS01",
+      "marker": "Korok0337",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:44f21fe3": {
+      "code": "PF19",
+      "marker": "Korok0338",
+      "detail": "Offering Plate"
+    },
+    "korok:8e06c360": {
+      "code": "LB51",
+      "marker": "Korok0339",
+      "detail": "Stationary Lights"
+    },
+    "korok:2b3bc094": {
+      "code": "UM16",
+      "marker": "Korok0340",
+      "detail": "Dive"
+    },
+    "korok:b36baf13": {
+      "code": "ML31",
+      "marker": "Korok0341",
+      "detail": "Stationary Lights"
+    },
+    "korok:45b0448f": {
+      "code": "PF64",
+      "marker": "Korok0342",
+      "detail": "Offering Plate"
+    },
+    "korok:75820145": {
+      "code": "GH54",
+      "marker": "Korok0343",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -2931.36,
+          2216.55
+        ],
+        [
+          -2929.79,
+          2228.15
+        ],
+        [
+          -2918.39,
+          2241.73
+        ],
+        [
+          -2890.22,
+          2245.03
+        ],
+        [
+          -2875.62,
+          2235.46
+        ],
+        [
+          -2870.49,
+          2217.19
+        ],
+        [
+          -2875.06,
+          2198.47
+        ],
+        [
+          -2895.02,
+          2183.89
+        ],
+        [
+          -2912.47,
+          2190.35
+        ],
+        [
+          -2933.68,
+          2216.18
+        ]
+      ]
+    },
+    "korok:4d85a3e8": {
+      "code": "RP40",
+      "marker": "Korok0344",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -3796.74,
+          -2322.58
+        ],
+        [
+          -3796.33,
+          -2314.93
+        ],
+        [
+          -3789.21,
+          -2314.91
+        ],
+        [
+          -3790.84,
+          -2317.44
+        ],
+        [
+          -3792.59,
+          -2319.13
+        ]
+      ]
+    },
+    "korok:8dd478d": {
+      "code": "RP11",
+      "marker": "Korok0345",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:8ff442a8": {
+      "code": "GC16",
+      "marker": "Korok0346",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -2251.93,
+          2358.59
+        ],
+        [
+          -2261.63,
+          2341.1
+        ]
+      ]
+    },
+    "korok:f9b12557": {
+      "code": "ML12",
+      "marker": "Korok0347",
+      "detail": "Rock Pattern"
+    },
+    "korok:6b3ba922": {
+      "code": "ML47",
+      "marker": "Korok0348",
+      "detail": "Stationary Lights"
+    },
+    "korok:d2501d7c": {
+      "code": "UMS03",
+      "marker": "Korok0349",
+      "detail": "Catch the Light"
+    },
+    "korok:a5e8caed": {
+      "code": "RW06",
+      "marker": "Korok0350",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:c665a37e": {
+      "code": "UZ23",
+      "marker": "Korok0351",
+      "detail": "Rock Lift"
+    },
+    "korok:d60fa8be": {
+      "code": "RW05",
+      "marker": "Korok0352",
+      "detail": "Rock Pattern"
+    },
+    "korok:c908fb91": {
+      "code": "RP49",
+      "marker": "Korok0353",
+      "detail": "Stationary Lights"
+    },
+    "korok:87fc0cc": {
+      "code": "RP41",
+      "marker": "Korok0354",
+      "detail": "Stationary Lights"
+    },
+    "korok:c6e26acb": {
+      "code": "SS55",
+      "marker": "Korok0355",
+      "detail": "Rock Lift"
+    },
+    "korok:3d2acad4": {
+      "code": "GH11",
+      "marker": "Korok0356",
+      "detail": "Moving Lights"
+    },
+    "korok:11ad66f4": {
+      "code": "ML21",
+      "marker": "Korok0357",
+      "detail": "Moving Lights"
+    },
+    "korok:122afb1b": {
+      "code": "UZ42",
+      "marker": "Korok0358",
+      "detail": "Pull the Plug"
+    },
+    "korok:ee083b14": {
+      "code": "RW35",
+      "marker": "Korok0359",
+      "detail": "Stationary Lights"
+    },
+    "korok:60ce7bed": {
+      "code": "HF08",
+      "marker": "Korok0360",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -2479.18,
+          509.34
+        ],
+        [
+          -2437.12,
+          554.49
+        ]
+      ]
+    },
+    "korok:d4346012": {
+      "code": "UZ60",
+      "marker": "Korok0361",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          4185.0,
+          443.75
+        ],
+        [
+          4231.38,
+          311.05
+        ]
+      ]
+    },
+    "korok:71730a65": {
+      "code": "RW12",
+      "marker": "Korok0362",
+      "detail": "Offering Plate"
+    },
+    "korok:9c5a9800": {
+      "code": "LB39",
+      "marker": "Korok0363",
+      "detail": "Stationary Balloon"
+    },
+    "korok:1dd5af26": {
+      "code": "UZ31",
+      "marker": "Korok0364",
+      "detail": "Stationary Balloon"
+    },
+    "korok:ecbae61a": {
+      "code": "UZ21",
+      "marker": "Korok0365",
+      "detail": "Land on Target",
+      "path": [
+        [
+          4697.57,
+          -546.61
+        ],
+        [
+          4635.29,
+          -566.09
+        ]
+      ]
+    },
+    "korok:1b0f5626": {
+      "code": "GH38",
+      "marker": "Korok0366",
+      "detail": "Boulder Stand"
+    },
+    "korok:d309507f": {
+      "code": "RW20",
+      "marker": "Korok0367",
+      "detail": "Stationary Lights"
+    },
+    "korok:c1965457": {
+      "code": "ML15",
+      "marker": "Korok0368",
+      "detail": "Stationary Lights"
+    },
+    "korok:13f25962": {
+      "code": "GH31",
+      "marker": "Korok0369",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -2696.34,
+          1446.21
+        ],
+        [
+          -2961.95,
+          1400.13
+        ]
+      ]
+    },
+    "korok:ba22d572": {
+      "code": "UZ69",
+      "marker": "Korok0370",
+      "detail": "Stationary Lights"
+    },
+    "korok:f8ad2615": {
+      "code": "EC20",
+      "marker": "Korok0371",
+      "detail": "Dive"
+    },
+    "korok:a4c0e214": {
+      "code": "UZ01",
+      "marker": "Korok0372",
+      "detail": "Rock Lift"
+    },
+    "korok:2df04a2f": {
+      "code": "LB18",
+      "marker": "Korok0373",
+      "detail": "Through the Roof"
+    },
+    "korok:90d93436": {
+      "code": "ML38",
+      "marker": "Korok0374",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:247498e5": {
+      "code": "GH48",
+      "marker": "Korok0375",
+      "detail": "Catch the Seed"
+    },
+    "korok:1102f1e": {
+      "code": "GH08",
+      "marker": "Korok0376",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -2838.84,
+          437.44
+        ],
+        [
+          -2921.34,
+          481.8
+        ]
+      ]
+    },
+    "korok:cbfbcc61": {
+      "code": "GH20",
+      "marker": "Korok0377",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -3751.59,
+          1081.14
+        ],
+        [
+          -3750.29,
+          1070.77
+        ],
+        [
+          -3744.84,
+          1056.4
+        ],
+        [
+          -3737.46,
+          1018.08
+        ],
+        [
+          -3737.09,
+          1000.51
+        ]
+      ]
+    },
+    "korok:bdeef796": {
+      "code": "LB29",
+      "marker": "Korok0378",
+      "detail": "Moving Lights"
+    },
+    "korok:1674caab": {
+      "code": "PF77",
+      "marker": "Korok0379",
+      "detail": "Boulder Stand"
+    },
+    "korok:22da58f3": {
+      "code": "LL61",
+      "marker": "Korok0380",
+      "detail": "Rock Pattern"
+    },
+    "korok:d815bba0": {
+      "code": "RP61",
+      "marker": "Korok0381",
+      "detail": "Rock Pattern"
+    },
+    "korok:9eb6c2cf": {
+      "code": "PS30",
+      "marker": "Korok0382",
+      "detail": "Hanging Acorn"
+    },
+    "korok:7dba397f": {
+      "code": "GH49",
+      "marker": "Korok0383",
+      "detail": "Rock Lift"
+    },
+    "korok:b109319f": {
+      "code": "GH06",
+      "marker": "Korok0384",
+      "detail": "Boulder Stand"
+    },
+    "korok:f22def77": {
+      "code": "RP52",
+      "marker": "Korok0385",
+      "detail": "Repair Roof"
+    },
+    "korok:a384cf92": {
+      "code": "HF24",
+      "marker": "Korok0386",
+      "detail": "Offering Plate"
+    },
+    "korok:710d7dc4": {
+      "code": "EC53",
+      "marker": "Korok0387",
+      "detail": "Through the Roof"
+    },
+    "korok:7d27c106": {
+      "code": "RP19",
+      "marker": "Korok0388",
+      "detail": "Rock Pattern"
+    },
+    "korok:c70e302": {
+      "code": "PFS02",
+      "marker": "Korok0389",
+      "detail": "Rock Lift"
+    },
+    "korok:7dfe0c26": {
+      "code": "LL07",
+      "marker": "Korok0390",
+      "detail": "Stationary Lights"
+    },
+    "korok:4b0676be": {
+      "code": "EC01",
+      "marker": "Korok0391",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:6e7d4c07": {
+      "code": "HF04",
+      "marker": "Korok0392",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:114fe3b5": {
+      "code": "PS27",
+      "marker": "Korok0393",
+      "detail": "Provide Shelter"
+    },
+    "korok:c9ca7cd2": {
+      "code": "HF35",
+      "marker": "Korok0394",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:57ce3d25": {
+      "code": "PS19",
+      "marker": "Korok0395",
+      "detail": "Offering Plate"
+    },
+    "korok:b3401df6": {
+      "code": "RW34",
+      "marker": "Korok0396",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:66cd0f7b": {
+      "code": "GC23",
+      "marker": "Korok0397",
+      "detail": "Hanging Acorn"
+    },
+    "korok:f1aaba45": {
+      "code": "ML16",
+      "marker": "Korok0398",
+      "detail": "Stationary Balloon"
+    },
+    "korok:470509f2": {
+      "code": "LB22",
+      "marker": "Korok0399",
+      "detail": "Through the Roof"
+    },
+    "korok:fd5ab59c": {
+      "code": "PF72",
+      "marker": "Korok0400",
+      "detail": "Catch the Seed"
+    },
+    "korok:de37db6b": {
+      "code": "PF53",
+      "marker": "Korok0401",
+      "detail": "Catch the Seed"
+    },
+    "korok:dc56e463": {
+      "code": "SS59",
+      "marker": "Korok0402",
+      "detail": "Catch the Seed"
+    },
+    "korok:f1b58b4a": {
+      "code": "GH27",
+      "marker": "Korok0403",
+      "detail": "Stationary Lights"
+    },
+    "korok:ff21b531": {
+      "code": "TRS02",
+      "marker": "Korok0404",
+      "detail": "Catch the Light"
+    },
+    "korok:d4e328e4": {
+      "code": "UZ62",
+      "marker": "Korok0405",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:6ae80b72": {
+      "code": "LB61",
+      "marker": "Korok0406",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:eeef717d": {
+      "code": "GC40",
+      "marker": "Korok0407",
+      "detail": "Moving Lights"
+    },
+    "korok:813fde56": {
+      "code": "HF25",
+      "marker": "Korok0408",
+      "detail": "Dive"
+    },
+    "korok:6c2bdadb": {
+      "code": "EC09",
+      "marker": "Korok0409",
+      "detail": "Catch the Seed"
+    },
+    "korok:de14829f": {
+      "code": "LB40",
+      "marker": "Korok0410",
+      "detail": "Stationary Balloon"
+    },
+    "korok:5ce131a9": {
+      "code": "GH13",
+      "marker": "Korok0411",
+      "detail": "Stationary Balloon"
+    },
+    "korok:9b450a3c": {
+      "code": "GH50",
+      "marker": "Korok0412",
+      "detail": "Hanging Acorn"
+    },
+    "korok:3b84dc16": {
+      "code": "PF78",
+      "marker": "Korok0413",
+      "detail": "Dive"
+    },
+    "korok:48b7181e": {
+      "code": "PS05",
+      "marker": "Korok0414",
+      "detail": "Rock Lift"
+    },
+    "korok:ee3ec008": {
+      "code": "GC27",
+      "marker": "Korok0415",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:3ce5677b": {
+      "code": "RW30",
+      "marker": "Korok0416",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:a983eb47": {
+      "code": "RP10",
+      "marker": "Korok0417",
+      "detail": "Catch the Seed"
+    },
+    "korok:b24b01ba": {
+      "code": "EC07",
+      "marker": "Korok0418",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          2194.43,
+          -3008.75
+        ],
+        [
+          2155.55,
+          -3055.78
+        ]
+      ]
+    },
+    "korok:777dd1e4": {
+      "code": "RP17",
+      "marker": "Korok0419",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -3842.34,
+          -3347.19
+        ],
+        [
+          -3834.66,
+          -3351.2
+        ],
+        [
+          -3816.69,
+          -3350.79
+        ],
+        [
+          -3776.79,
+          -3330.25
+        ],
+        [
+          -3771.81,
+          -3342.19
+        ]
+      ]
+    },
+    "korok:770548cd": {
+      "code": "GSI14",
+      "marker": "Korok0420",
+      "detail": "Catch the Seed"
+    },
+    "korok:bed0bf80": {
+      "code": "UZ38",
+      "marker": "Korok0421",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          3069.58,
+          -177.36
+        ],
+        [
+          2954.93,
+          -256.16
+        ]
+      ]
+    },
+    "korok:f3962161": {
+      "code": "SS54",
+      "marker": "Korok0422",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          1626.41,
+          1359.99
+        ],
+        [
+          1609.03,
+          1348.01
+        ],
+        [
+          1600.39,
+          1355.77
+        ],
+        [
+          1597.56,
+          1375.63
+        ],
+        [
+          1598.38,
+          1392.76
+        ]
+      ]
+    },
+    "korok:54c17924": {
+      "code": "UM33",
+      "marker": "Korok0423",
+      "detail": "Rock Lift"
+    },
+    "korok:9b06892b": {
+      "code": "UM30",
+      "marker": "Korok0424",
+      "detail": "Rock Lift"
+    },
+    "korok:dc1a209e": {
+      "code": "GH02",
+      "marker": "Korok0425",
+      "detail": "Through the Roof"
+    },
+    "korok:6c31519": {
+      "code": "TR01",
+      "marker": "Korok0426",
+      "detail": "Stationary Lights"
+    },
+    "korok:dc4e0873": {
+      "code": "GH45",
+      "marker": "Korok0427",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:c185cb4a": {
+      "code": "LL40",
+      "marker": "Korok0428",
+      "detail": "Through the Roof"
+    },
+    "korok:143303a2": {
+      "code": "LL33",
+      "marker": "Korok0429",
+      "detail": "Rock Pattern"
+    },
+    "korok:b5f9ec78": {
+      "code": "PF07",
+      "marker": "Korok0430",
+      "detail": "Rock Lift"
+    },
+    "korok:4799f37e": {
+      "code": "TRS01",
+      "marker": "Korok0431",
+      "detail": "Touch the Target"
+    },
+    "korok:b1d98d5c": {
+      "code": "ML29",
+      "marker": "Korok0432",
+      "detail": "Stationary Lights"
+    },
+    "korok:224a2254": {
+      "code": "LB41",
+      "marker": "Korok0433",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -2897.41,
+          -557.82
+        ],
+        [
+          -2908.71,
+          -552.61
+        ],
+        [
+          -2935.23,
+          -548.1
+        ],
+        [
+          -2928.45,
+          -547.27
+        ],
+        [
+          -2920.36,
+          -546.25
+        ]
+      ]
+    },
+    "korok:b72fb0d0": {
+      "code": "GC04",
+      "marker": "Korok0434",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:41b14a44": {
+      "code": "SS09",
+      "marker": "Korok0435",
+      "detail": "Hanging Acorn"
+    },
+    "korok:24a0faf6": {
+      "code": "ML44",
+      "marker": "Korok0436",
+      "detail": "Stationary Lights"
+    },
+    "korok:92d2ce81": {
+      "code": "LL01",
+      "marker": "Korok0437",
+      "detail": "Hanging Acorn"
+    },
+    "korok:37828748": {
+      "code": "GSI10",
+      "marker": "Korok0438",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:6afd9445": {
+      "code": "LL16",
+      "marker": "Korok0439",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -466.64,
+          -851.15
+        ],
+        [
+          -465.42,
+          -856.42
+        ],
+        [
+          -454.37,
+          -863.23
+        ],
+        [
+          -453.68,
+          -864.01
+        ],
+        [
+          -428.59,
+          -889.84
+        ]
+      ]
+    },
+    "korok:3842d9e2": {
+      "code": "HF46",
+      "marker": "Korok0440",
+      "detail": "Stationary Balloon"
+    },
+    "korok:d3560308": {
+      "code": "SS64",
+      "marker": "Korok0441",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:d1c6c83c": {
+      "code": "GH44",
+      "marker": "Korok0442",
+      "detail": "Hanging Acorn"
+    },
+    "korok:273a57fc": {
+      "code": "LL39",
+      "marker": "Korok0443",
+      "detail": "Rock Pattern"
+    },
+    "korok:ea5c1079": {
+      "code": "LB23",
+      "marker": "Korok0444",
+      "detail": "Rock Lift"
+    },
+    "korok:e745c983": {
+      "code": "RW28",
+      "marker": "Korok0445",
+      "detail": "Stationary Lights"
+    },
+    "korok:5f0391cb": {
+      "code": "GC11",
+      "marker": "Korok0446",
+      "detail": "Rock Lift"
+    },
+    "korok:8f6ea117": {
+      "code": "ML05",
+      "marker": "Korok0447",
+      "detail": "Stationary Lights"
+    },
+    "korok:83de3a68": {
+      "code": "LL46",
+      "marker": "Korok0448",
+      "detail": "Repair Roof"
+    },
+    "korok:2d5738ff": {
+      "code": "LB19",
+      "marker": "Korok0449",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:2ce3a429": {
+      "code": "SS05",
+      "marker": "Korok0450",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          974.47,
+          -673.95
+        ],
+        [
+          960.8,
+          -674.41
+        ],
+        [
+          965.82,
+          -660.56
+        ],
+        [
+          955.97,
+          -652.75
+        ],
+        [
+          951.83,
+          -636.01
+        ]
+      ]
+    },
+    "korok:c6a2e864": {
+      "code": "PS20",
+      "marker": "Korok0451",
+      "detail": "Boulder Stand"
+    },
+    "korok:5fe72299": {
+      "code": "UM27",
+      "marker": "Korok0452",
+      "detail": "Stationary Lights"
+    },
+    "korok:db017ac": {
+      "code": "GC38",
+      "marker": "Korok0453",
+      "detail": "Rock Lift"
+    },
+    "korok:864522fc": {
+      "code": "SS51",
+      "marker": "Korok0454",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:1c55cfaa": {
+      "code": "RP04",
+      "marker": "Korok0455",
+      "detail": "Stationary Balloon"
+    },
+    "korok:d53a5b76": {
+      "code": "LB17",
+      "marker": "Korok0456",
+      "detail": "Offering Plate"
+    },
+    "korok:871049b8": {
+      "code": "EC19",
+      "marker": "Korok0457",
+      "detail": "Stationary Balloon"
+    },
+    "korok:c19d0c58": {
+      "code": "RW08",
+      "marker": "Korok0458",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          1885.19,
+          2418.31
+        ],
+        [
+          1899.27,
+          2411.05
+        ],
+        [
+          1913.13,
+          2407.45
+        ],
+        [
+          1928.66,
+          2390.54
+        ],
+        [
+          1943.83,
+          2382.4
+        ]
+      ]
+    },
+    "korok:399897ac": {
+      "code": "PF24",
+      "marker": "Korok0459",
+      "detail": "Boulder Stand"
+    },
+    "korok:921ab9be": {
+      "code": "UZ10",
+      "marker": "Korok0460",
+      "detail": "Through the Roof"
+    },
+    "korok:dd745cba": {
+      "code": "LB20",
+      "marker": "Korok0461",
+      "detail": "Rock Lift"
+    },
+    "korok:ab8cebf1": {
+      "code": "UM19",
+      "marker": "Korok0462",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:67ed06d2": {
+      "code": "RW01",
+      "marker": "Korok0463",
+      "detail": "Stationary Lights"
+    },
+    "korok:9fa5d670": {
+      "code": "EC60",
+      "marker": "Korok0464",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:821f7dbb": {
+      "code": "UM38",
+      "marker": "Korok0465",
+      "detail": "Rock Lift"
+    },
+    "korok:12ec4ddd": {
+      "code": "LB55",
+      "marker": "Korok0466",
+      "detail": "Moving Lights"
+    },
+    "korok:b6ed13c1": {
+      "code": "GH14",
+      "marker": "Korok0467",
+      "detail": "Rock Pattern"
+    },
+    "korok:8d69b4ae": {
+      "code": "HF40",
+      "marker": "Korok0468",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:a7a7ccca": {
+      "code": "UMS02",
+      "marker": "Korok0469",
+      "detail": "Land on Target",
+      "path": [
+        [
+          4613.21,
+          -2283.76
+        ],
+        [
+          4653.96,
+          -2137.07
+        ]
+      ]
+    },
+    "korok:5e8a5a34": {
+      "code": "UZ04",
+      "marker": "Korok0470",
+      "detail": "Stationary Lights"
+    },
+    "korok:610f317": {
+      "code": "LL38",
+      "marker": "Korok0471",
+      "detail": "Through the Roof"
+    },
+    "korok:c9ad789": {
+      "code": "LB05",
+      "marker": "Korok0472",
+      "detail": "Stationary Lights"
+    },
+    "korok:cc3c333a": {
+      "code": "LL30",
+      "marker": "Korok0473",
+      "detail": "Rock Lift"
+    },
+    "korok:c43ee7cc": {
+      "code": "PF31",
+      "marker": "Korok0474",
+      "detail": "Hanging Acorn"
+    },
+    "korok:9a0baabe": {
+      "code": "RP48",
+      "marker": "Korok0475",
+      "detail": "Rock Pattern"
+    },
+    "korok:e194dbb4": {
+      "code": "GH18",
+      "marker": "Korok0476",
+      "detail": "Rock Lift"
+    },
+    "korok:e23f48bb": {
+      "code": "UZ66",
+      "marker": "Korok0477",
+      "detail": "Rock Lift"
+    },
+    "korok:22252769": {
+      "code": "PS12",
+      "marker": "Korok0478",
+      "detail": "Through the Roof"
+    },
+    "korok:f56c3378": {
+      "code": "GSI12",
+      "marker": "Korok0479",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:a26a1833": {
+      "code": "UZ16",
+      "marker": "Korok0480",
+      "detail": "Pull the Plug"
+    },
+    "korok:90bd0b64": {
+      "code": "LL03",
+      "marker": "Korok0481",
+      "detail": "Dive"
+    },
+    "korok:fcd5522c": {
+      "code": "RP37",
+      "marker": "Korok0482",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3328.79,
+          -2301.97
+        ],
+        [
+          -3292.94,
+          -2442.47
+        ]
+      ]
+    },
+    "korok:23a6aca1": {
+      "code": "RP35",
+      "marker": "Korok0483",
+      "detail": "Rock Lift"
+    },
+    "korok:a49d0e2f": {
+      "code": "EC43",
+      "marker": "Korok0484",
+      "detail": "Stationary Lights"
+    },
+    "korok:ffb8af38": {
+      "code": "SS06",
+      "marker": "Korok0485",
+      "detail": "Catch the Seed"
+    },
+    "korok:49ffcac6": {
+      "code": "SSS05",
+      "marker": "Korok0486",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          2334.86,
+          1845.45
+        ],
+        [
+          2334.05,
+          1836.55
+        ],
+        [
+          2327.47,
+          1844.85
+        ],
+        [
+          2330.76,
+          1859.32
+        ],
+        [
+          2338.5,
+          1859.67
+        ],
+        [
+          2344.87,
+          1855.94
+        ],
+        [
+          2349.3,
+          1849.48
+        ],
+        [
+          2348.99,
+          1841.39
+        ],
+        [
+          2341,
+          1831.24
+        ],
+        [
+          2332.18,
+          1829.56
+        ]
+      ]
+    },
+    "korok:20922ee": {
+      "code": "GHS01",
+      "marker": "Korok0487",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3374.14,
+          -12.18
+        ],
+        [
+          -3369.14,
+          50.82
+        ]
+      ]
+    },
+    "korok:f095c412": {
+      "code": "RW21",
+      "marker": "Korok0488",
+      "detail": "Rock Pattern"
+    },
+    "korok:1e5826d2": {
+      "code": "GSI05",
+      "marker": "Korok0489",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          521.33,
+          1323.55
+        ],
+        [
+          517.22,
+          1329.3
+        ],
+        [
+          511.26,
+          1328.84
+        ],
+        [
+          507.02,
+          1322.02
+        ],
+        [
+          510.23,
+          1317.51
+        ]
+      ]
+    },
+    "korok:7531f38b": {
+      "code": "PF52",
+      "marker": "Korok0490",
+      "detail": "Dive"
+    },
+    "korok:348097f2": {
+      "code": "GC30",
+      "marker": "Korok0491",
+      "detail": "Through the Roof"
+    },
+    "korok:8dc171c9": {
+      "code": "GH17",
+      "marker": "Korok0492",
+      "detail": "Rock Lift"
+    },
+    "korok:23d8a3d4": {
+      "code": "GH32",
+      "marker": "Korok0493",
+      "detail": "Rock Lift"
+    },
+    "korok:dbbe9265": {
+      "code": "EC35",
+      "marker": "Korok0494",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:a83a30fb": {
+      "code": "LL11",
+      "marker": "Korok0495",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:e0f6ce5": {
+      "code": "UZ26",
+      "marker": "Korok0496",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          2565.43,
+          -467.49
+        ],
+        [
+          2580.38,
+          -488.18
+        ]
+      ]
+    },
+    "korok:69517da0": {
+      "code": "GH30",
+      "marker": "Korok0497",
+      "detail": "Through the Roof"
+    },
+    "korok:3c40751f": {
+      "code": "HF21",
+      "marker": "Korok0498",
+      "detail": "Moving Lights"
+    },
+    "korok:401a677f": {
+      "code": "RW32",
+      "marker": "Korok0499",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          2199.05,
+          3492.52
+        ],
+        [
+          2363.39,
+          3437.92
+        ]
+      ]
+    },
+    "korok:cf05200c": {
+      "code": "RW33",
+      "marker": "Korok0500",
+      "detail": "Stationary Lights"
+    },
+    "korok:c91eb0bf": {
+      "code": "LB59",
+      "marker": "Korok0501",
+      "detail": "Stationary Lights"
+    },
+    "korok:af4b71e2": {
+      "code": "RWS02",
+      "marker": "Korok0502",
+      "detail": "Touch the Target"
+    },
+    "korok:88fc8372": {
+      "code": "PS08",
+      "marker": "Korok0503",
+      "detail": "Rock Pattern"
+    },
+    "korok:35da8f3e": {
+      "code": "LB47",
+      "marker": "Korok0504",
+      "detail": "Stationary Lights"
+    },
+    "korok:5c09b4c1": {
+      "code": "GSI16",
+      "marker": "Korok0505",
+      "detail": "Stationary Lights"
+    },
+    "korok:23540456": {
+      "code": "LB60",
+      "marker": "Korok0506",
+      "detail": "Rock Lift"
+    },
+    "korok:302a12ff": {
+      "code": "SS38",
+      "marker": "Korok0507",
+      "detail": "Rock Lift"
+    },
+    "korok:d06eb149": {
+      "code": "UZ05",
+      "marker": "Korok0508",
+      "detail": "Pull the Plug"
+    },
+    "korok:71ccc6ab": {
+      "code": "UMS01",
+      "marker": "Korok0509",
+      "detail": "Catch the Light"
+    },
+    "korok:ed202ebb": {
+      "code": "UZ53",
+      "marker": "Korok0510",
+      "detail": "Through the Roof"
+    },
+    "korok:5ad06b9c": {
+      "code": "PS11",
+      "marker": "Korok0511",
+      "detail": "Boulder Stand"
+    },
+    "korok:97b4d81e": {
+      "code": "PSS02",
+      "marker": "Korok0512",
+      "detail": "Catch the Light"
+    },
+    "korok:5e0d6507": {
+      "code": "HFS01",
+      "marker": "Korok0513",
+      "detail": "Touch the Target"
+    },
+    "korok:9d020e86": {
+      "code": "PF42",
+      "marker": "Korok0514",
+      "detail": "Boulder Stand"
+    },
+    "korok:ed7d33a4": {
+      "code": "LL56",
+      "marker": "Korok0515",
+      "detail": "Rock Lift"
+    },
+    "korok:bdc9f62b": {
+      "code": "GC36",
+      "marker": "Korok0516",
+      "detail": "Pull the Plug"
+    },
+    "korok:ff32a312": {
+      "code": "SS08",
+      "marker": "Korok0517",
+      "detail": "Dive"
+    },
+    "korok:88d9065b": {
+      "code": "UZ56",
+      "marker": "Korok0518",
+      "detail": "Rock Pattern"
+    },
+    "korok:97b15591": {
+      "code": "UZ14",
+      "marker": "Korok0519",
+      "detail": "Moving Lights"
+    },
+    "korok:3fb6f6ea": {
+      "code": "SS44",
+      "marker": "Korok0520",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          1259.77,
+          1006.09
+        ],
+        [
+          1254.55,
+          1017.26
+        ],
+        [
+          1233.12,
+          1022.94
+        ],
+        [
+          1238.94,
+          1031.07
+        ],
+        [
+          1246.37,
+          1033.06
+        ]
+      ]
+    },
+    "korok:a1199e76": {
+      "code": "RP24",
+      "marker": "Korok0521",
+      "detail": "Provide Shelter"
+    },
+    "korok:e5793eae": {
+      "code": "PF41",
+      "marker": "Korok0522",
+      "detail": "Boulder Stand"
+    },
+    "korok:d853ecf5": {
+      "code": "EC48",
+      "marker": "Korok0523",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:b72585ea": {
+      "code": "HF67",
+      "marker": "Korok0524",
+      "detail": "Stationary Lights"
+    },
+    "korok:435a4f4f": {
+      "code": "SS34",
+      "marker": "Korok0525",
+      "detail": "Rock Pattern"
+    },
+    "korok:422c0842": {
+      "code": "TR11",
+      "marker": "Korok0526",
+      "detail": "Rock Lift"
+    },
+    "korok:4ca24fba": {
+      "code": "EC08",
+      "marker": "Korok0527",
+      "detail": "Hanging Acorn"
+    },
+    "korok:1fed55": {
+      "code": "HF36",
+      "marker": "Korok0528",
+      "detail": "Repair Roof"
+    },
+    "korok:74b4491c": {
+      "code": "SSS07",
+      "marker": "Korok0529",
+      "detail": "Land on Target",
+      "path": [
+        [
+          1300.12,
+          1977.47
+        ],
+        [
+          1336.72,
+          2061.9
+        ]
+      ]
+    },
+    "korok:5f17d4df": {
+      "code": "HF52",
+      "marker": "Korok0530",
+      "detail": "Pull the Plug"
+    },
+    "korok:73e911d0": {
+      "code": "ML04",
+      "marker": "Korok0531",
+      "detail": "Pull the Plug"
+    },
+    "korok:2b65a8c6": {
+      "code": "SS41",
+      "marker": "Korok0532",
+      "detail": "Stationary Lights"
+    },
+    "korok:799444dc": {
+      "code": "HF75",
+      "marker": "Korok0533",
+      "detail": "Rock Lift"
+    },
+    "korok:a43cafb1": {
+      "code": "RP20",
+      "marker": "Korok0534",
+      "detail": "Through the Roof"
+    },
+    "korok:6901d090": {
+      "code": "LB15",
+      "marker": "Korok0535",
+      "detail": "Stationary Lights"
+    },
+    "korok:80aadabb": {
+      "code": "RP01",
+      "marker": "Korok0536",
+      "detail": "Moving Lights"
+    },
+    "korok:1d645134": {
+      "code": "RW16",
+      "marker": "Korok0537",
+      "detail": "Pull the Plug"
+    },
+    "korok:54398438": {
+      "code": "RW39",
+      "marker": "Korok0538",
+      "detail": "Rock Lift"
+    },
+    "korok:c1781562": {
+      "code": "EC52",
+      "marker": "Korok0539",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:8d0eb23c": {
+      "code": "GH35",
+      "marker": "Korok0540",
+      "detail": "Rock Lift"
+    },
+    "korok:e29ec082": {
+      "code": "LL21",
+      "marker": "Korok0541",
+      "detail": "Rock Lift"
+    },
+    "korok:5989c7ba": {
+      "code": "UZ58",
+      "marker": "Korok0542",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:1695f69d": {
+      "code": "PF70",
+      "marker": "Korok0543",
+      "detail": "Rock Lift"
+    },
+    "korok:ae3f3df1": {
+      "code": "LL59",
+      "marker": "Korok0544",
+      "detail": "Hanging Acorn"
+    },
+    "korok:af8751cf": {
+      "code": "TR16",
+      "marker": "Korok0545",
+      "detail": "Dive"
+    },
+    "korok:b41a53d3": {
+      "code": "UM01",
+      "marker": "Korok0546",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:ef6224c1": {
+      "code": "SS36",
+      "marker": "Korok0547",
+      "detail": "Hanging Acorn"
+    },
+    "korok:fdb15d00": {
+      "code": "UZ64",
+      "marker": "Korok0548",
+      "detail": "Rock Pattern"
+    },
+    "korok:eec59eb6": {
+      "code": "SS18",
+      "marker": "Korok0549",
+      "detail": "Rock Lift"
+    },
+    "korok:1c9e59b": {
+      "code": "HF37",
+      "marker": "Korok0550",
+      "detail": "Catch the Seed"
+    },
+    "korok:f9e59ae8": {
+      "code": "LL28",
+      "marker": "Korok0551",
+      "detail": "Rock Lift"
+    },
+    "korok:9f5966cc": {
+      "code": "PF49",
+      "marker": "Korok0552",
+      "detail": "Rock Lift"
+    },
+    "korok:50276a77": {
+      "code": "GC10",
+      "marker": "Korok0553",
+      "detail": "Catch the Seed"
+    },
+    "korok:721f53b3": {
+      "code": "GH05",
+      "marker": "Korok0554",
+      "detail": "Provide Shelter"
+    },
+    "korok:50b066aa": {
+      "code": "HF63",
+      "marker": "Korok0555",
+      "detail": "Stationary Lights"
+    },
+    "korok:3afe7b53": {
+      "code": "SS62",
+      "marker": "Korok0556",
+      "detail": "Rock Lift"
+    },
+    "korok:db51ed81": {
+      "code": "GH34",
+      "marker": "Korok0557",
+      "detail": "Rock Lift"
+    },
+    "korok:5e1ff11d": {
+      "code": "GH40",
+      "marker": "Korok0558",
+      "detail": "Offering Plate"
+    },
+    "korok:98995ffb": {
+      "code": "SS40",
+      "marker": "Korok0559",
+      "detail": "Hanging Acorn"
+    },
+    "korok:5f6ac32d": {
+      "code": "SS52",
+      "marker": "Korok0560",
+      "detail": "Stationary Balloon"
+    },
+    "korok:352fd128": {
+      "code": "UZ20",
+      "marker": "Korok0561",
+      "detail": "Rock Pattern"
+    },
+    "korok:1b8c8a00": {
+      "code": "HF64",
+      "marker": "Korok0562",
+      "detail": "Stationary Balloon"
+    },
+    "korok:d7cdca8d": {
+      "code": "EC57",
+      "marker": "Korok0563",
+      "detail": "Rock Lift"
+    },
+    "korok:8d96a5d7": {
+      "code": "UZ28",
+      "marker": "Korok0564",
+      "detail": "Boulder Stand"
+    },
+    "korok:70916dde": {
+      "code": "LBS04",
+      "marker": "Korok0565",
+      "detail": "Catch the Light"
+    },
+    "korok:c22698b1": {
+      "code": "LL14",
+      "marker": "Korok0566",
+      "detail": "Stationary Balloon"
+    },
+    "korok:15d4e182": {
+      "code": "HF42",
+      "marker": "Korok0567",
+      "detail": "Hanging Acorn"
+    },
+    "korok:6aac7202": {
+      "code": "SSS06",
+      "marker": "Korok0568",
+      "detail": "Rock Pattern"
+    },
+    "korok:f88d27e7": {
+      "code": "ML09",
+      "marker": "Korok0569",
+      "detail": "Pull the Plug"
+    },
+    "korok:b2483fe4": {
+      "code": "EC26",
+      "marker": "Korok0570",
+      "detail": "Rock Pattern"
+    },
+    "korok:de7ec45e": {
+      "code": "LL06",
+      "marker": "Korok0571",
+      "detail": "Ring the Bell"
+    },
+    "korok:4e504f": {
+      "code": "PF85",
+      "marker": "Korok0572",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:10944b46": {
+      "code": "GC48",
+      "marker": "Korok0573",
+      "detail": "Rock Pattern"
+    },
+    "korok:a1b1c8e7": {
+      "code": "LB14",
+      "marker": "Korok0574",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:6d915427": {
+      "code": "PS17",
+      "marker": "Korok0575",
+      "detail": "Through the Roof"
+    },
+    "korok:e5203d31": {
+      "code": "GSI11",
+      "marker": "Korok0576",
+      "detail": "Rock Lift"
+    },
+    "korok:dcbba17c": {
+      "code": "PF20",
+      "marker": "Korok0577",
+      "detail": "Moving Lights"
+    },
+    "korok:3507f731": {
+      "code": "PF43",
+      "marker": "Korok0578",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:7529063f": {
+      "code": "LL23",
+      "marker": "Korok0579",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -947.69,
+          -681.73
+        ],
+        [
+          -941.9,
+          -819.68
+        ]
+      ]
+    },
+    "korok:edcef0a2": {
+      "code": "PF71",
+      "marker": "Korok0580",
+      "detail": "Stationary Lights"
+    },
+    "korok:ed4e491c": {
+      "code": "SS15",
+      "marker": "Korok0581",
+      "detail": "Rock Lift"
+    },
+    "korok:2deaad0b": {
+      "code": "PF74",
+      "marker": "Korok0582",
+      "detail": "Moving Lights"
+    },
+    "korok:60d529b8": {
+      "code": "EC55",
+      "marker": "Korok0583",
+      "detail": "Moving Lights"
+    },
+    "korok:3d4b6033": {
+      "code": "GSI06",
+      "marker": "Korok0584",
+      "detail": "Rock Pattern"
+    },
+    "korok:4d285674": {
+      "code": "MLS03",
+      "marker": "Korok0585",
+      "detail": "Catch the Light"
+    },
+    "korok:bf515c41": {
+      "code": "PS18",
+      "marker": "Korok0586",
+      "detail": "Rock Lift"
+    },
+    "korok:e0a5bd71": {
+      "code": "SS49",
+      "marker": "Korok0587",
+      "detail": "Rock Lift"
+    },
+    "korok:bba19e4f": {
+      "code": "RP51",
+      "marker": "Korok0588",
+      "detail": "Rock Lift"
+    },
+    "korok:f369c400": {
+      "code": "PF18",
+      "marker": "Korok0589",
+      "detail": "Rock Lift"
+    },
+    "korok:5f08bf0b": {
+      "code": "EC51",
+      "marker": "Korok0590",
+      "detail": "Pull the Plug"
+    },
+    "korok:712a709d": {
+      "code": "RW23",
+      "marker": "Korok0591",
+      "detail": "Moving Lights"
+    },
+    "korok:5d333eb4": {
+      "code": "SS33",
+      "marker": "Korok0592",
+      "detail": "Rock Lift"
+    },
+    "korok:eae8f08f": {
+      "code": "PSS03",
+      "marker": "Korok0593",
+      "detail": "Touch the Target"
+    },
+    "korok:49de90a2": {
+      "code": "HF74",
+      "marker": "Korok0594",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:379a2dc3": {
+      "code": "EC32",
+      "marker": "Korok0595",
+      "detail": "Through the Roof"
+    },
+    "korok:9619f656": {
+      "code": "RW31",
+      "marker": "Korok0596",
+      "detail": "Rock Pattern"
+    },
+    "korok:982cb437": {
+      "code": "EC18",
+      "marker": "Korok0597",
+      "detail": "Stationary Balloon"
+    },
+    "korok:14b0fd66": {
+      "code": "LB33",
+      "marker": "Korok0598",
+      "detail": "Through the Roof"
+    },
+    "korok:20be71cc": {
+      "code": "LL04",
+      "marker": "Korok0599",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:f66e2cbd": {
+      "code": "LB10",
+      "marker": "Korok0600",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -3621.34,
+          -1522.18
+        ],
+        [
+          -3621.97,
+          -1518.7
+        ],
+        [
+          -3625.01,
+          -1505.02
+        ],
+        [
+          -3617.55,
+          -1502.74
+        ],
+        [
+          -3609.74,
+          -1500.86
+        ],
+        [
+          -3601.49,
+          -1499.19
+        ],
+        [
+          -3596.78,
+          -1509.71
+        ],
+        [
+          -3592.46,
+          -1524.82
+        ],
+        [
+          -3589.97,
+          -1532.33
+        ],
+        [
+          -3597.97,
+          -1535.52
+        ]
+      ]
+    },
+    "korok:b246217e": {
+      "code": "GC51",
+      "marker": "Korok0601",
+      "detail": "Catch the Seed"
+    },
+    "korok:b7b33ded": {
+      "code": "LB52",
+      "marker": "Korok0602",
+      "detail": "Hanging Acorn"
+    },
+    "korok:6774b494": {
+      "code": "LBS02",
+      "marker": "Korok0603",
+      "detail": "Catch the Light"
+    },
+    "korok:1d9abf57": {
+      "code": "EC17",
+      "marker": "Korok0604",
+      "detail": "Offering Plate"
+    },
+    "korok:90f29af6": {
+      "code": "PS10",
+      "marker": "Korok0605",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -2001.65,
+          -3147.14
+        ],
+        [
+          -1969.17,
+          -3113.43
+        ]
+      ]
+    },
+    "korok:c584bc54": {
+      "code": "RP47",
+      "marker": "Korok0606",
+      "detail": "Rock Lift"
+    },
+    "korok:d1ad8f8f": {
+      "code": "LL18",
+      "marker": "Korok0607",
+      "detail": "Rock Pattern"
+    },
+    "korok:5858d126": {
+      "code": "EC56",
+      "marker": "Korok0608",
+      "detail": "Rock Pattern"
+    },
+    "korok:95595663": {
+      "code": "SS61",
+      "marker": "Korok0609",
+      "detail": "Stationary Balloon"
+    },
+    "korok:1357dfbf": {
+      "code": "HF62",
+      "marker": "Korok0610",
+      "detail": "Rock Lift"
+    },
+    "korok:b081828a": {
+      "code": "GH55",
+      "marker": "Korok0611",
+      "detail": "Rock Pattern"
+    },
+    "korok:5f9461e": {
+      "code": "HF05",
+      "marker": "Korok0612",
+      "detail": "Moving Lights"
+    },
+    "korok:29c1f602": {
+      "code": "LB16",
+      "marker": "Korok0613",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -2580.2,
+          -1249.37
+        ],
+        [
+          -2653.77,
+          -1283.25
+        ]
+      ]
+    },
+    "korok:36a6d937": {
+      "code": "UZ25",
+      "marker": "Korok0614",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:f7b50b77": {
+      "code": "HF56",
+      "marker": "Korok0615",
+      "detail": "Rock Lift"
+    },
+    "korok:9bd9ecae": {
+      "code": "GH29",
+      "marker": "Korok0616",
+      "detail": "Pull the Plug"
+    },
+    "korok:3aaa3165": {
+      "code": "SS31",
+      "marker": "Korok0617",
+      "detail": "Offering Plate"
+    },
+    "korok:32780e48": {
+      "code": "GC15",
+      "marker": "Korok0618",
+      "detail": "Rock Lift"
+    },
+    "korok:e9e0ab81": {
+      "code": "ML35",
+      "marker": "Korok0619",
+      "detail": "Rock Lift"
+    },
+    "korok:1a3660b6": {
+      "code": "PF25",
+      "marker": "Korok0620",
+      "detail": "Offering Plate"
+    },
+    "korok:26f297cb": {
+      "code": "EC30",
+      "marker": "Korok0621",
+      "detail": "Boulder Stand"
+    },
+    "korok:6f3cee24": {
+      "code": "LB34",
+      "marker": "Korok0622",
+      "detail": "Rock Pattern"
+    },
+    "korok:ae94706b": {
+      "code": "HF14",
+      "marker": "Korok0623",
+      "detail": "Stationary Lights"
+    },
+    "korok:85e184e1": {
+      "code": "HF30",
+      "marker": "Korok0624",
+      "detail": "Rock Lift"
+    },
+    "korok:26fe73d2": {
+      "code": "PF66",
+      "marker": "Korok0625",
+      "detail": "Moving Lights"
+    },
+    "korok:3bafd364": {
+      "code": "GSI01",
+      "marker": "Korok0626",
+      "detail": "Moving Lights"
+    },
+    "korok:9710330": {
+      "code": "RW09",
+      "marker": "Korok0627",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:47d71d7d": {
+      "code": "UM11",
+      "marker": "Korok0628",
+      "detail": "Stationary Lights"
+    },
+    "korok:5e05faf4": {
+      "code": "UM40",
+      "marker": "Korok0629",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:30802cab": {
+      "code": "EC29",
+      "marker": "Korok0630",
+      "detail": "Dive"
+    },
+    "korok:cd9b92ae": {
+      "code": "PF50",
+      "marker": "Korok0631",
+      "detail": "Catch the Seed"
+    },
+    "korok:c0382714": {
+      "code": "EC11",
+      "marker": "Korok0632",
+      "detail": "Hanging Acorn"
+    },
+    "korok:5509c7ad": {
+      "code": "EC24",
+      "marker": "Korok0633",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:88943a0d": {
+      "code": "LL49",
+      "marker": "Korok0634",
+      "detail": "Catch the Seed"
+    },
+    "korok:a6346974": {
+      "code": "EC46",
+      "marker": "Korok0635",
+      "detail": "Rock Lift"
+    },
+    "korok:46cf5503": {
+      "code": "UZ27",
+      "marker": "Korok0636",
+      "detail": "Rock Lift"
+    },
+    "korok:dff3cb3b": {
+      "code": "LL35",
+      "marker": "Korok0637",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:52cb0ee6": {
+      "code": "UZ48",
+      "marker": "Korok0638",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:d32e7550": {
+      "code": "LB32",
+      "marker": "Korok0639",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3966.26,
+          -625.12
+        ],
+        [
+          -3976.49,
+          -731.85
+        ]
+      ]
+    },
+    "korok:d03ba3ab": {
+      "code": "PF04",
+      "marker": "Korok0640",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:551b27fd": {
+      "code": "SS71",
+      "marker": "Korok0641",
+      "detail": "Stationary Lights"
+    },
+    "korok:7d53d67c": {
+      "code": "SS47",
+      "marker": "Korok0642",
+      "detail": "Rock Lift"
+    },
+    "korok:84f2f1c8": {
+      "code": "PF51",
+      "marker": "Korok0643",
+      "detail": "Rock Lift"
+    },
+    "korok:ba41d8aa": {
+      "code": "SS35",
+      "marker": "Korok0644",
+      "detail": "Rock Lift"
+    },
+    "korok:781656a9": {
+      "code": "HF15",
+      "marker": "Korok0645",
+      "detail": "Rock Lift"
+    },
+    "korok:b2628953": {
+      "code": "LB21",
+      "marker": "Korok0646",
+      "detail": "Stationary Lights"
+    },
+    "korok:eff42057": {
+      "code": "HF13",
+      "marker": "Korok0647",
+      "detail": "Rock Lift"
+    },
+    "korok:398fc894": {
+      "code": "PF83",
+      "marker": "Korok0648",
+      "detail": "Rock Lift"
+    },
+    "korok:e8e3af61": {
+      "code": "UZ57",
+      "marker": "Korok0649",
+      "detail": "Stationary Lights"
+    },
+    "korok:11a40a2f": {
+      "code": "UM41",
+      "marker": "Korok0650",
+      "detail": "Moving Lights"
+    },
+    "korok:8f4ec44f": {
+      "code": "PS01",
+      "marker": "Korok0651",
+      "detail": "Rock Lift"
+    },
+    "korok:ae50d28b": {
+      "code": "PS09",
+      "marker": "Korok0652",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:1af1972b": {
+      "code": "ML45",
+      "marker": "Korok0653",
+      "detail": "Rock Lift"
+    },
+    "korok:a04046ce": {
+      "code": "RP27",
+      "marker": "Korok0654",
+      "detail": "Rock Pattern"
+    },
+    "korok:f0da7b5e": {
+      "code": "PF27",
+      "marker": "Korok0655",
+      "detail": "Stationary Lights"
+    },
+    "korok:90b9e7b5": {
+      "code": "GH43",
+      "marker": "Korok0656",
+      "detail": "Hanging Acorn"
+    },
+    "korok:e5926868": {
+      "code": "LB57",
+      "marker": "Korok0657",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:76391a3f": {
+      "code": "EC41",
+      "marker": "Korok0658",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          778.39,
+          -1529.55
+        ],
+        [
+          758.7,
+          -1643.56
+        ]
+      ]
+    },
+    "korok:eac0df3c": {
+      "code": "RP42",
+      "marker": "Korok0659",
+      "detail": "Provide Shelter"
+    },
+    "korok:8ae183af": {
+      "code": "GCS01",
+      "marker": "Korok0660",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -1829.72,
+          1917.68
+        ],
+        [
+          -1929.45,
+          1823.97
+        ]
+      ]
+    },
+    "korok:7dae13f6": {
+      "code": "GC44",
+      "marker": "Korok0661",
+      "detail": "Stationary Lights"
+    },
+    "korok:9adc36b9": {
+      "code": "UM10",
+      "marker": "Korok0662",
+      "detail": "Rock Lift"
+    },
+    "korok:a809268f": {
+      "code": "UM15",
+      "marker": "Korok0663",
+      "detail": "Land on Target",
+      "path": [
+        [
+          3575.36,
+          -3046.11
+        ],
+        [
+          3544.47,
+          -3023.96
+        ]
+      ]
+    },
+    "korok:b10839ef": {
+      "code": "SS70",
+      "marker": "Korok0664",
+      "detail": "Land on Target",
+      "path": [
+        [
+          1243.54,
+          1941.41
+        ],
+        [
+          1279.87,
+          1962.67
+        ]
+      ]
+    },
+    "korok:f6d06ede": {
+      "code": "LB35",
+      "marker": "Korok0665",
+      "detail": "Boulder Stand"
+    },
+    "korok:4b5bab7f": {
+      "code": "RW13",
+      "marker": "Korok0666",
+      "detail": "Hanging Acorn"
+    },
+    "korok:40377018": {
+      "code": "HF02",
+      "marker": "Korok0667",
+      "detail": "Rock Lift"
+    },
+    "korok:4a270cc1": {
+      "code": "LB26",
+      "marker": "Korok0668",
+      "detail": "Dive"
+    },
+    "korok:20342c53": {
+      "code": "HF23",
+      "marker": "Korok0669",
+      "detail": "Catch the Seed"
+    },
+    "korok:9c191836": {
+      "code": "LL22",
+      "marker": "Korok0670",
+      "detail": "Stationary Lights"
+    },
+    "korok:adb47437": {
+      "code": "EC58",
+      "marker": "Korok0671",
+      "detail": "Offering Plate"
+    },
+    "korok:724fb0b5": {
+      "code": "RW04",
+      "marker": "Korok0672",
+      "detail": "Dive"
+    },
+    "korok:a8e67718": {
+      "code": "EC49",
+      "marker": "Korok0673",
+      "detail": "Catch the Seed"
+    },
+    "korok:23096434": {
+      "code": "GC08",
+      "marker": "Korok0674",
+      "detail": "Rock Pattern"
+    },
+    "korok:db6080d3": {
+      "code": "PF09",
+      "marker": "Korok0675",
+      "detail": "Boulder Stand"
+    },
+    "korok:1df874b5": {
+      "code": "PF54",
+      "marker": "Korok0676",
+      "detail": "Through the Roof"
+    },
+    "korok:5d462c29": {
+      "code": "SS45",
+      "marker": "Korok0677",
+      "detail": "Catch the Seed"
+    },
+    "korok:93d69a76": {
+      "code": "PF21",
+      "marker": "Korok0678",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          350.49,
+          2158.33
+        ],
+        [
+          458.95,
+          2141.78
+        ]
+      ]
+    },
+    "korok:ddb5a823": {
+      "code": "LB58",
+      "marker": "Korok0679",
+      "detail": "Rock Lift"
+    },
+    "korok:b6bc7430": {
+      "code": "RP25",
+      "marker": "Korok0680",
+      "detail": "Rock Lift"
+    },
+    "korok:fe167dc0": {
+      "code": "ML34",
+      "marker": "Korok0681",
+      "detail": "Rock Lift"
+    },
+    "korok:2f3d0070": {
+      "code": "GC43",
+      "marker": "Korok0682",
+      "detail": "Rock Lift"
+    },
+    "korok:3b73040e": {
+      "code": "UZ08",
+      "marker": "Korok0683",
+      "detail": "Rock Lift"
+    },
+    "korok:d61fb0a9": {
+      "code": "GH04",
+      "marker": "Korok0684",
+      "detail": "Repair Roof"
+    },
+    "korok:204842fb": {
+      "code": "LB12",
+      "marker": "Korok0685",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3820.74,
+          -1319.24
+        ],
+        [
+          -3848.26,
+          -1326.62
+        ]
+      ]
+    },
+    "korok:e07018c6": {
+      "code": "RW17",
+      "marker": "Korok0686",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          2410.07,
+          2671.19
+        ],
+        [
+          2579.32,
+          2729.39
+        ]
+      ]
+    },
+    "korok:dc15b8b9": {
+      "code": "LB13",
+      "marker": "Korok0687",
+      "detail": "Hanging Acorn"
+    },
+    "korok:60224ce": {
+      "code": "RP14",
+      "marker": "Korok0688",
+      "detail": "Through the Roof"
+    },
+    "korok:b3f00105": {
+      "code": "UZ65",
+      "marker": "Korok0689",
+      "detail": "Dive"
+    },
+    "korok:a81fb8f0": {
+      "code": "PF60",
+      "marker": "Korok0690",
+      "detail": "Rock Lift"
+    },
+    "korok:193f499b": {
+      "code": "GH25",
+      "marker": "Korok0691",
+      "detail": "Stationary Lights"
+    },
+    "korok:4f212a29": {
+      "code": "PF02",
+      "marker": "Korok0692",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:708c9ec5": {
+      "code": "PS04",
+      "marker": "Korok0693",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:e7fa42e4": {
+      "code": "HF27",
+      "marker": "Korok0694",
+      "detail": "Through the Roof"
+    },
+    "korok:e5deb668": {
+      "code": "UZ55",
+      "marker": "Korok0695",
+      "detail": "Rock Lift"
+    },
+    "korok:1eec39f3": {
+      "code": "HF12",
+      "marker": "Korok0696",
+      "detail": "Rock Lift"
+    },
+    "korok:4bae77eb": {
+      "code": "SS24",
+      "marker": "Korok0697",
+      "detail": "Rock Lift"
+    },
+    "korok:27660bfb": {
+      "code": "LL15",
+      "marker": "Korok0698",
+      "detail": "Moving Lights"
+    },
+    "korok:f10ed2c": {
+      "code": "GH09",
+      "marker": "Korok0699",
+      "detail": "Rock Lift"
+    },
+    "korok:ea3bc1b5": {
+      "code": "UZS02",
+      "marker": "Korok0700",
+      "detail": "Moving Lights"
+    },
+    "korok:fc64c78d": {
+      "code": "PF80",
+      "marker": "Korok0701",
+      "detail": "Dive"
+    },
+    "korok:87bb7b3f": {
+      "code": "LB50",
+      "marker": "Korok0702",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -3109,
+          -241.98
+        ],
+        [
+          -3136.81,
+          -248.88
+        ],
+        [
+          -3122.05,
+          -255.18
+        ],
+        [
+          -3130.34,
+          -240.73
+        ],
+        [
+          -3118.96,
+          -236.28
+        ]
+      ]
+    },
+    "korok:e0fcf9a": {
+      "code": "RP08",
+      "marker": "Korok0703",
+      "detail": "Rock Lift"
+    },
+    "korok:bf905d72": {
+      "code": "LL45",
+      "marker": "Korok0704",
+      "detail": "Rock Lift"
+    },
+    "korok:4b0eb28d": {
+      "code": "GH01",
+      "marker": "Korok0705",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:57476108": {
+      "code": "UZ70",
+      "marker": "Korok0706",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          3711.79,
+          621.9
+        ],
+        [
+          3732.01,
+          619.96
+        ],
+        [
+          3739.83,
+          616.08
+        ],
+        [
+          3734,
+          631.43
+        ],
+        [
+          3720.34,
+          620.92
+        ]
+      ]
+    },
+    "korok:e8c264d6": {
+      "code": "MLS02",
+      "marker": "Korok0707",
+      "detail": "Catch the Light"
+    },
+    "korok:73a3911a": {
+      "code": "GH28",
+      "marker": "Korok0708",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:46ac5420": {
+      "code": "GC24",
+      "marker": "Korok0709",
+      "detail": "Moving Lights"
+    },
+    "korok:db60bb89": {
+      "code": "RPS04",
+      "marker": "Korok0710",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3063.68,
+          -2136.81
+        ],
+        [
+          -3101.78,
+          -2142.18
+        ]
+      ]
+    },
+    "korok:e1eaf716": {
+      "code": "RW26",
+      "marker": "Korok0711",
+      "detail": "Land on Target",
+      "path": [
+        [
+          2549.02,
+          3208.38
+        ],
+        [
+          2540.08,
+          3291.42
+        ]
+      ]
+    },
+    "korok:9a7503dd": {
+      "code": "UZ19",
+      "marker": "Korok0712",
+      "detail": "Rock Pattern"
+    },
+    "korok:d75a65e": {
+      "code": "UM08",
+      "marker": "Korok0713",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          4435.77,
+          -3187.56
+        ],
+        [
+          4438.77,
+          -3194.61
+        ],
+        [
+          4424.13,
+          -3188.46
+        ],
+        [
+          4432.8,
+          -3179.92
+        ],
+        [
+          4435.77,
+          -3187.56
+        ]
+      ]
+    },
+    "korok:4e58d512": {
+      "code": "GC13",
+      "marker": "Korok0714",
+      "detail": "Boulder Stand"
+    },
+    "korok:5979aa93": {
+      "code": "UZ67",
+      "marker": "Korok0715",
+      "detail": "Through the Roof"
+    },
+    "korok:2e5458f8": {
+      "code": "PF08",
+      "marker": "Korok0716",
+      "detail": "Dive"
+    },
+    "korok:e658f2eb": {
+      "code": "UZ47",
+      "marker": "Korok0717",
+      "detail": "Hanging Acorn"
+    },
+    "korok:21c73468": {
+      "code": "UZ54",
+      "marker": "Korok0718",
+      "detail": "Land on Target",
+      "path": [
+        [
+          3292.69,
+          10.05
+        ],
+        [
+          3272.7,
+          13.03
+        ]
+      ]
+    },
+    "korok:98b38107": {
+      "code": "RP43",
+      "marker": "Korok0719",
+      "detail": "Rock Lift"
+    },
+    "korok:cee5272a": {
+      "code": "UM39",
+      "marker": "Korok0720",
+      "detail": "Moving Lights"
+    },
+    "korok:e6b4735b": {
+      "code": "RP18",
+      "marker": "Korok0721",
+      "detail": "Rock Lift"
+    },
+    "korok:ac758e35": {
+      "code": "LL12",
+      "marker": "Korok0722",
+      "detail": "Hanging Acorn"
+    },
+    "korok:c1469931": {
+      "code": "EC27",
+      "marker": "Korok0723",
+      "detail": "Repair Roof"
+    },
+    "korok:ef7434bc": {
+      "code": "ML43",
+      "marker": "Korok0724",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:8ae2f96d": {
+      "code": "EC45",
+      "marker": "Korok0725",
+      "detail": "Stationary Lights"
+    },
+    "korok:e41100a": {
+      "code": "PF40",
+      "marker": "Korok0726",
+      "detail": "Rock Lift"
+    },
+    "korok:37fb97bc": {
+      "code": "HF39",
+      "marker": "Korok0727",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -657.09,
+          1389.64
+        ],
+        [
+          -594.84,
+          1414.73
+        ]
+      ]
+    },
+    "korok:d1ee076a": {
+      "code": "SS25",
+      "marker": "Korok0728",
+      "detail": "Catch the Seed"
+    },
+    "korok:bb262ef4": {
+      "code": "PF61",
+      "marker": "Korok0729",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:3fbbf35b": {
+      "code": "PFS03",
+      "marker": "Korok0730",
+      "detail": "Dive"
+    },
+    "korok:bfdc6372": {
+      "code": "EC40",
+      "marker": "Korok0731",
+      "detail": "Pull the Plug"
+    },
+    "korok:1aade81c": {
+      "code": "PS22",
+      "marker": "Korok0732",
+      "detail": "Boulder Stand"
+    },
+    "korok:d0b01c67": {
+      "code": "UZ63",
+      "marker": "Korok0733",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          2944.25,
+          349.75
+        ],
+        [
+          2963.98,
+          364.02
+        ],
+        [
+          2989.67,
+          361.03
+        ],
+        [
+          3001.31,
+          373.07
+        ],
+        [
+          3009.32,
+          373.12
+        ]
+      ]
+    },
+    "korok:60fe0284": {
+      "code": "RWS01",
+      "marker": "Korok0734",
+      "detail": "Rock Lift"
+    },
+    "korok:a6c5a988": {
+      "code": "UZ51",
+      "marker": "Korok0735",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:88b5632c": {
+      "code": "GH15",
+      "marker": "Korok0736",
+      "detail": "Rock Lift"
+    },
+    "korok:7bdcbffa": {
+      "code": "EC28",
+      "marker": "Korok0737",
+      "detail": "Land on Target",
+      "path": [
+        [
+          1799.11,
+          -2210.18
+        ],
+        [
+          1755.41,
+          -2224.93
+        ]
+      ]
+    },
+    "korok:96f61ad4": {
+      "code": "RPS02",
+      "marker": "Korok0738",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3103.9,
+          -3259.92
+        ],
+        [
+          -2989.52,
+          -3141.73
+        ]
+      ]
+    },
+    "korok:119d3bc1": {
+      "code": "GH46",
+      "marker": "Korok0739",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:7c3e126c": {
+      "code": "RP30",
+      "marker": "Korok0740",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:298ecd93": {
+      "code": "SS53",
+      "marker": "Korok0741",
+      "detail": "Moving Lights"
+    },
+    "korok:195b806d": {
+      "code": "HF09",
+      "marker": "Korok0742",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -2536.78,
+          629.07
+        ],
+        [
+          -2532,
+          632.93
+        ],
+        [
+          -2517.58,
+          645.63
+        ],
+        [
+          -2510.84,
+          639.51
+        ],
+        [
+          -2511.32,
+          627.44
+        ],
+        [
+          -2502.74,
+          623.52
+        ],
+        [
+          -2494.3,
+          600.35
+        ],
+        [
+          -2488.3,
+          591.28
+        ],
+        [
+          -2496.41,
+          585.92
+        ],
+        [
+          -2496.2,
+          570.26
+        ]
+      ]
+    },
+    "korok:88898186": {
+      "code": "UZ09",
+      "marker": "Korok0743",
+      "detail": "Rock Pattern"
+    },
+    "korok:31b855fb": {
+      "code": "ML22",
+      "marker": "Korok0744",
+      "detail": "Ring the Bell"
+    },
+    "korok:905ba3b3": {
+      "code": "LL31",
+      "marker": "Korok0745",
+      "detail": "Dive"
+    },
+    "korok:df4f9d85": {
+      "code": "UM22",
+      "marker": "Korok0746",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:c084ad2c": {
+      "code": "RP05",
+      "marker": "Korok0747",
+      "detail": "Stationary Balloon"
+    },
+    "korok:4fc2ae3d": {
+      "code": "EC13",
+      "marker": "Korok0748",
+      "detail": "Stationary Lights"
+    },
+    "korok:21a7a21f": {
+      "code": "LB31",
+      "marker": "Korok0749",
+      "detail": "Moving Lights"
+    },
+    "korok:924cfafe": {
+      "code": "LL51",
+      "marker": "Korok0750",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:79b3480c": {
+      "code": "LL54",
+      "marker": "Korok0751",
+      "detail": "Rock Lift"
+    },
+    "korok:9cb1ef6": {
+      "code": "SS68",
+      "marker": "Korok0752",
+      "detail": "Pull the Plug"
+    },
+    "korok:e5460850": {
+      "code": "RP46",
+      "marker": "Korok0753",
+      "detail": "Rock Lift"
+    },
+    "korok:2261eecd": {
+      "code": "HF20",
+      "marker": "Korok0754",
+      "detail": "Catch the Seed"
+    },
+    "korok:be857c26": {
+      "code": "GH53",
+      "marker": "Korok0755",
+      "detail": "Moving Lights"
+    },
+    "korok:2f52e7b7": {
+      "code": "UZ15",
+      "marker": "Korok0756",
+      "detail": "Dive"
+    },
+    "korok:30ff002": {
+      "code": "GC33",
+      "marker": "Korok0757",
+      "detail": "Through the Roof"
+    },
+    "korok:7587fcf4": {
+      "code": "SS37",
+      "marker": "Korok0758",
+      "detail": "Boulder Stand"
+    },
+    "korok:77a13c3b": {
+      "code": "GC26",
+      "marker": "Korok0759",
+      "detail": "Rock Pattern"
+    },
+    "korok:35474823": {
+      "code": "HF51",
+      "marker": "Korok0760",
+      "detail": "Pull the Plug"
+    },
+    "korok:35e72922": {
+      "code": "EC04",
+      "marker": "Korok0761",
+      "detail": "Stationary Lights"
+    },
+    "korok:a1b77233": {
+      "code": "RW27",
+      "marker": "Korok0762",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:40a23592": {
+      "code": "RP32",
+      "marker": "Korok0763",
+      "detail": "Stationary Lights"
+    },
+    "korok:72be73ee": {
+      "code": "SS19",
+      "marker": "Korok0764",
+      "detail": "Dive"
+    },
+    "korok:602b1a90": {
+      "code": "GH07",
+      "marker": "Korok0765",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3621.36,
+          403.03
+        ],
+        [
+          -3653.92,
+          392.4
+        ]
+      ]
+    },
+    "korok:d2aa5165": {
+      "code": "HF57",
+      "marker": "Korok0766",
+      "detail": "Through the Roof"
+    },
+    "korok:230625fc": {
+      "code": "PF16",
+      "marker": "Korok0767",
+      "detail": "Catch the Seed"
+    },
+    "korok:7de698b": {
+      "code": "GH23",
+      "marker": "Korok0768",
+      "detail": "Through the Roof"
+    },
+    "korok:93cf3f5f": {
+      "code": "LL27",
+      "marker": "Korok0769",
+      "detail": "Hanging Acorn"
+    },
+    "korok:66a17944": {
+      "code": "RP31",
+      "marker": "Korok0770",
+      "detail": "Rock Lift"
+    },
+    "korok:97363eb7": {
+      "code": "LBS03",
+      "marker": "Korok0771",
+      "detail": "Hanging Acorn"
+    },
+    "korok:63fcea3": {
+      "code": "RP15",
+      "marker": "Korok0772",
+      "detail": "Provide Shelter"
+    },
+    "korok:530356cc": {
+      "code": "GC32",
+      "marker": "Korok0773",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          -3859.3,
+          3017.55
+        ],
+        [
+          -3934.83,
+          2940.99
+        ]
+      ]
+    },
+    "korok:8a3a22b1": {
+      "code": "GC37",
+      "marker": "Korok0774",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3422.28,
+          3119.48
+        ],
+        [
+          -3430.75,
+          3128.03
+        ]
+      ]
+    },
+    "korok:ce90d4bc": {
+      "code": "HF61",
+      "marker": "Korok0775",
+      "detail": "Moving Lights"
+    },
+    "korok:5dba834a": {
+      "code": "UZ29",
+      "marker": "Korok0776",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          3105.06,
+          -461.8
+        ],
+        [
+          3069.79,
+          -456.6
+        ]
+      ]
+    },
+    "korok:e2af9c72": {
+      "code": "ML07",
+      "marker": "Korok0777",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:aece9d99": {
+      "code": "GC20",
+      "marker": "Korok0778",
+      "detail": "Through the Roof"
+    },
+    "korok:3a3b9a81": {
+      "code": "PF84",
+      "marker": "Korok0779",
+      "detail": "Pull the Plug"
+    },
+    "korok:39d592e1": {
+      "code": "ML02",
+      "marker": "Korok0780",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          4448.19,
+          743.37
+        ],
+        [
+          4457.72,
+          784.35
+        ],
+        [
+          4486.63,
+          782.22
+        ],
+        [
+          4477.44,
+          806.01
+        ],
+        [
+          4462.5,
+          842.27
+        ]
+      ]
+    },
+    "korok:a18c33bf": {
+      "code": "HF03",
+      "marker": "Korok0781",
+      "detail": "Rock Lift"
+    },
+    "korok:1b2e3573": {
+      "code": "UZ06",
+      "marker": "Korok0782",
+      "detail": "Rock Pattern"
+    },
+    "korok:29c5d794": {
+      "code": "PF35",
+      "marker": "Korok0783",
+      "detail": "Rock Lift"
+    },
+    "korok:682a4440": {
+      "code": "PF11",
+      "marker": "Korok0784",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:f9822345": {
+      "code": "GC12",
+      "marker": "Korok0785",
+      "detail": "Stationary Lights"
+    },
+    "korok:6ada18a0": {
+      "code": "LB06",
+      "marker": "Korok0786",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:b6947d8a": {
+      "code": "PF45",
+      "marker": "Korok0787",
+      "detail": "Rock Lift"
+    },
+    "korok:e84e692": {
+      "code": "SS03",
+      "marker": "Korok0788",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          841.44,
+          -693.83
+        ],
+        [
+          839.56,
+          -721.41
+        ],
+        [
+          836.85,
+          -736.75
+        ],
+        [
+          837.28,
+          -753.97
+        ],
+        [
+          841.31,
+          -787.91
+        ]
+      ]
+    },
+    "korok:2cfb591e": {
+      "code": "LL29",
+      "marker": "Korok0789",
+      "detail": "Stationary Balloon"
+    },
+    "korok:c96e818b": {
+      "code": "RW38",
+      "marker": "Korok0790",
+      "detail": "Moving Lights"
+    },
+    "korok:99dd3e7d": {
+      "code": "SSS01",
+      "marker": "Korok0791",
+      "detail": "Catch the Light"
+    },
+    "korok:f2c33e29": {
+      "code": "LB38",
+      "marker": "Korok0792",
+      "detail": "Rock Lift"
+    },
+    "korok:95656f84": {
+      "code": "RP39",
+      "marker": "Korok0793",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:bbee2a48": {
+      "code": "LL09",
+      "marker": "Korok0794",
+      "detail": "Stationary Balloon"
+    },
+    "korok:e452fad4": {
+      "code": "SS21",
+      "marker": "Korok0795",
+      "detail": "Rock Pattern"
+    },
+    "korok:d2b30709": {
+      "code": "PF56",
+      "marker": "Korok0796",
+      "detail": "Hanging Acorn"
+    },
+    "korok:dc3f2642": {
+      "code": "PFS01",
+      "marker": "Korok0797",
+      "detail": "Rock Lift"
+    },
+    "korok:7419d23b": {
+      "code": "PF37",
+      "marker": "Korok0798",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          50.49,
+          2719.21
+        ],
+        [
+          25.32,
+          2728.3
+        ]
+      ]
+    },
+    "korok:d7a58346": {
+      "code": "SS12",
+      "marker": "Korok0799",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:b34d13bc": {
+      "code": "PF69",
+      "marker": "Korok0800",
+      "detail": "Dive"
+    },
+    "korok:e57a6bab": {
+      "code": "SS43",
+      "marker": "Korok0801",
+      "detail": "Rock Pattern"
+    },
+    "korok:a72f3021": {
+      "code": "HF48",
+      "marker": "Korok0802",
+      "detail": "Rock Lift"
+    },
+    "korok:54a21540": {
+      "code": "UM34",
+      "marker": "Korok0803",
+      "detail": "Ring the Bell"
+    },
+    "korok:9dc76772": {
+      "code": "GC14",
+      "marker": "Korok0804",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -4442.97,
+          2274.18
+        ],
+        [
+          -4432.99,
+          2265.62
+        ],
+        [
+          -4433.13,
+          2275.43
+        ],
+        [
+          -4424.37,
+          2276.56
+        ],
+        [
+          -4424.25,
+          2263.67
+        ]
+      ]
+    },
+    "korok:ae147124": {
+      "code": "LB09",
+      "marker": "Korok0805",
+      "detail": "Pull the Plug"
+    },
+    "korok:de49334d": {
+      "code": "RP53",
+      "marker": "Korok0806",
+      "detail": "Rock Lift"
+    },
+    "korok:69e933d8": {
+      "code": "GH36",
+      "marker": "Korok0807",
+      "detail": "Rock Pattern"
+    },
+    "korok:b47a1aa6": {
+      "code": "PF13",
+      "marker": "Korok0808",
+      "detail": "Through the Roof"
+    },
+    "korok:ec7e0734": {
+      "code": "LB42",
+      "marker": "Korok0809",
+      "detail": "Hanging Acorn"
+    },
+    "korok:dee9d280": {
+      "code": "HF28",
+      "marker": "Korok0810",
+      "detail": "Rock Lift"
+    },
+    "korok:213eb124": {
+      "code": "LL58",
+      "marker": "Korok0811",
+      "detail": "Rock Lift"
+    },
+    "korok:6772ac66": {
+      "code": "LBS05",
+      "marker": "Korok0812",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3960.01,
+          -649.91
+        ],
+        [
+          -3959.78,
+          -691.91
+        ]
+      ]
+    },
+    "korok:21ad1c72": {
+      "code": "UZ40",
+      "marker": "Korok0813",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:c967e2de": {
+      "code": "SS48",
+      "marker": "Korok0814",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          2766.35,
+          1217.46
+        ],
+        [
+          2774.26,
+          1214.41
+        ],
+        [
+          2802.64,
+          1200.33
+        ],
+        [
+          2825.72,
+          1204.33
+        ],
+        [
+          2830.66,
+          1194.95
+        ],
+        [
+          2830.18,
+          1185.39
+        ],
+        [
+          2814.19,
+          1184.6
+        ],
+        [
+          2765.16,
+          1174.94
+        ],
+        [
+          2736.64,
+          1175.77
+        ],
+        [
+          2706.13,
+          1163.42
+        ]
+      ]
+    },
+    "korok:e96b0474": {
+      "code": "LL52",
+      "marker": "Korok0815",
+      "detail": "Catch the Seed"
+    },
+    "korok:13890bab": {
+      "code": "ML32",
+      "marker": "Korok0816",
+      "detail": "Moving Lights"
+    },
+    "korok:9673fd93": {
+      "code": "GH22",
+      "marker": "Korok0817",
+      "detail": "Provide Shelter"
+    },
+    "korok:d17f887e": {
+      "code": "ECS02",
+      "marker": "Korok0818",
+      "detail": "Hanging Acorn"
+    },
+    "korok:b84d3457": {
+      "code": "PS02",
+      "marker": "Korok0819",
+      "detail": "Moving Lights"
+    },
+    "korok:98f0e9fc": {
+      "code": "ML10",
+      "marker": "Korok0820",
+      "detail": "Boulder Stand"
+    },
+    "korok:6db2bb12": {
+      "code": "LL36",
+      "marker": "Korok0821",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          347.39,
+          -493.17
+        ],
+        [
+          359.08,
+          -483.36
+        ],
+        [
+          370.33,
+          -473.93
+        ],
+        [
+          379.42,
+          -466.18
+        ],
+        [
+          382.36,
+          -463.47
+        ]
+      ]
+    },
+    "korok:ec9a9715": {
+      "code": "UZ02",
+      "marker": "Korok0822",
+      "detail": "Stationary Lights"
+    },
+    "korok:f1ab4865": {
+      "code": "LB56",
+      "marker": "Korok0823",
+      "detail": "Pull the Plug"
+    },
+    "korok:79f9c410": {
+      "code": "TR19",
+      "marker": "Korok0824",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:f492701a": {
+      "code": "LL02",
+      "marker": "Korok0825",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -302.86,
+          -1123.4
+        ],
+        [
+          -282.17,
+          -1125.08
+        ]
+      ]
+    },
+    "korok:ec56429c": {
+      "code": "SS57",
+      "marker": "Korok0826",
+      "detail": "Rock Lift"
+    },
+    "korok:660f7af0": {
+      "code": "RPS01",
+      "marker": "Korok0827",
+      "detail": "Rock Lift"
+    },
+    "korok:dcae2b20": {
+      "code": "EC44",
+      "marker": "Korok0828",
+      "detail": "Hanging Acorn"
+    },
+    "korok:f43f3b6a": {
+      "code": "GSI09",
+      "marker": "Korok0829",
+      "detail": "Stationary Balloon"
+    },
+    "korok:32d95ff0": {
+      "code": "TR05",
+      "marker": "Korok0830",
+      "detail": "Rock Lift"
+    },
+    "korok:ff0e8c44": {
+      "code": "PF65",
+      "marker": "Korok0831",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:427fdb6a": {
+      "code": "EC23",
+      "marker": "Korok0832",
+      "detail": "Moving Lights"
+    },
+    "korok:f69a7c23": {
+      "code": "LL44",
+      "marker": "Korok0833",
+      "detail": "Acorn in a Hole"
+    },
+    "korok:737e24f4": {
+      "code": "LL57",
+      "marker": "Korok0834",
+      "detail": "Rock Lift"
+    },
+    "korok:3fb260ef": {
+      "code": "UZ03",
+      "marker": "Korok0835",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          3882.68,
+          -1338.28
+        ],
+        [
+          3878.35,
+          -1340.41
+        ],
+        [
+          3886.83,
+          -1339.62
+        ],
+        [
+          3882.61,
+          -1340.24
+        ],
+        [
+          3881.37,
+          -1349.81
+        ]
+      ]
+    },
+    "korok:7697a5a9": {
+      "code": "ML06",
+      "marker": "Korok0836",
+      "detail": "Catch the Seed"
+    },
+    "korok:ee65a99e": {
+      "code": "HF59",
+      "marker": "Korok0837",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          3.78,
+          1891.32
+        ],
+        [
+          7.97,
+          1891.46
+        ],
+        [
+          7.69,
+          1892.69
+        ],
+        [
+          7.77,
+          1900.46
+        ],
+        [
+          0.75,
+          1900.44
+        ]
+      ]
+    },
+    "korok:4dfe5a70": {
+      "code": "GH26",
+      "marker": "Korok0838",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:7b211666": {
+      "code": "HF41",
+      "marker": "Korok0839",
+      "detail": "Rock Lift"
+    },
+    "korok:b1f68e05": {
+      "code": "LB03",
+      "marker": "Korok0840",
+      "detail": "Offering Plate"
+    },
+    "korok:941d370f": {
+      "code": "RW37",
+      "marker": "Korok0841",
+      "detail": "Rock Lift"
+    },
+    "korok:8c39d7b2": {
+      "code": "UZ11",
+      "marker": "Korok0842",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:926b2d98": {
+      "code": "HF69",
+      "marker": "Korok0843",
+      "detail": "Dive"
+    },
+    "korok:63c8ab28": {
+      "code": "UM28",
+      "marker": "Korok0844",
+      "detail": "Rock Lift"
+    },
+    "korok:91aac0de": {
+      "code": "RP03",
+      "marker": "Korok0845",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -3992.95,
+          -3836.32
+        ],
+        [
+          -4176.05,
+          -3816.11
+        ]
+      ]
+    },
+    "korok:3ec9723c": {
+      "code": "LB25",
+      "marker": "Korok0846",
+      "detail": "Rock Lift"
+    },
+    "korok:8466a6a6": {
+      "code": "GH19",
+      "marker": "Korok0847",
+      "detail": "Stationary Lights"
+    },
+    "korok:fa20f6e6": {
+      "code": "PF01",
+      "marker": "Korok0848",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          1086.85,
+          1048.15
+        ],
+        [
+          1040.53,
+          1068.5
+        ]
+      ]
+    },
+    "korok:ca55f0d6": {
+      "code": "PF59",
+      "marker": "Korok0849",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:64388431": {
+      "code": "UZ72",
+      "marker": "Korok0850",
+      "detail": "Offering Plate"
+    },
+    "korok:2231cf8b": {
+      "code": "EC16",
+      "marker": "Korok0851",
+      "detail": "Rock Lift"
+    },
+    "korok:3aaad8c3": {
+      "code": "PF26",
+      "marker": "Korok0852",
+      "detail": "Boulder Stand"
+    },
+    "korok:cf0c470f": {
+      "code": "HF44",
+      "marker": "Korok0853",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:354ce93d": {
+      "code": "HF70",
+      "marker": "Korok0854",
+      "detail": "Repair Roof"
+    },
+    "korok:f4adeb32": {
+      "code": "PF30",
+      "marker": "Korok0855",
+      "detail": "Rock Pattern"
+    },
+    "korok:62b64035": {
+      "code": "ECS01",
+      "marker": "Korok0856",
+      "detail": "Touch the Target"
+    },
+    "korok:2bb626ad": {
+      "code": "GC03",
+      "marker": "Korok0857",
+      "detail": "Hanging Acorn"
+    },
+    "korok:1cf1e638": {
+      "code": "GSI13",
+      "marker": "Korok0858",
+      "detail": "Rock Lift"
+    },
+    "korok:cd42e323": {
+      "code": "LL13",
+      "marker": "Korok0859",
+      "detail": "Rock Lift"
+    },
+    "korok:f5c77544": {
+      "code": "LL48",
+      "marker": "Korok0860",
+      "detail": "Rock Lift"
+    },
+    "korok:52337376": {
+      "code": "GC01",
+      "marker": "Korok0861",
+      "detail": "Rock Lift"
+    },
+    "korok:62b8caa": {
+      "code": "LL20",
+      "marker": "Korok0862",
+      "detail": "Moving Lights"
+    },
+    "korok:2e01efd9": {
+      "code": "PF46",
+      "marker": "Korok0863",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:3f67ea52": {
+      "code": "EC50",
+      "marker": "Korok0864",
+      "detail": "Rock Lift"
+    },
+    "korok:4237b24d": {
+      "code": "RW02",
+      "marker": "Korok0865",
+      "detail": "Catch the Seed"
+    },
+    "korok:a1879895": {
+      "code": "PS03",
+      "marker": "Korok0866",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:6990b0e8": {
+      "code": "PS26",
+      "marker": "Korok0867",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:938674c9": {
+      "code": "LL50",
+      "marker": "Korok0868",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:dcd538c7": {
+      "code": "LB36",
+      "marker": "Korok0869",
+      "detail": "Catch the Seed"
+    },
+    "korok:bd9f995": {
+      "code": "RP58",
+      "marker": "Korok0870",
+      "detail": "Rock Lift"
+    },
+    "korok:441af9ee": {
+      "code": "LL08",
+      "marker": "Korok0871",
+      "detail": "Land on Target",
+      "path": [
+        [
+          -1034.59,
+          -1083.4
+        ],
+        [
+          -891.73,
+          -1037.22
+        ]
+      ]
+    },
+    "korok:c6b2672d": {
+      "code": "HFS02",
+      "marker": "Korok0872",
+      "detail": "Rock Lift"
+    },
+    "korok:6fbd94d8": {
+      "code": "UZ32",
+      "marker": "Korok0873",
+      "detail": "Stationary Lights"
+    },
+    "korok:27774128": {
+      "code": "SS17",
+      "marker": "Korok0874",
+      "detail": "Goal Ring (Race)",
+      "path": [
+        [
+          808.58,
+          27.23
+        ],
+        [
+          838.28,
+          30.17
+        ]
+      ]
+    },
+    "korok:caeee6a5": {
+      "code": "HF55",
+      "marker": "Korok0875",
+      "detail": "Moving Lights"
+    },
+    "korok:dfc1ebe6": {
+      "code": "UZS01",
+      "marker": "Korok0876",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:e8e56187": {
+      "code": "GH37",
+      "marker": "Korok0877",
+      "detail": "Rock Pattern"
+    },
+    "korok:aa5f46f6": {
+      "code": "SS02",
+      "marker": "Korok0878",
+      "detail": "Stationary Balloon"
+    },
+    "korok:8da291b2": {
+      "code": "PS23",
+      "marker": "Korok0879",
+      "detail": "Hanging Acorn"
+    },
+    "korok:7a3e9e48": {
+      "code": "GC25",
+      "marker": "Korok0880",
+      "detail": "Stationary Lights"
+    },
+    "korok:e4de67d8": {
+      "code": "ML27",
+      "marker": "Korok0881",
+      "detail": "Stationary Lights"
+    },
+    "korok:423bb6cc": {
+      "code": "RP44",
+      "marker": "Korok0882",
+      "detail": "Through the Roof"
+    },
+    "korok:b4cf4681": {
+      "code": "RW15",
+      "marker": "Korok0883",
+      "detail": "Rock Lift"
+    },
+    "korok:c0b0f899": {
+      "code": "TR14",
+      "marker": "Korok0884",
+      "detail": "Pull the Plug"
+    },
+    "korok:97d732c6": {
+      "code": "UZ17",
+      "marker": "Korok0885",
+      "detail": "Stationary Lights"
+    },
+    "korok:c28f7bcc": {
+      "code": "RP57",
+      "marker": "Korok0886",
+      "detail": "Flower Trail",
+      "path": [
+        [
+          -4227.12,
+          -1748.25
+        ],
+        [
+          -4229.07,
+          -1745.24
+        ],
+        [
+          -4227.1,
+          -1748.56
+        ],
+        [
+          -4223.73,
+          -1744.5
+        ],
+        [
+          -4225.31,
+          -1739.74
+        ]
+      ]
+    },
+    "korok:1784089e": {
+      "code": "ML36",
+      "marker": "Korok0887",
+      "detail": "Rock Lift"
+    },
+    "korok:7b5245a4": {
+      "code": "UZ49",
+      "marker": "Korok0888",
+      "detail": "Rock Lift"
+    },
+    "korok:64bcee3f": {
+      "code": "RW07",
+      "marker": "Korok0889",
+      "detail": "Stationary Balloon"
+    },
+    "korok:4bd8883a": {
+      "code": "UM35",
+      "marker": "Korok0890",
+      "detail": "Stationary Lights"
+    },
+    "korok:9bbf5c29": {
+      "code": "EC21",
+      "marker": "Korok0891",
+      "detail": "Stationary Balloon"
+    },
+    "korok:526a12a1": {
+      "code": "LL47",
+      "marker": "Korok0892",
+      "detail": "Stationary Balloon"
+    },
+    "korok:225fd744": {
+      "code": "RP45",
+      "marker": "Korok0893",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:d00fc6b7": {
+      "code": "LL62",
+      "marker": "Korok0894",
+      "detail": "Rock Lift"
+    },
+    "korok:8c062246": {
+      "code": "PF44",
+      "marker": "Korok0895",
+      "detail": "Rock Pattern"
+    },
+    "korok:b5fe3455": {
+      "code": "RP55",
+      "marker": "Korok0896",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:1d3414af": {
+      "code": "RP12",
+      "marker": "Korok0897",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:aa6f1ed9": {
+      "code": "GH52",
+      "marker": "Korok0898",
+      "detail": "Puzzle Blocks"
+    },
+    "korok:a478e5b4": {
+      "code": "GH21",
+      "marker": "Korok0899",
+      "detail": "Pinwheel Balloons"
+    },
+    "korok:3cb982aa": {
+      "code": "PF12",
+      "marker": "Korok0000",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          48,
+          1694
+        ],
+        [
+          587.75,
+          1580.6
+        ]
+      ]
+    },
+    "korok:5edc5dd8": {
+      "code": "PF22",
+      "marker": "Korok0001",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          522.99,
+          2196
+        ],
+        [
+          343.62,
+          2182.51
+        ]
+      ]
+    },
+    "korok:fba408c6": {
+      "code": "ML26",
+      "marker": "Korok0002",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2858.53,
+          1912.98
+        ],
+        [
+          3251.26,
+          2114.16
+        ]
+      ]
+    },
+    "korok:36f4db74": {
+      "code": "GC35",
+      "marker": "Korok0003",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -3344.82,
+          3055.67
+        ],
+        [
+          -3078.85,
+          3044.77
+        ]
+      ]
+    },
+    "korok:1c896cb6": {
+      "code": "TR09",
+      "marker": "Korok0004",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -323.05,
+          -3159.04
+        ],
+        [
+          18.89,
+          -3099.23
+        ]
+      ]
+    },
+    "korok:5546fb7c": {
+      "code": "RP38",
+      "marker": "Korok0005",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -4260.5,
+          -2175
+        ],
+        [
+          -4116.12,
+          -2416.05
+        ]
+      ]
+    },
+    "korok:d7892e5f": {
+      "code": "UZ44",
+      "marker": "Korok0006",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2239.98,
+          -245.02
+        ],
+        [
+          2201.54,
+          -158.58
+        ]
+      ]
+    },
+    "korok:aee235b1": {
+      "code": "EC06",
+      "marker": "Korok0007",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1723.1,
+          -2610.61
+        ],
+        [
+          1714.46,
+          -3060.56
+        ]
+      ]
+    },
+    "korok:444a9935": {
+      "code": "SS07",
+      "marker": "Korok0008",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          434.03,
+          -483.98
+        ],
+        [
+          432,
+          -596.71
+        ]
+      ]
+    },
+    "korok:93099b8d": {
+      "code": "GH47",
+      "marker": "Korok0009",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -4135.99,
+          2259.98
+        ],
+        [
+          -4320.72,
+          1861.35
+        ]
+      ]
+    },
+    "korok:c95e1b19": {
+      "code": "RW36",
+      "marker": "Korok0010",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3686.96,
+          3317.51
+        ],
+        [
+          4496.81,
+          3616.38
+        ]
+      ]
+    },
+    "korok:7433e3b6": {
+      "code": "RP26",
+      "marker": "Korok0011",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2832.5,
+          -2840
+        ],
+        [
+          -2795.93,
+          -2877.67
+        ]
+      ]
+    },
+    "korok:2378f79e": {
+      "code": "UZ18",
+      "marker": "Korok0012",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2543.69,
+          -639.5
+        ],
+        [
+          2640.43,
+          -633.11
+        ]
+      ]
+    },
+    "korok:603e2b23": {
+      "code": "GC19",
+      "marker": "Korok0013",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1708,
+          2341.18
+        ],
+        [
+          -1640.75,
+          2359.43
+        ]
+      ]
+    },
+    "korok:806d03fa": {
+      "code": "LB54",
+      "marker": "Korok0014",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2961.94,
+          -87.53
+        ],
+        [
+          -3017.75,
+          -104.81
+        ]
+      ]
+    },
+    "korok:fc7d184": {
+      "code": "GSI04",
+      "marker": "Korok0015",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          18.85,
+          1262.96
+        ],
+        [
+          -90.85,
+          1241.28
+        ]
+      ]
+    },
+    "korok:2f641302": {
+      "code": "ML24",
+      "marker": "Korok0016",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2646,
+          2117.5
+        ],
+        [
+          2482.28,
+          2048.74
+        ]
+      ]
+    },
+    "korok:5c15afd9": {
+      "code": "UM17",
+      "marker": "Korok0017",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          4355.5,
+          -2536
+        ],
+        [
+          4627.84,
+          -2861.12
+        ]
+      ]
+    },
+    "korok:f7711bc5": {
+      "code": "PF62",
+      "marker": "Korok0018",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -306.82,
+          3290
+        ],
+        [
+          -593.83,
+          3335.99
+        ]
+      ]
+    },
+    "korok:c0647f18": {
+      "code": "SS60",
+      "marker": "Korok0019",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1768.5,
+          1867.7
+        ],
+        [
+          2190.59,
+          1701.39
+        ]
+      ]
+    },
+    "korok:d534b437": {
+      "code": "TR17",
+      "marker": "Korok0020",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1434,
+          -1476
+        ],
+        [
+          -768.48,
+          -1413.51
+        ]
+      ]
+    },
+    "korok:75111918": {
+      "code": "PF86",
+      "marker": "Korok0021",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          67,
+          3762
+        ],
+        [
+          397.65,
+          3861.71
+        ]
+      ]
+    },
+    "korok:e5ef09a4": {
+      "code": "SS26",
+      "marker": "Korok0022",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          793.5,
+          510.5
+        ],
+        [
+          889.2,
+          556.1
+        ]
+      ]
+    },
+    "korok:9b238d13": {
+      "code": "GC45",
+      "marker": "Korok0023",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -4613.5,
+          3197
+        ],
+        [
+          -4877.1,
+          3564.94
+        ]
+      ]
+    },
+    "korok:d3384f6f": {
+      "code": "GH10",
+      "marker": "Korok0024",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -4537.5,
+          1344
+        ],
+        [
+          -4507.6,
+          589.92
+        ]
+      ]
+    },
+    "korok:35d7b73a": {
+      "code": "UZ50",
+      "marker": "Korok0025",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2807.03,
+          -183.04
+        ],
+        [
+          2619.63,
+          -56.19
+        ]
+      ]
+    },
+    "korok:1f6f5594": {
+      "code": "RP06",
+      "marker": "Korok0026",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2891.97,
+          -3494.02
+        ],
+        [
+          -3238.18,
+          -3688.72
+        ]
+      ]
+    },
+    "korok:77eefd81": {
+      "code": "TR21",
+      "marker": "Korok0027",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          534.64,
+          -1108.05
+        ],
+        [
+          631.82,
+          -1167.14
+        ]
+      ]
+    },
+    "korok:24dd7307": {
+      "code": "HF01",
+      "marker": "Korok0028",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1798.5,
+          320.5
+        ],
+        [
+          -1849.08,
+          329.2
+        ]
+      ]
+    },
+    "korok:8c50a6e6": {
+      "code": "RP13",
+      "marker": "Korok0029",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -3670.5,
+          -3386
+        ],
+        [
+          -4124.63,
+          -3430.57
+        ]
+      ]
+    },
+    "korok:c636740a": {
+      "code": "EC42",
+      "marker": "Korok0030",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1534.05,
+          -1605.99
+        ],
+        [
+          1876.71,
+          -1629.5
+        ]
+      ]
+    },
+    "korok:a46061b3": {
+      "code": "UZ73",
+      "marker": "Korok0031",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3654,
+          604.5
+        ],
+        [
+          3304.9,
+          773.61
+        ]
+      ]
+    },
+    "korok:83c9a618": {
+      "code": "PS07",
+      "marker": "Korok0032",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1383.5,
+          -3629.5
+        ],
+        [
+          -1032.69,
+          -3517.76
+        ]
+      ]
+    },
+    "korok:320e2f92": {
+      "code": "EC03",
+      "marker": "Korok0033",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3349.5,
+          -3667.5
+        ],
+        [
+          2968.3,
+          -3648.06
+        ]
+      ]
+    },
+    "korok:d1bac1a3": {
+      "code": "UZ13",
+      "marker": "Korok0034",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2637.91,
+          -1110.5
+        ],
+        [
+          2760.16,
+          -773.76
+        ]
+      ]
+    },
+    "korok:98a8ea6e": {
+      "code": "HF58",
+      "marker": "Korok0035",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -696,
+          1574
+        ],
+        [
+          -1025,
+          1857
+        ]
+      ]
+    },
+    "korok:e81c25dc": {
+      "code": "UM26",
+      "marker": "Korok0036",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3092,
+          -1755.38
+        ],
+        [
+          3223.39,
+          -2169.83
+        ]
+      ]
+    },
+    "korok:8403cd39": {
+      "code": "ML08",
+      "marker": "Korok0037",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3500,
+          1457.5
+        ],
+        [
+          3667.33,
+          1385.63
+        ]
+      ]
+    },
+    "korok:1945f1ed": {
+      "code": "EC33",
+      "marker": "Korok0038",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1980.5,
+          -2040
+        ],
+        [
+          1832.47,
+          -1904.19
+        ]
+      ]
+    },
+    "korok:1bf36240": {
+      "code": "SS27",
+      "marker": "Korok0039",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1876.5,
+          806
+        ],
+        [
+          2174.65,
+          567.56
+        ]
+      ]
+    },
+    "korok:59b2d344": {
+      "code": "UZ22",
+      "marker": "Korok0040",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3781,
+          -445.5
+        ],
+        [
+          3920.81,
+          -542.61
+        ]
+      ]
+    },
+    "korok:7484835e": {
+      "code": "GC22",
+      "marker": "Korok0041",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2985,
+          2326
+        ],
+        [
+          -3316,
+          2461.54
+        ]
+      ]
+    },
+    "korok:f7587343": {
+      "code": "GC21",
+      "marker": "Korok0042",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1017.98,
+          2632.5
+        ],
+        [
+          -1374.11,
+          2443.93
+        ]
+      ]
+    },
+    "korok:bd349337": {
+      "code": "EC36",
+      "marker": "Korok0043",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1541.5,
+          -1808.5
+        ],
+        [
+          1504.4,
+          -1802.26
+        ]
+      ]
+    },
+    "korok:79ee2b64": {
+      "code": "GSI17",
+      "marker": "Korok0044",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          474.25,
+          1694.75
+        ],
+        [
+          445.4,
+          1786.62
+        ]
+      ]
+    },
+    "korok:a1ca6bc5": {
+      "code": "UZ71",
+      "marker": "Korok0045",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3999.5,
+          186.5
+        ],
+        [
+          4499.93,
+          648.07
+        ]
+      ]
+    },
+    "korok:2d36e2b3": {
+      "code": "EC15",
+      "marker": "Korok0046",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1816.94,
+          -2642.47
+        ],
+        [
+          1990.8,
+          -2596.79
+        ]
+      ]
+    },
+    "korok:795ce59e": {
+      "code": "RW40",
+      "marker": "Korok0047",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3541.73,
+          3458.29
+        ],
+        [
+          3599.66,
+          3780.41
+        ]
+      ]
+    },
+    "korok:79233e89": {
+      "code": "LB53",
+      "marker": "Korok0048",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2872.99,
+          -496.97
+        ],
+        [
+          -2599.68,
+          -189.1
+        ]
+      ]
+    },
+    "korok:4f678b19": {
+      "code": "UM29",
+      "marker": "Korok0049",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          4292.5,
+          -1608.5
+        ],
+        [
+          4747.62,
+          -1986.34
+        ]
+      ]
+    },
+    "korok:ab9d58a9": {
+      "code": "LB43",
+      "marker": "Korok0050",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2082.5,
+          -480
+        ],
+        [
+          -2056.14,
+          -512.51
+        ]
+      ]
+    },
+    "korok:4e840184": {
+      "code": "EC54",
+      "marker": "Korok0051",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2372.34,
+          -1404.55
+        ],
+        [
+          2129.27,
+          -1083.12
+        ]
+      ]
+    },
+    "korok:953b7301": {
+      "code": "UZ37",
+      "marker": "Korok0052",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3527.5,
+          60.5
+        ],
+        [
+          3879.93,
+          -266.62
+        ]
+      ]
+    },
+    "korok:6df2bb19": {
+      "code": "PF68",
+      "marker": "Korok0053",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          223.47,
+          3531.37
+        ],
+        [
+          47.99,
+          3393.38
+        ]
+      ]
+    },
+    "korok:e98baf17": {
+      "code": "ML19",
+      "marker": "Korok0054",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2476.52,
+          1742.53
+        ],
+        [
+          2613.64,
+          1868.34
+        ]
+      ]
+    },
+    "korok:1bb2e064": {
+      "code": "PF03",
+      "marker": "Korok0055",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          628.53,
+          964.58
+        ],
+        [
+          1018.62,
+          1185.32
+        ]
+      ]
+    },
+    "korok:b9b66c74": {
+      "code": "ML39",
+      "marker": "Korok0056",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3245.04,
+          2283.04
+        ],
+        [
+          3260.64,
+          2396.73
+        ]
+      ]
+    },
+    "korok:95456ad9": {
+      "code": "PS13",
+      "marker": "Korok0057",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2337.04,
+          -2956.54
+        ],
+        [
+          -2372.83,
+          -3018.04
+        ]
+      ]
+    },
+    "korok:9163939": {
+      "code": "HF50",
+      "marker": "Korok0058",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -455.13,
+          1647.94
+        ],
+        [
+          -509.35,
+          1696.41
+        ]
+      ]
+    },
+    "korok:d665fa2d": {
+      "code": "EC10",
+      "marker": "Korok0059",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2178.03,
+          -2780.46
+        ],
+        [
+          2510.56,
+          -2985.01
+        ]
+      ]
+    },
+    "korok:83ad37d1": {
+      "code": "UM09",
+      "marker": "Korok0060",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3959,
+          -3118.5
+        ],
+        [
+          3446.36,
+          -3173.07
+        ]
+      ]
+    },
+    "korok:1a16b03b": {
+      "code": "RW41",
+      "marker": "Korok0061",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2242.5,
+          3469
+        ],
+        [
+          2226.81,
+          3834.39
+        ]
+      ]
+    },
+    "korok:26a3f326": {
+      "code": "TR02",
+      "marker": "Korok0062",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1025,
+          -3674
+        ],
+        [
+          549.76,
+          -3690.18
+        ]
+      ]
+    },
+    "korok:eb2e5cdb": {
+      "code": "HF38",
+      "marker": "Korok0063",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1356.41,
+          1310.46
+        ],
+        [
+          -1302.2,
+          1331.72
+        ]
+      ]
+    },
+    "korok:789e98ba": {
+      "code": "GH03",
+      "marker": "Korok0064",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -3583.55,
+          -14.15
+        ],
+        [
+          -4074.89,
+          -35.31
+        ]
+      ]
+    },
+    "korok:12471f7a": {
+      "code": "TR03",
+      "marker": "Korok0065",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          523,
+          -3398.5
+        ],
+        [
+          55.76,
+          -3554.23
+        ]
+      ]
+    },
+    "korok:3813078c": {
+      "code": "HF43",
+      "marker": "Korok0066",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -42,
+          1112
+        ],
+        [
+          -152.74,
+          1530.73
+        ]
+      ]
+    },
+    "korok:deea959f": {
+      "code": "SS63",
+      "marker": "Korok0067",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1172,
+          1884.5
+        ],
+        [
+          1196.1,
+          1842.76
+        ]
+      ]
+    },
+    "korok:f94361f0": {
+      "code": "LB02",
+      "marker": "Korok0068",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -546,
+          -2226
+        ],
+        [
+          -981.23,
+          -2239.98
+        ]
+      ]
+    },
+    "korok:77fd5fd2": {
+      "code": "UM25",
+      "marker": "Korok0069",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3748,
+          -2304.5
+        ],
+        [
+          4280.26,
+          -2338.83
+        ]
+      ]
+    },
+    "korok:c68205e3": {
+      "code": "HF68",
+      "marker": "Korok0070",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1129.54,
+          1970.78
+        ],
+        [
+          -1178.43,
+          2088.73
+        ]
+      ]
+    },
+    "korok:5fa3b730": {
+      "code": "SS72",
+      "marker": "Korok0071",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          769.5,
+          2141
+        ],
+        [
+          1149.79,
+          2282.46
+        ]
+      ]
+    },
+    "korok:94b7d100": {
+      "code": "PF34",
+      "marker": "Korok0072",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -189.86,
+          2249.39
+        ],
+        [
+          -216.05,
+          2595.01
+        ]
+      ]
+    },
+    "korok:6dcb0444": {
+      "code": "PF82",
+      "marker": "Korok0073",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1397.15,
+          3641.25
+        ],
+        [
+          994.71,
+          3804.74
+        ]
+      ]
+    },
+    "korok:9b38c59": {
+      "code": "RW24",
+      "marker": "Korok0074",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2453,
+          2912
+        ],
+        [
+          2919.29,
+          3083.12
+        ]
+      ]
+    },
+    "korok:8713591b": {
+      "code": "PF73",
+      "marker": "Korok0075",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          519.75,
+          3483.66
+        ],
+        [
+          517.48,
+          3513.77
+        ]
+      ]
+    },
+    "korok:2668ebd0": {
+      "code": "UZ12",
+      "marker": "Korok0076",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          4053.42,
+          -945.36
+        ],
+        [
+          4361,
+          -776.25
+        ]
+      ]
+    },
+    "korok:34ff575e": {
+      "code": "RW42",
+      "marker": "Korok0077",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2828,
+          3883.5
+        ],
+        [
+          2427.82,
+          3944.69
+        ]
+      ]
+    },
+    "korok:98653d23": {
+      "code": "GC42",
+      "marker": "Korok0078",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -3820.41,
+          3125.9
+        ],
+        [
+          -3742.41,
+          3478.25
+        ]
+      ]
+    },
+    "korok:64400f10": {
+      "code": "HF22",
+      "marker": "Korok0079",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -779,
+          500
+        ],
+        [
+          -880.59,
+          929.71
+        ]
+      ]
+    },
+    "korok:f9763d6e": {
+      "code": "SS16",
+      "marker": "Korok0080",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1505,
+          335.5
+        ],
+        [
+          1701.22,
+          -9.74
+        ]
+      ]
+    },
+    "korok:52ceed49": {
+      "code": "PS21",
+      "marker": "Korok0081",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2794,
+          -2307.5
+        ],
+        [
+          -2837.95,
+          -2317.45
+        ]
+      ]
+    },
+    "korok:8a42ea55": {
+      "code": "GC09",
+      "marker": "Korok0082",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2433.5,
+          2118.5
+        ],
+        [
+          -2439.74,
+          2144.16
+        ]
+      ]
+    },
+    "korok:5131eb97": {
+      "code": "ML42",
+      "marker": "Korok0083",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          3726.5,
+          2160.5
+        ],
+        [
+          3898.72,
+          2505.77
+        ]
+      ]
+    },
+    "korok:8b3060c3": {
+      "code": "SS13",
+      "marker": "Korok0084",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1534.5,
+          -510
+        ],
+        [
+          1686.1,
+          -255.55
+        ]
+      ]
+    },
+    "korok:ee82f9fa": {
+      "code": "PF14",
+      "marker": "Korok0085",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          290,
+          1204.5
+        ],
+        [
+          342,
+          1662.2
+        ]
+      ]
+    },
+    "korok:21b5e04c": {
+      "code": "GH12",
+      "marker": "Korok0086",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -3196.5,
+          1169.79
+        ],
+        [
+          -3142.14,
+          619.74
+        ]
+      ]
+    },
+    "korok:8486a7ed": {
+      "code": "GC50",
+      "marker": "Korok0087",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -2494.4,
+          3348.47
+        ],
+        [
+          -2546,
+          3930.7
+        ]
+      ]
+    },
+    "korok:7291c3e6": {
+      "code": "GC05",
+      "marker": "Korok0088",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1984.43,
+          2079.17
+        ],
+        [
+          -2050.82,
+          1995.14
+        ]
+      ]
+    },
+    "korok:fa6a7e0e": {
+      "code": "SS28",
+      "marker": "Korok0089",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          2689,
+          544
+        ],
+        [
+          2760.14,
+          582.83
+        ]
+      ]
+    },
+    "korok:6900bece": {
+      "code": "PF67",
+      "marker": "Korok0090",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1611.94,
+          3493.28
+        ],
+        [
+          1979.18,
+          3390.53
+        ]
+      ]
+    },
+    "korok:beb9d2f1": {
+      "code": "TR13",
+      "marker": "Korok0091",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          1249.48,
+          -3005.47
+        ],
+        [
+          772.68,
+          -2857.31
+        ]
+      ]
+    },
+    "korok:c53b6047": {
+      "code": "HF10",
+      "marker": "Korok0092",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1548,
+          1001.5
+        ],
+        [
+          -1321.34,
+          570.09
+        ]
+      ]
+    },
+    "korok:14fa8ee9": {
+      "code": "UM07",
+      "marker": "Korok0093",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          4282,
+          -3267.5
+        ],
+        [
+          4417.28,
+          -3264.65
+        ]
+      ]
+    },
+    "korok:ce9d0eae": {
+      "code": "UM21",
+      "marker": "Korok0094",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          4201.71,
+          -2742.3
+        ],
+        [
+          3854.73,
+          -2685.24
+        ]
+      ]
+    },
+    "korok:71f5d0fd": {
+      "code": "LB30",
+      "marker": "Korok0095",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -3613.35,
+          -985.37
+        ],
+        [
+          -3557.28,
+          -767.68
+        ]
+      ]
+    },
+    "korok:fc767553": {
+      "code": "SS30",
+      "marker": "Korok0096",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          958.26,
+          203.05
+        ],
+        [
+          1195.87,
+          649.25
+        ]
+      ]
+    },
+    "korok:5b313433": {
+      "code": "PS14",
+      "marker": "Korok0097",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -1539.5,
+          -2554
+        ],
+        [
+          -1347.1,
+          -2791.65
+        ]
+      ]
+    },
+    "korok:fc2ba0f2": {
+      "code": "LL05",
+      "marker": "Korok0098",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          -776.46,
+          -938.51
+        ],
+        [
+          -752.69,
+          -1070.67
+        ]
+      ]
+    },
+    "korok:a6c32a38": {
+      "code": "TR10",
+      "marker": "Korok0099",
+      "detail": "Korok Friends",
+      "path": [
+        [
+          489,
+          -3054.5
+        ],
+        [
+          594.22,
+          -3043.84
+        ]
+      ]
+    }
+  }
+}

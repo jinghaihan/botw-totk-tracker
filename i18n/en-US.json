@@ -459,6 +459,14 @@
     "search-placeholder": "Name or step #",
     "search-no-results": "No matching steps"
   },
+  "carry": {
+    "start": "Backpack Korok",
+    "goal": "Friend’s camp"
+  },
+  "landing": {
+    "start": "Starting stump",
+    "goal": "Landing target"
+  },
   "race": {
     "start": "Start (stump)",
     "goal": "Finish (ring)"

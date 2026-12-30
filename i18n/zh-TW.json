@@ -459,6 +459,14 @@
     "search-placeholder": "名稱或步驟編號",
     "search-no-results": "找不到相符步驟"
   },
+  "carry": {
+    "start": "背包克洛格",
+    "goal": "朋友的營地"
+  },
+  "landing": {
+    "start": "起跳樹樁",
+    "goal": "落點靶心"
+  },
   "race": {
     "start": "起點（樹樁）",
     "goal": "終點（圓環）"

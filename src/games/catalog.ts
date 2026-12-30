@@ -18,7 +18,7 @@ const point = z.object({
   layer: z.enum(['surface', 'sky', 'depths']).optional(),
   at: coordinate.optional(),
   korokPath: z.object({
-    kind: z.enum(['race', 'flowers', 'boulder', 'snowball', 'ironball']),
+    kind: z.enum(['race', 'flowers', 'landing', 'carry', 'boulder', 'snowball', 'ironball']),
     points: z.array(coordinate).min(2),
     otherStarts: z.array(coordinate).optional(),
   }).optional(),

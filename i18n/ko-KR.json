@@ -459,6 +459,14 @@
     "search-placeholder": "이름 또는 단계 번호",
     "search-no-results": "일치하는 단계 없음"
   },
+  "carry": {
+    "start": "배낭 멘 코로그",
+    "goal": "친구의 텐트"
+  },
+  "landing": {
+    "start": "출발 그루터기",
+    "goal": "착지 과녁"
+  },
   "race": {
     "start": "출발점 (그루터기)",
     "goal": "도착점 (고리)"

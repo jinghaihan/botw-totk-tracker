@@ -69,11 +69,13 @@ export class KorokPathLayer {
       }
       if (!selected)
         continue
-      L.tooltip(labelPosition(rolling ? startAbove ? 'top' : 'bottom' : 'auto', 7))
+      const markedStart = point.at?.every((v, i) => v === puzzle.points[0][i])
+      const vertical = rolling || markedStart
+      L.tooltip(labelPosition(vertical ? startAbove ? 'top' : 'bottom' : 'auto', markedStart ? 19 : 7))
         .setLatLng(labelStart)
         .setContent(tr(`${puzzle.kind}.start`))
         .addTo(this.layer)
-      L.tooltip(labelPosition(rolling ? startAbove ? 'bottom' : 'top' : 'auto', 18))
+      L.tooltip(labelPosition(vertical ? startAbove ? 'bottom' : 'top' : 'auto', markedStart ? 7 : 18))
         .setLatLng(goal)
         .setContent(tr(`${puzzle.kind}.goal`))
         .addTo(this.layer)
