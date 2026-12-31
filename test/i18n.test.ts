@@ -1,7 +1,7 @@
 import type { CatalogPoint } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { catalogEquipmentLabels, catalogPointName } from '@/composables/game-labels'
+import { catalogEquipmentLabels, catalogPointDetail, catalogPointName } from '@/composables/game-labels'
 import { AppError } from '@/domain/errors'
 import { i18n, resolveLocale, tr } from '@/modules/i18n'
 import en from '../i18n/en-US.json'
@@ -47,6 +47,25 @@ describe('interface languages', () => {
 })
 
 describe('official localized names', () => {
+  it('translates puzzle and dispenser descriptions, plus fused and counted chest items', () => {
+    const previous = i18n.global.locale.value
+    try {
+      i18n.global.locale.value = 'zh-CN'
+      const labels = JSON.parse(readFileSync('public/labels/totk-zh-CN.json', 'utf8'))
+      for (const game of ['botw', 'totk']) {
+        const points = JSON.parse(readFileSync(`public/catalogs/${game}.json`, 'utf8')) as CatalogPoint[]
+        for (const point of points.filter(row => row.category === 'korok' || row.category === 'dispenser'))
+          expect(catalogPointDetail(point, labels), point.detail).not.toMatch(/[a-z]/i)
+      }
+      const chest: CatalogPoint = { id: 'chest:1', category: 'chest', name: 'Old Wooden Shield, Spikes' }
+      expect(catalogPointName('totk', chest, labels)).toBe('残旧的木盾、尖刺')
+      expect(catalogPointName('totk', { ...chest, name: 'Rocket x5' }, labels)).toBe('火箭 ×5')
+    }
+    finally {
+      i18n.global.locale.value = previous
+    }
+  })
+
   it('localizes weapon types and uses official arrow names', () => {
     const point: CatalogPoint = { id: 'lynel:1396251553', category: 'lynel', name: 'Lynel', equipment: { weaponType: 'sword-shield', arrow: 'ElectricArrow' } }
     const previous = i18n.global.locale.value

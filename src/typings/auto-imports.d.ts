@@ -14,6 +14,7 @@ declare global {
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
   const catalogEquipmentLabels: typeof import('../composables/game-labels').catalogEquipmentLabels
+  const catalogPointDetail: typeof import('../composables/game-labels').catalogPointDetail
   const catalogPointName: typeof import('../composables/game-labels').catalogPointName
   const computed: typeof import('vue').computed
   const computedAsync: typeof import('@vueuse/core').computedAsync
@@ -344,6 +345,7 @@ declare module 'vue' {
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly catalogEquipmentLabels: UnwrapRef<typeof import('../composables/game-labels')['catalogEquipmentLabels']>
+    readonly catalogPointDetail: UnwrapRef<typeof import('../composables/game-labels')['catalogPointDetail']>
     readonly catalogPointName: UnwrapRef<typeof import('../composables/game-labels')['catalogPointName']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
     readonly computedAsync: UnwrapRef<typeof import('@vueuse/core')['computedAsync']>

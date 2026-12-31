@@ -6,6 +6,7 @@ import { isExChest } from '@/games/chests'
 import { readJsonResource } from '@/games/data-resource'
 import { questDetails } from '@/games/quest-details'
 import { currentLocale, tr } from '@/modules/i18n'
+import en from '../../i18n/en-US.json'
 
 interface Labels {
   ids: Record<string, string>
@@ -57,6 +58,31 @@ function loadGameLabels(game: GameId, locale: string) {
   return cache.get(key)!
 }
 
+// Message values are compiled at build time. Resolve the catalog's English labels by key.
+function termKey(group: 'puzzle' | 'attachment', text: string) {
+  const key = text.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')
+  return Object.hasOwn(en[group], key) ? `${group}.${key}` as MessageKey : undefined
+}
+
+function itemNames(value: string, labels: Labels) {
+  const separator = currentLocale.value.startsWith('zh') || currentLocale.value === 'ja-JP' ? '、' : ', '
+  return value.split(', ').map((entry) => {
+    const item = entry.replace(/ x\d+$/, '')
+    const part = termKey('attachment', item)
+    const name = labels.english[item] ?? labels.english[item.replaceAll('\'', '’')] ?? (part ? tr(part) : item)
+    return item.length === entry.length ? name : `${name} ×${entry.slice(item.length + 2)}`
+  }).join(separator)
+}
+
+export function catalogPointDetail(point: CatalogPoint, labels: Labels) {
+  if (!point.detail)
+    return
+  if (point.category === 'dispenser')
+    return itemNames(point.detail, labels)
+  const key = point.category === 'korok' && termKey('puzzle', point.detail)
+  return key ? tr(key) : labels.english[point.detail] ?? point.detail
+}
+
 export function catalogPointName(game: GameId, point: CatalogPoint, labels: Labels) {
   const quest = questDetails(game, point.id)
   if (quest)
@@ -71,6 +97,8 @@ export function catalogPointName(game: GameId, point: CatalogPoint, labels: Labe
   if (game === 'totk' && (point.category === 'temple' || point.id === 'quest:Circuit_Ichikara'))
     return labels.english[point.name] ?? point.name
 
+  if (point.category === 'chest' && (point.name.includes(', ') || / x\d+$/.test(point.name)))
+    return itemNames(point.name, labels)
   const id = point.id.split(':').slice(1).join(':')
   return labels.ids[id] ?? labels.english[point.name] ?? labels.english[point.name.replaceAll('\'', '’')] ?? point.name
 }
@@ -115,7 +143,8 @@ export function useGameLabels(game: MaybeRefOrGetter<GameId>) {
       if (sourceLabel)
         title = tr(sourceLabel) + point.name.slice(term.length)
     }
-    return { ...point, name: title, aliases: [point.name, ...isExChest(toValue(game), point) ? [tr('category.ex-chest')] : [], ...equipmentLabel ? [equipmentLabel.weapon, equipmentLabel.arrow] : []], equipmentLabel, regionLabel: point.region ? text(point.region) : undefined, detail: point.detail ? text(point.detail) : undefined }
+    const detail = catalogPointDetail(point, labels.value)
+    return { ...point, name: title, aliases: [point.name, ...point.detail && point.detail !== detail ? [point.detail] : [], ...isExChest(toValue(game), point) ? [tr('category.ex-chest')] : [], ...equipmentLabel ? [equipmentLabel.weapon, equipmentLabel.arrow] : []], equipmentLabel, regionLabel: point.region ? text(point.region) : undefined, detail }
   }
   return { localize }
 }
