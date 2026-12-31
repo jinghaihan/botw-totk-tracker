@@ -41,6 +41,7 @@
     "@unocss/reset": "catalog:frontend",
     "@vueuse/core": "catalog:frontend",
     "dexie": "catalog:frontend",
+    "medium-zoom": "catalog:frontend",
     "reka-ui": "catalog:frontend",
     "vue": "catalog:frontend",
     "vue-i18n": "catalog:frontend",

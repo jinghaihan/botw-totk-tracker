@@ -260,7 +260,7 @@ useEventListener(window, 'keydown', (event) => {
   if (!props.active || compact.value || showControls.value || inspectedId.value || busy.value || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
     return
   const target = event.target
-  if (!(target instanceof HTMLElement) || target.closest('input, textarea, select, [contenteditable], [role="menu"], [role="listbox"], [role="slider"], [role="switch"], .leaflet-container') || document.querySelector('[role="dialog"]:not(.point-detail), [role="menu"], [role="listbox"]'))
+  if (!(target instanceof HTMLElement) || target.closest('input, textarea, select, [contenteditable], [role="menu"], [role="listbox"], [role="slider"], [role="switch"], .leaflet-container') || document.querySelector('[role="dialog"]:not(.point-detail), [role="menu"], [role="listbox"], .medium-zoom-overlay'))
     return
   if (event.key === '/') {
     event.preventDefault()

@@ -23,6 +23,7 @@ declare module 'vue' {
     FilterSwitch: typeof import('./../components/filter-switch.vue')['default']
     HeroPathPlayer: typeof import('./../components/hero-path-player.vue')['default']
     ImportPanel: typeof import('./../components/import-panel.vue')['default']
+    KorokImage: typeof import('./../components/korok-image.vue')['default']
     LoadingIndicator: typeof import('./../components/loading-indicator.vue')['default']
     MapCanvas: typeof import('./../components/map-canvas.vue')['default']
     MapLandmarkMenu: typeof import('./../components/map-landmark-menu.vue')['default']

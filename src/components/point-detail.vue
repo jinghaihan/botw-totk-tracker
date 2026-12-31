@@ -10,11 +10,13 @@ import { isRollingPuzzle } from '@/domain/game'
 import { categoryLabel, pointCategoryLabel, statusLabels } from '@/games/catalog'
 import { categoryIcon, pointIcon } from '@/games/category-icons'
 import { pointGuideUrl } from '@/games/guide'
+import { korokImage } from '@/games/korok-images'
 import { materialIconStyle } from '@/games/materials'
 import { questDetails } from '@/games/quest-details'
 import { tr as t } from '@/modules/i18n'
 import CompletionToggle from './completion-toggle.vue'
 import EquipmentDetails from './equipment-details.vue'
+import KorokImage from './korok-image.vue'
 import MaterialDetails from './material-details.vue'
 
 const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string, children: ProgressRow[], showCompletion: boolean, returnToList?: boolean, busy?: boolean, embedded?: boolean, videoGuide?: RouteVideoGuide }>()
@@ -50,6 +52,11 @@ const stateLabel = computed(() => shrine.value && shrine.value !== 'complete' ? 
 const category = computed(() => props.row?.point.equipmentSource ? t('gear.tab') : props.row?.point.material ? t('material.tab') : props.row ? pointCategoryLabel(props.game, props.row.point) : '')
 const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.region ?? t('game.hyrule'))
 const quest = computed(() => props.row && questDetails(props.game, props.row.point.id))
+const image = computed(() => props.row && korokImage(props.row.point))
+function onEscape(event: KeyboardEvent) {
+  if (document.querySelector('.medium-zoom-overlay'))
+    event.preventDefault()
+}
 const guideUrl = computed(() => pointGuideUrl(quest.value?.guide ?? props.row?.point.guide))
 const openedChests = computed(() => props.children.filter(child => child.status === 'complete').length)
 const chestLabel = computed(() => {
@@ -64,7 +71,7 @@ const chestLabel = computed(() => {
 <template>
   <DialogRoot v-model:open="open" :modal="false">
     <DialogPortal :disabled="embedded">
-      <DialogContent v-if="row" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @interact-outside="$event.preventDefault()">
+      <DialogContent v-if="row" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @escape-key-down="onEscape" @interact-outside="$event.preventDefault()">
         <div v-if="embedded" class="route-detail-heading">
           <slot name="navigation" />
           <a v-if="guideUrl" :href="guideUrl" target="_blank" rel="noopener noreferrer" class="detail-guide">
@@ -161,6 +168,7 @@ const chestLabel = computed(() => {
               </dd>
             </div>
           </dl>
+          <KorokImage v-if="image" :key="row.point.id" v-bind="image" :name="row.point.name" />
           <dl v-if="row.point.equipmentLabel" class="detail-equipment">
             <div><dt>{{ t('equipment.weapon-type') }}</dt><dd>{{ row.point.equipmentLabel.weapon }}</dd></div>
             <div><dt>{{ t('equipment.arrows') }}</dt><dd>{{ row.point.equipmentLabel.arrow }}</dd></div>
@@ -214,6 +222,26 @@ const chestLabel = computed(() => {
 
 <style scoped>
 @media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
+  .point-detail-embedded .detail-body:has(.korok-image) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    align-content: safe center;
+    column-gap: 12px;
+  }
+  .point-detail-embedded .korok-image {
+    --korok-preview-height: 88px;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin: 0;
+  }
+  .point-detail-embedded .detail-body:has(.korok-image) .detail-copy {
+    margin: 0;
+    align-self: end;
+  }
+  .point-detail-embedded .detail-body:has(.korok-image) .detail-korok-path {
+    align-self: start;
+  }
   .point-detail-embedded .detail-heading {
     padding-block: 8px 0;
   }
