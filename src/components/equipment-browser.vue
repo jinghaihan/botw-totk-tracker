@@ -184,7 +184,7 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
           <h3>{{ t('explore.no-results') }}</h3>
         </div>
         <div v-for="{ entry, owned, index } in visibleItems" :key="entry.id" :data-virtual-index="index" :data-item-id="entry.id" class="equipment-choice-row" :class="{ complete: owned?.status === 'complete' }">
-          <button type="button" class="material-choice equipment-choice" @click="choose(entry.id)">
+          <button type="button" class="material-choice equipment-choice row-primary" @click="choose(entry.id)">
             <span class="material-icon" :style="equipmentIconStyle(entry.icon)" aria-hidden="true" />
             <span class="point-copy"><strong>{{ entry.names[currentLocale] }}</strong><small>{{ t(`gear.${entry.kind}`) }}<template v-if="entry.variant"> · {{ t(`journal.${entry.variant}`) }}</template><template v-if="entry.kind === 'armor'"> · {{ t('gear.defense') }} {{ entry.defense }}</template><template v-else> · {{ entry.guard ?? entry.attack }}<template v-if="entry.arrows && entry.arrows > 1"> × {{ entry.arrows }}</template> · {{ t('gear.durability') }} {{ entry.durability }}</template></small></span>
             <span v-if="!owned" class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
@@ -198,7 +198,7 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
       </template>
       <template v-else>
         <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row material-location equipment-location" :class="{ selected: selected === row.point.id, complete: row.status === 'complete' }">
-          <button type="button" class="point-row-details" @click="emit('select', row.point.id)">
+          <button type="button" class="point-row-details row-primary" @click="emit('select', row.point.id)">
             <span class="equipment-source-icon" aria-hidden="true"><span :class="equipmentSourceIcon(row.point.equipmentSource!.location.kind, row.point, game)" /></span>
             <span class="point-copy"><strong>{{ row.point.equipmentSource!.location.parentNames ? row.point.regionLabel : t('material.nearby', { name: row.point.regionLabel ?? '' }) }}</strong>
               <small>{{ sourceLabel(row) }}<template v-if="game === 'totk'"> · <span translate="no">{{ coordinateLabel(row.point.at!) }}</span></template><template v-if="item.kind !== 'armor' && modifierLabel(row)"> · <span :data-modifier="modifier(row)">{{ modifierLabel(row) }}</span></template></small>

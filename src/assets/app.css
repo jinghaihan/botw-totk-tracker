@@ -456,7 +456,12 @@ summary {
   color: #202327;
   background: transparent;
 }
-.icon-button.completion-toggle:hover:not(:disabled)::before,
+@media (hover: hover) {
+  .icon-button.completion-toggle:hover:not(:disabled)::before {
+    border-color: var(--gold);
+    background: #d1bb8610;
+  }
+}
 .selected .icon-button.completion-toggle::before {
   border-color: var(--gold);
   background: #d1bb8610;
@@ -841,9 +846,23 @@ summary {
   color: #d6e0d0;
   text-align: left;
 }
-.point-row:hover,
 .point-row.selected {
   background: #a3aab311;
+}
+@media (hover: hover) {
+  .point-list > :is(.point-row, .equipment-choice-row, .material-choice):hover,
+  .ordered-row:not(.selected):hover {
+    background: #a3aab311;
+  }
+}
+/* Highlight the whole row for the primary action. Secondary controls keep their own focus ring. */
+.point-list > .material-choice:focus-visible,
+:is(.point-row, .equipment-choice-row, .ordered-row, .settings-profile-item):has(.row-primary:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  & .row-primary:focus-visible {
+    outline: none;
+  }
 }
 .point-row-details {
   display: flex;

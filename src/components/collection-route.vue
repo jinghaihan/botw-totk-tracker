@@ -758,7 +758,7 @@ onBeforeUnmount(() => {
         </li>
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.top}px` }" />
         <li v-for="{ row, index, position } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="position" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="position + 1" :aria-setsize="listPoints.length" :aria-current="selected === index ? 'step' : undefined">
-          <button class="ordered-point" @click="choose(index, 'list')">
+          <button class="ordered-point row-primary" @click="choose(index, 'list')">
             <span class="step-number">{{ index + 1 }}</span>
             <span class="ordered-point-icon" :class="pointIcon(game, row.point)" :data-shrine-state="shrineState(row)" aria-hidden="true" />
             <span class="step-copy">
@@ -930,9 +930,6 @@ onBeforeUnmount(() => {
   margin-bottom: 3px;
   border: 1px solid transparent;
   border-radius: 7px;
-}
-.ordered-row:not(.selected):hover {
-  background: #ffffff08;
 }
 .ordered-row.selected {
   border-color: #d2bd8a55;

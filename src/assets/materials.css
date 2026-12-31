@@ -46,18 +46,11 @@
   min-height: 64px;
   align-items: center;
   gap: 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 8px 14px;
+  padding: 8px 15px;
   background: transparent;
   color: var(--ink);
   text-align: start;
   cursor: pointer;
-}
-.material-choice:hover,
-.material-choice:focus-visible {
-  border-color: var(--line);
-  background: #ffffff08;
 }
 .material-chevron {
   flex: none;
@@ -277,8 +270,10 @@
     min-height: 44px;
   }
   .material-choice {
-    border: 0;
-    border-radius: 0;
+    padding-inline: 14px;
+  }
+  .material-list > .material-choice,
+  .equipment-choice-row {
     border-bottom: 1px solid #7983911f;
   }
 }

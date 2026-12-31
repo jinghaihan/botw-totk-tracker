@@ -315,7 +315,7 @@ onMounted(() => {
 
             <template v-else>
               <div class="settings-profile-main">
-                <button type="button" class="settings-profile-select" :aria-current="profile.id === activeId ? 'true' : undefined" :disabled="profileBusy" @click="emit('select', profile.id)">
+                <button type="button" class="settings-profile-select row-primary" :aria-current="profile.id === activeId ? 'true' : undefined" :disabled="profileBusy" @click="emit('select', profile.id)">
                   <span :class="profile.id === activeId ? 'i-lucide:circle-check' : 'i-lucide:circle'" aria-hidden="true" />
                   <span class="settings-profile-copy">
                     <strong>{{ profile.name }}</strong>

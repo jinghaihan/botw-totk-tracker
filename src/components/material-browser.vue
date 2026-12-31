@@ -142,7 +142,7 @@ watch(() => props.active, active => active && !data.value && load(), { immediate
         </template>
         <template v-else>
           <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row material-location" :class="{ selected: selected === row.point.id }">
-            <button type="button" class="point-row-details" @click="emit('select', row.point.id)">
+            <button type="button" class="point-row-details row-primary" @click="emit('select', row.point.id)">
               <span class="point-copy">
                 <strong>{{ t('material.nearby', { name: row.point.regionLabel ?? '' }) }}</strong>
                 <small v-if="row.point.material!.location.kind === 'shop'">

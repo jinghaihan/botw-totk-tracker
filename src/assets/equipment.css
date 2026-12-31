@@ -308,12 +308,6 @@
     flex-basis: 24px;
     font-size: 19px;
   }
-  .equipment-choice-row {
-    border-bottom: 1px solid #7983911f;
-  }
-  .equipment-choice-row .material-choice {
-    border-bottom: 0;
-  }
 }
 @media (max-width: 559px), (max-width: 760px) and (min-height: 500px) {
   .equipment-panel:has(.equipment-showing-info) {

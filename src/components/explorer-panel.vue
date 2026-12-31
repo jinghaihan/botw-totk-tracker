@@ -474,7 +474,7 @@ onBeforeUnmount(() => {
                 </div>
                 <div aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
                 <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row" :class="{ selected: row.point.id === selected, complete: row.status === 'complete' }">
-                  <button type="button" class="point-row-details" @click="select(row.point.id, true)">
+                  <button type="button" class="point-row-details row-primary" @click="select(row.point.id, true)">
                     <span class="point-symbol" :class="pointIcon(game, row.point)" :data-shrine-state="shrineState(row)" aria-hidden="true" />
                     <span class="point-copy"><strong><span v-if="isExChest(game, row.point)" class="point-chest-type" :aria-label="t('category.ex-chest')" translate="no">EX</span>{{ row.point.name }}</strong><small><span v-if="shrineState(row)" class="shrine-state" :data-shrine-state="shrineState(row)">{{ t(`status.${shrineState(row) ?? 'undiscovered'}`) }} · </span>{{ row.point.regionLabel ?? row.point.region ?? categoryLabel(game, row.point.category) }}</small></span>
                     <span v-if="row.status === 'complete'" class="sr-only">{{ t('status.complete') }}</span>
