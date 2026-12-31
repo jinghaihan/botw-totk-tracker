@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { MapLayer } from '@/domain/game'
 import { ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
+import { shortLayout } from '@/composables/compact-layout'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { tr as t } from '@/modules/i18n'
 
 defineProps<{ available?: ReadonlySet<MapLayer> }>()
 const layer = defineModel<MapLayer>({ required: true })
 const { layerHost } = useMapCanvas()
-const horizontal = useMediaQuery('(max-width: 760px) and (max-height: 499px)')
+const horizontal = useMediaQuery(shortLayout)
 const icons = {
   sky: 'i-hyrule:layer-sky',
   surface: 'i-hyrule:layer-surface',

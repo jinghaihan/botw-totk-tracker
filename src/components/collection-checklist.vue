@@ -40,8 +40,8 @@ watch([search, showCompleted], () => {
       <div v-for="{ row, index } in visibleRows" :key="row.point.id" :data-virtual-index="index" :data-point-id="row.point.id" class="point-row" :class="{ complete: row.status === 'complete' }">
         <span class="point-symbol" :class="pointIcon(game, row.point)" aria-hidden="true" />
         <span class="point-copy"><strong>{{ row.point.name }}</strong></span>
-        <button type="button" class="icon-button point-complete completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`" :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', row)">
-          <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+        <button type="button" class="icon-button point-complete completion-toggle" :aria-pressed="row.status === 'complete'" :data-complete="row.status === 'complete'" :disabled="busy" :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`" :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', row)">
+          <span v-if="row.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
         </button>
       </div>
       <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />

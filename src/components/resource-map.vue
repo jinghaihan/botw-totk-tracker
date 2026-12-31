@@ -2,17 +2,19 @@
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
-import { useLocalStorage, useMediaQuery } from '@vueuse/core'
+import { useElementSize, useLocalStorage, useMediaQuery } from '@vueuse/core'
 import EquipmentBrowser from '@/components/equipment-browser.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
 import MapLayerSwitch from '@/components/map-layer-switch.vue'
 import MaterialBrowser from '@/components/material-browser.vue'
 import PointDetail from '@/components/point-detail.vue'
+import { compactLayout, sidePanelLayout } from '@/composables/compact-layout'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useMapCatalog } from '@/composables/map-catalog'
+import { worldToMap } from '@/domain/coordinates'
 import { equipmentCompletionAvailable } from '@/games/equipment-progress'
 import { LandmarkLayer } from '@/games/landmark-layer'
-import { mapFocusPadding } from '@/games/map-focus'
+import { centerMapPoint, drawerFocusPadding, mapFocusPadding } from '@/games/map-focus'
 import { defaultMaterialLandmarkCategories, surfaceLandmarkCategories, surfaceLandmarks } from '@/games/map-landmarks'
 import { PointLayer } from '@/games/point-layer'
 import { tr as t } from '@/modules/i18n'
@@ -23,7 +25,8 @@ const activeLayer = computed(() => props.game === 'totk' ? layer.value : 'surfac
 const title = computed(() => t(props.kind === 'equipment' ? 'gear.tab' : 'material.tab'))
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const sidebar = ref<HTMLElement>()
-const compact = useMediaQuery('(max-width: 760px)')
+const compact = useMediaQuery(compactLayout)
+const sidePanel = useMediaQuery(sidePanelLayout)
 const mapCanvas = useMapCanvas()
 const { points, rows: catalogRows, saving, creatingProfile, toggleCompletion, setShrineState } = useMapCatalog()
 const allRows = shallowRef<ProgressRow[]>([])
@@ -43,6 +46,15 @@ const landmarks = computed(() => surfaceLandmarks(catalogRows.value, landmarkCat
 const current = computed(() => rows.value.find(row => row.point.id === selected.value) ?? catalogRows.value.find(row => row.point.id === selected.value))
 const children = computed(() => current.value && !current.value.point.equipmentSource && !current.value.point.material ? catalogRows.value.filter(row => row.point.parentId === selected.value) : [])
 
+const { height: panelHeight } = useElementSize(sidebar, undefined, { box: 'border-box' })
+watchEffect((onCleanup) => {
+  const shell = mapCanvas.host.value?.parentElement
+  if (!shell || !props.active || !compact.value || sidePanel.value || props.kind !== 'equipment' || !panelHeight.value)
+    return
+  shell.style.setProperty('--resource-height', `${panelHeight.value}px`)
+  onCleanup(() => shell.style.removeProperty('--resource-height'))
+})
+
 function drawLandmarks() {
   if (!props.active || !landmarkLayer)
     return
@@ -55,11 +67,11 @@ function focusPadding() {
     return undefined
   const panel = sidebar.value
   const detail = document.querySelector('.point-detail:not(.point-detail-embedded)')
+  if (compact.value)
+    return drawerFocusPadding(host, detail ?? panel, sidePanel.value)
   return mapFocusPadding(host.getBoundingClientRect(), {
-    left: !compact.value && panelOpen.value ? panel?.getBoundingClientRect() : undefined,
-    right: compact.value ? undefined : detail?.getBoundingClientRect(),
-    top: document.querySelector('.app-header')?.getBoundingClientRect(),
-    bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
+    left: panelOpen.value ? panel?.getBoundingClientRect() : undefined,
+    right: detail?.getBoundingClientRect(),
   })
 }
 
@@ -130,6 +142,37 @@ watch([rows, selected], () => {
   drawLandmarks()
 })
 
+// Reframing is tied to source changes, never to a completion or translation update.
+watch([() => rows.value.map(row => row.point.id).join('|'), sidePanel, compact, () => props.active], () => {
+  if (!props.active)
+    return
+  if (detailOpen.value) {
+    syncFocus()
+    return
+  }
+  const at = rows.value.length === 1 && rows.value[0].point.at
+  const map = mapCanvas.map.value
+  const padding = focusPadding()
+  if (!map || !padding || !rows.value.length)
+    return
+  if (at) {
+    if (map.getZoom() < 7)
+      map.setZoom(7, { animate: false })
+    centerMapPoint(map, at, padding)
+    return
+  }
+  const locations = rows.value.flatMap(row => row.point.at ? [worldToMap(row.point.at)] : [])
+  const [left, top] = padding.paddingTopLeft
+  const [right, bottom] = padding.paddingBottomRight
+  const size = map.getSize()
+  const inView = locations.some((at) => {
+    const { x, y } = map.latLngToContainerPoint(at)
+    return x >= left && y >= top && x <= size.x - right && y <= size.y - bottom
+  })
+  if (locations.length && !inView)
+    map.stop().fitBounds(locations, { ...padding, maxZoom: 7, animate: false })
+}, { flush: 'post' })
+
 watch(landmarks, drawLandmarks)
 watch(focus, () => nextTick(syncFocus), { flush: 'post' })
 
@@ -171,7 +214,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-show="active" class="explorer material-map" :class="{ 'equipment-map': kind === 'equipment' }">
+  <div v-show="active" class="explorer material-map" :class="{ 'equipment-map': kind === 'equipment', 'active-resource': active, 'single-source': allRows.length === 1 }">
     <MapLayerSwitch v-if="active && game === 'totk'" v-model="layer" :available="availableLayers" />
     <aside v-show="compact ? !detailOpen : panelOpen" ref="sidebar" class="exploration-panel material-panel" :class="{ 'equipment-panel': kind === 'equipment' }" :aria-label="title">
       <slot v-if="!compact" name="drawer-top" />
@@ -187,8 +230,9 @@ onBeforeUnmount(() => {
     </aside>
     <PointDetail
       v-model:open="detailOpen" :game="game" :row="current" :profile-id="profile?.id" :children="children"
+      :return-to-list="compact"
       :show-completion="Boolean(current && (!current.point.equipmentSource || equipmentCompletionAvailable(current)) && !current.point.material && current.point.category !== 'landmark')"
-      :busy="creatingProfile || saving.size > 0" @toggle-complete="toggleCompletion" @set-shrine-state="setShrineState"
+      :busy="creatingProfile || saving.size > 0" @back="detailOpen = false" @toggle-complete="toggleCompletion" @set-shrine-state="setShrineState"
     />
   </div>
 </template>

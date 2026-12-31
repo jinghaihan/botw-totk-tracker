@@ -156,6 +156,7 @@ watch(() => props.active, active => active && !data.value && load(), { immediate
                   <template v-if="showRowKind">{{ t(`material.${row.point.material!.location.kind}`) }} · </template><span translate="no">{{ coordinateLabel(row.point.at!) }}</span>
                 </small>
               </span>
+              <span class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
             </button>
           </div>
         </template>

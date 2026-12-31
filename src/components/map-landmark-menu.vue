@@ -10,6 +10,7 @@ const props = defineProps<{
   categories: string[]
   compact: boolean
   closeLabel?: string
+  hideTrigger?: boolean
 }>()
 const selected = defineModel<string[]>({ required: true })
 const open = defineModel<boolean>('open', { default: false })
@@ -37,7 +38,7 @@ const enabled = computed(() => props.categories.some(category => selected.value.
     </PopoverPortal>
   </PopoverRoot>
   <DialogRoot v-else v-model:open="open">
-    <DialogTrigger as-child>
+    <DialogTrigger v-if="!hideTrigger" as-child>
       <button type="button" class="icon-button map-landmarks-trigger" :class="{ 'map-landmarks-enabled': enabled }" :aria-label="t('route.landmarks')">
         <span class="i-lucide:layers" aria-hidden="true" />
       </button>
@@ -145,7 +146,7 @@ const enabled = computed(() => props.categories.some(category => selected.value.
 .map-landmark-label {
   font-size: 11px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .map-landmark-option {
     min-height: 44px;
     font-size: 14px;

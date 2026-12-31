@@ -14,7 +14,7 @@ export class KorokPathLayer {
   private layer = L.layerGroup()
   private renderer: L.SVG
 
-  constructor(private map: L.Map, private select: (id: string) => void) {
+  constructor(private map: L.Map, private select: (id: string) => void, private route = false) {
     this.renderer = L.svg({ pane: map.getPane('route-lines') ? 'route-lines' : 'overlayPane', padding: 0.3 })
     this.layer.addTo(map)
   }
@@ -70,14 +70,16 @@ export class KorokPathLayer {
       if (!selected)
         continue
       const markedStart = point.at?.every((v, i) => v === puzzle.points[0][i])
-      const vertical = rolling || markedStart
-      L.tooltip(labelPosition(vertical ? startAbove ? 'top' : 'bottom' : 'auto', markedStart ? 19 : 7))
+      const compact = this.map.getSize().x <= 760
+      const vertical = compact || rolling || markedStart
+      const markerAtGoal = this.route || !markedStart
+      L.tooltip(labelPosition(vertical ? startAbove ? 'top' : 'bottom' : 'auto', markerAtGoal ? 5 : startAbove ? 32 : 22))
         .setLatLng(labelStart)
-        .setContent(tr(`${puzzle.kind}.start`))
+        .setContent(tr(compact ? 'path.start' : `${puzzle.kind}.start`))
         .addTo(this.layer)
-      L.tooltip(labelPosition(vertical ? startAbove ? 'bottom' : 'top' : 'auto', markedStart ? 7 : 18))
+      L.tooltip(labelPosition(vertical ? startAbove ? 'bottom' : 'top' : 'auto', markerAtGoal ? startAbove ? 22 : 32 : 5))
         .setLatLng(goal)
-        .setContent(tr(`${puzzle.kind}.goal`))
+        .setContent(tr(compact ? 'path.goal' : `${puzzle.kind}.goal`))
         .addTo(this.layer)
     }
   }

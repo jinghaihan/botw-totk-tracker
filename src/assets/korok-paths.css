@@ -3,3 +3,10 @@
   color: #eee3c4;
   background: #24282b;
 }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
+  .leaflet-tooltip.korok-path-label {
+    padding: 3px 7px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+}

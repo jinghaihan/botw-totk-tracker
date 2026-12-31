@@ -182,7 +182,7 @@ const label = computed(() => props.options.find(o => o.id === props.selected)?.n
   width: 100%;
   margin: 4px 0;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .region-menu.has-region {
     --clear-width: 44px;
   }

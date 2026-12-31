@@ -104,7 +104,6 @@ summary {
 .app-frame {
   position: relative;
   height: 100dvh;
-  min-height: 420px;
   overflow: hidden;
 }
 .app-main {
@@ -114,6 +113,8 @@ summary {
   outline-offset: -2px;
 }
 .app-rail {
+  overflow-y: auto;
+  scrollbar-width: none;
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 45;
@@ -428,23 +429,41 @@ summary {
   background: #afb5be12;
 }
 .icon-button.completion-toggle {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: #a3aab4;
+  position: relative;
+  border: 0;
+  color: #202327;
+}
+.icon-button.completion-toggle::before {
+  content: '';
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  box-sizing: border-box;
+  border: 1.5px solid #89919d;
+  border-radius: 5px;
+}
+.icon-button.completion-toggle > span {
+  position: relative;
+  width: 15px;
+  height: 15px;
 }
 .icon-button.completion-toggle:hover:not(:disabled) {
-  border-color: #8f97a34a;
-  background: #afb5be12;
-  color: var(--ink);
+  color: #202327;
+  background: transparent;
 }
-.completion-toggle[data-complete='true'] {
+.icon-button.completion-toggle:hover:not(:disabled)::before,
+.selected .icon-button.completion-toggle::before {
+  border-color: var(--gold);
+  background: #d1bb8610;
+}
+.icon-button.completion-toggle[data-complete='true']::before,
+.icon-button.completion-toggle[data-complete='true']:hover::before {
+  border-color: var(--complete);
+  background: var(--complete);
+}
+.button.completion-toggle[data-complete='true'] {
   border-color: var(--line);
   color: var(--muted);
-}
-.completion-toggle[data-complete='true']:hover:not(:disabled) {
-  border-color: #8f97a34a;
-  background: #afb5be12;
-  color: var(--ink);
 }
 .eyebrow {
   display: block;
@@ -599,7 +618,7 @@ summary {
   padding: 0;
   font-size: 15px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .hero-path-actions .icon-button {
     width: 44px;
     height: 44px;
@@ -1235,10 +1254,13 @@ summary {
   padding: 12px 16px 16px;
   border-top: 1px solid var(--line);
 }
+.detail-main-actions:has(> .detail-guide:only-child) {
+  padding-block: 6px;
+}
 .detail-main-actions .button {
   gap: 8px;
-  min-height: var(--control-compact-height);
-  padding: 5px 10px;
+  min-height: 36px;
+  padding: 5px 12px;
   font-size: 13px;
   line-height: 20px;
 }
@@ -1600,7 +1622,7 @@ summary {
   background: #382e28;
   box-shadow: 0 4px 20px #0005;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .app-error.protection-alert {
     left: 50%;
     top: 64px;
@@ -1763,7 +1785,7 @@ summary {
     padding: 36px 32px 40px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .app-header {
     left: 12px;
     right: 12px;
@@ -2084,7 +2106,7 @@ summary {
     display: block;
   }
 }
-@media (min-width: 761px) and (max-height: 560px) {
+@media (min-width: 761px) and (max-height: 560px) and ((min-height: 500px) or (pointer: fine)) {
   body:has(.point-detail) .map-controls {
     flex-direction: row;
   }
@@ -2203,7 +2225,7 @@ summary {
   margin-bottom: 10px;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 761px) and ((min-height: 500px) or (pointer: fine)) {
   .exploration-panel,
   .route-panel {
     container: app-panel / inline-size;
@@ -2353,4 +2375,23 @@ summary {
 .shrine-state-check {
   display: flex;
   margin-left: auto;
+}
+
+@media (min-width: 761px) and ((min-height: 500px) or (pointer: fine)) and (max-width: 960px) {
+  .app-frame .route-panel,
+  .app-frame .exploration-panel {
+    max-width: 33vw;
+  }
+  .point-detail {
+    width: clamp(250px, 30vw, 284px);
+    right: 10px;
+    top: 10px;
+  }
+  .point-detail .detail-heading {
+    padding: 10px 12px 6px;
+  }
+  .point-detail .detail-main-actions {
+    padding: 6px 12px;
+    flex-wrap: wrap;
+  }
 }

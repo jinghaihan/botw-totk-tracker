@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { GameId, MapLayer } from '@/domain/game'
 import * as L from 'leaflet'
+import { compactLayout } from '@/composables/compact-layout'
 import { MAP_CANVAS_KEY } from '@/composables/map-canvas'
 import { coordinateLabel, mapToWorld, tileUrl } from '@/domain/coordinates'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
@@ -26,7 +27,7 @@ const tileError = ref(false)
 const pointer = ref('')
 const pathControlOwners = reactive(new Set<symbol>())
 const hasPathControls = computed(() => pathControlOwners.size > 0)
-const compact = useMediaQuery('(max-width: 760px)')
+const compact = useMediaQuery(compactLayout)
 let tiles: L.TileLayer | undefined
 let backdrop: L.ImageOverlay | undefined
 let observer: ResizeObserver | undefined

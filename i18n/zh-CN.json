@@ -407,6 +407,7 @@
     "undiscovered": "未发现"
   },
   "mobile": {
+    "navigation": "页面导航",
     "filters": "筛选",
     "more": "更多",
     "language": "语言",
@@ -414,6 +415,8 @@
     "back-to-list": "返回清单"
   },
   "path": {
+    "start": "起点",
+    "goal": "终点",
     "fast": "快速",
     "forward": "正放",
     "hide-points": "隐藏点位",
@@ -436,12 +439,14 @@
     "spear": "长枪"
   },
   "route": {
+    "undo": "撤销",
     "cluster": "放大查看 {count} 个步骤",
     "landmarks": "地图地标",
     "tab": "路线",
     "title": "收集路线",
     "collapse": "收起路线面板",
     "expand": "展开路线面板",
+    "first-incomplete-short": "跳至首个未完成项",
     "first-incomplete": "跳至首个未完成项（跳过普通野外宝箱）",
     "play": "播放路线顺序",
     "done": "已完成",
@@ -591,6 +596,12 @@
     "refresh-blood-moon": "血月后恢复"
   },
   "gear": {
+    "mark-owned": "标记服装已拥有",
+    "unmark-owned": "取消服装拥有标记",
+    "chest-open": "宝箱已开",
+    "chest-closed": "宝箱未开",
+    "mark-opened": "标记宝箱已开启",
+    "unmark-opened": "取消宝箱开启标记",
     "tab": "装备",
     "search": "搜索装备",
     "category": "装备分类",

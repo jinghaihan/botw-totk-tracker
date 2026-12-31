@@ -107,7 +107,7 @@ function toggle(id: ChestType, checked: boolean | 'indeterminate') {
   width: 16px;
   height: 16px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .chest-type-trigger {
     width: 32px;
     min-height: 32px;

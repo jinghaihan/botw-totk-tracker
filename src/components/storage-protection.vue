@@ -136,7 +136,7 @@ function preview() {
 .failure {
   color: #e9a591;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .backup-info {
     display: grid;
     flex-basis: 110px;

@@ -2,6 +2,7 @@
 import type { EquipmentDataset, EquipmentDefinition, EquipmentKind } from '@/domain/equipment'
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
+import { compactLayout } from '@/composables/compact-layout'
 import { useMapCatalog } from '@/composables/map-catalog'
 import { useMeasuredList } from '@/composables/measured-list'
 import { coordinateLabel } from '@/domain/coordinates'
@@ -35,9 +36,15 @@ const layerRows = computed(() => allRows.value.filter(row => row.point.layer ===
 const sourceKinds = computed(() => [...new Set(layerRows.value.map(row => row.point.equipmentSource!.location.kind))])
 const rows = computed(() => sourceKind.value ? layerRows.value.filter(row => row.point.equipmentSource!.location.kind === sourceKind.value) : layerRows.value)
 const virtual = useMeasuredList<ProgressRow | EquipmentDefinition>(list, () => item.value ? rows.value : items.value, () => item.value ? 72 : 64, { scrollElement: () => item.value ? browser.value : list.value })
-const visibleItems = computed(() => virtual.indices.value.map(index => ({ entry: items.value[index], index })))
+const visibleItems = computed(() => virtual.indices.value.map(index => ({ entry: items.value[index], owned: armorRow(items.value[index].id), index })))
 const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: rows.value[index], index })))
 const upgrades = computed(() => item.value?.upgrades?.filter(upgrade => upgrade.stars > 0) ?? [])
+const compact = useMediaQuery(compactLayout)
+const showUpgrades = ref(false)
+const splitSections = computed(() => compact.value && upgrades.value.length > 0)
+const readingUpgrades = computed(() => splitSections.value && showUpgrades.value)
+
+watch(readingUpgrades, () => browser.value?.scrollTo({ top: 0 }))
 watch(() => props.layer, () => {
   sourceKind.value = ''
 })
@@ -50,6 +57,7 @@ watch([query, kind, sourceKind, () => props.layer], () => {
 function choose(id: string) {
   if (id)
     savedScroll.value = list.value?.scrollTop ?? 0
+  showUpgrades.value = false
   chosen.value = id
   sourceKind.value = ''
   nextTick(() => {
@@ -58,6 +66,12 @@ function choose(id: string) {
       target.scrollTop = id ? 0 : savedScroll.value
     virtual.onScroll()
   })
+}
+function sourceLabel(row: ProgressRow) {
+  const kind = row.point.equipmentSource!.location.kind
+  if (kind === 'chest' && equipmentCompletionAvailable(row))
+    return t(row.status === 'complete' ? 'gear.chest-open' : 'gear.chest-closed')
+  return t(`gear.${kind}`)
 }
 function modifier(row: ProgressRow) {
   const loc = row.point.equipmentSource!.location
@@ -96,38 +110,50 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
         </button>
       </div>
     </template>
-    <div v-else class="material-selected equipment-selected">
-      <button type="button" class="icon-button" :aria-label="t('gear.back')" :title="t('gear.back')" @click="choose('')">
-        <span class="i-lucide:arrow-left" aria-hidden="true" />
-      </button>
-      <span class="material-icon" :style="equipmentIconStyle(item.icon, 42)" aria-hidden="true" />
-      <div class="material-selected-copy">
-        <strong>{{ item.names[currentLocale] }}</strong><small>{{ t(`gear.${item.kind}`) }}<template v-if="item.variant"> · {{ t(`journal.${item.variant}`) }}</template> · {{ t('material.locations', { count: game === 'totk' ? rows.length : allRows.length }) }}</small>
+    <div v-else class="equipment-summary" :class="{ 'equipment-with-sections': splitSections }">
+      <div class="material-selected equipment-selected">
+        <button type="button" class="icon-button" :aria-label="t('gear.back')" :title="t('gear.back')" @click="choose('')">
+          <span class="i-lucide:arrow-left" aria-hidden="true" />
+        </button>
+        <span class="material-icon" :style="equipmentIconStyle(item.icon, 42)" aria-hidden="true" />
+        <div class="material-selected-copy">
+          <strong>{{ item.names[currentLocale] }}</strong><small :class="{ 'equipment-variant': item.variant }">{{ t(`gear.${item.kind}`) }}<template v-if="item.variant"> · {{ t(`journal.${item.variant}`) }}</template> · {{ t('material.locations', { count: game === 'totk' ? rows.length : allRows.length }) }}</small>
+        </div>
+        <button v-if="armor" type="button" class="icon-button point-complete completion-toggle" :aria-pressed="armor.status === 'complete'" :data-complete="armor.status === 'complete'" :disabled="creatingProfile || saving.has(armor.point.id)" :aria-label="`${t(armor.status === 'complete' ? 'gear.unmark-owned' : 'gear.mark-owned')} · ${item.names[currentLocale]}`" :title="t(armor.status === 'complete' ? 'gear.unmark-owned' : 'gear.mark-owned')" @click="toggleCompletion(armor)">
+          <span v-if="armor.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
+        </button>
       </div>
-      <button v-if="armor" type="button" class="icon-button point-complete completion-toggle" :data-complete="armor.status === 'complete'" :disabled="creatingProfile || saving.has(armor.point.id)" :aria-label="`${t(armor.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${item.names[currentLocale]}`" :title="t(armor.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggleCompletion(armor)">
-        <span :class="armor.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
-      </button>
+      <div class="equipment-info">
+        <dl class="equipment-stats">
+          <div v-if="item.kind === 'weapon' || item.kind === 'bow'">
+            <dt>{{ t('gear.attack') }}</dt><dd>{{ item.attack }}<span v-if="item.arrows && item.arrows > 1"> × {{ item.arrows }}</span></dd>
+          </div>
+          <div v-if="item.kind === 'shield'">
+            <dt>{{ t('gear.guard') }}</dt><dd>{{ item.guard }}</dd>
+          </div>
+          <div v-if="item.kind === 'armor'">
+            <dt>{{ t('gear.defense') }}</dt><dd>{{ item.defense }}<span v-if="upgrades.length"> → {{ upgrades.at(-1)?.defense }}</span></dd>
+          </div>
+          <div v-if="item.durability !== undefined">
+            <dt>{{ t('gear.durability') }}</dt><dd>{{ item.durability }}</dd>
+          </div>
+          <div v-if="item.kind === 'armor' && !splitSections">
+            <dt class="equipment-upgrade-label">
+              {{ t('gear.upgrade') }}
+            </dt><dd>{{ t(upgrades.length ? 'gear.upgradeable' : 'gear.no-upgrade') }}</dd>
+          </div>
+        </dl>
+      </div>
+      <div v-if="splitSections" class="equipment-sections material-kind-filters" role="group" :aria-label="item.names[currentLocale]">
+        <button type="button" class="material-kind-chip" :aria-pressed="!readingUpgrades" @click="showUpgrades = false">
+          {{ t('gear.sources') }} <small>{{ rows.length }}</small>
+        </button>
+        <button type="button" class="material-kind-chip" :aria-pressed="readingUpgrades" @click="showUpgrades = true">
+          {{ t('gear.upgrade-materials') }}
+        </button>
+      </div>
     </div>
-    <div v-if="item" class="equipment-info">
-      <dl class="equipment-stats">
-        <div v-if="item.kind === 'weapon' || item.kind === 'bow'">
-          <dt>{{ t('gear.attack') }}</dt><dd>{{ item.attack }}<span v-if="item.arrows && item.arrows > 1"> × {{ item.arrows }}</span></dd>
-        </div>
-        <div v-if="item.kind === 'shield'">
-          <dt>{{ t('gear.guard') }}</dt><dd>{{ item.guard }}</dd>
-        </div>
-        <div v-if="item.kind === 'armor'">
-          <dt>{{ t('gear.defense') }}</dt><dd>{{ item.defense }}<span v-if="upgrades.length"> → {{ upgrades.at(-1)?.defense }}</span></dd>
-        </div>
-        <div v-if="item.durability !== undefined">
-          <dt>{{ t('gear.durability') }}</dt><dd>{{ item.durability }}</dd>
-        </div>
-        <div v-if="item.kind === 'armor'">
-          <dt>{{ t('gear.upgrade') }}</dt><dd>{{ t(upgrades.length ? 'gear.upgradeable' : 'gear.no-upgrade') }}</dd>
-        </div>
-      </dl>
-    </div>
-    <div v-if="item && sourceKinds.length > 1" class="material-kind-filters" role="group" :aria-label="t('gear.obtain')">
+    <div v-if="item && !readingUpgrades && sourceKinds.length > 1" class="material-kind-filters" role="group" :aria-label="t('gear.obtain')">
       <button type="button" class="material-kind-chip" :aria-pressed="sourceKind === ''" @click="sourceKind = ''">
         {{ t('material.all') }}
       </button>
@@ -143,20 +169,20 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
     <p v-else-if="loading" class="panel-loading" role="status">
       {{ t('common.loading') }}
     </p>
-    <section v-else ref="list" class="point-list material-list equipment-list" :aria-label="t(item ? 'gear.sources' : 'gear.list')">
+    <section v-else-if="!readingUpgrades" ref="list" class="point-list material-list equipment-list" :aria-label="t(item ? 'gear.sources' : 'gear.list')">
       <div aria-hidden="true" :style="{ height: `${virtual.window.value.top}px` }" />
       <template v-if="!item">
         <div v-if="!items.length" class="empty-results">
           <h3>{{ t('explore.no-results') }}</h3>
         </div>
-        <div v-for="{ entry, index } in visibleItems" :key="entry.id" :data-virtual-index="index" :data-item-id="entry.id" class="equipment-choice-row" :class="{ complete: armorRow(entry.id)?.status === 'complete' }">
+        <div v-for="{ entry, owned, index } in visibleItems" :key="entry.id" :data-virtual-index="index" :data-item-id="entry.id" class="equipment-choice-row" :class="{ complete: owned?.status === 'complete' }">
           <button type="button" class="material-choice equipment-choice" @click="choose(entry.id)">
             <span class="material-icon" :style="equipmentIconStyle(entry.icon)" aria-hidden="true" />
             <span class="point-copy"><strong>{{ entry.names[currentLocale] }}</strong><small>{{ t(`gear.${entry.kind}`) }}<template v-if="entry.variant"> · {{ t(`journal.${entry.variant}`) }}</template><template v-if="entry.kind === 'armor'"> · {{ t('gear.defense') }} {{ entry.defense }}</template><template v-else> · {{ entry.guard ?? entry.attack }}<template v-if="entry.arrows && entry.arrows > 1"> × {{ entry.arrows }}</template> · {{ t('gear.durability') }} {{ entry.durability }}</template></small></span>
-            <span v-if="!armorRow(entry.id)" class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
+            <span v-if="!owned" class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
           </button>
-          <button v-if="armorRow(entry.id)" type="button" class="icon-button point-complete completion-toggle" :data-complete="armorRow(entry.id)?.status === 'complete'" :disabled="creatingProfile || saving.has(armorRow(entry.id)!.point.id)" :aria-label="`${t(armorRow(entry.id)?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${entry.names[currentLocale]}`" :title="t(armorRow(entry.id)?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggleCompletion(armorRow(entry.id)!)">
-            <span :class="armorRow(entry.id)?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+          <button v-if="owned" type="button" class="icon-button point-complete completion-toggle" :aria-pressed="owned.status === 'complete'" :data-complete="owned.status === 'complete'" :disabled="creatingProfile || saving.has(owned.point.id)" :aria-label="`${t(owned.status === 'complete' ? 'gear.unmark-owned' : 'gear.mark-owned')} · ${entry.names[currentLocale]}`" :title="t(owned.status === 'complete' ? 'gear.unmark-owned' : 'gear.mark-owned')" @click="toggleCompletion(owned)">
+            <span v-if="owned.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
           </button>
         </div>
         <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
@@ -166,12 +192,13 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
           <button type="button" class="point-row-details" @click="emit('select', row.point.id)">
             <span class="equipment-source-icon" aria-hidden="true"><span :class="equipmentSourceIcon(row.point.equipmentSource!.location.kind, row.point, game)" /></span>
             <span class="point-copy"><strong>{{ row.point.equipmentSource!.location.parentNames ? row.point.regionLabel : t('material.nearby', { name: row.point.regionLabel ?? '' }) }}</strong>
-              <small>{{ t(`gear.${row.point.equipmentSource!.location.kind}`) }}<template v-if="game === 'totk'"> · <span translate="no">{{ coordinateLabel(row.point.at!) }}</span></template><template v-if="item.kind !== 'armor' && modifierLabel(row)"> · <span :data-modifier="modifier(row)">{{ modifierLabel(row) }}</span></template></small>
+              <small>{{ sourceLabel(row) }}<template v-if="game === 'totk'"> · <span translate="no">{{ coordinateLabel(row.point.at!) }}</span></template><template v-if="item.kind !== 'armor' && modifierLabel(row)"> · <span :data-modifier="modifier(row)">{{ modifierLabel(row) }}</span></template></small>
               <small v-if="row.point.equipmentSource!.location.baseItem !== item.id">{{ t('gear.initial', { name: row.point.equipmentSource!.baseName }) }}</small>
             </span>
+            <span v-if="!equipmentCompletionAvailable(row)" class="i-lucide:chevron-right material-chevron" aria-hidden="true" />
           </button>
-          <button v-if="equipmentCompletionAvailable(row)" type="button" class="icon-button point-complete completion-toggle" :data-complete="row.status === 'complete'" :disabled="creatingProfile || saving.has(row.point.id)" :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`" :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggleCompletion(row)">
-            <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+          <button v-if="equipmentCompletionAvailable(row)" type="button" class="icon-button point-complete completion-toggle" :aria-pressed="row.status === 'complete'" :data-complete="row.status === 'complete'" :disabled="creatingProfile || saving.has(row.point.id)" :aria-label="`${t(row.status === 'complete' ? 'gear.unmark-opened' : 'gear.mark-opened')} · ${row.point.name}`" :title="t(row.status === 'complete' ? 'gear.unmark-opened' : 'gear.mark-opened')" @click="toggleCompletion(row)">
+            <span v-if="row.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
           </button>
         </div>
         <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
@@ -181,15 +208,20 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
         <p v-if="!rows.length && !item.amiiboSources?.length" class="equipment-empty">
           {{ game === 'totk' && item.descriptions[currentLocale] ? item.descriptions[currentLocale] : t('gear.no-sources') }}
         </p>
-        <section v-if="upgrades.length" class="equipment-upgrades">
-          <h3 class="equipment-section-heading">
-            {{ t('gear.upgrade-materials') }}
-          </h3>
-          <div v-for="upgrade in upgrades" :key="upgrade.stars" class="equipment-upgrade-row">
-            <strong>{{ '★'.repeat(upgrade.stars) }}<span>{{ t('gear.defense') }} {{ upgrade.defense }}</span></strong><p>{{ upgrade.materials.map(material => `${material.names[currentLocale]} × ${material.count}`).join(' · ') }}</p>
-          </div>
-        </section>
       </template>
+    </section>
+    <section v-if="upgrades.length && (!splitSections || readingUpgrades)" class="equipment-upgrades" :aria-label="t('gear.upgrade-materials')">
+      <h3 v-if="!splitSections" class="equipment-section-heading">
+        {{ t('gear.upgrade-materials') }}
+      </h3>
+      <div v-for="upgrade in upgrades" :key="upgrade.stars" class="equipment-upgrade-row">
+        <strong>{{ '★'.repeat(upgrade.stars) }}<span>{{ t('gear.defense') }} {{ upgrade.defense }}</span></strong>
+        <ul>
+          <li v-for="material in upgrade.materials" :key="material.id">
+            {{ material.names[currentLocale] }}<span>× {{ material.count }}</span>
+          </li>
+        </ul>
+      </div>
     </section>
   </div>
 </template>

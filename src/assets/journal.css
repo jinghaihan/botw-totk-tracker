@@ -302,7 +302,7 @@
     display: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .journal-shelves {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -316,7 +316,7 @@
     display: block;
   }
   .journal-page:has(.journal-gallery) {
-    padding: calc(76px + env(safe-area-inset-top)) 16px calc(78px + env(safe-area-inset-bottom));
+    padding: calc(76px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
   }
   .journal-gallery .journal-heading {
     margin-bottom: 8px;
@@ -550,7 +550,7 @@
   color: var(--tint);
   margin-bottom: 0;
 }
-@media (min-width: 761px) {
+@media (min-width: 761px) and ((min-height: 500px) or (pointer: fine)) {
   .gallery-portrait.weapon-thumbnail {
     display: none;
   }
@@ -577,7 +577,7 @@
     width: clamp(36px, 3.5vw, 50px);
   }
 }
-@media (min-width: 761px) and (max-width: 1060px) {
+@media (min-width: 761px) and ((min-height: 500px) or (pointer: fine)) and (max-width: 1060px) {
   .journal-shelves:has([data-gallery='recipe']) button:nth-child(n + 3) .shelf-preview span:not(:first-child) {
     display: none;
   }
@@ -585,7 +585,7 @@
     font-size: 16px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .gallery-inspector:not(.expanded) :is(.recipe-ingredients, .weapon-pair),
   .gallery-inspector.expanded .weapon-thumbnail {
     display: none;

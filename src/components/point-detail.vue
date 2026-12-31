@@ -63,6 +63,12 @@ const chestLabel = computed(() => {
   <DialogRoot v-model:open="open" :modal="false">
     <DialogPortal :disabled="embedded">
       <DialogContent v-if="row" class="point-detail" :class="{ 'point-detail-embedded': embedded }" @interact-outside="$event.preventDefault()">
+        <div v-if="embedded" class="route-detail-heading">
+          <slot name="navigation" />
+          <a v-if="guideUrl" :href="guideUrl" target="_blank" rel="noopener noreferrer" class="detail-guide">
+            {{ t('point.guide') }}<span class="i-lucide:external-link" aria-hidden="true" />
+          </a>
+        </div>
         <header class="detail-heading" :class="{ 'is-scrolled': scrolled }">
           <template v-if="row.point.material">
             <div class="detail-header detail-material-header">
@@ -138,7 +144,7 @@ const chestLabel = computed(() => {
           <p v-else-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
             {{ row.point.detail }}
           </p>
-          <dl v-if="row.point.korokPath" class="detail-equipment detail-korok-path" :class="{ 'rolling-coordinates': isRollingPuzzle(row.point.korokPath) }">
+          <dl v-if="row.point.korokPath" class="detail-equipment detail-korok-path">
             <div>
               <dt>{{ t(`${row.point.korokPath.kind}.start`) }}</dt><dd translate="no">
                 <div>{{ coordinateLabel(row.point.korokPath.points[0]) }}</div>
@@ -167,8 +173,8 @@ const chestLabel = computed(() => {
               <div v-for="{ child, index } in visibleChests" :key="child.point.id" :data-virtual-index="index" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
                 <span class="shrine-chest-icon" :class="pointIcon(game, child.point)" aria-hidden="true" />
                 <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
-                <button type="button" class="icon-button completion-toggle" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
-                  <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+                <button type="button" class="icon-button completion-toggle" :aria-pressed="child.status === 'complete'" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
+                  <span v-if="child.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
                 </button>
               </div>
               <div aria-hidden="true" :style="{ height: `${chestVirtual.window.value.bottom}px` }" />
@@ -186,7 +192,7 @@ const chestLabel = computed(() => {
             <span class="i-lucide:external-link" aria-hidden="true" />
           </a>
         </div>
-        <footer v-if="guideUrl || returnToList || showCompletion" class="detail-main-actions">
+        <footer v-if="(!embedded && guideUrl) || returnToList || showCompletion" class="detail-main-actions">
           <button v-if="returnToList" class="detail-back" @click="emit('back')">
             <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('mobile.back-to-list') }}
           </button>
@@ -195,7 +201,7 @@ const chestLabel = computed(() => {
           </a>
           <button v-if="showCompletion" class="button completion-toggle" :class="row.status === 'complete' ? 'secondary' : 'primary'" :data-complete="row.status === 'complete'" :disabled="busy" @click="emit('toggleComplete', row)">
             <span class="detail-action-icon" :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
-            <span class="detail-action-label">{{ row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete') }}</span>
+            <span class="detail-action-label">{{ t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete') }}</span>
           </button>
         </footer>
       </DialogContent>
@@ -204,24 +210,23 @@ const chestLabel = computed(() => {
 </template>
 
 <style scoped>
-@media (max-width: 760px) {
-  .point-detail-embedded:has(.rolling-coordinates) .detail-heading {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
+  .point-detail-embedded .detail-heading {
     padding-block: 8px 0;
   }
-  .point-detail-embedded:has(.rolling-coordinates) .detail-main-actions {
-    padding-block: 4px;
-  }
-  .rolling-coordinates {
-    grid-template-columns: 1fr 1fr;
-    margin: 6px 0 0;
-  }
-  .rolling-coordinates > div {
-    display: block;
-  }
-  .rolling-coordinates dd {
-    text-align: left;
-    font-variant-numeric: tabular-nums;
-  }
+}
+.detail-korok-path {
+  grid-template-columns: 1fr 1fr;
+  margin: 6px 0 0;
+}
+.detail-korok-path > div {
+  display: block;
+}
+.detail-korok-path dd {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--ink);
 }
 .quest-details {
   display: grid;

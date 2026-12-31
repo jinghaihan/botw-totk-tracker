@@ -16,6 +16,7 @@ declare global {
   const catalogEquipmentLabels: typeof import('../composables/game-labels').catalogEquipmentLabels
   const catalogPointDetail: typeof import('../composables/game-labels').catalogPointDetail
   const catalogPointName: typeof import('../composables/game-labels').catalogPointName
+  const compactLayout: typeof import('../composables/compact-layout').compactLayout
   const computed: typeof import('vue').computed
   const computedAsync: typeof import('@vueuse/core').computedAsync
   const computedEager: typeof import('@vueuse/core').computedEager
@@ -102,6 +103,8 @@ declare global {
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
+  const shortLayout: typeof import('../composables/compact-layout').shortLayout
+  const sidePanelLayout: typeof import('../composables/compact-layout').sidePanelLayout
   const syncRef: typeof import('@vueuse/core').syncRef
   const syncRefs: typeof import('@vueuse/core').syncRefs
   const templateRef: typeof import('@vueuse/core').templateRef
@@ -347,6 +350,7 @@ declare module 'vue' {
     readonly catalogEquipmentLabels: UnwrapRef<typeof import('../composables/game-labels')['catalogEquipmentLabels']>
     readonly catalogPointDetail: UnwrapRef<typeof import('../composables/game-labels')['catalogPointDetail']>
     readonly catalogPointName: UnwrapRef<typeof import('../composables/game-labels')['catalogPointName']>
+    readonly compactLayout: UnwrapRef<typeof import('../composables/compact-layout')['compactLayout']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
     readonly computedAsync: UnwrapRef<typeof import('@vueuse/core')['computedAsync']>
     readonly computedEager: UnwrapRef<typeof import('@vueuse/core')['computedEager']>
@@ -433,6 +437,8 @@ declare module 'vue' {
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
+    readonly shortLayout: UnwrapRef<typeof import('../composables/compact-layout')['shortLayout']>
+    readonly sidePanelLayout: UnwrapRef<typeof import('../composables/compact-layout')['sidePanelLayout']>
     readonly syncRef: UnwrapRef<typeof import('@vueuse/core')['syncRef']>
     readonly syncRefs: UnwrapRef<typeof import('@vueuse/core')['syncRefs']>
     readonly templateRef: UnwrapRef<typeof import('@vueuse/core')['templateRef']>

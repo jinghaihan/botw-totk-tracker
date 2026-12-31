@@ -2,14 +2,15 @@
 import type { ProgressRow } from '@/domain/exploration'
 import type { CatalogPoint, GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
-import { useLocalStorage, useMediaQuery } from '@vueuse/core'
+import { useEventListener, useLocalStorage, useMediaQuery, useTimeoutFn } from '@vueuse/core'
 import * as L from 'leaflet'
-import { SwitchRoot, SwitchThumb } from 'reka-ui'
+import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, SwitchRoot, SwitchThumb } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
 import MapLayerSwitch from '@/components/map-layer-switch.vue'
 import PointDetail from '@/components/point-detail.vue'
+import { compactLayout, sidePanelLayout } from '@/composables/compact-layout'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useMapCatalog } from '@/composables/map-catalog'
@@ -30,7 +31,7 @@ import { routeBadgeLayout, routeMarkerGroups } from '@/games/collection-route/vi
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
 import { LandmarkLayer } from '@/games/landmark-layer'
-import { centerMapPoint, mapFocusPadding } from '@/games/map-focus'
+import { centerMapPoint, drawerFocusPadding, mapFocusCenter, mapFocusPadding } from '@/games/map-focus'
 import { mapMarkerSvg } from '@/games/map-marker'
 import { tr as t } from '@/modules/i18n'
 import { db, updateProfileView } from '@/storage/profiles'
@@ -45,12 +46,24 @@ const profile = computed(() => props.profile)
 const panel = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
 const search = ref('')
+const searchOpen = ref(false)
+const searchInput = ref<HTMLInputElement>()
+const searchToggle = ref<HTMLButtonElement>()
+
+function expandSearch(open: boolean) {
+  searchOpen.value = open
+  if (!open)
+    search.value = ''
+  nextTick(() => (open ? searchInput : searchToggle).value?.focus())
+}
+const lastMark = ref<{ profileId: string, index: number, id: string, follow: boolean }>()
 const selected = ref(0)
 const detailOpen = ref(false)
 const inspectedId = ref<string>()
 const landmarkMenuOpen = ref(false)
 const landmarkCategories = useLocalStorage<string[]>('zelda-notes:route-landmarks', [...defaultRouteLandmarkCategories])
-const compact = useMediaQuery('(max-width: 760px)')
+const compact = useMediaQuery(compactLayout)
+const sidePanel = useMediaQuery(sidePanelLayout)
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const panelCollapsed = computed(() => !compact.value && !panelOpen.value)
 const showControls = ref(false)
@@ -134,12 +147,11 @@ let initializedCamera = false
 
 function padding() {
   const host = mapCanvas.host.value!
-  const viewport = host.getBoundingClientRect()
-  return mapFocusPadding(viewport, {
-    left: compact.value || panelCollapsed.value ? undefined : panel.value?.getBoundingClientRect(),
-    right: compact.value ? undefined : document.querySelector('.point-detail:not(.point-detail-embedded)')?.getBoundingClientRect(),
-    top: document.querySelector('.app-header')?.getBoundingClientRect(),
-    bottom: compact.value ? panel.value?.getBoundingClientRect() : undefined,
+  if (compact.value)
+    return drawerFocusPadding(host, panel.value, sidePanel.value)
+  return mapFocusPadding(host.getBoundingClientRect(), {
+    left: panelCollapsed.value ? undefined : panel.value?.getBoundingClientRect(),
+    right: document.querySelector('.point-detail:not(.point-detail-embedded)')?.getBoundingClientRect(),
   })
 }
 
@@ -184,16 +196,18 @@ function scrollToSelection() {
     routeList.scrollTo(listPosition.value, 'start')
 }
 
-function choose(index: number, source: 'navigation' | 'list' | 'map' = 'navigation') {
+function choose(index: number, source: 'navigation' | 'list' | 'map' | 'progress' = 'navigation') {
   if (!directory.value.positions.has(index))
     return
+  if (lastMark.value && source !== 'progress')
+    lastMark.value.follow = false
   inspectedId.value = undefined
   selected.value = index
   layer.value = points.value[index]?.layer ?? 'surface'
   if (showControls.value)
     beforePlayback = index
   void rememberPosition()
-  if (source !== 'navigation')
+  if (source === 'map' || source === 'list')
     detailOpen.value = true
   playback.pause()
   drawPoints()
@@ -229,9 +243,40 @@ function searchKeydown(event: KeyboardEvent) {
   else if (event.key === 'Escape') {
     event.preventDefault()
     event.stopPropagation()
-    search.value = ''
+    if (compact.value)
+      expandSearch(false)
+    else
+      search.value = ''
   }
 }
+
+// Keep arrow keys available for the map, menus, sliders and text editing.
+useEventListener(window, 'keydown', (event) => {
+  if (!props.active || compact.value || showControls.value || inspectedId.value || busy.value || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+    return
+  const target = event.target
+  if (!(target instanceof HTMLElement) || target.closest('input, textarea, select, [contenteditable], [role="menu"], [role="listbox"], [role="slider"], [role="switch"], .leaflet-container') || document.querySelector('[role="dialog"]:not(.point-detail), [role="menu"], [role="listbox"]'))
+    return
+  if (event.key === '/') {
+    event.preventDefault()
+    panelOpen.value = true
+    nextTick(() => searchInput.value?.select())
+    return
+  }
+  if (panelCollapsed.value || (target !== document.body && !target.closest('.ordered-stops, .route-navigation, .point-detail')))
+    return
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault()
+    moveStep(event.key === 'ArrowDown' ? 1 : -1)
+    if (target.closest('.ordered-stops'))
+      nextTick(() => stops.value?.querySelector<HTMLButtonElement>('.selected .ordered-point')?.focus({ preventScroll: true }))
+  }
+  else if (event.code === 'Space' && !target.closest('button, a, [role="button"]')) {
+    event.preventDefault()
+    if (!event.repeat)
+      void completeAndNext()
+  }
+})
 
 watch([search, showCompleted], () => {
   const matches = searchMatches.value
@@ -247,10 +292,40 @@ function inspectLandmark(id: string) {
   drawLandmarks()
 }
 
+const undoRow = computed(() => {
+  const mark = lastMark.value
+  if (!mark || mark.profileId !== profile.value?.id || includeCompleted.value)
+    return undefined
+  const row = rows.value[mark.index]
+  return row?.point.id === mark.id && row.status === 'complete' ? row : undefined
+})
+const undoTimer = useTimeoutFn(() => lastMark.value = undefined, 5000, { immediate: false })
+watch([() => props.active, includeCompleted], () => lastMark.value = undefined)
+
+async function undoMark() {
+  const mark = lastMark.value
+  const row = undoRow.value
+  if (!mark || !row || busy.value)
+    return
+  const previous = selected.value
+  if (await toggleCompletion(row)) {
+    lastMark.value = undefined
+    if (mark.follow && previous === selected.value && !inspectedId.value && props.active)
+      choose(mark.index)
+  }
+}
+
 async function toggle(row: ProgressRow | undefined) {
   if (!row || busy.value)
     return
-  return await toggleCompletion(row)
+  const index = rows.value.indexOf(row)
+  const follow = index === selected.value
+  const profileId = await toggleCompletion(row)
+  if (profileId && index >= 0 && props.active && !includeCompleted.value && row.status !== 'complete') {
+    lastMark.value = { profileId, index, id: row.point.id, follow }
+    undoTimer.start()
+  }
+  return profileId
 }
 
 async function completeAndNext() {
@@ -329,7 +404,9 @@ function drawMarkers() {
 function stepLabel(indices: number[], index: number, active: boolean, complete: boolean) {
   const digits = indices.map(i => i + 1)
   const contiguous = digits.at(-1)! - digits[0] === digits.length - 1
-  const compactLabel = digits.length > 2 && contiguous ? `${digits[0]}–${digits.at(-1)}` : digits.join('/')
+  const compactLabel = digits.length > 2 && contiguous
+    ? `${digits[0]}–${digits.at(-1)}`
+    : digits.length > 3 ? `${index + 1} +${digits.length - 1}` : digits.join('/')
   return `${active ? index + 1 : compactLabel}${complete ? ' ✓' : ''}`
 }
 
@@ -373,7 +450,7 @@ function syncSelection() {
     return
   }
   if (index !== selected.value)
-    choose(index)
+    choose(index, 'progress')
 }
 
 function drawPlayback() {
@@ -479,7 +556,7 @@ watch(mapCanvas.map, (map, previous) => {
     const index = points.value.findIndex(point => point.id === id)
     if (index >= 0)
       choose(index, 'map')
-  })
+  }, true)
   resetRoute()
   syncActiveLayers()
 }, { immediate: true })
@@ -507,10 +584,10 @@ watch([stops, detailOpen, compact], () => {
   if (pendingScroll || props.active)
     nextTick(scrollToSelection)
 })
-watch(compact, () => nextTick(() => {
+watch([compact, sidePanel, detailOpen], () => nextTick(() => {
   const map = mapCanvas.map.value
   const point = points.value[selected.value]
-  if (props.active && map && point && mapCanvas.host.value)
+  if (props.active && !inspectedId.value && map && point && mapCanvas.host.value)
     centerMapPoint(map, anchors.value[selected.value], padding(), point.korokPath)
 }))
 watch(detailOpen, (open) => {
@@ -535,6 +612,22 @@ watch(lineVisible, (value) => {
 watch(showControls, () => {
   drawPlayback()
   mapCanvas.setHasPathControls(props.active && showControls.value)
+
+  // Keep the same map location in view as the player opens and closes.
+  const map = mapCanvas.map.value
+  if (!compact.value || !props.active || !map || !mapCanvas.host.value)
+    return
+  const visibleCenter = () => {
+    const size = map.getSize()
+    return mapFocusCenter([size.x, size.y], padding())
+  }
+  const [x, y] = visibleCenter()
+  nextTick(() => {
+    if (!props.active || !mapCanvas.host.value || map !== mapCanvas.map.value)
+      return
+    const [nextX, nextY] = visibleCenter()
+    map.panBy([Math.round(x - nextX), Math.round(y - nextY)], { animate: false })
+  })
 })
 watch(playback.position, () => {
   drawPlayback()
@@ -563,51 +656,91 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section v-show="active" class="collection-route" :class="{ 'route-collapsed': panelCollapsed, 'route-searching': searching }" :aria-label="t('route.title')">
+  <section v-show="active" class="collection-route" :class="{ 'route-collapsed': panelCollapsed, 'route-reading': active && compact && detailOpen }" :aria-label="t('route.title')">
     <MapLayerSwitch v-if="active && game === 'totk'" v-model="layer" />
     <p v-if="loading || !positionReady" class="map-loading" role="status">
       {{ t('common.loading') }}
     </p>
-    <aside v-else v-show="compact || panelOpen" ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen }">
+    <div v-if="undoRow && lastMark" class="route-undo" role="status">
+      <span>{{ lastMark.index + 1 }} · {{ t('route.done') }}</span>
+      <button :disabled="busy" @click="undoMark">
+        <span class="i-lucide:undo-2" aria-hidden="true" />{{ t('route.undo') }}
+      </button>
+    </div>
+    <aside v-if="!loading && positionReady" v-show="compact || panelOpen" ref="panel" class="route-panel" :class="{ 'route-panel-detail': compact && detailOpen }">
       <slot v-if="!compact" name="drawer-top" />
-      <header v-if="compact && detailOpen" class="route-detail-heading">
-        <button class="route-detail-back" :aria-label="t('mobile.back-to-list')" @click="detailOpen = false">
-          <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.title') }}
-        </button>
-        <span>{{ inspectedId ? t('route.landmarks') : t('route.step', { current: selected + 1, total: rows.length }) }}</span>
-      </header>
-      <header v-else class="route-heading">
-        <div class="route-heading-row">
-          <h2>{{ t('route.title') }}</h2>
+      <header v-if="!compact || !detailOpen" class="route-heading">
+        <div v-if="!compact || !searchOpen" class="route-heading-row">
+          <h2 v-if="!compact">
+            {{ t('route.title') }}
+          </h2>
+          <div v-else class="route-count" role="status">
+            <b>{{ completed.size }} / {{ rows.length }}</b>
+            <span>{{ t('route.done') }}</span>
+          </div>
           <div class="route-tools">
-            <button class="icon-button route-first-incomplete" :disabled="firstIncomplete < 0 || busy" :aria-label="t('route.first-incomplete')" :title="t('route.first-incomplete')" @click="choose(firstIncomplete)">
+            <button v-if="compact" ref="searchToggle" class="icon-button" :aria-label="t('route.search')" @click="expandSearch(true)">
+              <span class="i-lucide:search" aria-hidden="true" />
+            </button>
+            <PopoverRoot v-if="compact">
+              <PopoverTrigger class="icon-button route-more" :aria-label="t('mobile.more')">
+                <span class="i-lucide:ellipsis" aria-hidden="true" />
+              </PopoverTrigger>
+              <PopoverPortal>
+                <PopoverContent class="route-options" align="end" :side-offset="4" :collision-padding="10" :aria-label="t('route.title')">
+                  <label v-if="!showControls" class="filter-completed">
+                    <span>{{ t('explore.show-completed') }}</span>
+                    <SwitchRoot v-model="showCompleted" class="filter-completed-switch"><SwitchThumb class="filter-completed-thumb" /></SwitchRoot>
+                  </label>
+                  <PopoverClose :aria-label="t('route.first-incomplete')" :disabled="firstIncomplete < 0 || busy" @click="choose(firstIncomplete)">
+                    <span class="i-lucide:list-start" aria-hidden="true" />{{ t('route.first-incomplete-short') }}
+                  </PopoverClose>
+                  <PopoverClose @click="landmarkMenuOpen = true">
+                    <span class="i-lucide:layers" aria-hidden="true" />{{ t('route.landmarks') }}
+                  </PopoverClose>
+                  <PopoverClose @click="playRoute">
+                    <span class="i-lucide:play" aria-hidden="true" />{{ t('route.play') }}
+                  </PopoverClose>
+                </PopoverContent>
+              </PopoverPortal>
+            </PopoverRoot>
+            <button v-else class="icon-button route-first-incomplete" :disabled="firstIncomplete < 0 || busy" :aria-label="t('route.first-incomplete')" :title="t('route.first-incomplete')" @click="choose(firstIncomplete)">
               <span class="i-lucide:list-start" aria-hidden="true" />
             </button>
-            <MapLandmarkMenu v-model="landmarkCategories" v-model:open="landmarkMenuOpen" :game="game" :categories="availableLandmarkCategories" :compact="compact" :close-label="t('route.return')" />
-            <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
+            <MapLandmarkMenu v-model="landmarkCategories" v-model:open="landmarkMenuOpen" :game="game" :categories="availableLandmarkCategories" :compact="compact" :hide-trigger="compact" :close-label="t('route.return')" />
+            <button v-if="!compact" class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
             </button>
           </div>
         </div>
-        <div class="route-summary" role="status">
+        <div v-if="!compact" class="route-summary" role="status">
           <span><b>{{ completed.size }} / {{ rows.length }}</b> {{ t('route.done') }}</span>
           <span v-if="current">{{ t('route.step', { current: selected + 1, total: rows.length }) }}</span>
         </div>
         <div class="route-progress">
           <i :style="{ width: `${completed.size / Math.max(1, rows.length) * 100}%` }" />
         </div>
-        <div class="route-filters">
+        <div v-if="!compact || searchOpen" class="route-filters">
           <label class="app-search route-search">
             <span class="i-lucide:search" aria-hidden="true" />
-            <input v-model="search" name="route-search" autocomplete="off" spellcheck="false" :aria-label="t('route.search')" :placeholder="t('route.search-placeholder')" @keydown="searchKeydown">
-            <button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''">
+            <input ref="searchInput" v-model="search" aria-keyshortcuts="/" name="route-search" autocomplete="off" spellcheck="false" :aria-label="t('route.search')" :placeholder="t('route.search-placeholder')" @keydown="searchKeydown">
+            <button v-if="search || compact" type="button" class="icon-button" :aria-label="t(search ? 'explore.clear-search' : 'point.close')" @click="search ? search = '' : expandSearch(false)">
               <span class="i-lucide:x" aria-hidden="true" />
             </button>
           </label>
-          <label v-if="!showControls" class="filter-completed">
+          <label v-if="!compact && !showControls" class="filter-completed">
             <span>{{ t('explore.show-completed') }}</span>
             <SwitchRoot v-model="showCompleted" class="filter-completed-switch"><SwitchThumb class="filter-completed-thumb" /></SwitchRoot>
           </label>
+        </div>
+        <div v-if="searching && searchMatches.length > 1" class="route-matches">
+          <output>{{ matchPosition + 1 }} / {{ searchMatches.length }}</output>
+          <button class="icon-button" :aria-label="t('route.previous')" @click="locateMatch(-1)">
+            <span class="i-lucide:chevron-up" aria-hidden="true" />
+          </button>
+          <button class="icon-button" :aria-label="t('route.next')" @click="locateMatch(1)">
+            <span class="i-lucide:chevron-down" aria-hidden="true" />
+          </button>
         </div>
         <p v-if="searching && !searchMatches.length" class="route-search-empty" role="status">
           {{ t('route.search-no-results') }}
@@ -616,7 +749,14 @@ onBeforeUnmount(() => {
       <p v-if="error && !panelCollapsed" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
-      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" @set-shrine-state="setShrineState" />
+      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" @set-shrine-state="setShrineState">
+        <template #navigation>
+          <button class="route-detail-back" :aria-label="t('mobile.back-to-list')" @click="detailOpen = false">
+            <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.tab') }}
+          </button>
+          <span v-if="!inspectedId" :aria-label="t('route.step', { current: selected + 1, total: rows.length })">{{ selected + 1 }} / {{ rows.length }}</span>
+        </template>
+      </PointDetail>
       <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops">
         <li v-if="!listPoints.length && rows.length" class="empty-results">
           {{ t('progress.all-complete') }}
@@ -626,15 +766,19 @@ onBeforeUnmount(() => {
           <button class="ordered-point" @click="choose(index, 'list')">
             <span class="step-number">{{ index + 1 }}</span>
             <svg class="ordered-point-icon" :data-shrine-state="shrineState(row)" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName(game, row.point)].body" />
-            <span class="step-copy"><strong>{{ row.point.name }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>
+            <span class="step-copy">
+              <strong>{{ row.point.name }}</strong>
+              <small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small>
+              <small v-else-if="row.point.category === 'korok' && row.point.detail">{{ row.point.detail }}</small>
+            </span>
           </button>
-          <button class="icon-button ordered-toggle completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${row.point.name}`" @click="toggle(row)">
-            <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+          <button class="icon-button ordered-toggle completion-toggle" :aria-pressed="row.status === 'complete'" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${row.point.name}`" @click="toggle(row)">
+            <span v-if="row.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
           </button>
         </li>
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.bottom}px` }" />
       </ol>
-      <footer v-if="!panelCollapsed" class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
+      <footer v-if="!panelCollapsed && (!compact || detailOpen)" class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
         <template v-if="compact && detailOpen && inspectedId">
           <button class="button completion-toggle" :class="detailRow?.status === 'complete' ? 'secondary' : 'primary'" :data-complete="detailRow?.status === 'complete'" :disabled="busy" @click="toggle(detailRow)">
             <span :class="detailRow?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
@@ -642,21 +786,21 @@ onBeforeUnmount(() => {
           </button>
         </template>
         <template v-else>
-          <button class="button secondary" :disabled="busy || listPosition <= 0" @click="moveStep(-1)">
-            <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('route.previous') }}
+          <button class="button secondary route-previous" :aria-label="t('route.previous')" :disabled="busy || listPosition <= 0" @click="moveStep(-1)">
+            <span class="i-lucide:arrow-left" aria-hidden="true" /><span class="previous-label">{{ t('route.previous') }}</span>
           </button>
           <div class="route-step-actions">
-            <button v-if="compact && detailOpen" class="icon-button ordered-toggle completion-toggle" :data-complete="current?.status === 'complete'" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
-              <span :class="current?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+            <button v-if="compact && detailOpen && includeCompleted" class="icon-button ordered-toggle completion-toggle" :aria-pressed="current?.status === 'complete'" :data-complete="current?.status === 'complete'" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
+              <span v-if="current?.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
             </button>
-            <button class="button primary route-next" :disabled="busy || !current || (lastStep && current.status === 'complete')" @click="completeAndNext">
+            <button class="button primary route-next" aria-keyshortcuts="Space" :disabled="busy || !current || (lastStep && current.status === 'complete')" @click="completeAndNext">
               {{ nextLabel }}<span class="i-lucide:arrow-right" aria-hidden="true" />
             </button>
           </div>
         </template>
       </footer>
     </aside>
-    <PointDetail v-if="!compact" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
+    <PointDetail v-if="!compact" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="!!inspectedId || !panelOpen" :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
     <HeroPathPlayer v-if="showControls && active" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="closePlayback" />
   </section>
 </template>
@@ -690,7 +834,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 .route-heading {
-  padding: 12px 16px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--line);
 }
 .route-heading-row,
@@ -716,16 +860,29 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 .route-filters .filter-completed {
   flex: none;
-  max-width: 44%;
+  max-width: none;
+  white-space: nowrap;
 }
 .route-search {
   min-width: 0;
   flex: 1;
   margin: 0;
+}
+.route-matches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.route-matches output {
+  margin-right: auto;
 }
 .route-search-empty {
   margin: 6px 0 0;
@@ -740,7 +897,7 @@ onBeforeUnmount(() => {
 .route-summary {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .route-summary b {
@@ -749,7 +906,7 @@ onBeforeUnmount(() => {
 }
 .route-progress {
   height: 3px;
-  margin-top: 12px;
+  margin-top: 10px;
   border-radius: 2px;
   background: #5057506b;
   overflow: hidden;
@@ -772,10 +929,13 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 4px;
+  padding: 3px 6px;
   margin-bottom: 3px;
   border: 1px solid transparent;
   border-radius: 7px;
+}
+.ordered-row:not(.selected):hover {
+  background: #ffffff08;
 }
 .ordered-row.selected {
   border-color: #d2bd8a55;
@@ -799,11 +959,11 @@ onBeforeUnmount(() => {
   flex: none;
   min-width: 24px;
   height: 24px;
-  padding: 0 3px;
+  padding: 0 4px;
   border: 1px solid #626b6680;
-  border-radius: 50%;
+  border-radius: 14px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 .collection-route .selected .step-number {
@@ -821,7 +981,7 @@ onBeforeUnmount(() => {
 }
 .collection-route .step-copy strong {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 18px;
   font-weight: 500;
   overflow-wrap: anywhere;
@@ -829,7 +989,7 @@ onBeforeUnmount(() => {
 .collection-route .step-copy small {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 14px;
 }
 .ordered-point-icon {
@@ -840,11 +1000,9 @@ onBeforeUnmount(() => {
 }
 .ordered-toggle {
   flex: none;
-  width: 30px;
-  min-width: 30px;
-  height: 30px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
 }
 .ordered-row.completed .ordered-point {
   opacity: 0.5;
@@ -854,14 +1012,56 @@ onBeforeUnmount(() => {
   border-top: 1px solid var(--line);
 }
 .route-navigation .button {
-  min-height: 32px;
-  padding: 4px 10px;
-  font-size: 12px;
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 13px;
 }
 .route-step-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.route-navigation .button {
+  white-space: nowrap;
+}
+.route-panel {
+  container-type: inline-size;
+}
+@container (min-width: 300px) {
+  .route-step-actions {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .route-next {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@container (max-width: 290px) {
+  .route-navigation {
+    padding-inline: 8px;
+  }
+  .route-navigation .button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .route-filters {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .route-filters .route-search {
+    flex-basis: 100%;
+  }
+  .route-filters .filter-completed {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .route-summary {
+    font-size: 11px;
+  }
+  .route-heading {
+    padding-inline: 10px;
+  }
 }
 .route-landmark-navigation {
   justify-content: flex-end;
@@ -921,13 +1121,101 @@ onBeforeUnmount(() => {
   left: 50%;
   width: min(460px, calc(100% - 120px));
 }
-@media (max-width: 760px) {
-  .route-searching .route-summary,
-  .route-searching .route-progress {
-    display: none;
+.route-undo {
+  position: absolute;
+  z-index: 28;
+  bottom: 16px;
+  left: calc(var(--panel-width, 336px) + 16px);
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  gap: 8px;
+  background: #202327fa;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px #0004;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: auto;
+}
+.route-collapsed .route-undo {
+  left: 16px;
+}
+.route-undo button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--gold);
+  padding: 0 12px;
+}
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
+  .route-undo {
+    top: 10px;
+    bottom: auto;
+    left: 10px;
   }
-  .route-searching .route-filters {
-    margin-top: 8px;
+  .route-count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .route-count b {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .collection-route .step-copy {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    column-gap: 8px;
+  }
+  .route-tools {
+    gap: 0;
+  }
+  .route-filters {
+    margin: 0;
+  }
+  .route-options {
+    z-index: 80;
+    width: max-content;
+    min-width: min(200px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: var(--reka-popover-content-available-height);
+    overflow-y: auto;
+    padding: 6px;
+    background: #262a30;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px #0006;
+  }
+  .route-options > button,
+  .route-options .filter-completed {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink);
+    text-align: start;
+    background: transparent;
+  }
+  .route-options .filter-completed {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .route-options > button > span {
+    flex: none;
+    color: var(--gold);
+    font-size: 17px;
   }
   .route-search {
     height: 44px;
@@ -943,7 +1231,7 @@ onBeforeUnmount(() => {
   .route-panel {
     inset: auto 0 0;
     width: 100%;
-    height: 46%;
+    height: var(--sheet-height);
     border-radius: 14px 14px 0 0;
     border: 0;
     border-top: 1px solid var(--line);
@@ -951,26 +1239,28 @@ onBeforeUnmount(() => {
     background: #202327;
   }
   .route-heading {
-    padding: 10px 14px;
-  }
-  .route-heading h2 {
-    font-size: 16px;
+    position: relative;
+    padding: 3px 6px 6px 16px;
+    border: 0;
   }
   .route-tools .icon-button,
+  .route-matches .icon-button,
   .ordered-toggle {
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-  }
-  .route-summary {
-    margin-top: 4px;
-    font-size: 12px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
   }
   .route-progress {
-    margin-top: 8px;
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    border-radius: 0;
   }
   .ordered-point {
-    min-height: 42px;
+    min-height: 44px;
+  }
+  .ordered-row {
+    padding-block: 2px;
   }
   .collection-route .step-copy strong {
     font-size: 14px;
@@ -980,16 +1270,30 @@ onBeforeUnmount(() => {
     font-size: 12px;
     line-height: 16px;
   }
-  .route-navigation {
-    padding: 8px 12px;
+  .route-panel.route-panel-detail {
+    height: auto;
+    max-height: var(--sheet-height);
+  }
+  .route-panel-detail .route-navigation {
+    flex: none;
+    padding: 4px 12px;
+  }
+  .route-navigation .button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .route-next {
+    justify-content: center;
+    min-width: min(45vw, 176px);
   }
   .route-detail-heading {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     flex: none;
-    padding: 8px 14px;
+    padding: 0 14px;
     border-bottom: 1px solid var(--line);
     color: var(--muted);
     font-size: 12px;
@@ -999,7 +1303,7 @@ onBeforeUnmount(() => {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 28px;
+    min-height: 44px;
     padding: 0;
     color: var(--ink);
     font-size: 14px;
@@ -1019,6 +1323,10 @@ onBeforeUnmount(() => {
     background: transparent;
     backdrop-filter: none;
   }
+  .route-panel.route-panel-detail .point-detail-embedded {
+    flex: 1 1 auto;
+    padding-bottom: 8px;
+  }
   .route-panel .point-detail-embedded .detail-header {
     align-items: center;
     gap: 12px;
@@ -1032,17 +1340,76 @@ onBeforeUnmount(() => {
   .route-panel .point-detail-embedded .detail-copy {
     margin-top: 10px;
   }
-  .route-panel .point-detail-embedded .detail-main-actions {
-    margin-top: 0;
-    padding-top: 12px;
+  .route-detail-heading .detail-guide {
+    margin: 0;
   }
   .route-panel .point-detail-embedded .shrine-chests {
     margin-top: 12px;
   }
   .collection-route .hero-path-player {
-    left: 50%;
-    bottom: calc(46% + 12px);
+    inset-inline: 0;
+    margin-inline: auto;
+    transform: none;
+    bottom: calc(var(--sheet-height) + 12px);
     width: min(420px, calc(100% - 24px));
+  }
+}
+@media (max-width: 359px), (min-width: 560px) and (max-width: 680px) and (max-height: 499px) {
+  .route-navigation .button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .route-panel-detail .route-navigation {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .route-panel-detail .route-previous {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .route-previous .previous-label,
+  .route-next > span {
+    display: none;
+  }
+  .route-detail-heading {
+    gap: 4px;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 560px) and (max-height: 499px) and ((max-width: 760px) or (pointer: coarse)) {
+  .collection-route .route-panel {
+    max-height: none;
+    width: var(--side-width);
+    height: 100%;
+    border-radius: 0;
+  }
+  .collection-route .hero-path-player,
+  .route-undo {
+    top: auto;
+    left: calc(var(--side-width) + 8px);
+    bottom: 8px;
+  }
+  .collection-route .hero-path-player {
+    right: 8px;
+    width: auto;
+  }
+  .route-next {
+    min-width: 0;
+  }
+}
+@media (min-width: 560px) and (max-width: 660px) and (max-height: 499px) {
+  .collection-route .hero-path-player {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    padding: 2px 4px;
+  }
+  .collection-route .hero-path-timeline {
+    order: -1;
+    flex-basis: 100%;
+    margin-block: -6px;
+    z-index: 1;
   }
 }
 </style>

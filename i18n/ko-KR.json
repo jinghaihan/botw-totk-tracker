@@ -407,6 +407,7 @@
     "undiscovered": "미발견"
   },
   "mobile": {
+    "navigation": "페이지 탐색",
     "filters": "필터",
     "more": "더 보기",
     "language": "언어",
@@ -414,6 +415,8 @@
     "back-to-list": "목록으로 돌아가기"
   },
   "path": {
+    "start": "시작",
+    "goal": "도착",
     "fast": "빠르게",
     "forward": "앞으로 재생",
     "hide-points": "지도 아이콘 숨기기",
@@ -436,12 +439,14 @@
     "spear": "창"
   },
   "route": {
+    "undo": "실행 취소",
     "cluster": "확대하여 {count}단계 보기",
     "landmarks": "지도 주요 지점",
     "tab": "경로",
     "title": "수집 경로",
     "collapse": "경로 패널 접기",
     "expand": "경로 패널 펼치기",
+    "first-incomplete-short": "첫 미완료 단계로 이동",
     "first-incomplete": "첫 번째 미완료 단계로 이동 (일반 필드 보물 상자 제외)",
     "play": "경로 순서 재생",
     "done": "완료",
@@ -591,6 +596,12 @@
     "refresh-blood-moon": "붉은 달 이후 재생성"
   },
   "gear": {
+    "mark-owned": "보유로 표시",
+    "unmark-owned": "보유 취소",
+    "chest-open": "개봉한 상자",
+    "chest-closed": "미개봉 상자",
+    "mark-opened": "열림으로 표시",
+    "unmark-opened": "열지 않음으로 표시",
     "tab": "장비",
     "search": "장비 검색",
     "category": "장비 분류",

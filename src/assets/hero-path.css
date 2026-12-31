@@ -128,7 +128,7 @@
 .hero-path-speed-arrows > .active {
   color: #9bf3b9;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .hero-path-player,
   .path-panel-open .hero-path-player {
     inset: auto 16px 16px;

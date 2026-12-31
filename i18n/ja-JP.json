@@ -407,6 +407,7 @@
     "undiscovered": "未発見"
   },
   "mobile": {
+    "navigation": "ナビゲーション",
     "filters": "絞り込み",
     "more": "その他",
     "language": "言語",
@@ -414,6 +415,8 @@
     "back-to-list": "リストに戻る"
   },
   "path": {
+    "start": "出発",
+    "goal": "ゴール",
     "fast": "速い",
     "forward": "順再生",
     "hide-points": "マップアイコンを隠す",
@@ -436,12 +439,14 @@
     "spear": "槍"
   },
   "route": {
+    "undo": "元に戻す",
     "cluster": "拡大して {count} ステップを表示",
     "landmarks": "地図の目印",
     "tab": "ルート",
     "title": "収集ルート",
     "collapse": "ルートパネルを閉じる",
     "expand": "ルートパネルを開く",
+    "first-incomplete-short": "最初の未完了項目へ",
     "first-incomplete": "最初の未完了の項目へ（フィールドの通常の宝箱を除く）",
     "play": "ルート順に再生",
     "done": "完了",
@@ -591,6 +596,12 @@
     "refresh-blood-moon": "赤い月で復活"
   },
   "gear": {
+    "mark-owned": "入手済みにする",
+    "unmark-owned": "未入手に戻す",
+    "chest-open": "開封済みの宝箱",
+    "chest-closed": "未開封の宝箱",
+    "mark-opened": "開封済みにする",
+    "unmark-opened": "未開封に戻す",
     "tab": "装備",
     "search": "装備を検索",
     "category": "装備の種類",

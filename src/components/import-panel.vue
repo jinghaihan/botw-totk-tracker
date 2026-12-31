@@ -4,6 +4,7 @@ import type { FolderSaveGroup } from '@/games/import-folder'
 import type { backupSchema } from '@/storage/backup'
 import type { SaveProfile } from '@/storage/profiles'
 import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
+import { compactLayout } from '@/composables/compact-layout'
 import { useMeasuredList } from '@/composables/measured-list'
 import { useStorageProtection } from '@/composables/storage-protection'
 import { AppError } from '@/domain/errors'
@@ -48,7 +49,7 @@ const enabled = ref<Record<string, boolean>>({})
 const error = shallowRef<AppError>()
 const busy = ref(false)
 const dragDepth = ref(0)
-const compact = useMediaQuery('(max-width: 760px)')
+const compact = useMediaQuery(compactLayout)
 const count = computed(() => groups.value.filter(group => enabled.value[group.id]).length)
 const gameLabel = (group: FolderSaveGroup) => group.game === 'botw' ? t('game.botw') : t('game.totk')
 const modeLabel = (group: FolderSaveGroup) => group.mode === 'master' ? t('game.master-mode') : t('game.normal-mode')

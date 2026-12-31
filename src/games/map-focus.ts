@@ -24,6 +24,20 @@ export function mapFocusPadding(viewport: Rectangle, panels: Partial<Record<Edge
   return { paddingTopLeft: [inset.left, inset.top], paddingBottomRight: [inset.right, inset.bottom] }
 }
 
+// A phone in landscape has the same drawer beside the map and horizontal controls above it.
+export function drawerFocusPadding(host: HTMLElement, drawer: Element | undefined, side: boolean) {
+  const controls = host.parentElement?.querySelector('.map-controls')?.getBoundingClientRect()
+  const player = host.parentElement?.querySelector('.collection-route .hero-path-player')?.getBoundingClientRect()
+  const horizontal = controls && controls.width > controls.height
+  const sheet = drawer?.getBoundingClientRect()
+  return mapFocusPadding(host.getBoundingClientRect(), {
+    left: side ? sheet : undefined,
+    bottom: player ?? (side ? undefined : sheet),
+    top: horizontal ? controls : undefined,
+    right: horizontal ? undefined : controls,
+  })
+}
+
 export function mapFocusCenter(size: At, padding: FocusPadding): At {
   return [(padding.paddingTopLeft[0] + size[0] - padding.paddingBottomRight[0]) / 2, (padding.paddingTopLeft[1] + size[1] - padding.paddingBottomRight[1]) / 2]
 }
@@ -42,7 +56,7 @@ export function centerMapPoint(map: LeafletMap, at: At, padding: FocusPadding, p
     const positions = [at, ...puzzle.points, ...puzzle.otherStarts ?? []]
     const host = map.getContainer()
     const controls = host.parentElement?.querySelector('.map-control-stack')?.getBoundingClientRect()
-    const right = controls?.width ? host.getBoundingClientRect().right - controls.left : 0
+    const right = controls?.width && controls.height > controls.width ? host.getBoundingClientRect().right - controls.left : 0
     const [left, top] = padding.paddingTopLeft
     const [panel, bottom] = padding.paddingBottomRight
     const extraY = Math.min(40, Math.max(0, (map.getSize().y - top - bottom - 80) / 2))

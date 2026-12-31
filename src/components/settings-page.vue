@@ -2,6 +2,7 @@
 import type { GameId, GameMode } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
+import { compactLayout } from '@/composables/compact-layout'
 import { useMeasuredList } from '@/composables/measured-list'
 import { useStorageProtection } from '@/composables/storage-protection'
 import { useZeldaNotesSync } from '@/composables/zelda-notes-sync'
@@ -17,7 +18,7 @@ import StorageProtection from './storage-protection.vue'
 const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId, mode: GameMode, finishImport: (id: string, activate?: boolean) => Promise<void> }>()
 const emit = defineEmits<{ changed: [], created: [profileId: string], select: [profileId: string] }>()
 
-const compact = useMediaQuery('(max-width: 760px)')
+const compact = useMediaQuery(compactLayout)
 const extensionDownload = `${import.meta.env.BASE_URL}downloads/zelda-notes-extension.zip`
 const unlinkedAccount = '__none__'
 
@@ -1096,14 +1097,14 @@ onMounted(() => {
     transform: rotate(360deg);
   }
 }
-@media (min-width: 761px) {
+@media (min-width: 761px) and ((min-height: 500px) or (pointer: fine)) {
   .settings-profile-tools .profile-import-trigger {
     margin-right: 8px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 499px) {
   .settings-page {
-    padding: calc(76px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));
+    padding: calc(76px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
   }
   .settings-create-grid {
     grid-template-columns: 1fr;

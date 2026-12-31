@@ -407,6 +407,7 @@
     "undiscovered": "未發現"
   },
   "mobile": {
+    "navigation": "頁面導覽",
     "filters": "篩選",
     "more": "更多",
     "language": "語言",
@@ -414,6 +415,8 @@
     "back-to-list": "返回清單"
   },
   "path": {
+    "start": "起點",
+    "goal": "終點",
     "fast": "快速",
     "forward": "正向播放",
     "hide-points": "隱藏地點",
@@ -436,12 +439,14 @@
     "spear": "長槍"
   },
   "route": {
+    "undo": "復原",
     "cluster": "放大查看 {count} 個步驟",
     "landmarks": "地圖地標",
     "tab": "路線",
     "title": "收集路線",
     "collapse": "收起路線面板",
     "expand": "展開路線面板",
+    "first-incomplete-short": "跳至首個未完成項目",
     "first-incomplete": "跳至首個未完成項目（略過普通野外寶箱）",
     "play": "播放路線順序",
     "done": "已完成",
@@ -591,6 +596,12 @@
     "refresh-blood-moon": "血月後恢復"
   },
   "gear": {
+    "mark-owned": "標為擁有",
+    "unmark-owned": "取消擁有",
+    "chest-open": "寶箱已開",
+    "chest-closed": "寶箱未開",
+    "mark-opened": "標為已開",
+    "unmark-opened": "標為未開",
     "tab": "裝備",
     "search": "搜尋裝備",
     "category": "裝備分類",

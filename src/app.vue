@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { GameId, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
-import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { h } from 'vue'
 import MapCanvas from '@/components/map-canvas.vue'
 import NotesSyncConflicts from '@/components/notes-sync-conflicts.vue'
@@ -11,6 +11,7 @@ import ProfileImport from '@/components/profile-import.vue'
 import ProfileSwitcher from '@/components/profile-switcher.vue'
 import SaveContents from '@/components/save-contents.vue'
 import SelectField from '@/components/select-field.vue'
+import { compactLayout } from '@/composables/compact-layout'
 import { MAP_CATALOG_KEY, provideMapCatalog } from '@/composables/map-catalog'
 import { createStorageProtection, STORAGE_PROTECTION } from '@/composables/storage-protection'
 import { createZeldaNotesSync, ZELDA_NOTES_SYNC_KEY } from '@/composables/zelda-notes-sync'
@@ -114,7 +115,7 @@ useHead(() => ({ title: t('app.title'), htmlAttrs: { 'data-game': game.value } }
 
 const panelOpen = ref(true)
 const urlParams = useUrlSearchParams('history')
-const compact = useMediaQuery('(max-width: 760px)')
+const compact = useMediaQuery(compactLayout)
 const preferredPanelWidth = useLocalStorage('zelda-notes:panel-width', 336)
 const panelWidths = [224, 280, 336]
 const panelWidth = computed({
@@ -290,6 +291,35 @@ onMounted(async () => {
         </div>
       </aside>
       <header v-if="compact" class="app-header">
+        <PopoverRoot modal>
+          <PopoverTrigger class="icon-button mobile-nav-trigger" :aria-label="t('mobile.navigation')">
+            <span class="i-lucide:menu" aria-hidden="true" />
+          </PopoverTrigger>
+          <PopoverPortal>
+            <PopoverContent class="mobile-nav-popup" align="start" :side-offset="8" :collision-padding="10" :aria-label="t('mobile.navigation')">
+              <nav class="mobile-navigation" :aria-label="t('mobile.navigation')">
+                <PopoverClose :aria-current="tab === 'map' ? 'page' : undefined" @click="tab = 'map'">
+                  <span class="i-lucide:map" aria-hidden="true" />{{ t('map.title') }}
+                </PopoverClose>
+                <PopoverClose :aria-current="tab === 'checklist' ? 'page' : undefined" @click="tab = 'checklist'">
+                  <span class="i-lucide:list-checks" aria-hidden="true" />{{ t('explore.checklist') }}
+                </PopoverClose>
+                <PopoverClose :aria-current="tab === 'equipment' ? 'page' : undefined" @click="tab = 'equipment'">
+                  <span class="i-lucide:swords" aria-hidden="true" />{{ t('gear.tab') }}
+                </PopoverClose>
+                <PopoverClose :aria-current="tab === 'materials' ? 'page' : undefined" @click="tab = 'materials'">
+                  <span class="i-lucide:sprout" aria-hidden="true" />{{ t('material.tab') }}
+                </PopoverClose>
+                <PopoverClose v-if="hasRoute" :aria-current="tab === 'route' ? 'page' : undefined" @click="tab = 'route'">
+                  <span class="i-lucide:route" aria-hidden="true" />{{ t('route.tab') }}
+                </PopoverClose>
+                <PopoverClose :aria-current="tab === 'progress' ? 'page' : undefined" @click="tab = 'progress'">
+                  <span class="i-lucide:book-open" aria-hidden="true" />{{ t('progress.tab') }}
+                </PopoverClose>
+              </nav>
+            </PopoverContent>
+          </PopoverPortal>
+        </PopoverRoot>
         <div class="header-main">
           <ProfileSwitcher v-if="profiles.length" v-model="activeId" compact :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
         </div>
@@ -458,26 +488,6 @@ onMounted(async () => {
           {{ t('common.loading') }}
         </div>
       </main>
-      <nav v-if="compact" class="mobile-navigation" :class="{ 'has-route': hasRoute }" :aria-label="t('profile.contents')">
-        <button :aria-current="tab === 'map' ? 'page' : undefined" @click="tab = 'map'">
-          <span class="i-lucide:map" aria-hidden="true" />{{ t('map.title') }}
-        </button>
-        <button :aria-current="tab === 'checklist' ? 'page' : undefined" @click="tab = 'checklist'">
-          <span class="i-lucide:list-checks" aria-hidden="true" />{{ t('explore.checklist') }}
-        </button>
-        <button :aria-current="tab === 'equipment' ? 'page' : undefined" @click="tab = 'equipment'">
-          <span class="i-lucide:swords" aria-hidden="true" />{{ t('gear.tab') }}
-        </button>
-        <button :aria-current="tab === 'materials' ? 'page' : undefined" @click="tab = 'materials'">
-          <span class="i-lucide:sprout" aria-hidden="true" />{{ t('material.tab') }}
-        </button>
-        <button v-if="hasRoute" :aria-current="tab === 'route' ? 'page' : undefined" @click="tab = 'route'">
-          <span class="i-lucide:route" aria-hidden="true" />{{ t('route.tab') }}
-        </button>
-        <button :aria-current="tab === 'progress' ? 'page' : undefined" @click="tab = 'progress'">
-          <span class="i-lucide:book-open" aria-hidden="true" />{{ t('progress.tab') }}
-        </button>
-      </nav>
     </TabsRoot>
     <ProfileImport ref="quickImport" @updated="id => finishImport(id, false)" />
     <NotesSyncConflicts />

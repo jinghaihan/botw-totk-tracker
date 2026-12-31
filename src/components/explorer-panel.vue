@@ -3,6 +3,7 @@ import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { compactLayout } from '@/composables/compact-layout'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useMapCatalog } from '@/composables/map-catalog'
@@ -34,7 +35,7 @@ const { catalog, points, rows, loading, error: catalogError, saving, creatingPro
 const viewError = shallowRef<AppError>()
 const error = computed(() => viewError.value ?? catalogError.value)
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
-const compact = useMediaQuery('(max-width: 760px)')
+const compact = useMediaQuery(compactLayout)
 const filtersOpen = ref(false)
 const pointList = ref<HTMLElement>()
 const desktopTab = ref('discover')
@@ -481,13 +482,13 @@ onBeforeUnmount(() => {
                   </button>
                   <button
                     v-if="row.point.category !== 'landmark'"
-                    type="button" class="icon-button point-complete completion-toggle" :data-complete="row.status === 'complete'"
+                    type="button" class="icon-button point-complete completion-toggle" :aria-pressed="row.status === 'complete'" :data-complete="row.status === 'complete'"
                     :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`"
                     :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')"
                     :disabled="creatingProfile || saving.has(row.point.id)"
                     @click="toggleChecklistCompletion(row)"
                   >
-                    <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
+                    <span v-if="row.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
                   </button>
                 </div>
                 <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />

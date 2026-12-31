@@ -407,6 +407,7 @@
     "undiscovered": "Undiscovered"
   },
   "mobile": {
+    "navigation": "Navigation",
     "filters": "Filters",
     "more": "More",
     "language": "Language",
@@ -414,6 +415,8 @@
     "back-to-list": "Back to checklist"
   },
   "path": {
+    "start": "Start",
+    "goal": "Goal",
     "fast": "Fast",
     "forward": "Play forward",
     "hide-points": "Hide map icons",
@@ -436,12 +439,14 @@
     "spear": "Spear"
   },
   "route": {
+    "undo": "Undo",
     "cluster": "Zoom in to see {count} steps",
     "landmarks": "Map landmarks",
     "tab": "Route",
     "title": "Collection route",
     "collapse": "Collapse route panel",
     "expand": "Expand route panel",
+    "first-incomplete-short": "First incomplete step",
     "first-incomplete": "Go to the first incomplete step (skip regular overworld chests)",
     "play": "Play route order",
     "done": "completed",
@@ -591,6 +596,12 @@
     "refresh-blood-moon": "After a Blood Moon"
   },
   "gear": {
+    "mark-owned": "Mark owned",
+    "unmark-owned": "Mark unowned",
+    "chest-open": "Opened chest",
+    "chest-closed": "Unopened chest",
+    "mark-opened": "Mark opened",
+    "unmark-opened": "Mark unopened",
     "tab": "Equipment",
     "search": "Search equipment",
     "category": "Equipment categories",
