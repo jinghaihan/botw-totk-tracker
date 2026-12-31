@@ -36,7 +36,7 @@ const viewError = shallowRef<AppError>()
 const error = computed(() => viewError.value ?? catalogError.value)
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const compact = useMediaQuery(compactLayout)
-const filtersOpen = ref(false)
+const filtersOpen = defineModel<boolean>('filtersOpen', { required: true })
 const pointList = ref<HTMLElement>()
 const desktopTab = ref('discover')
 const panelTab = computed({
@@ -64,11 +64,9 @@ const playbackActive = computed(() => props.active && (!compact.value || props.m
 const playback = useHeroPathPlayback(() => props.profile?.heroPath, () => playbackActive.value)
 const { progress, playing, direction, speed } = playback
 
-defineExpose({
-  openFilters() {
+watch(filtersOpen, (open) => {
+  if (open)
     detailOpen.value = false
-    filtersOpen.value = true
-  },
 })
 
 function categoryName(category: string) {
@@ -350,7 +348,6 @@ watch(mapCanvas.map, (map) => {
 watch(() => props.active, (active) => {
   if (!active) {
     detailOpen.value = false
-    filtersOpen.value = false
     playback.pause()
   }
   syncLayer()

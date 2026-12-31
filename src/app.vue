@@ -125,7 +125,7 @@ const panelWidth = computed({
   },
   set: (width: number) => { preferredPanelWidth.value = width },
 })
-const explorer = ref<InstanceType<typeof ExplorerPanel>>()
+const filtersOpen = ref(false)
 const validTabs = ['map', 'checklist', 'materials', 'equipment', 'route', 'progress', 'settings']
 const hasRoute = computed(() => game.value === 'botw' || game.value === 'totk')
 const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'map')
@@ -156,10 +156,12 @@ watch([busy, hasRoute], ([loading, available]) => {
     tab.value = 'map'
 })
 watch(compact, (mobile) => {
+  filtersOpen.value = false
   if (!mobile && tab.value === 'checklist')
     tab.value = 'map'
 })
 watch(tab, (value) => {
+  filtersOpen.value = false
   if (value === 'equipment')
     equipmentVisited.value = true
   else if (value === 'materials')
@@ -324,7 +326,7 @@ onMounted(async () => {
           <ProfileSwitcher v-if="profiles.length" v-model="activeId" compact :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
         </div>
         <div class="mobile-header-actions">
-          <button v-if="tab === 'map' || tab === 'checklist'" class="mobile-filter-button" @click="explorer?.openFilters()">
+          <button v-if="tab === 'map' || tab === 'checklist'" class="mobile-filter-button" :aria-expanded="filtersOpen" aria-haspopup="dialog" @click="filtersOpen = true">
             <span class="i-lucide:sliders-horizontal" aria-hidden="true" />{{ t('mobile.filters') }}
           </button>
           <button class="icon-button" :aria-label="t('settings.title')" :aria-current="tab === 'settings' ? 'page' : undefined" @click="tab = tab === 'settings' ? 'map' : 'settings'">
@@ -361,8 +363,8 @@ onMounted(async () => {
             :docked-bottom-on-mobile="tab === 'materials' || tab === 'equipment' || tab === 'route'"
           >
             <ExplorerPanel
-              ref="explorer"
               :key="explorerKey"
+              v-model:filters-open="filtersOpen"
               v-model:panel-open="panelOpen"
               :mobile-page="tab"
               :active="tab === 'map' || tab === 'checklist'"
