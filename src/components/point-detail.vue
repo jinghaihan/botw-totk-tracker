@@ -107,7 +107,7 @@ const chestLabel = computed(() => {
                   </DropdownMenuContent>
                 </DropdownMenuPortal>
               </DropdownMenuRoot>
-              <span v-else-if="profileId && row.point.category !== 'landmark' && !row.point.equipmentSource" class="detail-status" :data-status="row.status">{{ t(stateLabel) }}</span>
+              <span v-else-if="profileId && row.point.category !== 'landmark' && (!row.point.equipmentSource || showCompletion)" class="detail-status" :data-status="row.status">{{ t(stateLabel) }}</span>
               <DialogClose v-if="!embedded" class="dialog-close icon-button" :aria-label="t('point.close')">
                 <span class="i-lucide:x" aria-hidden="true" />
               </DialogClose>

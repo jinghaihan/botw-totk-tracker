@@ -1,5 +1,26 @@
 @import './materials.css';
 
+.equipment-choice-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+}
+.equipment-choice-row:has(> .completion-toggle) {
+  padding-right: 14px;
+}
+.equipment-choice-row .equipment-choice {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.equipment-choice-row.complete .point-copy {
+  color: var(--muted);
+}
+.equipment-selected .material-selected-copy {
+  flex: 1;
+}
+
 .equipment-bonuses {
   margin-top: 14px;
   padding-top: 12px;

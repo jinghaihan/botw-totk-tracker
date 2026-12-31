@@ -21,7 +21,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Follow taksaru's BOTW and [TOTK collection routes](docs/totk-route.md) from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation. The existing guide link opens the relevant walkthrough chapter.
 - Open objective wiki guides directly from point details, including individual Korok sections and shop inventory tables.
 - Check Lynel weapon types and arrows in point details, or search for them in the checklist.
-- Search equipment in both games, filter acquisition methods, and compare stats and armor upgrades. TOTK distinguishes decayed and pristine weapons.
+- Search equipment in both games, filter acquisition methods, and compare stats and armor upgrades. Mark armor and linked chest sources complete. TOTK distinguishes decayed and pristine weapons.
 - Find gathering spots, ore deposits, wildlife, and shops in both games. Switch between Sky, Surface, and Depths in TOTK.
 - Find overworld Guardian Stalkers, Skywatchers, Turrets, and Decayed Guardians in BOTW, with separate filters and manual completion marks.
 - Export and restore profiles as JSON, or [back them up automatically](docs/backups.md) to a local folder on supported desktop browsers.

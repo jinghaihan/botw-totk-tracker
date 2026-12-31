@@ -10,6 +10,7 @@ import MaterialBrowser from '@/components/material-browser.vue'
 import PointDetail from '@/components/point-detail.vue'
 import { useMapCanvas } from '@/composables/map-canvas'
 import { useMapCatalog } from '@/composables/map-catalog'
+import { equipmentCompletionAvailable } from '@/games/equipment-progress'
 import { LandmarkLayer } from '@/games/landmark-layer'
 import { mapFocusPadding } from '@/games/map-focus'
 import { defaultMaterialLandmarkCategories, surfaceLandmarkCategories, surfaceLandmarks } from '@/games/map-landmarks'
@@ -139,6 +140,12 @@ watch(activeLayer, () => {
 })
 
 function onRows(visible: ProgressRow[], results: ProgressRow[]) {
+  const sourceId = current.value?.point.equipmentSource?.location.id
+  if (sourceId) {
+    const replacement = visible.find(row => row.point.equipmentSource?.location.id === sourceId)
+    if (replacement)
+      selected.value = replacement.point.id
+  }
   rows.value = visible
   allRows.value = results
   if (props.game === 'totk' && results.length && !availableLayers.value.has(layer.value))
@@ -180,7 +187,7 @@ onBeforeUnmount(() => {
     </aside>
     <PointDetail
       v-model:open="detailOpen" :game="game" :row="current" :profile-id="profile?.id" :children="children"
-      :show-completion="Boolean(current && !current.point.equipmentSource && !current.point.material && current.point.category !== 'landmark')"
+      :show-completion="Boolean(current && (!current.point.equipmentSource || equipmentCompletionAvailable(current)) && !current.point.material && current.point.category !== 'landmark')"
       :busy="creatingProfile || saving.size > 0" @toggle-complete="toggleCompletion" @set-shrine-state="setShrineState"
     />
   </div>
