@@ -2,6 +2,7 @@
 import type { EquipmentDataset, EquipmentDefinition, EquipmentKind } from '@/domain/equipment'
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
+import { DropdownMenuContent, DropdownMenuItemIndicator, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 import { compactLayout } from '@/composables/compact-layout'
 import { useMapCatalog } from '@/composables/map-catalog'
 import { useMeasuredList } from '@/composables/measured-list'
@@ -30,7 +31,8 @@ const list = ref<HTMLElement>()
 const browser = ref<HTMLElement>()
 const savedScroll = ref(0)
 const sourceKind = ref('')
-const kinds: EquipmentKind[] = ['weapon', 'bow', 'shield', 'armor']
+const kinds: (EquipmentKind | '')[] = ['', 'weapon', 'bow', 'shield', 'armor']
+const kindLabel = (value: EquipmentKind | '') => value ? t(`gear.${value}`) : t('material.all')
 const item = computed(() => data.value?.items.find(item => item.id === chosen.value))
 const armor = computed(() => item.value && armorRow(item.value.id))
 const items = computed(() => searchEquipment(data.value?.items ?? [], query.value, kind.value || undefined))
@@ -98,17 +100,25 @@ watch(() => props.active, active => active && !data.value && !loading.value && l
 
 <template>
   <div ref="browser" class="material-browser equipment-browser" :class="{ 'equipment-showing-info': item }">
-    <template v-if="!item">
-      <SearchField v-model="query" name="equipment" :label="t('gear.search')" />
-      <div class="material-kind-filters equipment-kind-filters" role="group" :aria-label="t('gear.category')">
-        <button type="button" class="material-kind-chip" :aria-pressed="kind === ''" @click="kind = ''">
-          {{ t('material.all') }}
-        </button>
-        <button v-for="value in kinds" :key="value" type="button" class="material-kind-chip" :aria-pressed="kind === value" @click="kind = value">
-          {{ t(`gear.${value}`) }}
-        </button>
-      </div>
-    </template>
+    <div v-if="!item" class="equipment-filters">
+      <SearchField v-model="query" name="equipment" :label="t('gear.search')" :placeholder="t('gear.search-placeholder')" />
+      <DropdownMenuRoot>
+        <DropdownMenuTrigger class="filter-trigger equipment-kind-trigger" :data-filtered="!!kind" :aria-label="`${t('gear.category')} · ${kindLabel(kind)}`">
+          <span>{{ kindLabel(kind) }}</span>
+          <span class="i-lucide:chevron-down" aria-hidden="true" />
+        </DropdownMenuTrigger>
+        <DropdownMenuPortal>
+          <DropdownMenuContent class="select-menu equipment-kind-menu" align="end" :side-offset="6" :collision-padding="10">
+            <DropdownMenuRadioGroup v-model="kind" :aria-label="t('gear.category')">
+              <DropdownMenuRadioItem v-for="value in kinds" :key="value" :value="value" class="select-item">
+                {{ kindLabel(value) }}
+                <DropdownMenuItemIndicator><span class="i-lucide:check" aria-hidden="true" /></DropdownMenuItemIndicator>
+              </DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenuPortal>
+      </DropdownMenuRoot>
+    </div>
     <div v-else class="equipment-summary" :class="{ 'equipment-with-sections': splitSections }">
       <div class="material-selected equipment-selected">
         <button type="button" class="icon-button" :aria-label="t('gear.back')" :title="t('gear.back')" @click="choose('')">

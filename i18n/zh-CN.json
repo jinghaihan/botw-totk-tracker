@@ -605,6 +605,7 @@
     "unmark-opened": "取消宝箱开启标记",
     "tab": "装备",
     "search": "搜索装备",
+    "search-placeholder": "搜索装备",
     "category": "装备分类",
     "weapon": "武器",
     "bow": "弓",

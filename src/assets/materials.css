@@ -193,16 +193,16 @@
     background: #202327;
     backdrop-filter: none;
   }
-  .material-panel:has(.material-browser > .app-search) {
+  .material-panel:has(.material-browser .app-search) {
     height: 100%;
     border: 0;
     border-radius: 0;
     background: #1b1d21;
   }
-  .map-shell:has(.active-resource .material-browser > .app-search) :is(.world-map, .map-controls, .map-banner) {
+  .map-shell:has(.active-resource .material-browser .app-search) :is(.world-map, .map-controls, .map-banner) {
     visibility: hidden;
   }
-  .material-panel:has(.material-browser > .app-search) .material-panel-heading,
+  .material-panel:has(.material-browser .app-search) .material-panel-heading,
   .material-panel-heading h2 {
     display: none;
   }
@@ -217,7 +217,7 @@
     border-radius: 7px;
     box-shadow: 0 4px 16px #0f101235;
   }
-  .material-browser .app-search {
+  .material-browser > .app-search {
     height: 44px;
     margin: 12px 14px 4px;
   }

@@ -605,6 +605,7 @@
     "unmark-opened": "열지 않음으로 표시",
     "tab": "장비",
     "search": "장비 검색",
+    "search-placeholder": "검색",
     "category": "장비 분류",
     "weapon": "무기",
     "bow": "활",

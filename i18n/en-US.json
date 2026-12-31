@@ -605,6 +605,7 @@
     "unmark-opened": "Mark unopened",
     "tab": "Equipment",
     "search": "Search equipment",
+    "search-placeholder": "Search",
     "category": "Equipment categories",
     "weapon": "Weapons",
     "bow": "Bows",

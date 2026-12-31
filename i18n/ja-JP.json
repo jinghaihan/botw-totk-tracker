@@ -605,6 +605,7 @@
     "unmark-opened": "未開封に戻す",
     "tab": "装備",
     "search": "装備を検索",
+    "search-placeholder": "検索",
     "category": "装備の種類",
     "weapon": "武器",
     "bow": "弓",
