@@ -16,6 +16,8 @@ export function useMeasuredList<T>(element: Ref<HTMLElement | undefined>, items:
   let observer: ResizeObserver | undefined
   let width = 0
   let frame = 0
+  let resetMeasurements = false
+  let updateViewport = false
   const pending = new Map<number, number>()
 
   function onScroll() {
@@ -66,15 +68,11 @@ export function useMeasuredList<T>(element: Ref<HTMLElement | undefined>, items:
     observer ??= new ResizeObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === root.value || entry.target === element.value) {
-          onScroll()
+          updateViewport = true
           if (entry.target === root.value && entry.contentRect.width && width !== entry.contentRect.width) {
             width = entry.contentRect.width
             // Resetting an empty cache re-observes the same rows during initial layout.
-            if (measured.value.size) {
-              keepAnchor(() => {
-                measured.value = new Map()
-              })
-            }
+            resetMeasurements ||= measured.value.size > 0
           }
         }
         else {
@@ -89,12 +87,19 @@ export function useMeasuredList<T>(element: Ref<HTMLElement | undefined>, items:
             pending.set(index, size)
         }
       }
-      if (pending.size && !frame) {
+      if ((pending.size || resetMeasurements || updateViewport) && !frame) {
         frame = requestAnimationFrame(() => {
           frame = 0
-          keepAnchor(() => {
-            measured.value = new Map([...measured.value, ...pending])
-          })
+          // Defer all reactive layout updates beyond the ResizeObserver delivery.
+          if (updateViewport)
+            onScroll()
+          if (pending.size || resetMeasurements) {
+            keepAnchor(() => {
+              measured.value = new Map([...(resetMeasurements ? [] : measured.value), ...pending])
+            })
+          }
+          updateViewport = false
+          resetMeasurements = false
           pending.clear()
         })
       }
