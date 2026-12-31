@@ -35,6 +35,7 @@ const availableLayers = computed(() => new Set(allRows.value.map(row => row.poin
 const landmarkCategories = useLocalStorage<string[]>(`zelda-notes:${props.kind}-landmarks${props.game === 'totk' ? '-totk' : ''}`, props.game === 'totk' ? [...defaultMaterialLandmarkCategories, 'lightroot'] : [...defaultMaterialLandmarkCategories])
 const landmarkMenuOpen = ref(false)
 const selected = ref('')
+const detail = ref<InstanceType<typeof PointDetail>>()
 const detailOpen = ref(false)
 const focus = ref<[number, number]>()
 const focusFromList = ref(false)
@@ -66,12 +67,12 @@ function focusPadding() {
   if (!host)
     return undefined
   const panel = sidebar.value
-  const detail = document.querySelector('.point-detail:not(.point-detail-embedded)')
+  const dialog = detail.value?.element
   if (compact.value)
-    return drawerFocusPadding(host, detail ?? panel, sidePanel.value)
+    return drawerFocusPadding(host, dialog ?? panel, sidePanel.value)
   return mapFocusPadding(host.getBoundingClientRect(), {
     left: panelOpen.value ? panel?.getBoundingClientRect() : undefined,
-    right: detail?.getBoundingClientRect(),
+    right: dialog?.getBoundingClientRect(),
   })
 }
 
@@ -229,7 +230,7 @@ onBeforeUnmount(() => {
       <EquipmentBrowser v-else :game="game" :layer="activeLayer" :mode="profile?.mode ?? mode ?? 'normal'" :active="active" :selected="detailOpen ? selected : ''" @rows="onRows" @select="select($event, true)" />
     </aside>
     <PointDetail
-      v-model:open="detailOpen" :game="game" :row="current" :profile-id="profile?.id" :children="children"
+      ref="detail" v-model:open="detailOpen" :game="game" :row="current" :profile-id="profile?.id" :children="children"
       :return-to-list="compact"
       :show-completion="Boolean(current && (!current.point.equipmentSource || equipmentCompletionAvailable(current)) && !current.point.material && current.point.category !== 'landmark')"
       :busy="creatingProfile || saving.size > 0" @back="detailOpen = false" @toggle-complete="toggleCompletion" @set-shrine-state="setShrineState"

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { GameId, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
+import { createReusableTemplate } from '@vueuse/core'
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { h } from 'vue'
+import LoadingIndicator from '@/components/loading-indicator.vue'
 import MapCanvas from '@/components/map-canvas.vue'
 import NotesSyncConflicts from '@/components/notes-sync-conflicts.vue'
 import NotesSyncPopover from '@/components/notes-sync-popover.vue'
@@ -24,11 +26,14 @@ import './assets/app.css'
 import './assets/mobile.css'
 import './assets/journal.css'
 
+const [DefineProfilePicker, ProfilePicker] = createReusableTemplate()
+const [DefineDrawerHeader, DrawerHeader] = createReusableTemplate<{ collapseLabel: string }>({ inheritAttrs: false })
+
 const PanelLoading = defineComponent({
   setup() {
     return () => h('div', { class: 'explorer' }, [
       h('aside', { class: 'exploration-panel' }, [
-        h('p', { class: 'panel-loading', role: 'status' }, t('common.loading')),
+        h(LoadingIndicator, { class: 'panel-loading' }),
       ]),
     ])
   },
@@ -87,6 +92,11 @@ async function exportCurrentProfile() {
   }
 }
 const busy = ref(true)
+const gameOptions = computed(() => [
+  { value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` },
+  { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` },
+  { value: 'totk', label: t('game.totk') },
+])
 const browseGame = useLocalStorage('zelda-notes:browse-game', 'botw')
 const game = computed(() => current.value?.game ?? (browseGame.value === 'totk' ? 'totk' : 'botw'))
 const mode = computed(() => current.value?.mode ?? (browseGame.value === 'botw-master' ? 'master' : 'normal'))
@@ -245,6 +255,23 @@ onMounted(async () => {
 
 <template>
   <div class="app-shell" :class="{ 'is-map': isMapTab }" :data-game="game" :style="{ '--panel-width': `${panelWidth}px` }">
+    <DefineProfilePicker>
+      <ProfileSwitcher
+        v-if="profiles.length" v-model="activeId" :compact="compact" :options="options"
+        :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile"
+      />
+      <SelectField v-else v-model="browseGame" :class="compact ? 'header-profile' : 'drawer-profile'" :label="t('game.select')" :options="gameOptions" />
+    </DefineProfilePicker>
+    <DefineDrawerHeader v-slot="{ collapseLabel }">
+      <div class="drawer-top">
+        <ProfilePicker />
+        <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
+        <button type="button" class="icon-button panel-collapse" :aria-label="collapseLabel" :title="collapseLabel" @click="panelOpen = false">
+          <span class="i-lucide:panel-left-close" aria-hidden="true" />
+        </button>
+      </div>
+      <PanelResize v-model="panelWidth" :steps="panelWidths" />
+    </DefineDrawerHeader>
     <a class="skip-link" href="#app-main">{{ t('app.skip-to-content') }}</a>
     <TabsRoot v-model="tab" class="app-frame">
       <aside v-if="!compact" class="app-rail" :aria-label="t('profile.contents')">
@@ -323,7 +350,7 @@ onMounted(async () => {
           </PopoverPortal>
         </PopoverRoot>
         <div class="header-main">
-          <ProfileSwitcher v-if="profiles.length" v-model="activeId" compact :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
+          <ProfilePicker />
         </div>
         <div class="mobile-header-actions">
           <button v-if="tab === 'map' || tab === 'checklist'" class="mobile-filter-button" :aria-expanded="filtersOpen" aria-haspopup="dialog" @click="filtersOpen = true">
@@ -375,14 +402,7 @@ onMounted(async () => {
               @layer="exploreLayer = $event"
             >
               <template v-if="!compact" #drawer-top>
-                <div class="drawer-top">
-                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-                  <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
-                  <button type="button" class="icon-button panel-collapse" :aria-label="t('explore.collapse')" :title="t('explore.collapse')" @click="panelOpen = false">
-                    <span class="i-lucide:panel-left-close" aria-hidden="true" />
-                  </button>
-                </div>
-                <PanelResize v-model="panelWidth" :steps="panelWidths" />
+                <DrawerHeader :collapse-label="t('explore.collapse')" />
               </template>
             </ExplorerPanel>
             <ResourceMap
@@ -396,14 +416,7 @@ onMounted(async () => {
               :profile="current"
             >
               <template v-if="!compact" #drawer-top>
-                <div class="drawer-top">
-                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-                  <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
-                  <button type="button" class="icon-button panel-collapse" :aria-label="t('material.collapse')" :title="t('material.collapse')" @click="panelOpen = false">
-                    <span class="i-lucide:panel-left-close" aria-hidden="true" />
-                  </button>
-                </div>
-                <PanelResize v-model="panelWidth" :steps="panelWidths" />
+                <DrawerHeader :collapse-label="t('material.collapse')" />
               </template>
             </ResourceMap>
             <ResourceMap
@@ -418,17 +431,7 @@ onMounted(async () => {
               :mode="mode"
             >
               <template v-if="!compact" #drawer-top>
-                <div class="drawer-top">
-                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-                  <NotesSyncPopover
-                    v-if="showHeaderSync && current" :profile="current"
-                    :mode="mode" @manage="openSettings('settings-notes')"
-                  />
-                  <button type="button" class="icon-button panel-collapse" :aria-label="t('gear.collapse')" :title="t('gear.collapse')" @click="panelOpen = false">
-                    <span class="i-lucide:panel-left-close" aria-hidden="true" />
-                  </button>
-                </div>
-                <PanelResize v-model="panelWidth" :steps="panelWidths" />
+                <DrawerHeader :collapse-label="t('gear.collapse')" />
               </template>
             </ResourceMap>
             <CollectionRoute
@@ -442,14 +445,7 @@ onMounted(async () => {
               :mode="mode"
             >
               <template v-if="!compact" #drawer-top>
-                <div class="drawer-top">
-                  <ProfileSwitcher v-if="profiles.length" v-model="activeId" :compact="false" :options="options" :disabled="quickExporting" @import="importCurrentProfile" @export="exportCurrentProfile" /><SelectField v-else v-model="browseGame" class="drawer-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
-                  <NotesSyncPopover v-if="showHeaderSync && current" :profile="current" @manage="openSettings('settings-notes')" />
-                  <button type="button" class="icon-button panel-collapse" :aria-label="t('route.collapse')" :title="t('route.collapse')" @click="panelOpen = false">
-                    <span class="i-lucide:panel-left-close" aria-hidden="true" />
-                  </button>
-                </div>
-                <PanelResize v-model="panelWidth" :steps="panelWidths" />
+                <DrawerHeader :collapse-label="t('route.collapse')" />
               </template>
             </CollectionRoute>
           </MapCanvas>
@@ -486,9 +482,7 @@ onMounted(async () => {
           @created="openProfile"
           @select="activeId = $event"
         />
-        <div v-if="busy" class="map-loading" role="status">
-          {{ t('common.loading') }}
-        </div>
+        <LoadingIndicator v-if="busy" class="map-loading" />
       </main>
     </TabsRoot>
     <ProfileImport ref="quickImport" @updated="id => finishImport(id, false)" />

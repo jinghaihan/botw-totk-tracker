@@ -53,7 +53,7 @@ function openSettings() {
         :aria-label="t('notes.sync-tooltip')"
         :title="`${t('notes.sync-tooltip')} · ${accountLabel}`"
       >
-        <span :class="notes.busy.value ? 'i-lucide:loader-circle notes-popover-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
+        <span :class="notes.busy.value ? 'i-lucide:loader-circle animate-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
       </button>
     </PopoverTrigger>
     <PopoverPortal>
@@ -71,7 +71,7 @@ function openSettings() {
 
         <div class="notes-popover-actions">
           <button type="button" class="notes-popover-item is-primary" :disabled="!isReady || notes.busy.value" @click="triggerSync">
-            <span :class="notes.busy.value ? 'i-lucide:loader-circle notes-popover-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
+            <span :class="notes.busy.value ? 'i-lucide:loader-circle animate-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
             <span>{{ notes.busy.value ? t('common.processing') : t('notes.sync') }}</span>
           </button>
           <button type="button" class="notes-popover-item" @click="openSettings">
@@ -233,13 +233,5 @@ function openSettings() {
   border: 1px solid #bc8e6940;
   background: #69463624;
   color: #d6ac88;
-}
-.notes-popover-spin {
-  animation: notes-popover-spin 1s linear infinite;
-}
-@keyframes notes-popover-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 </style>

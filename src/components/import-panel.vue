@@ -17,6 +17,7 @@ import { readSaveFile } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import { isBackupTargetCompatible, readBackupFile, restoreBackup } from '@/storage/backup'
 import { db, listAnnotations, saveProfile } from '@/storage/profiles'
+import LoadingIndicator from './loading-indicator.vue'
 import SelectField from './select-field.vue'
 
 type ImportSource = 'file' | 'folder'
@@ -362,8 +363,9 @@ async function save() {
 
     <template v-else>
       <div v-if="compact" class="import-mobile-stack">
-        <p class="import-mobile-hint">
-          {{ t(busy ? 'common.loading' : 'import.supported-files') }}
+        <LoadingIndicator v-if="busy" class="import-mobile-hint" />
+        <p v-else class="import-mobile-hint">
+          {{ t('import.supported-files') }}
         </p>
         <div class="import-mobile-choices">
           <button type="button" class="import-mobile-choice" :disabled="busy" @click="chooseFile()">
@@ -384,7 +386,7 @@ async function save() {
       </div>
       <div v-else class="import-drop-zone" :class="{ 'is-dragging': dragDepth > 0 }">
         <span class="import-drop-icon" aria-hidden="true">
-          <span :class="busy ? 'i-lucide:loader-circle import-spin' : 'i-lucide:upload'" />
+          <span :class="busy ? 'i-lucide:loader-circle animate-spin' : 'i-lucide:upload'" />
         </span>
         <div class="import-drop-copy">
           <strong>{{ t(busy ? 'common.loading' : dragDepth > 0 ? 'import.drop-release' : 'import.drop-files') }}</strong>
@@ -650,13 +652,5 @@ async function save() {
 .backup-other-target :deep(.filter-trigger) {
   width: 100%;
   margin-top: 10px;
-}
-.import-spin {
-  animation: import-spin 1s linear infinite;
-}
-@keyframes import-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 </style>

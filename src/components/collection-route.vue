@@ -4,7 +4,7 @@ import type { CatalogPoint, GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { useEventListener, useLocalStorage, useMediaQuery, useTimeoutFn } from '@vueuse/core'
 import * as L from 'leaflet'
-import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, SwitchRoot, SwitchThumb } from 'reka-ui'
+import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
@@ -18,7 +18,7 @@ import { useRouteList } from '@/composables/route-list'
 import { useStorageProtection } from '@/composables/storage-protection'
 import { worldToMap } from '@/domain/coordinates'
 import { shrineState } from '@/domain/exploration'
-import { explorationIcons, pointIconName } from '@/games/category-icons'
+import { pointIcon } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
 import { routeLayerIndices, routeLayerLegs } from '@/games/collection-route/layers'
@@ -35,6 +35,10 @@ import { centerMapPoint, drawerFocusPadding, mapFocusCenter, mapFocusPadding } f
 import { mapMarkerSvg } from '@/games/map-marker'
 import { tr as t } from '@/modules/i18n'
 import { db, updateProfileView } from '@/storage/profiles'
+import CompletionToggle from './completion-toggle.vue'
+import FilterSwitch from './filter-switch.vue'
+import LoadingIndicator from './loading-indicator.vue'
+import SearchField from './search-field.vue'
 
 const props = defineProps<{ profile?: SaveProfile, game?: GameId, mode?: GameMode, active: boolean }>()
 const game = computed(() => props.game ?? 'botw')
@@ -47,7 +51,7 @@ const panel = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
 const search = ref('')
 const searchOpen = ref(false)
-const searchInput = ref<HTMLInputElement>()
+const searchInput = ref<InstanceType<typeof SearchField>>()
 const searchToggle = ref<HTMLButtonElement>()
 
 function expandSearch(open: boolean) {
@@ -58,6 +62,7 @@ function expandSearch(open: boolean) {
 }
 const lastMark = ref<{ profileId: string, index: number, id: string, follow: boolean }>()
 const selected = ref(0)
+const detail = ref<InstanceType<typeof PointDetail>>()
 const detailOpen = ref(false)
 const inspectedId = ref<string>()
 const landmarkMenuOpen = ref(false)
@@ -151,7 +156,7 @@ function padding() {
     return drawerFocusPadding(host, panel.value, sidePanel.value)
   return mapFocusPadding(host.getBoundingClientRect(), {
     left: panelCollapsed.value ? undefined : panel.value?.getBoundingClientRect(),
-    right: document.querySelector('.point-detail:not(.point-detail-embedded)')?.getBoundingClientRect(),
+    right: detail.value?.element?.getBoundingClientRect(),
   })
 }
 
@@ -658,9 +663,7 @@ onBeforeUnmount(() => {
 <template>
   <section v-show="active" class="collection-route" :class="{ 'route-collapsed': panelCollapsed, 'route-reading': active && compact && detailOpen }" :aria-label="t('route.title')">
     <MapLayerSwitch v-if="active && game === 'totk'" v-model="layer" />
-    <p v-if="loading || !positionReady" class="map-loading" role="status">
-      {{ t('common.loading') }}
-    </p>
+    <LoadingIndicator v-if="loading || !positionReady" class="map-loading" />
     <div v-if="undoRow && lastMark" class="route-undo" role="status">
       <span>{{ lastMark.index + 1 }} · {{ t('route.done') }}</span>
       <button :disabled="busy" @click="undoMark">
@@ -688,10 +691,7 @@ onBeforeUnmount(() => {
               </PopoverTrigger>
               <PopoverPortal>
                 <PopoverContent class="route-options" align="end" :side-offset="4" :collision-padding="10" :aria-label="t('route.title')">
-                  <label v-if="!showControls" class="filter-completed">
-                    <span>{{ t('explore.show-completed') }}</span>
-                    <SwitchRoot v-model="showCompleted" class="filter-completed-switch"><SwitchThumb class="filter-completed-thumb" /></SwitchRoot>
-                  </label>
+                  <FilterSwitch v-if="!showControls" v-model="showCompleted" />
                   <PopoverClose :aria-label="t('route.first-incomplete')" :disabled="firstIncomplete < 0 || busy" @click="choose(firstIncomplete)">
                     <span class="i-lucide:list-start" aria-hidden="true" />{{ t('route.first-incomplete-short') }}
                   </PopoverClose>
@@ -721,17 +721,12 @@ onBeforeUnmount(() => {
           <i :style="{ width: `${completed.size / Math.max(1, rows.length) * 100}%` }" />
         </div>
         <div v-if="!compact || searchOpen" class="route-filters">
-          <label class="app-search route-search">
-            <span class="i-lucide:search" aria-hidden="true" />
-            <input ref="searchInput" v-model="search" aria-keyshortcuts="/" name="route-search" autocomplete="off" spellcheck="false" :aria-label="t('route.search')" :placeholder="t('route.search-placeholder')" @keydown="searchKeydown">
-            <button v-if="search || compact" type="button" class="icon-button" :aria-label="t(search ? 'explore.clear-search' : 'point.close')" @click="search ? search = '' : expandSearch(false)">
-              <span class="i-lucide:x" aria-hidden="true" />
-            </button>
-          </label>
-          <label v-if="!compact && !showControls" class="filter-completed">
-            <span>{{ t('explore.show-completed') }}</span>
-            <SwitchRoot v-model="showCompleted" class="filter-completed-switch"><SwitchThumb class="filter-completed-thumb" /></SwitchRoot>
-          </label>
+          <SearchField
+            ref="searchInput" v-model="search" name="route-search" aria-keyshortcuts="/" spellcheck="false"
+            :label="t('route.search')" :placeholder="t('route.search-placeholder')" :closable="compact"
+            @keydown="searchKeydown" @close="expandSearch(false)"
+          />
+          <FilterSwitch v-if="!compact && !showControls" v-model="showCompleted" />
         </div>
         <div v-if="searching && searchMatches.length > 1" class="route-matches">
           <output>{{ matchPosition + 1 }} / {{ searchMatches.length }}</output>
@@ -765,22 +760,23 @@ onBeforeUnmount(() => {
         <li v-for="{ row, index, position } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="position" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="position + 1" :aria-setsize="listPoints.length" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, 'list')">
             <span class="step-number">{{ index + 1 }}</span>
-            <svg class="ordered-point-icon" :data-shrine-state="shrineState(row)" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName(game, row.point)].body" />
+            <span class="ordered-point-icon" :class="pointIcon(game, row.point)" :data-shrine-state="shrineState(row)" aria-hidden="true" />
             <span class="step-copy">
               <strong>{{ row.point.name }}</strong>
               <small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small>
               <small v-else-if="row.point.category === 'korok' && row.point.detail">{{ row.point.detail }}</small>
             </span>
           </button>
-          <button class="icon-button ordered-toggle completion-toggle" :aria-pressed="row.status === 'complete'" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${row.point.name}`" @click="toggle(row)">
-            <span v-if="row.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
-          </button>
+          <CompletionToggle
+            class="ordered-toggle" :complete="row.status === 'complete'" :name="row.point.name"
+            :disabled="busy" @click="toggle(row)"
+          />
         </li>
         <li role="presentation" aria-hidden="true" :style="{ height: `${routeList.window.value.bottom}px` }" />
       </ol>
       <footer v-if="!panelCollapsed && (!compact || detailOpen)" class="route-navigation" :class="{ 'route-landmark-navigation': compact && detailOpen && inspectedId }">
         <template v-if="compact && detailOpen && inspectedId">
-          <button class="button completion-toggle" :class="detailRow?.status === 'complete' ? 'secondary' : 'primary'" :data-complete="detailRow?.status === 'complete'" :disabled="busy" @click="toggle(detailRow)">
+          <button type="button" class="button completion-toggle" :class="detailRow?.status === 'complete' ? 'secondary' : 'primary'" :data-complete="detailRow?.status === 'complete'" :disabled="busy" @click="toggle(detailRow)">
             <span :class="detailRow?.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             {{ t(detailRow?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete') }}
           </button>
@@ -790,9 +786,10 @@ onBeforeUnmount(() => {
             <span class="i-lucide:arrow-left" aria-hidden="true" /><span class="previous-label">{{ t('route.previous') }}</span>
           </button>
           <div class="route-step-actions">
-            <button v-if="compact && detailOpen && includeCompleted" class="icon-button ordered-toggle completion-toggle" :aria-pressed="current?.status === 'complete'" :data-complete="current?.status === 'complete'" :disabled="busy" :aria-label="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" :title="t(current?.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="toggle(current)">
-              <span v-if="current?.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
-            </button>
+            <CompletionToggle
+              v-if="compact && detailOpen && includeCompleted" class="ordered-toggle" :complete="current?.status === 'complete'" :name="current?.point.name"
+              :disabled="busy" @click="toggle(current)"
+            />
             <button class="button primary route-next" aria-keyshortcuts="Space" :disabled="busy || !current || (lastStep && current.status === 'complete')" @click="completeAndNext">
               {{ nextLabel }}<span class="i-lucide:arrow-right" aria-hidden="true" />
             </button>
@@ -800,7 +797,7 @@ onBeforeUnmount(() => {
         </template>
       </footer>
     </aside>
-    <PointDetail v-if="!compact" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="!!inspectedId || !panelOpen" :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
+    <PointDetail v-if="!compact" ref="detail" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="!!inspectedId || !panelOpen" :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
     <HeroPathPlayer v-if="showControls && active" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="closePlayback" />
   </section>
 </template>
@@ -867,7 +864,7 @@ onBeforeUnmount(() => {
   max-width: none;
   white-space: nowrap;
 }
-.route-search {
+.route-filters .app-search {
   min-width: 0;
   flex: 1;
   margin: 0;
@@ -1049,7 +1046,7 @@ onBeforeUnmount(() => {
     flex-wrap: wrap;
     gap: 6px;
   }
-  .route-filters .route-search {
+  .route-filters .app-search {
     flex-basis: 100%;
   }
   .route-filters .filter-completed {
@@ -1217,13 +1214,13 @@ onBeforeUnmount(() => {
     color: var(--gold);
     font-size: 17px;
   }
-  .route-search {
+  .route-filters .app-search {
     height: 44px;
   }
-  .route-search input {
+  .route-filters .app-search input {
     font-size: 16px;
   }
-  .route-search .icon-button {
+  .route-filters .app-search .icon-button {
     width: 44px;
     min-width: 44px;
     height: 44px;

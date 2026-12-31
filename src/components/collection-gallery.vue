@@ -3,10 +3,12 @@ import type { ProgressRow } from '@/domain/exploration'
 import type { GameId } from '@/domain/game'
 import type { GalleryKind, JournalItem } from '@/games/journal'
 import { useElementSize } from '@vueuse/core'
-import { SwitchRoot, SwitchThumb } from 'reka-ui'
 import { useMeasuredList } from '@/composables/measured-list'
 import { galleryGroups, journalEntries, loadJournal } from '@/games/journal'
 import { currentLocale, tr as t } from '@/modules/i18n'
+import FilterSwitch from './filter-switch.vue'
+import LoadingIndicator from './loading-indicator.vue'
+import SearchField from './search-field.vue'
 
 const props = defineProps<{ game: GameId, kind: GalleryKind, rows: ProgressRow[], busy: boolean }>()
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow] }>()
@@ -89,9 +91,7 @@ function move(event: KeyboardEvent) {
   <p v-if="failed" role="alert" class="error-message">
     {{ t('error.catalog-load') }}
   </p>
-  <p v-else-if="!items" role="status">
-    {{ t('common.loading') }}
-  </p>
+  <LoadingIndicator v-else-if="!items" />
   <div v-else class="gallery" :data-kind="kind" :class="{ 'gallery-book': book }">
     <div class="gallery-tools">
       <div class="gallery-groups">
@@ -99,15 +99,8 @@ function move(event: KeyboardEvent) {
           {{ t(`journal.${key}`) }}
         </button>
       </div>
-      <label class="app-search">
-        <span class="i-lucide:search" aria-hidden="true" />
-        <input v-model="search" autocomplete="off" :aria-label="placeholder" :placeholder="placeholder">
-        <button v-if="search" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''"><span class="i-lucide:x" aria-hidden="true" /></button>
-      </label>
-      <label class="filter-completed">
-        <span>{{ t('journal.missing') }}</span>
-        <SwitchRoot v-model="missing" class="filter-completed-switch"><SwitchThumb class="filter-completed-thumb" /></SwitchRoot>
-      </label>
+      <SearchField v-model="search" :label="placeholder" />
+      <FilterSwitch v-model="missing" :label="t('journal.missing')" />
     </div>
     <div class="gallery-body">
       <div ref="list" class="gallery-grid" :style="{ '--columns': columns, '--gap': `${gap}px` }" @keydown="move">

@@ -13,6 +13,7 @@ import { pointGuideUrl } from '@/games/guide'
 import { materialIconStyle } from '@/games/materials'
 import { questDetails } from '@/games/quest-details'
 import { tr as t } from '@/modules/i18n'
+import CompletionToggle from './completion-toggle.vue'
 import EquipmentDetails from './equipment-details.vue'
 import MaterialDetails from './material-details.vue'
 
@@ -20,6 +21,7 @@ const props = defineProps<{ game: GameId, row?: ProgressRow, profileId?: string,
 const emit = defineEmits<{ toggleComplete: [row: ProgressRow], setShrineState: [row: ProgressRow, state: ShrineState], back: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 const body = ref<HTMLElement>()
+defineExpose({ element: computed(() => body.value?.closest<HTMLElement>('.point-detail')) })
 const scrolled = ref(false)
 const chestList = ref<HTMLElement>()
 const chestVirtual = useMeasuredList(chestList, () => props.children, () => 57, { scrollElement: () => body.value })
@@ -173,9 +175,10 @@ const chestLabel = computed(() => {
               <div v-for="{ child, index } in visibleChests" :key="child.point.id" :data-virtual-index="index" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
                 <span class="shrine-chest-icon" :class="pointIcon(game, child.point)" aria-hidden="true" />
                 <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
-                <button type="button" class="icon-button completion-toggle" :aria-pressed="child.status === 'complete'" :data-complete="child.status === 'complete'" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
-                  <span v-if="child.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
-                </button>
+                <CompletionToggle
+                  :complete="child.status === 'complete'" :name="child.point.name"
+                  :disabled="busy" @click="emit('toggleComplete', child)"
+                />
               </div>
               <div aria-hidden="true" :style="{ height: `${chestVirtual.window.value.bottom}px` }" />
             </div>
@@ -199,7 +202,7 @@ const chestLabel = computed(() => {
           <a v-if="guideUrl" :href="guideUrl" target="_blank" rel="noopener noreferrer" class="detail-guide">
             {{ t('point.guide') }}<span class="i-lucide:external-link" aria-hidden="true" />
           </a>
-          <button v-if="showCompletion" class="button completion-toggle" :class="row.status === 'complete' ? 'secondary' : 'primary'" :data-complete="row.status === 'complete'" :disabled="busy" @click="emit('toggleComplete', row)">
+          <button v-if="showCompletion" type="button" class="button completion-toggle" :class="row.status === 'complete' ? 'secondary' : 'primary'" :data-complete="row.status === 'complete'" :disabled="busy" @click="emit('toggleComplete', row)">
             <span class="detail-action-icon" :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             <span class="detail-action-label">{{ t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete') }}</span>
           </button>

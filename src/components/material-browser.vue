@@ -8,6 +8,8 @@ import { searchMaterials } from '@/domain/material'
 import { materialKindIcon } from '@/games/material-marker'
 import { loadMaterials, materialIconStyle, materialRows } from '@/games/materials'
 import { currentLocale, tr as t } from '@/modules/i18n'
+import LoadingIndicator from './loading-indicator.vue'
+import SearchField from './search-field.vue'
 import '@/assets/materials.css'
 
 const props = defineProps<{ game: GameId, layer: MapLayer, active: boolean, selected: string }>()
@@ -97,19 +99,13 @@ watch(() => props.active, active => active && !data.value && load(), { immediate
 
 <template>
   <div class="material-browser">
-    <label v-if="!material" class="app-search">
-      <span class="i-lucide:search" aria-hidden="true" />
-      <input v-model="search" name="materials" autocomplete="off" :aria-label="t('material.search')" :placeholder="t('material.search-placeholder')">
-      <button v-if="search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="search = ''"><span class="i-lucide:x" aria-hidden="true" /></button>
-    </label>
+    <SearchField v-if="!material" v-model="search" name="materials" :label="t('material.search')" :placeholder="t('material.search-placeholder')" />
     <div v-if="failed" class="error-message" role="alert">
       {{ t('error.material-load') }}<button @click="load">
         {{ t('common.reload') }}
       </button>
     </div>
-    <p v-else-if="loading" class="panel-loading" role="status">
-      {{ t('common.loading') }}
-    </p>
+    <LoadingIndicator v-else-if="loading" class="panel-loading" />
     <template v-else>
       <div v-if="material" class="material-selected">
         <button type="button" class="icon-button" :aria-label="t('material.back')" :title="t('material.back')" @click="backToList">

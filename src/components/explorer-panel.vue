@@ -2,7 +2,8 @@
 import type { ProgressRow } from '@/domain/exploration'
 import type { GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
-import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { createReusableTemplate } from '@vueuse/core'
+import { CollapsibleContent, CollapsibleRoot, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { compactLayout } from '@/composables/compact-layout'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
@@ -22,10 +23,14 @@ import { currentLocale, tr as t } from '@/modules/i18n'
 import { db, defaultView, updateProfileView } from '@/storage/profiles'
 import CategoryPicker from './category-picker.vue'
 import ChestTypePicker from './chest-type-picker.vue'
+import CompletionToggle from './completion-toggle.vue'
+import FilterSwitch from './filter-switch.vue'
 import HeroPathPlayer from './hero-path-player.vue'
+import LoadingIndicator from './loading-indicator.vue'
 import MapLayerSwitch from './map-layer-switch.vue'
 import PointDetail from './point-detail.vue'
 import RegionPicker from './region-picker.vue'
+import SearchField from './search-field.vue'
 
 const props = defineProps<{ profile?: SaveProfile, game: GameId, mode: GameMode, mobilePage: string, active: boolean }>()
 const emit = defineEmits<{ navigate: [page: 'map' | 'checklist'], layer: [layer: MapLayer] }>()
@@ -37,6 +42,8 @@ const error = computed(() => viewError.value ?? catalogError.value)
 const panelOpen = defineModel<boolean>('panelOpen', { default: true })
 const compact = useMediaQuery(compactLayout)
 const filtersOpen = defineModel<boolean>('filtersOpen', { required: true })
+const [DefinePathToggle, PathToggle] = createReusableTemplate()
+const [DefineCategories, Categories] = createReusableTemplate()
 const pointList = ref<HTMLElement>()
 const desktopTab = ref('discover')
 const panelTab = computed({
@@ -48,6 +55,7 @@ const listOpen = computed({
   set: (value) => { panelOpen.value = value },
 })
 const selected = ref('')
+const detail = ref<InstanceType<typeof PointDetail>>()
 const detailOpen = ref(false)
 const detailFromChecklist = ref(false)
 const focus = ref<[number, number]>()
@@ -109,6 +117,10 @@ const mapRows = computed(() => {
 const regionRows = computed(() => scopedRows.value.filter(row => (row.point.layer ?? 'surface') === view.value.layer))
 const localCategories = computed(() => new Set(regionRows.value.map(row => row.point.category)))
 const categoryProgress = computed(() => countProgress(tower.value ? regionRows.value : rows.value))
+const showCompleted = computed({
+  get: () => view.value.status === 'all',
+  set: (value: boolean) => { view.value.status = value ? 'all' : 'incomplete' },
+})
 const virtual = useMeasuredList(pointList, () => filtered.value, () => 65)
 const visibleRows = computed(() => virtual.indices.value.map(index => ({ row: filtered.value[index], index })))
 const current = computed(() => rows.value.find(r => r.point.id === selected.value))
@@ -194,12 +206,12 @@ function focusPadding() {
   if (!host)
     return undefined
   const panel = host.closest('.map-shell')?.querySelector('.explorer-drawer')
-  const detail = document.querySelector('.point-detail:not(.point-detail-embedded)')
+  const dialog = detail.value?.element
   return mapFocusPadding(host.getBoundingClientRect(), {
     left: !compact.value && panelOpen.value ? panel?.getBoundingClientRect() : undefined,
-    right: compact.value ? undefined : detail?.getBoundingClientRect(),
+    right: compact.value ? undefined : dialog?.getBoundingClientRect(),
     top: document.querySelector('.app-header')?.getBoundingClientRect(),
-    bottom: compact.value ? detail?.getBoundingClientRect() : undefined,
+    bottom: compact.value ? dialog?.getBoundingClientRect() : undefined,
   })
 }
 
@@ -396,15 +408,29 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-show="active" class="explorer" :class="{ 'mobile-list': compact && mobilePage === 'checklist' }">
+    <DefinePathToggle>
+      <div v-if="profile?.heroPath?.segments.length" class="filter-completed hero-path-toggle" :class="{ 'mobile-completed': compact }" role="group" :aria-label="t('map.hero-path')">
+        <span><span class="i-lucide:route" aria-hidden="true" />{{ t('map.hero-path') }}</span>
+        <div class="hero-path-actions">
+          <button class="icon-button" :aria-label="t('path.open-controls')" :title="t('path.open-controls')" @click="openPathControls">
+            <span class="i-lucide:play" aria-hidden="true" />
+          </button>
+          <SwitchRoot class="filter-completed-switch" :aria-label="t('map.hero-path')" :model-value="!!view.heroPathVisible" @update:model-value="view.heroPathVisible = $event">
+            <SwitchThumb class="filter-completed-thumb" />
+          </SwitchRoot>
+        </div>
+      </div>
+    </DefinePathToggle>
+    <DefineCategories>
+      <CategoryPicker v-model="view.categories" :items="categoryItems">
+        <template #actions="{ item }">
+          <ChestTypePicker v-if="item.id === 'chest'" v-model="view.chestTypes" :game="game" />
+        </template>
+      </CategoryPicker>
+    </DefineCategories>
     <MapLayerSwitch v-if="active && game === 'totk'" :model-value="view.layer" @update:model-value="changeLayer" />
     <CollapsibleRoot v-show="compact ? mobilePage === 'checklist' : panelOpen" v-model:open="listOpen" class="exploration-panel explorer-drawer">
-      <slot v-if="!compact" name="drawer-top">
-        <header class="exploration-heading">
-          <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ t('explore.heading') }}</h1></div><CollapsibleTrigger class="icon-button panel-collapse" :aria-label="panelOpen ? t('explore.collapse') : t('explore.expand')">
-            <span :class="panelOpen ? 'i-lucide:panel-left-close' : 'i-lucide:panel-left-open'" aria-hidden="true" />
-          </CollapsibleTrigger>
-        </header>
-      </slot>
+      <slot v-if="!compact" name="drawer-top" />
       <header v-if="compact" class="exploration-heading">
         <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ t('explore.checklist') }}<span class="mobile-list-count">{{ filtered.length.toLocaleString(currentLocale) }}</span></h1></div>
       </header>
@@ -417,22 +443,10 @@ onBeforeUnmount(() => {
             {{ t('common.reload') }}
           </button>
         </div>
-        <p v-if="loading" class="panel-loading" role="status">
-          {{ t('explore.loading-catalog') }}
-        </p>
+        <LoadingIndicator v-if="loading" class="panel-loading" :label="t('explore.loading-catalog')" />
         <template v-else-if="!error || catalog.length">
           <RegionPicker v-if="!compact" v-bind="regionPicker" @change="changeRegion" />
-          <div v-if="!compact && profile?.heroPath?.segments.length" class="filter-completed hero-path-toggle" role="group" :aria-label="t('map.hero-path')">
-            <span><span class="i-lucide:route" aria-hidden="true" />{{ t('map.hero-path') }}</span>
-            <div class="hero-path-actions">
-              <button class="icon-button" :aria-label="t('path.open-controls')" :title="t('path.open-controls')" @click="openPathControls">
-                <span class="i-lucide:play" aria-hidden="true" />
-              </button>
-              <SwitchRoot class="filter-completed-switch" :aria-label="t('map.hero-path')" :model-value="!!view.heroPathVisible" @update:model-value="view.heroPathVisible = $event">
-                <SwitchThumb class="filter-completed-thumb" />
-              </SwitchRoot>
-            </div>
-          </div>
+          <PathToggle v-if="!compact" />
           <TabsRoot v-model="panelTab" class="exploration-tabs">
             <div v-if="!compact" class="exploration-tab-bar">
               <TabsList class="panel-tabs" :aria-label="t('explore.views')">
@@ -443,22 +457,13 @@ onBeforeUnmount(() => {
                   {{ t('explore.checklist') }}<span>{{ filtered.length.toLocaleString(currentLocale) }}</span>
                 </TabsTrigger>
               </TabsList>
-              <label v-if="profile" class="filter-completed">
-                <span>{{ t('explore.show-completed') }}</span>
-                <SwitchRoot class="filter-completed-switch" :model-value="view.status === 'all'" @update:model-value="view.status = $event ? 'all' : 'incomplete'">
-                  <SwitchThumb class="filter-completed-thumb" />
-                </SwitchRoot>
-              </label>
+              <FilterSwitch v-if="profile" v-model="showCompleted" />
             </div>
             <TabsContent value="discover" class="discover-content">
-              <CategoryPicker v-model="view.categories" :items="categoryItems">
-                <template #actions="{ item }">
-                  <ChestTypePicker v-if="item.id === 'chest'" v-model="view.chestTypes" :game="game" />
-                </template>
-              </CategoryPicker>
+              <Categories />
             </TabsContent>
             <TabsContent value="results" class="checklist-content">
-              <label class="app-search"><span class="i-lucide:search" aria-hidden="true" /><input v-model="view.search" name="places" autocomplete="off" :aria-label="t('explore.search')" :placeholder="t('explore.search-placeholder')"><button v-if="view.search" type="button" class="icon-button" :aria-label="t('explore.clear-search')" @click="view.search = ''"><span class="i-lucide:x" aria-hidden="true" /></button></label>
+              <SearchField v-model="view.search" name="places" :label="t('explore.search')" :placeholder="t('explore.search-placeholder')" />
               <RegionPicker v-if="compact && tower" v-bind="regionPicker" @change="changeRegion" />
               <section ref="pointList" class="point-list" :aria-label="t('explore.point-list')">
                 <div v-if="!filtered.length" class="empty-results">
@@ -477,16 +482,10 @@ onBeforeUnmount(() => {
                       <small>{{ t('status.manual') }}</small>
                     </span>
                   </button>
-                  <button
-                    v-if="row.point.category !== 'landmark'"
-                    type="button" class="icon-button point-complete completion-toggle" :aria-pressed="row.status === 'complete'" :data-complete="row.status === 'complete'"
-                    :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`"
-                    :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')"
-                    :disabled="creatingProfile || saving.has(row.point.id)"
-                    @click="toggleChecklistCompletion(row)"
-                  >
-                    <span v-if="row.status === 'complete'" class="i-lucide:check" aria-hidden="true" />
-                  </button>
+                  <CompletionToggle
+                    v-if="row.point.category !== 'landmark'" class="point-complete" :complete="row.status === 'complete'" :name="row.point.name"
+                    :disabled="creatingProfile || saving.has(row.point.id)" @click="toggleChecklistCompletion(row)"
+                  />
                 </div>
                 <div aria-hidden="true" :style="{ height: `${virtual.window.value.bottom}px` }" />
               </section>
@@ -507,29 +506,10 @@ onBeforeUnmount(() => {
             </DialogClose>
           </header>
           <RegionPicker v-bind="regionPicker" @change="changeRegion" />
-          <label v-if="profile" class="filter-completed mobile-completed">
-            <span>{{ t('explore.show-completed') }}</span>
-            <SwitchRoot class="filter-completed-switch" :model-value="view.status === 'all'" @update:model-value="view.status = $event ? 'all' : 'incomplete'">
-              <SwitchThumb class="filter-completed-thumb" />
-            </SwitchRoot>
-          </label>
-          <div v-if="profile?.heroPath?.segments.length" class="filter-completed mobile-completed hero-path-toggle" role="group" :aria-label="t('map.hero-path')">
-            <span><span class="i-lucide:route" aria-hidden="true" />{{ t('map.hero-path') }}</span>
-            <div class="hero-path-actions">
-              <button class="icon-button" :aria-label="t('path.open-controls')" :title="t('path.open-controls')" @click="openPathControls">
-                <span class="i-lucide:play" aria-hidden="true" />
-              </button>
-              <SwitchRoot class="filter-completed-switch" :aria-label="t('map.hero-path')" :model-value="!!view.heroPathVisible" @update:model-value="view.heroPathVisible = $event">
-                <SwitchThumb class="filter-completed-thumb" />
-              </SwitchRoot>
-            </div>
-          </div>
+          <FilterSwitch v-if="profile" v-model="showCompleted" class="mobile-completed" />
+          <PathToggle />
           <div class="mobile-sheet-body">
-            <CategoryPicker v-model="view.categories" :items="categoryItems">
-              <template #actions="{ item }">
-                <ChestTypePicker v-if="item.id === 'chest'" v-model="view.chestTypes" :game="game" />
-              </template>
-            </CategoryPicker>
+            <Categories />
           </div>
           <footer class="mobile-sheet-footer">
             <DialogClose class="button primary">
@@ -544,7 +524,7 @@ onBeforeUnmount(() => {
       :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="pointsVisible"
       @play="play" @pause="playback.pause" @seek="seek" @speed="speed = (speed + 1) % 3" @points="togglePathPoints" @close="controlsOpen = false"
     />
-    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" @set-shrine-state="setShrineState">
+    <PointDetail ref="detail" v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark'" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" @set-shrine-state="setShrineState">
       <template #region-action>
         <button v-if="current?.point.category === 'tower'" class="button secondary region-action" @click="changeRegion(tower ? undefined : current.point.id)">
           <span :class="categoryIcon(game, 'tower')" aria-hidden="true" />

@@ -1,27 +1,20 @@
 <script setup lang="ts">
-import type { ProgressRow } from '@/domain/exploration'
-import type { CatalogPoint, PointAnnotation } from '@/domain/game'
 import type { MessageKey } from '@/modules/i18n'
 import type { SaveProfile } from '@/storage/profiles'
 import { TabsContent } from 'reka-ui'
-import { useGameLabels } from '@/composables/game-labels'
-import { AppError } from '@/domain/errors'
-import { categoryProgress, resolveRows, trackableRows } from '@/domain/exploration'
+import { useMapCatalog } from '@/composables/map-catalog'
+import { categoryProgress, trackableRows } from '@/domain/exploration'
 import { masterCycleName } from '@/domain/game'
-import { categoryDisplayOrder, categoryLabel, loadCatalog } from '@/games/catalog'
+import { categoryDisplayOrder, categoryLabel } from '@/games/catalog'
 import { inJournal, isGalleryKind, journalPreviews } from '@/games/journal'
 import { currentLocale, tr as t } from '@/modules/i18n'
-import { listAnnotations, putAnnotation } from '@/storage/profiles'
 import CollectionChecklist from './collection-checklist.vue'
 import CollectionGallery from './collection-gallery.vue'
+import LoadingIndicator from './loading-indicator.vue'
 
 const props = defineProps<{ profile: SaveProfile }>()
-const catalog = shallowRef<CatalogPoint[]>([])
-const annotations = shallowRef<PointAnnotation[]>([])
-const labels = useGameLabels(() => props.profile.game)
-const points = computed(() => catalog.value.map(labels.localize))
-const rows = computed(() => resolveRows(props.profile.snapshot, points.value, annotations.value))
-const error = shallowRef<AppError>()
+const { rows: catalogRows, loading, error, saving, reload, toggleCompletion } = useMapCatalog()
+const rows = computed(() => catalogRows.value.filter(({ point }) => inJournal(point.id, props.profile.game, props.profile.mode)))
 const collection = ref('')
 const gallery = computed(() => isGalleryKind(collection.value) ? collection.value : undefined)
 const previews = computed(() => journalPreviews(props.profile.game))
@@ -32,15 +25,11 @@ function openCollection(category: string) {
   if (host && category)
     overviewTop = host.scrollTop
   collection.value = category
-  error.value = undefined
   nextTick(() => host?.scrollTo({ top: category ? 0 : overviewTop }))
 }
 const tracked = computed(() => trackableRows(rows.value))
 const collectionRows = computed(() => tracked.value.filter(row => row.point.category === collection.value))
 const collectionCategories = computed(() => new Set(tracked.value.filter(row => !row.point.at).map(row => row.point.category)))
-const saving = ref(false)
-const loading = ref(false)
-const failed = ref(false)
 const progress = computed(() => {
   const counts = categoryProgress(rows.value)
   const records = categoryDisplayOrder.flatMap((category) => {
@@ -66,53 +55,6 @@ const importedProgress = computed(() => {
     ? { ...p, done: book.filter(row => row.automatic === 'complete').length, total: book.length }
     : p)
 })
-async function toggleComplete(row: ProgressRow) {
-  if (saving.value)
-    return
-  saving.value = true
-  error.value = undefined
-  const profileId = props.profile.id
-  try {
-    const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
-    const record = await putAnnotation({ profileId, pointId: row.point.id, status, updatedAt: new Date().toISOString() })
-    if (props.profile.id === profileId) {
-      const others = annotations.value.filter(annotation => annotation.pointId !== row.point.id)
-      annotations.value = record ? [...others, record] : others
-    }
-  }
-  catch (e) {
-    error.value = AppError.from(e, 'error.annotation-save')
-  }
-  finally {
-    saving.value = false
-  }
-}
-watch(() => props.profile.id, () => {
-  collection.value = ''
-})
-
-let revision = 0
-watch(() => [props.profile.id, props.profile.updatedAt, props.profile.mode], async () => {
-  const request = ++revision
-  const { id, game } = props.profile
-  loading.value = true
-  failed.value = false
-  try {
-    const [data, records] = await Promise.all([loadCatalog(game, props.profile.mode), listAnnotations(id)])
-    if (request !== revision)
-      return
-    catalog.value = data.filter(point => inJournal(point.id, game, props.profile.mode))
-    annotations.value = records
-  }
-  catch {
-    if (request === revision)
-      failed.value = true
-  }
-  finally {
-    if (request === revision)
-      loading.value = false
-  }
-}, { immediate: true })
 const progressKeys: Partial<Record<string, MessageKey>> = {
   'koroks': 'category.korok',
   'hinoxes': 'category.hinox',
@@ -173,21 +115,19 @@ const number = (n: number) => n.toLocaleString(currentLocale.value)
       </div>
       <slot />
     </header>
+    <p v-if="error" role="alert" class="error-message">
+      {{ t(error.key, error.values) }}
+      <button v-if="!rows.length" type="button" @click="reload">
+        {{ t('common.reload') }}
+      </button>
+    </p>
     <template v-if="collection">
-      <p v-if="error" role="alert" class="error-message">
-        {{ t(error.key, error.values) }}
-      </p>
-      <CollectionGallery v-if="gallery" :key="gallery" :kind="gallery" :rows="collectionRows" :game="profile.game" :busy="saving" @toggle-complete="toggleComplete" />
-      <CollectionChecklist v-else :key="collection" :rows="collectionRows" :game="profile.game" :busy="saving" @toggle-complete="toggleComplete" />
+      <CollectionGallery v-if="gallery" :key="gallery" :kind="gallery" :rows="collectionRows" :game="profile.game" :busy="saving.size > 0 || loading" @toggle-complete="toggleCompletion" />
+      <CollectionChecklist v-else :key="collection" :rows="collectionRows" :game="profile.game" :busy="saving.size > 0 || loading" @toggle-complete="toggleCompletion" />
     </template>
     <template v-else>
-      <p v-if="loading" role="status">
-        {{ t('common.loading') }}
-      </p>
-      <p v-else-if="failed" role="alert" class="error-message">
-        {{ t('error.exploration-load') }}
-      </p>
-      <template v-else>
+      <LoadingIndicator v-if="loading" />
+      <template v-else-if="rows.length">
         <div class="journal-shelves">
           <button v-for="p in progress.shelves" :key="p.id" :data-gallery="p.id" @click="openCollection(p.id)">
             <span><strong>{{ progressName(p.id) }}</strong><span class="journal-count">{{ p.done }} / {{ p.total }}</span></span>

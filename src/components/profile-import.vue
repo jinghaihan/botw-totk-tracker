@@ -13,6 +13,7 @@ import { readSaveFile } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import { readProfileBackup, restoreProfileBackup } from '@/storage/backup'
 import { listAnnotations, saveProfile } from '@/storage/profiles'
+import LoadingIndicator from './loading-indicator.vue'
 import SelectField from './select-field.vue'
 
 const emit = defineEmits<{ updated: [id: string] }>()
@@ -242,9 +243,7 @@ async function confirm() {
             {{ t('import.clear-path') }}
           </p>
         </template>
-        <p v-else-if="!error" role="status">
-          {{ t('common.loading') }}
-        </p>
+        <LoadingIndicator v-else-if="!error" />
         <p v-if="error" class="error-message" role="alert">
           {{ t(error.key, error.values) }}
         </p>

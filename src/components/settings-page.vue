@@ -433,7 +433,7 @@ onMounted(() => {
 
         <div class="settings-card settings-notes-card" :aria-busy="notes.busy.value || notes.checking.value">
           <div v-if="notes.phase.value === 'checking'" class="settings-notes-inline" role="status">
-            <span class="i-lucide:loader-circle settings-spin" aria-hidden="true" />
+            <span class="i-lucide:loader-circle animate-spin" aria-hidden="true" />
             <span>{{ t('notes.checking') }}</span>
           </div>
 
@@ -460,7 +460,7 @@ onMounted(() => {
               </ol>
               <div class="settings-form-actions">
                 <button type="button" class="button secondary" :disabled="notes.checking.value" @click="notes.refreshStatus()">
-                  <span class="i-lucide:refresh-cw" aria-hidden="true" />
+                  <span :class="notes.checking.value ? 'i-lucide:loader-circle animate-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
                   <span>{{ notes.checking.value ? t('notes.checking') : t('notes.recheck') }}</span>
                 </button>
                 <a class="button primary" :href="extensionDownload" download="zelda-notes-extension.zip">
@@ -484,7 +484,7 @@ onMounted(() => {
               </div>
               <div class="settings-form-actions">
                 <button type="button" class="button secondary" :disabled="notes.checking.value" @click="notes.refreshStatus()">
-                  <span class="i-lucide:refresh-cw" aria-hidden="true" />
+                  <span :class="notes.checking.value ? 'i-lucide:loader-circle animate-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
                   <span>{{ notes.checking.value ? t('notes.checking') : t('notes.recheck') }}</span>
                 </button>
               </div>
@@ -498,11 +498,11 @@ onMounted(() => {
             </div>
             <div v-if="notes.authenticating.value" class="settings-auth-banner" role="status">
               <span class="settings-auth-banner-copy">
-                <span class="i-lucide:loader-circle settings-spin" aria-hidden="true" />
+                <span class="i-lucide:loader-circle animate-spin" aria-hidden="true" />
                 <span>{{ t('notes.authenticating') }}</span>
               </span>
               <button type="button" class="button secondary settings-head-action" :disabled="notes.checking.value" @click="notes.refreshStatus()">
-                <span class="i-lucide:refresh-cw" aria-hidden="true" />
+                <span :class="notes.checking.value ? 'i-lucide:loader-circle animate-spin' : 'i-lucide:refresh-cw'" aria-hidden="true" />
                 <span>{{ t('notes.refresh-status') }}</span>
               </button>
             </div>
@@ -1077,14 +1077,6 @@ onMounted(() => {
 .settings-link > [class*='i-'] {
   width: 14px;
   height: 14px;
-}
-.settings-spin {
-  animation: settings-spin 1s linear infinite;
-}
-@keyframes settings-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 @media (min-width: 761px) and ((min-height: 500px) or (pointer: fine)) {
   .settings-profile-tools .profile-import-trigger {
