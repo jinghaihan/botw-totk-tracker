@@ -1203,7 +1203,7 @@ onBeforeUnmount(() => {
     min-height: 44px;
     padding: 6px 10px;
     font-size: 14px;
-    line-height: 1.4;
+    line-height: var(--icon-label-line-height);
     color: var(--ink);
     text-align: start;
     background: transparent;

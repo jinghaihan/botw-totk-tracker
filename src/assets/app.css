@@ -23,6 +23,11 @@
   --radius-control: 6px;
   --radius-surface: 12px;
   --rail-width: 64px;
+  --icon-label-line-height: 1.4;
+}
+:root:is(:lang(zh), :lang(ja), :lang(ko)) {
+  /* Keep the CJK line box on whole pixels next to fixed-size icons. */
+  --icon-label-line-height: calc(1em + 6px);
 }
 * {
   box-sizing: border-box;
@@ -1171,7 +1176,7 @@ summary {
   padding: 12px 0;
   color: var(--ink);
   font-size: 13px;
-  line-height: 20px;
+  line-height: var(--icon-label-line-height);
 }
 .shrine-chest-row + .shrine-chest-row {
   border-top: 1px solid var(--line);

@@ -226,20 +226,20 @@ function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
 }
 .notes-conflict-name {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 9px;
   min-width: 0;
 }
 .notes-conflict-name > span:first-child {
   flex: none;
-  margin-top: 1px;
-  font-size: 17px;
+  width: 20px;
+  height: 20px;
   color: var(--gold);
 }
 .notes-conflict-title {
   min-width: 0;
   color: #e7e9df;
-  line-height: 1.4;
+  line-height: var(--icon-label-line-height);
   overflow-wrap: anywhere;
 }
 .notes-conflict-states {
@@ -370,7 +370,8 @@ function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
     gap: 8px;
   }
   .notes-conflict-name > span:first-child {
-    font-size: 16px;
+    width: 16px;
+    height: 16px;
   }
   .notes-conflict-title {
     font-size: 13.5px;

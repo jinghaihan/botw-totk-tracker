@@ -92,6 +92,7 @@ function toggle(id: ChestType, checked: boolean | 'indeterminate') {
 }
 .chest-type-name {
   flex: 1;
+  line-height: var(--icon-label-line-height);
 }
 .chest-type-check {
   display: inline-flex;
