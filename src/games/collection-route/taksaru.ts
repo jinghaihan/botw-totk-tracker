@@ -8,7 +8,7 @@ export interface TaksaruItem extends RouteItem {
   reference: string
   korok?: number
   phase?: 'accept'
-  scope?: 'shrine' | 'divine-beast' | 'final-trial'
+  scope?: 'shrine' | 'divine-beast' | 'final-trial' | 'cave'
   guide?: string
   warpFrom?: string
   note?: string
@@ -18,7 +18,7 @@ export interface TaksaruItem extends RouteItem {
 export interface RouteArticleGuide {
   url: string
   chapter: number
-  scope?: 'shrine' | 'divine-beast' | 'final-trial'
+  scope?: 'shrine' | 'divine-beast' | 'final-trial' | 'cave'
   phase?: 'accept'
   korok?: number
   note?: string

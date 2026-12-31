@@ -126,7 +126,7 @@ const panelWidth = computed({
 })
 const explorer = ref<InstanceType<typeof ExplorerPanel>>()
 const validTabs = ['map', 'checklist', 'materials', 'equipment', 'route', 'progress', 'settings']
-const hasRoute = computed(() => game.value === 'botw')
+const hasRoute = computed(() => game.value === 'botw' || game.value === 'totk')
 const tab = ref(validTabs.includes(String(urlParams.view)) ? String(urlParams.view) : 'map')
 const isMapTab = computed(() => tab.value !== 'progress' && tab.value !== 'settings')
 const equipmentVisited = ref(tab.value === 'equipment')
@@ -136,9 +136,12 @@ const routeRevision = ref(0)
 const exploreLayer = ref<MapLayer>('surface')
 const materialLayer = ref<MapLayer>('surface')
 const equipmentLayer = ref<MapLayer>('surface')
+const routeLayer = ref<MapLayer>('surface')
 const activeMapLayer = computed<MapLayer>(() => {
   if (game.value === 'botw')
     return 'surface'
+  if (tab.value === 'route')
+    return routeLayer.value
   if (tab.value === 'equipment')
     return equipmentLayer.value
   if (tab.value === 'materials')
@@ -400,6 +403,8 @@ onMounted(async () => {
               v-if="hasRoute && routeVisited && !busy"
               :key="`${explorerKey}:${routeRevision}`"
               v-model:panel-open="panelOpen"
+              v-model:layer="routeLayer"
+              :game="game"
               :active="tab === 'route'"
               :profile="current"
               :mode="mode"

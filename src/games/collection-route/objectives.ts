@@ -1,11 +1,12 @@
 import type { ProgressRow } from '@/domain/exploration'
-import type { CatalogPoint, GameMode } from '@/domain/game'
+import type { CatalogPoint, GameMode, MapLayer } from '@/domain/game'
 import { isExChest } from '@/games/chests'
 
 export interface RouteItem {
   pointId: string
   jumpBefore?: boolean
   at?: number[]
+  layer?: MapLayer
 }
 
 export function routeObjectives(items: RouteItem[], catalog: CatalogPoint[], mode: GameMode = 'unknown') {
@@ -17,7 +18,7 @@ export function routeObjectives(items: RouteItem[], catalog: CatalogPoint[], mod
     const point = byId.get(item.pointId)
     if (!point || (point.mode && point.mode !== mode))
       continue
-    objectives.push({ point: item.at ? { ...point, at: [item.at[0], item.at[1]] } : point, jumpBefore })
+    objectives.push({ point: item.at || item.layer ? { ...point, ...(item.at ? { at: [item.at[0], item.at[1]] as [number, number] } : {}), ...(item.layer ? { layer: item.layer } : {}) } : point, jumpBefore })
     jumpBefore = false
   }
   return objectives

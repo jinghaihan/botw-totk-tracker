@@ -18,7 +18,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Browse both maps without a save, or create a profile and mark progress by hand.
 - Track shrines, treasure chests, Koroks, quests, and other collection records. Updating a profile from a save preserves manual marks for points whose progress cannot be read from that save.
 - View shrine and Divine Beast chest contents and mark each chest independently of shrine completion. Track records without map coordinates, such as compendium entries and recipes, from the collection page.
-- Follow taksaru's BOTW collection route from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation. The existing guide link opens the relevant walkthrough chapter.
+- Follow taksaru's BOTW and [TOTK collection routes](docs/totk-route.md) from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation. The existing guide link opens the relevant walkthrough chapter.
 - Open objective wiki guides directly from point details, including individual Korok sections and shop inventory tables.
 - Check Lynel weapon types and arrows in point details, or search for them in the checklist.
 - Search equipment in both games, filter acquisition methods, and compare stats and armor upgrades. TOTK distinguishes decayed and pristine weapons.
@@ -30,6 +30,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 ## Credits
 
 - [taksaru's BOTW spoiler-free walkthrough](https://gamefaqs.gamespot.com/switch/189707-the-legend-of-zelda-breath-of-the-wild/faqs/76921/introduction) — current collection-route order, version 2.05, updated March 26, 2024. Walkthrough text and maps remain on GameFAQs; the tracker stores catalog references and source evidence.
+- [taksaru's TOTK spoiler-free walkthrough](https://gamefaqs.gamespot.com/switch/266202-the-legend-of-zelda-tears-of-the-kingdom/faqs/80877/introduction) — TOTK collection-route order, version 1.02, updated October 24, 2023. Additional cave entrances, Bubbulfrogs and shrine chests use explicit parent context. Walkthrough text and maps remain on GameFAQs.
 - [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) and [LucieTheFool/boomerang-tracker](https://github.com/LucieTheFool/boomerang-tracker) contributors — community map metadata, adapted under the MIT license.
 - [leoetlino/botw](https://github.com/leoetlino/botw) and [ZeldaMods radar](https://github.com/zeldamods/radar) — original equipment and material placements, appearance conditions, shop relationships, stats, and five-language game names. The two Stealthfin Trout lake areas are documented by [Zelda Dungeon](https://www.zeldadungeon.net/wiki/Stealthfin_Trout).
 - [The Spriters Resource](https://www.spriters-resource.com/wii_u/thelegendofzeldabreathofthewild/), Random Talking Bush, SciresM, and [marcrobledo/savegame-editors](https://github.com/marcrobledo/savegame-editors/tree/master/zelda-botw/assets) — original inventory sprite sheets. Game artwork remains Nintendo’s property.

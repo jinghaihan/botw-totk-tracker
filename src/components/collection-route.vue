@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
-import type { CatalogPoint, GameMode } from '@/domain/game'
+import type { CatalogPoint, GameId, GameMode, MapLayer } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
 import * as L from 'leaflet'
@@ -8,6 +8,7 @@ import { SwitchRoot, SwitchThumb } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import HeroPathPlayer from '@/components/hero-path-player.vue'
 import MapLandmarkMenu from '@/components/map-landmark-menu.vue'
+import MapLayerSwitch from '@/components/map-layer-switch.vue'
 import PointDetail from '@/components/point-detail.vue'
 import { useHeroPathPlayback } from '@/composables/hero-path-playback'
 import { useMapCanvas } from '@/composables/map-canvas'
@@ -19,10 +20,12 @@ import { shrineState } from '@/domain/exploration'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { routeApproachGeometry } from '@/games/collection-route/geometry'
 import { defaultRouteLandmarkCategories, routeLandmarkCategories, routeLandmarks } from '@/games/collection-route/landmarks'
+import { routeLayerIndices, routeLayerLegs } from '@/games/collection-route/layers'
 import { RouteLineLayer } from '@/games/collection-route/line-layer'
 import { firstIncompleteIndex, routeDirectory, routeObjectives, routeResumeIndex } from '@/games/collection-route/objectives'
 import { routeSearchIndex, searchRoute } from '@/games/collection-route/search'
 import { taksaruApproach, taksaruCatalog, taksaruRouteItems, taksaruRows } from '@/games/collection-route/taksaru'
+import { totkRoute, totkRouteCatalog } from '@/games/collection-route/totk'
 import { routeBadgeLayout, routeMarkerGroups } from '@/games/collection-route/viewport'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { KorokPathLayer } from '@/games/korok-path-layer'
@@ -32,7 +35,10 @@ import { mapMarkerSvg } from '@/games/map-marker'
 import { tr as t } from '@/modules/i18n'
 import { db, updateProfileView } from '@/storage/profiles'
 
-const props = defineProps<{ profile?: SaveProfile, mode?: GameMode, active: boolean }>()
+const props = defineProps<{ profile?: SaveProfile, game?: GameId, mode?: GameMode, active: boolean }>()
+const game = computed(() => props.game ?? 'botw')
+const layer = defineModel<MapLayer>('layer', { default: 'surface' })
+const activeLayer = computed(() => game.value === 'totk' ? layer.value : 'surface')
 const mapCanvas = useMapCanvas()
 const { catalog, points: catalogPoints, rows: catalogRows, localize, loading, error: catalogError, saving, creatingProfile, toggleCompletion, setShrineState } = useMapCatalog()
 const profile = computed(() => props.profile)
@@ -60,13 +66,15 @@ const error = computed(() => Boolean(catalogError.value) || positionError.value)
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
 const localizedById = computed(() => new Map(catalogPoints.value.map(point => [point.id, point])))
 const activeCatalog = computed(() => catalog.value.filter(point => !point.mode || point.mode === (profile.value?.mode ?? props.mode)))
-const objectives = computed(() => routeObjectives(taksaruRouteItems(), taksaruCatalog(activeCatalog.value), profile.value?.mode ?? props.mode))
+const objectives = computed(() => routeObjectives(game.value === 'totk' ? totkRoute.items : taksaruRouteItems(), game.value === 'totk' ? totkRouteCatalog(activeCatalog.value) : taksaruCatalog(activeCatalog.value), profile.value?.mode ?? props.mode))
 const points = computed(() => objectives.value.map(({ point }) => {
   const base = localizedById.value.get(point.id)
   if (!base)
     return localize(point)
   if (point.region !== base.region)
     return localize(point)
+  if (point.layer !== base.layer)
+    return { ...base, guide: point.guide, layer: point.layer }
   return point.guide !== base.guide ? { ...base, guide: point.guide } : base
 }))
 const routePointIds = computed(() => new Set(points.value.map(point => point.id)))
@@ -87,8 +95,8 @@ const visibleRows = computed(() => routeList.indices.value.map((position) => {
 const current = computed(() => listPosition.value < 0 ? undefined : rows.value[selected.value])
 const detailRow = computed(() => inspectedId.value ? catalogRows.value.find(row => row.point.id === inspectedId.value) : current.value)
 const videoGuide = computed(() => undefined)
-const availableLandmarkCategories = computed(() => routeLandmarkCategories(catalogRows.value, routePointIds.value))
-const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value, routePointIds.value))
+const availableLandmarkCategories = computed(() => routeLandmarkCategories(catalogRows.value, routePointIds.value, activeLayer.value))
+const landmarks = computed(() => routeLandmarks(catalogRows.value, landmarkCategories.value, routePointIds.value, activeLayer.value))
 const lastStep = computed(() => listPosition.value === listPoints.value.length - 1)
 const nextLabel = computed(() => t(current.value?.status === 'complete' ? 'route.next' : lastStep.value ? 'point.mark-complete' : 'route.complete-next'))
 const children = computed(() => detailRow.value ? catalogRows.value.filter(row => row.point.parentId === detailRow.value?.point.id) : [])
@@ -100,15 +108,17 @@ const approaches = computed(() => new Map(objectives.value.flatMap(({ point }, i
   return path.length ? [[index, path] as const] : []
 })))
 const warps = computed(() => new Map(objectives.value.flatMap(({ point }, index) => {
-  const [origin] = taksaruApproach(point.id, byId.value)
+  const [origin] = game.value === 'botw' ? taksaruApproach(point.id, byId.value) : []
   return origin ? [[index, origin] as const] : []
 })))
 const pixelsPerUnit = ref(1)
-const markerGroups = computed(() => routeMarkerGroups(anchors.value, directory.value.indices, pixelsPerUnit.value < 1 ? selected.value : -1, pixelsPerUnit.value))
-const puzzleRows = computed(() => directory.value.indices.filter(i => points.value[i].korokPath).map(i => rows.value[i]))
-const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
+const mapIndices = computed(() => routeLayerIndices(points.value, directory.value.indices, activeLayer.value))
+const markerGroups = computed(() => routeMarkerGroups(anchors.value, mapIndices.value, pixelsPerUnit.value < 1 ? selected.value : -1, pixelsPerUnit.value))
+const puzzleRows = computed(() => mapIndices.value.filter(i => points.value[i].korokPath).map(i => rows.value[i]))
+const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore || (index > 0 && item.point.layer !== objectives.value[index - 1].point.layer) ? [index] : [])))
 const geometryData = computed(() => routeApproachGeometry(anchors.value, jumps.value, approaches.value, warps.value))
 const geometry = computed(() => geometryData.value.legs)
+const layerGeometry = computed(() => routeLayerLegs(points.value, geometry.value, activeLayer.value))
 const playbackData = computed(() => geometryData.value.playback())
 const path = computed(() => showControls.value ? { segments: playbackData.value.segments } : undefined)
 const offsets = computed(() => showControls.value ? playbackData.value.offsets : [])
@@ -179,6 +189,7 @@ function choose(index: number, source: 'navigation' | 'list' | 'map' = 'navigati
     return
   inspectedId.value = undefined
   selected.value = index
+  layer.value = points.value[index]?.layer ?? 'surface'
   if (showControls.value)
     beforePlayback = index
   void rememberPosition()
@@ -324,7 +335,7 @@ function stepLabel(indices: number[], index: number, active: boolean, complete: 
 
 function stepIcon(index: number, active: boolean, complete: boolean, label: string, offset: number[]) {
   const point = points.value[index]
-  const symbol = mapMarkerSvg('botw', point, rows.value[index].status, rows.value[index].annotation?.discovered)
+  const symbol = mapMarkerSvg(game.value, point, rows.value[index].status, rows.value[index].annotation?.discovered)
   const html = `<span class="ordered-marker-icon" data-shrine-state="${shrineState(rows.value[index]) ?? ''}">${symbol}</span><b class="ordered-marker-order" style="transform:translate(${offset[0]}px,${offset[1]}px)">${label}</b>`
   const className = `ordered-marker ${active ? 'active' : ''}  ${complete ? 'complete' : ''}`
   return L.divIcon({ className, html, iconSize: [30, 34], iconAnchor: [15, 17] })
@@ -349,7 +360,7 @@ function resetRoute() {
   trail = undefined
   markers.clearLayers()
   markerCache.clear()
-  outline.setRoute(geometry.value)
+  outline.setRoute(layerGeometry.value)
 }
 
 function syncSelection() {
@@ -383,6 +394,7 @@ function closePlayback() {
   showControls.value = false
   lineVisible.value = true
   selected.value = beforePlayback
+  layer.value = points.value[selected.value]?.layer ?? 'surface'
   drawPoints()
   nextTick(scrollToSelection)
 }
@@ -405,6 +417,7 @@ function initializeCameraIfNeeded() {
   const resume = routeResumeIndex(rows.value, savedPointId)
   const index = directory.value.resolve(resume)
   selected.value = index < 0 ? resume : index
+  layer.value = points.value[selected.value]?.layer ?? 'surface'
   const anchor = anchors.value[selected.value]
   if (anchor)
     map.setView(worldToMap(anchor), 6, { animate: false })
@@ -461,7 +474,7 @@ watch(mapCanvas.map, (map, previous) => {
   korokPathLayer = undefined
   if (!map)
     return
-  landmarkLayer = new LandmarkLayer(map, { game: 'botw', pane: 'map-landmarks', zIndex: 480, onSelect: inspectLandmark })
+  landmarkLayer = new LandmarkLayer(map, { game: game.value, pane: 'map-landmarks', zIndex: 480, onSelect: inspectLandmark })
   korokPathLayer = new KorokPathLayer(map, (id) => {
     const index = points.value.findIndex(point => point.id === id)
     if (index >= 0)
@@ -477,15 +490,29 @@ watch(() => props.profile?.id, (id, previous) => {
     void rememberPosition()
 })
 watch(geometry, resetRoute)
+watch(layerGeometry, () => {
+  outline.setRoute(layerGeometry.value)
+  drawPoints()
+})
+watch(activeLayer, (value) => {
+  if (detailOpen.value && detailRow.value && (detailRow.value.point.layer ?? 'surface') !== value)
+    detailOpen.value = false
+})
 watch(landmarkCategories, drawPoints, { deep: true })
 watch(panelOpen, (open) => {
   if (open && props.active && !compact.value)
     nextTick(scrollToSelection)
 })
 watch([stops, detailOpen, compact], () => {
-  if (pendingScroll)
+  if (pendingScroll || props.active)
     nextTick(scrollToSelection)
 })
+watch(compact, () => nextTick(() => {
+  const map = mapCanvas.map.value
+  const point = points.value[selected.value]
+  if (props.active && map && point && mapCanvas.host.value)
+    centerMapPoint(map, anchors.value[selected.value], padding(), point.korokPath)
+}))
 watch(detailOpen, (open) => {
   if (!open)
     inspectedId.value = undefined
@@ -517,6 +544,7 @@ watch(playback.position, () => {
   const index = next < 0 ? points.value.length - 1 : next
   if (selected.value !== index) {
     selected.value = index
+    layer.value = points.value[index]?.layer ?? 'surface'
     drawPoints()
     nextTick(scrollToSelection)
   }
@@ -536,6 +564,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section v-show="active" class="collection-route" :class="{ 'route-collapsed': panelCollapsed, 'route-searching': searching }" :aria-label="t('route.title')">
+    <MapLayerSwitch v-if="active && game === 'totk'" v-model="layer" />
     <p v-if="loading || !positionReady" class="map-loading" role="status">
       {{ t('common.loading') }}
     </p>
@@ -554,7 +583,7 @@ onBeforeUnmount(() => {
             <button class="icon-button route-first-incomplete" :disabled="firstIncomplete < 0 || busy" :aria-label="t('route.first-incomplete')" :title="t('route.first-incomplete')" @click="choose(firstIncomplete)">
               <span class="i-lucide:list-start" aria-hidden="true" />
             </button>
-            <MapLandmarkMenu v-model="landmarkCategories" v-model:open="landmarkMenuOpen" game="botw" :categories="availableLandmarkCategories" :compact="compact" :close-label="t('route.return')" />
+            <MapLandmarkMenu v-model="landmarkCategories" v-model:open="landmarkMenuOpen" :game="game" :categories="availableLandmarkCategories" :compact="compact" :close-label="t('route.return')" />
             <button class="icon-button" :aria-label="t('route.play')" :title="t('route.play')" @click="playRoute">
               <span class="i-lucide:play" aria-hidden="true" />
             </button>
@@ -587,7 +616,7 @@ onBeforeUnmount(() => {
       <p v-if="error && !panelCollapsed" role="alert" class="error-message">
         {{ t('route.failure') }}
       </p>
-      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" @set-shrine-state="setShrineState" />
+      <PointDetail v-if="compact && detailOpen" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" :show-completion="false" :busy="busy" :video-guide="videoGuide" embedded @toggle-complete="toggle" @set-shrine-state="setShrineState" />
       <ol v-show="!panelCollapsed && (!compact || !detailOpen)" ref="stops" class="ordered-stops">
         <li v-if="!listPoints.length && rows.length" class="empty-results">
           {{ t('progress.all-complete') }}
@@ -596,7 +625,7 @@ onBeforeUnmount(() => {
         <li v-for="{ row, index, position } in visibleRows" :key="row.point.id" class="ordered-row" :class="{ selected: selected === index, completed: row.status === 'complete' }" :data-virtual-index="position" :data-point-id="row.point.id" :data-status="row.status" :aria-posinset="position + 1" :aria-setsize="listPoints.length" :aria-current="selected === index ? 'step' : undefined">
           <button class="ordered-point" @click="choose(index, 'list')">
             <span class="step-number">{{ index + 1 }}</span>
-            <svg class="ordered-point-icon" :data-shrine-state="shrineState(row)" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" />
+            <svg class="ordered-point-icon" :data-shrine-state="shrineState(row)" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName(game, row.point)].body" />
             <span class="step-copy"><strong>{{ row.point.name }}</strong><small v-if="row.point.interior">{{ t(row.point.parentId === 'temple:FinalTrial' ? 'route.final-trial-chest' : row.point.parentId?.startsWith('temple:') ? 'route.divine-beast-chest' : 'route.shrine-chest') }}</small></span>
           </button>
           <button class="icon-button ordered-toggle completion-toggle" :data-complete="row.status === 'complete'" :disabled="busy" :title="row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')" :aria-label="`${row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete')} · ${row.point.name}`" @click="toggle(row)">
@@ -627,7 +656,7 @@ onBeforeUnmount(() => {
         </template>
       </footer>
     </aside>
-    <PointDetail v-if="!compact" v-model:open="detailOpen" game="botw" :row="detailRow" :profile-id="profile?.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
+    <PointDetail v-if="!compact" v-model:open="detailOpen" :game="game" :row="detailRow" :profile-id="profile?.id" :children="children" show-completion :busy="busy" :video-guide="videoGuide" @toggle-complete="toggle" @set-shrine-state="setShrineState" />
     <HeroPathPlayer v-if="showControls && active" :progress="progress" :playing="playing" :direction="direction" :speed="speed" :points-visible="lineVisible" @play="playback.play($event)" @pause="playback.pause()" @seek="playback.seek($event)" @speed="speed = (speed + 1) % 3" @points="lineVisible = !lineVisible" @close="closePlayback" />
   </section>
 </template>
