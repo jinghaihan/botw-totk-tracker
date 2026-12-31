@@ -12,7 +12,7 @@ function snapshot(bits: Partial<Record<ZeldaNotesFlag, number[]>> = {}) {
     schemaVersion: 1,
     game: 'botw',
     flags: Object.fromEntries(Object.entries(bits).map(([flag, indices]) => {
-      const bytes = new Uint8Array(zeldaNotesFlagSizes[flag as ZeldaNotesFlag])
+      const bytes = new Uint8Array(zeldaNotesFlagSizes[flag as keyof typeof zeldaNotesFlagSizes])
       for (const index of indices)
         bytes[index >> 3] |= 1 << (index & 7)
       return [flag, bytes]
@@ -212,6 +212,13 @@ it('loads the validated static mapping lazily', async () => {
     expect(result.rows).toHaveLength(1725)
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(await loadZeldaNotesMapping()).toBe(result)
+    await expect(loadZeldaNotesMapping('totk')).rejects.toThrow('Incompatible Zelda Notes mapping')
+    fetch.mockResolvedValueOnce({ ok: true, text: async () => JSON.stringify(read('public/zelda-notes/totk.json')) })
+    const totk = await loadZeldaNotesMapping('totk')
+    expect(totk.game).toBe('totk')
+    expect(await loadZeldaNotesMapping('totk')).toBe(totk)
+    expect(await loadZeldaNotesMapping('botw')).toBe(result)
+    expect(fetch).toHaveBeenCalledTimes(3)
   }
   finally {
     vi.unstubAllGlobals()

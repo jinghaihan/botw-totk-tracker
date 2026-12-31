@@ -21,7 +21,7 @@ export function applyZeldaNotesProgress(input: ZeldaNotesSyncInput, decision?: Z
   return db.transaction('rw', db.profiles, db.annotations, async () => {
     const profile = await db.profiles.get(input.profileId)
     // A rebind, deletion or mode change during the request invalidates its result.
-    if (!profile || profile.game !== 'botw' || profile.mode !== input.mode || profile.zeldaNotesAccountId !== input.accountId || (input.snapshot.mode !== 'unknown' && input.snapshot.mode !== profile.mode))
+    if (!profile || profile.game !== input.snapshot.game || input.mapping.game !== profile.game || profile.mode !== input.mode || profile.zeldaNotesAccountId !== input.accountId || (input.snapshot.mode !== 'unknown' && input.snapshot.mode !== profile.mode))
       throw new NotesConnectionError('invalid-progress')
     const mapped = mapZeldaNotesProgress(input.snapshot, input.mapping, input.catalog)
     if (mapped.issues.some(issue => issue.reason === 'unexpected-flag-length'))

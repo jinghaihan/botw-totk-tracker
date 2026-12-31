@@ -8,7 +8,8 @@ import { pointIcon } from '@/games/category-icons'
 import { tr as t } from '@/modules/i18n'
 
 const notes = useZeldaNotesSync()
-const labels = useGameLabels(() => 'botw')
+const game = computed(() => notes.pendingSync.value?.game ?? 'botw')
+const labels = useGameLabels(game)
 const selected = ref<string[]>([])
 const list = ref<HTMLElement>()
 const review = notes.pendingSync
@@ -39,10 +40,14 @@ function setSelected(id: string, checked: boolean | 'indeterminate') {
 function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
   if (conflict.point.category === 'shrine')
     return t(official ? 'status.undiscovered' : conflict.local === 'complete' ? 'status.complete' : 'status.discovered')
-  if (['korok', 'memory'].includes(conflict.point.category))
+  if (['korok', 'memory', 'old-map', 'sage-will', 'schema', 'yiga'].includes(conflict.point.category))
     return t(official ? 'notes.not-collected' : 'notes.collected')
-  if (['hinox', 'talus', 'molduga'].includes(conflict.point.category))
+  if (['hinox', 'talus', 'molduga', 'gleeok', 'rematch', 'flux', 'frox', 'bubbul'].includes(conflict.point.category))
     return t(official ? 'notes.not-defeated' : 'notes.defeated')
+  if (conflict.point.category === 'lightroot')
+    return t(official ? 'status.locked' : 'status.unlocked')
+  if (conflict.point.category === 'addison')
+    return t(official ? 'status.incomplete' : 'status.complete')
   if (conflict.point.category === 'voice')
     return t(official ? 'notes.not-heard' : 'notes.heard')
   return t(official ? 'notes.not-visited' : 'notes.visited')
@@ -82,7 +87,7 @@ function stateLabel(conflict: ZeldaNotesConflict, official: boolean) {
           <li v-for="{ conflict, index } in visibleRows" :key="conflict.point.id" :data-virtual-index="index" class="notes-conflict-row" :class="{ 'is-selected': selected.includes(conflict.point.id) }">
             <label class="notes-conflict-main" :for="`notes-conflict-${conflict.point.id}`">
               <span class="notes-conflict-name">
-                <span :class="pointIcon('botw', conflict.point)" aria-hidden="true" />
+                <span :class="pointIcon(game, conflict.point)" aria-hidden="true" />
                 <span class="notes-conflict-title">{{ conflict.point.name }}</span>
               </span>
               <span class="notes-conflict-states">

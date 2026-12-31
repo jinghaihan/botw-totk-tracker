@@ -204,3 +204,16 @@ describe('multi-account extension sessions', () => {
     expect(respond).not.toHaveBeenCalled()
   })
 })
+
+it('routes TOTK reads to the correct guide and rejects a BOTW page in its place', async () => {
+  const app = await background()
+  app.local.data[sessionKey('account-a')] = session('account-a')
+  expect(await app.request('status')).toMatchObject({ data: { supportsTotk: true } })
+  const request = { accountId: 'account-a', game: 'totk' }
+  expect(await app.request('read-progress', request)).toMatchObject({ ok: false, error: 'invalid-progress' })
+  expect(client.readPage).toHaveBeenCalledWith('totk')
+  const field = (length: number) => Array.from<number>({ length }).fill(0)
+  const completeFlagType = { hiddenKorok: field(100), korokCarry: field(16), location: field(200), enemyDefeated: field(36) }
+  client.readPage.mockResolvedValueOnce(`<script>self.__next_f.push(${JSON.stringify([1, `1:${JSON.stringify({ completeFlagType })}\n`])})</script>`)
+  expect(await app.request('read-progress', request)).toMatchObject({ ok: true, data: { game: 'totk', mode: 'normal', flags: { korokCarry: field(13) } } })
+})

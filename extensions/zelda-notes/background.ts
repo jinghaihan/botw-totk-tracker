@@ -53,9 +53,9 @@ async function status(): Promise<NotesStatus> {
   })
   const transient = await chrome.storage.session.get([pendingKey, errorKey])
   const pending = transient[pendingKey] as PendingLogin | undefined
-  const authenticating = !!pending && pending.expires > Date.now()
+  const authenticating = acceptingCallback || (!!pending && pending.expires > Date.now())
   const error = transient[errorKey] as NotesErrorCode | undefined
-  return { configured: !!clientId, authenticated: accounts.length > 0, accounts, authenticating, ...(error && notesErrors.includes(error) ? { error } : {}) }
+  return { supportsTotk: true, configured: !!clientId, authenticated: accounts.length > 0, accounts, authenticating, ...(error && notesErrors.includes(error) ? { error } : {}) }
 }
 
 async function handle(request: NotesRequest) {
@@ -99,6 +99,7 @@ async function handle(request: NotesRequest) {
     await chrome.tabs.update(tab.id, { url: login.url })
     return status()
   }
+  const game = request.game ?? 'botw'
   const key = sessionKey(request.accountId)
   const saved = await chrome.storage.local.get(key)
   const session = saved[key] as AccountSession | undefined
@@ -144,13 +145,13 @@ async function handle(request: NotesRequest) {
       await renew()
     let snapshot
     try {
-      snapshot = readZeldaNotesPage(await client.readPage())
+      snapshot = readZeldaNotesPage(await client.readPage(game), game)
     }
     catch (error) {
       if (errorCode(error) !== 'notes-unavailable')
         throw error
       await renew()
-      snapshot = readZeldaNotesPage(await client.readPage())
+      snapshot = readZeldaNotesPage(await client.readPage(game), game)
     }
     if (revision !== current)
       throw new NotesConnectionError('login-cancelled')

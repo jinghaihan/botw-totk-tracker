@@ -1,6 +1,6 @@
 # Zelda Notes browser transport
 
-This development extension connects the website to each signed-in user's BOTW
+This development extension connects the website to each signed-in user's BOTW and TOTK
 Zelda Notes data. Credentials stay in the extension. The website binds a local
 profile to an account and explicitly maps and merges its official progress.
 The extension has no popup or settings screen of its own.
@@ -27,6 +27,11 @@ The website origins are restricted to
 `https://botw-totk-tracker.netlify.app` and HTTP development servers on `localhost`
 or `127.0.0.1` (including Vite's default and fallback ports). An unrelated site,
 subdomain or iframe cannot use the bridge.
+
+Version 0.2.0 adds TOTK. To update, replace the files in the existing extension
+folder, then reload the extension in Chrome. Keep the same folder to preserve
+the extension identity. Older builds can still sync BOTW. The website checks
+`supportsTotk` before requesting TOTK progress.
 
 ## One-time project authentication configuration
 
@@ -59,7 +64,7 @@ await window.zeldaNotes.login({ allowAuthenticationHelper: true })
 // Login opens Nintendo's official page. Check status after authorization.
 await window.zeldaNotes.status()
 const { accounts } = await window.zeldaNotes.status()
-const snapshot = await window.zeldaNotes.readProgress({ accountId: accounts[0].id })
+const snapshot = await window.zeldaNotes.readProgress({ accountId: accounts[0].id, game: 'totk' })
 await window.zeldaNotes.logout({ accountId: accounts[0].id })
 ```
 
@@ -83,8 +88,8 @@ or this project.
 
 `readProgress` obtains the last server-synchronized snapshot; this is not a live
 console/SSE connection. It returns the existing `ZeldaNotesSnapshot` shape with
-mode `unknown`. The transport never writes local progress. Explicit website sync
-updates only comparable mapped points in the selected, linked BOTW profile,
+mode `normal` for TOTK and `unknown` for BOTW. Omitting the game selects BOTW. The transport never writes local progress. Explicit website sync
+updates only comparable mapped points in the selected, linked profile,
 preserving its local save, hero path and unrelated manual marks. Completed quests
 can check their shared task records; incomplete quests never clear manual checks.
 Shrine visits update a separate discovery field without changing completion or

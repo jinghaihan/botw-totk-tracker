@@ -20,7 +20,7 @@ const mapping = read('zelda-notes/botw.json') as ZeldaNotesMapping
 const catalog = read('catalogs/botw.json') as CatalogPoint[]
 function progress(values: Partial<Record<ZeldaNotesFlag, number[]>> = {}): ZeldaNotesSnapshot {
   return { schemaVersion: 1, game: 'botw', mode: 'unknown', flags: Object.fromEntries(Object.entries(values).map(([flag, bits]) => {
-    const data = Array.from<number>({ length: zeldaNotesFlagSizes[flag as ZeldaNotesFlag] }).fill(0)
+    const data = Array.from<number>({ length: zeldaNotesFlagSizes[flag as keyof typeof zeldaNotesFlagSizes] }).fill(0)
     for (const bit of bits) data[bit >> 3] |= 1 << (bit & 7)
     return [flag, data]
   })) }
@@ -372,4 +372,44 @@ it('finishes a keep-local sync even when its entire coverage consists of retaine
   expect(result.state).toBe('synced')
   expect(await listAnnotations(profile.id)).toEqual([record])
   expect((await db.profiles.get(profile.id))?.zeldaNotesSyncedAt).toBeTruthy()
+})
+
+it('isolates two games on one account and requires an upgraded bridge only for TOTK', async () => {
+  const botw = await linkedProfile()
+  const totk = await createProfile('totk', 'Sky', 'normal')
+  await setProfileNotesAccount(totk.id, 'account-a')
+  const notes = createZeldaNotesSync()
+  const status = { configured: true, authenticated: true, authenticating: false, accounts: [{ id: 'account-a', nickname: 'Link' }] }
+  bridge.status.mockResolvedValueOnce(status)
+  await notes.refreshStatus()
+  expect(await notes.syncProfile(totk.id, 'account-a')).toBe(false)
+  expect(notes.errorCode.value).toBe('extension-outdated')
+  expect(bridge.readProgress).not.toHaveBeenCalled()
+  expect(await notes.syncProfile(botw.id, 'account-a')).toBe(true)
+  const original = await listAnnotations(botw.id)
+  bridge.status.mockResolvedValueOnce({ ...status, supportsTotk: true })
+  await notes.refreshStatus()
+  vi.mocked(loadCatalog).mockResolvedValue(read('catalogs/totk.json'))
+  vi.mocked(loadZeldaNotesMapping).mockResolvedValue(read('zelda-notes/totk.json'))
+  expect(await notes.syncProfile(totk.id, 'account-a')).toBe(false)
+  expect(await listAnnotations(totk.id)).toEqual([])
+  expect((await db.profiles.get(totk.id))?.zeldaNotesSyncedAt).toBeUndefined()
+  const field = (length: number) => Array.from<number>({ length }).fill(0)
+  bridge.readProgress.mockResolvedValueOnce({ schemaVersion: 1, game: 'totk', mode: 'normal', flags: {
+    hiddenKorok: field(100),
+    location: field(199),
+    korokCarry: [1, ...field(12)],
+    enemyDefeated: field(33),
+  } })
+  const local = { profileId: totk.id, pointId: 'korok:865134f7', status: 'complete' as const, updatedAt: '2026-12-31T00:00:00Z' }
+  await db.annotations.put(local)
+  expect(await notes.syncProfile(totk.id, 'account-a')).toBe(false)
+  expect(bridge.readProgress).toHaveBeenLastCalledWith({ accountId: 'account-a', game: 'totk' })
+  expect(loadZeldaNotesMapping).toHaveBeenLastCalledWith('totk')
+  expect(notes.pendingSync.value).toMatchObject({ game: 'totk', conflicts: [{ point: { id: local.pointId } }] })
+  expect(await listAnnotations(totk.id)).toEqual([local])
+  expect(await notes.confirmSync([])).toBe(true)
+  expect(await db.annotations.get([totk.id, local.pointId])).toEqual(local)
+  expect(await db.annotations.get([totk.id, 'korok:3cb982aa'])).toMatchObject({ status: 'complete' })
+  expect(await listAnnotations(botw.id)).toEqual(original)
 })

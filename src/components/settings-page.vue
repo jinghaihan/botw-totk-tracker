@@ -91,9 +91,13 @@ const localeOptions = [
 
 function profileSubtitle(profile: SaveProfile) {
   const game = t(profile.game === 'botw' ? 'game.botw' : 'game.totk')
-  if (profile.game !== 'botw' || profile.mode === 'unknown')
-    return game
-  return `${game} · ${t(profile.mode === 'master' ? 'game.master-mode' : 'game.normal-mode')}`
+  const label = profile.game === 'botw' && profile.mode !== 'unknown'
+    ? `${game} · ${t(profile.mode === 'master' ? 'game.master-mode' : 'game.normal-mode')}`
+    : game
+  if (!profile.zeldaNotesAccountId)
+    return label
+  const synced = formatSyncedAt(profile.zeldaNotesSyncedAt)
+  return label === profile.name ? synced : `${label} · ${synced}`
 }
 
 function accountOptions(profile: SaveProfile) {
@@ -106,7 +110,7 @@ function accountOptions(profile: SaveProfile) {
 }
 
 function showAccountBinding(profile: SaveProfile) {
-  return !compact.value && profile.game === 'botw' && (notes.accounts.value.length > 0 || Boolean(profile.zeldaNotesAccountId))
+  return !compact.value && (notes.accounts.value.length > 0 || Boolean(profile.zeldaNotesAccountId))
 }
 
 function formatSyncedAt(value?: string) {
@@ -315,7 +319,7 @@ onMounted(() => {
                   <span :class="profile.id === activeId ? 'i-lucide:circle-check' : 'i-lucide:circle'" aria-hidden="true" />
                   <span class="settings-profile-copy">
                     <strong>{{ profile.name }}</strong>
-                    <small>{{ profileSubtitle(profile) }}<template v-if="profile.zeldaNotesAccountId"> · {{ formatSyncedAt(profile.zeldaNotesSyncedAt) }}</template></small>
+                    <small>{{ profileSubtitle(profile) }}</small>
                   </span>
                 </button>
                 <div class="settings-profile-tools">
@@ -418,12 +422,9 @@ onMounted(() => {
 
       <section v-if="!compact" id="settings-notes" class="settings-section" aria-labelledby="settings-notes-title">
         <div class="settings-section-head">
-          <div class="settings-section-title-group">
-            <h2 id="settings-notes-title">
-              {{ t('settings.notes-section') }}
-            </h2>
-            <span class="settings-badge">{{ t('game.botw') }}</span>
-          </div>
+          <h2 id="settings-notes-title">
+            {{ t('settings.notes-section') }}
+          </h2>
           <button v-if="notes.phase.value === 'connected' && !notes.authenticating.value" type="button" class="button secondary settings-head-action" :disabled="notes.busy.value" @click="notes.addAccount()">
             <span class="i-lucide:external-link" aria-hidden="true" />
             <span>{{ notes.accounts.value.length ? t('notes.add-account') : t('notes.login') }}</span>
@@ -491,6 +492,10 @@ onMounted(() => {
           </template>
 
           <template v-else>
+            <div v-if="!notes.supportsTotk.value" class="settings-auth-banner">
+              <span>{{ t('notes.error-extension-outdated') }}</span>
+              <a class="button secondary settings-head-action" :href="extensionDownload" download="zelda-notes-extension.zip">{{ t('notes.download-extension') }}</a>
+            </div>
             <div v-if="notes.authenticating.value" class="settings-auth-banner" role="status">
               <span class="settings-auth-banner-copy">
                 <span class="i-lucide:loader-circle settings-spin" aria-hidden="true" />
@@ -626,27 +631,11 @@ onMounted(() => {
   justify-content: space-between;
   gap: 12px;
 }
-.settings-section-title-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .settings-section-head h2 {
   margin: 0;
   color: #dcded7;
   font-size: 15px;
   font-weight: 600;
-}
-.settings-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border: 1px solid #8f97a338;
-  border-radius: 999px;
-  background: #23262b;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
 }
 .settings-head-action {
   min-height: 32px;

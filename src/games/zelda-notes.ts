@@ -1,10 +1,12 @@
+import type { GameId } from '@/domain/game'
 import type { ZeldaNotesMapping } from '@/domain/zelda-notes'
 import { z } from 'zod'
+import { flagNames } from '@/domain/zelda-notes'
 import { readJsonResource } from './data-resource'
 
 const row = z.object({
   uid: z.number().int().positive(),
-  flag: z.enum(['PictureMemory', 'Location', 'HiddenKorok', 'Challenge', 'EnemyDefeated', 'EnemyDefeatedStrong', 'VoiceMemory']),
+  flag: z.enum(Object.keys(flagNames) as (keyof typeof flagNames)[]),
   bit: z.number().int().nonnegative(),
   kind: z.string(),
   meaning: z.enum(['visited', 'collected', 'quest-completed', 'defeated', 'enemy-type-defeated', 'heard']),
@@ -15,13 +17,18 @@ const row = z.object({
   reason: z.string().optional(),
   completionCompatible: z.boolean(),
 })
-const mapping = z.object({ schemaVersion: z.literal(1), game: z.literal('botw'), rows: z.array(row) })
-let request: Promise<ZeldaNotesMapping> | undefined
+const mapping = z.object({ schemaVersion: z.literal(1), game: z.enum(['botw', 'totk']), rows: z.array(row) })
+const requests: Partial<Record<GameId, Promise<ZeldaNotesMapping>>> = {}
 
-export function loadZeldaNotesMapping() {
-  request ??= readJsonResource('zelda-notes/botw.json', 'error.catalog-load').then(data => mapping.parse(data)).catch((error) => {
-    request = undefined
+export function loadZeldaNotesMapping(game: GameId = 'botw') {
+  requests[game] ??= readJsonResource(`zelda-notes/${game}.json`, 'error.catalog-load').then((data) => {
+    const result = mapping.parse(data)
+    if (result.game !== game)
+      throw new Error('Incompatible Zelda Notes mapping')
+    return result
+  }).catch((error) => {
+    delete requests[game]
     throw error
   })
-  return request
+  return requests[game]
 }

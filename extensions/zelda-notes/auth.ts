@@ -1,3 +1,4 @@
+import type { GameId } from '../../src/domain/game'
 import { NotesConnectionError } from '../../src/domain/zelda-notes-protocol'
 
 export const accountClient = '71b963c1b7b6d119'
@@ -243,8 +244,8 @@ export function createNintendoClient(clientId: string, signal?: AbortSignal, fet
     return session.notes
   }
 
-  async function readPage() {
-    const response = await send(`${notesOrigin}/botw/complete-guide`, { credentials: 'include', headers: { Accept: 'text/html' } })
+  async function readPage(game: GameId = 'botw') {
+    const response = await send(`${notesOrigin}/${game}/complete-guide`, { credentials: 'include', headers: { Accept: 'text/html' } })
     const reader = response.body?.getReader()
     if (!reader)
       throw new NotesConnectionError('notes-unavailable')

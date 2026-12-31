@@ -149,7 +149,7 @@ const activeMapLayer = computed<MapLayer>(() => {
     return materialLayer.value
   return exploreLayer.value
 })
-const showHeaderSync = computed(() => !compact.value && Boolean(current.value?.game === 'botw' && current.value.zeldaNotesAccountId))
+const showHeaderSync = computed(() => !compact.value && Boolean(current.value?.zeldaNotesAccountId))
 
 watch([busy, hasRoute], ([loading, available]) => {
   if (!loading && !available && tab.value === 'route')

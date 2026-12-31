@@ -52,7 +52,7 @@ describe('zelda Notes read-only transport', () => {
   it('does not provide an arbitrary fetch command or accept a supplied token/URL', () => {
     const request: NotesRequest = { channel: notesChannel, direction: 'request', id: crypto.randomUUID(), command: 'read-progress', accountId: 'account-a' }
     expect(notesRequestSchema.safeParse(request).success).toBe(true)
-    for (const extra of [{ url: 'https://example.com' }, { id: 'u', nickname: 'Link', token: 'secret' }, { command: 'fetch' }])
+    for (const extra of [{ game: '../other' }, { url: 'https://example.com' }, { id: 'u', nickname: 'Link', token: 'secret' }, { command: 'fetch' }])
       expect(notesRequestSchema.safeParse({ ...request, ...extra }).success).toBe(false)
     expect(() => parseNotesResult('read-progress', { ...readZeldaNotesPage(page()), cookie: 'secret' })).toThrow()
   })

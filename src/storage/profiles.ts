@@ -244,8 +244,6 @@ export async function setProfileNotesAccount(id: string, accountId?: string) {
   const existing = await db.profiles.get(id)
   if (!existing)
     throw new AppError('error.profile-missing')
-  if (existing.game !== 'botw')
-    return
   const nextAccountId = accountId?.trim() || undefined
   const changed = existing.zeldaNotesAccountId !== nextAccountId
   await db.profiles.put({

@@ -1,12 +1,13 @@
+import type { GameId } from './game'
 import type { ZeldaNotesFlag, ZeldaNotesSnapshot } from './zelda-notes'
-import { parseZeldaNotesSnapshot, zeldaNotesFlagSizes } from './zelda-notes'
+import { flagSizesByGame, parseZeldaNotesSnapshot } from './zelda-notes'
 
 const limit = 8 * 1024 * 1024
 const encoder = new TextEncoder()
 const decoder = new TextDecoder('utf-8', { fatal: true })
 
 /** Decode data rows only. Never evaluate scripts from the authenticated page. */
-export function readZeldaNotesPage(html: string): ZeldaNotesSnapshot {
+export function readZeldaNotesPage(html: string, game: GameId = 'botw'): ZeldaNotesSnapshot {
   if (html.length > limit)
     throw new Error('invalid-progress')
   const chunks: Uint8Array[] = []
@@ -94,19 +95,19 @@ export function readZeldaNotesPage(html: string): ZeldaNotesSnapshot {
   if (found.length !== 1)
     throw new Error('notes-unavailable')
   const flags: ZeldaNotesSnapshot['flags'] = {}
-  for (const [key, expected] of Object.entries(zeldaNotesFlagSizes)) {
+  for (const [key, expected] of Object.entries(flagSizesByGame[game])) {
     const value = found[0][key]
     if (value === undefined)
       continue
     const data = typeof value === 'string' && /^\$[\da-f]+$/i.test(value) ? binary.get(value.slice(1)) : value
     if (!(data instanceof Uint8Array) && !Array.isArray(data))
       throw new Error('invalid-progress')
-    if (data.length !== expected)
+    if (game === 'botw' ? data.length !== expected : data.length < expected || data.length > 1024)
       throw new Error('invalid-progress')
-    flags[key as ZeldaNotesFlag] = Array.from(data)
+    flags[key as ZeldaNotesFlag] = Array.from(data.slice(0, expected))
   }
   // An unauthenticated/changed page must never look like an empty playthrough.
-  if (!flags.hiddenKorok || !flags.location || !flags.enemyDefeated)
+  if (!flags.hiddenKorok || !flags.location || !flags.enemyDefeated || (game === 'totk' && !flags.korokCarry))
     throw new Error('invalid-progress')
-  return parseZeldaNotesSnapshot({ schemaVersion: 1, game: 'botw', mode: 'unknown', flags })
+  return parseZeldaNotesSnapshot({ schemaVersion: 1, game, flags })
 }
