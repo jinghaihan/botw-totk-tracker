@@ -1,20 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { createRenderer, defineComponent, h, nextTick, provide, ref, shallowRef, watch } from 'vue'
+import { defineComponent, h, nextTick, provide, ref, shallowRef, watch } from 'vue'
 import { MAP_CANVAS_KEY, useMapCanvas } from '../src/composables/map-canvas'
-
-// Exercise component scopes and Vue's switch ordering without a browser map.
-const renderer = createRenderer<object, object>({
-  patchProp() {},
-  insert() {},
-  remove() {},
-  createElement: () => ({}),
-  createText: () => ({}),
-  createComment: () => ({}),
-  setText() {},
-  setElementText() {},
-  parentNode: () => null,
-  nextSibling: () => null,
-})
+import { renderer } from './helpers/renderer'
 
 describe('shared map controls', () => {
   it('keeps the active player clearance when an inactive mode releases its controls', async () => {

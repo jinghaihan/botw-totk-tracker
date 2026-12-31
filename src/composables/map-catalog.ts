@@ -62,8 +62,11 @@ export function provideMapCatalog(
       annotations.value = records
     }
     catch (e) {
-      if (revision === generation)
-        error.value = AppError.from(e, 'error.exploration-load')
+      if (revision !== generation)
+        return
+      // Never present the previous profile's catalog as the result of a failed read.
+      catalog.value = []
+      error.value = AppError.from(e, 'error.exploration-load')
     }
     finally {
       if (revision === generation)
@@ -85,10 +88,9 @@ export function provideMapCatalog(
     (id) => {
       unsubscribe?.()
       unsubscribe = undefined
-      if (!id) {
-        annotations.value = []
+      annotations.value = []
+      if (!id)
         return
-      }
       const subscription = liveQuery(() => listAnnotations(id)).subscribe({
         next: (value) => { annotations.value = value },
         error: (e) => { error.value = AppError.from(e, 'error.exploration-load') },
